@@ -1,8 +1,163 @@
 {
-  "version": "0.1.108",
-  "notes": ["Course actions fit narrow screens more comfortably, including with larger text."],
-  "notesAr": ["تظهر أزرار الدورات بشكل أوضح على الشاشات الضيقة، بما في ذلك عند تكبير النص."],
+  "version": "0.1.113",
+  "notes": [
+    "Vegetables 1 uses relevant picture clues. Sentence practice shows retries separately and fills in the correct word after each answer."
+  ],
+  "notesAr": [
+    "يستخدم درس الخضروات 1 صورًا مناسبة للتلميح. يعرض التدريب على الجمل المحاولات الإضافية بشكل منفصل ويملأ الفراغ بالكلمة الصحيحة بعد كل إجابة."
+  ],
   "releases": [
+    {
+      "id": "0.1.113",
+      "version": "0.1.113",
+      "date": "2026-11-06",
+      "title": {
+        "en": "Clearer sentence practice",
+        "ar": "تدريب أوضح على الجمل"
+      },
+      "changes": [
+        {
+          "id": "vegetables-sentence-pictures",
+          "category": "fixed",
+          "en": "Vegetables 1 shows vocabulary photos for carrot, potato, sweet potato, and turnip where the scene images showed unrelated subjects.",
+          "ar": "يعرض درس الخضروات 1 صورًا للجزر والبطاطس والبطاطا الحلوة واللفت حيث كانت صور المشاهد تعرض موضوعات غير مرتبطة بالجمل."
+        },
+        {
+          "id": "gap-fill-feedback-and-retries",
+          "category": "improved",
+          "en": "Sentence practice fills in the correct word after each answer, shows retries separately, and keeps picture clues compact on desktop.",
+          "ar": "يملأ التدريب على الجمل الفراغ بالكلمة الصحيحة بعد كل إجابة، ويعرض المحاولات الإضافية بشكل منفصل، ويعرض الصور التوضيحية بإطار مدمج على الشاشات الكبيرة."
+        },
+        {
+          "id": "gap-fill-reference-clues",
+          "category": "improved",
+          "en": "Sentence practice shows the meaning clue by default when the picture is a vocabulary reference.",
+          "ar": "يعرض تدريب الجمل تلميح المعنى تلقائيًا عندما تكون الصورة مرجعًا للمفردة."
+        },
+        {
+          "id": "defer-next-lesson-audio-index",
+          "category": "improved",
+          "en": "Vocabulary exercises load less data up front and prepare audio for the next lesson in the background.",
+          "ar": "تحمّل تمارين المفردات بيانات أقل عند فتحها، وتجهّز الصوت للدرس التالي في الخلفية."
+        }
+      ]
+    },
+    {
+      "id": "0.1.112",
+      "version": "0.1.112",
+      "date": "2026-11-04",
+      "title": {
+        "en": "Honest content availability",
+        "ar": "توضيح توفر المحتوى"
+      },
+      "changes": [
+        {
+          "id": "remove-mechanical-content-fallbacks",
+          "category": "fixed",
+          "en": "Missing story, dialogue, and sentence activities no longer invent examples from vocabulary lists. You can continue without an assessed result when suitable content is unavailable.",
+          "ar": "لم تعد أنشطة القصص والحوارات والجمل غير المتاحة تُنشئ أمثلة من قوائم المفردات. يمكنك المتابعة دون تسجيل نتيجة تقييم عند عدم توفر محتوى مناسب."
+        }
+      ]
+    },
+    {
+      "id": "0.1.111",
+      "version": "0.1.111",
+      "date": "2026-11-04",
+      "title": {
+        "en": "Faster vocabulary pictures without cropping",
+        "ar": "صور مفردات أسرع دون اقتصاص"
+      },
+      "changes": [
+        {
+          "id": "reviewed-vocabulary-pictures",
+          "category": "improved",
+          "en": "Reviewed vocabulary pictures load faster, keep their full frame, and include clearer image descriptions.",
+          "ar": "صور مفردات مُراجعة أسرع في التحميل، تظهر كاملة دون اقتصاص، مع أوصاف أوضح للصور."
+        }
+      ]
+    },
+    {
+      "id": "0.1.110",
+      "version": "0.1.110",
+      "date": "2026-11-02",
+      "title": {
+        "en": "Clearer layouts and reliable practice",
+        "ar": "واجهات أوضح وتدريب أكثر موثوقية"
+      },
+      "changes": [
+        {
+          "id": "honest-onboarding",
+          "category": "fixed",
+          "en": "Replaced unsupported company endorsements, statistics and testimonials with factual course guidance.",
+          "ar": "استبدال ادعاءات دعم الشركات والإحصاءات والشهادات غير المثبتة بإرشادات فعلية للمقررات."
+        },
+        {
+          "id": "saved-assessments",
+          "category": "fixed",
+          "en": "Business and Conversation quizzes retain question position, draft selections and answer order. Completed results keep one attempt identity; missed-item practice is separate.",
+          "ar": "تحتفظ اختبارات الأعمال والمحادثة بموضع السؤال والاختيارات وترتيب الإجابات. تبقى لكل نتيجة هوية محاولة واحدة، مع تدريب منفصل على الأخطاء."
+        },
+        {
+          "id": "responsive-controls",
+          "category": "improved",
+          "en": "Reflowing navigation, lesson controls and practice cards use available screen space more effectively, including enlarged text.",
+          "ar": "إعادة تدفق التنقل وأدوات الدروس وبطاقات التدريب لاستغلال المساحة بوضوح، بما في ذلك النص المكبّر."
+        },
+        {
+          "id": "missing-picture-assessment",
+          "category": "fixed",
+          "en": "Unavailable Hadith illustrations cannot earn picture-recognition credit; retry and continuation keep assessment pending.",
+          "ar": "لا تمنح صور الحديث غير المتاحة درجات للتعرف البصري؛ تتيح إعادة المحاولة والمتابعة مع بقاء التقييم معلّقاً."
+        },
+        {
+          "id": "editorial-support",
+          "category": "added",
+          "en": "Optional Arabic Business glosses and Conversation opening-question translations. New Hadith understanding checks are an editorial preview awaiting qualified source review.",
+          "ar": "معانٍ عربية اختيارية لمفردات الأعمال وترجمات لأسئلة افتتاح المحادثة. أسئلة فهم الحديث الجديدة معاينة تحريرية تنتظر مراجعة مختص بالمصدر."
+        },
+        {
+          "id": "focused-practice",
+          "category": "improved",
+          "en": "Item-specific Conversation feedback, a short weak-listening-target review, unscored Business reflection and clearer solo speaking routes.",
+          "ar": "ملاحظات خاصة بكل سؤال محادثة، ومراجعة قصيرة لأهداف الاستماع الضعيفة، وتأمل غير مقيم في الأعمال ومسارات أوضح للتحدث الفردي."
+        }
+      ]
+    },
+    {
+      "id": "0.1.109",
+      "version": "0.1.109",
+      "date": "2026-11-02",
+      "title": {
+        "en": "Assessment accuracy and calmer lesson controls",
+        "ar": "دقة التقييمات وأدوات تحكم أكثر هدوءاً في الدروس"
+      },
+      "changes": [
+        {
+          "id": "business-assessment-repairs",
+          "category": "fixed",
+          "en": "Corrected answer keys, typos, and missing practice sets across Business English lessons.",
+          "ar": "تصحيح مفاتيح الإجابات والأخطاء المطبعية وإضافة التدريبات المفقودة في دروس اللغة الإنجليزية للأعمال."
+        },
+        {
+          "id": "durable-quiz-persistence",
+          "category": "improved",
+          "en": "Initial local quiz-save support. Reliable draft, position and answer-order recovery is corrected in 0.1.110.",
+          "ar": "دعم أولي لحفظ الاختبارات محلياً. صُحح استرجاع الاختيارات وموضع السؤال وترتيب الإجابات في الإصدار 0.1.110."
+        },
+        {
+          "id": "calmer-mobile-controls",
+          "category": "improved",
+          "en": "Initial wrapping changes to lesson controls. Remaining enlarged-text and layout fixes are included in 0.1.110.",
+          "ar": "تعديلات أولية لالتفاف أدوات الدروس. تتضمن 0.1.110 إصلاحات النص المكبّر والتخطيط المتبقية."
+        },
+        {
+          "id": "conversation-arabic-support",
+          "category": "improved",
+          "en": "Added Arabic warm-up text fields. Reachable translation controls and item-specific feedback are completed in 0.1.110; editorial approval is pending.",
+          "ar": "إضافة حقول عربية لأسئلة التهيئة. اكتملت أدوات إظهار الترجمة والملاحظات الخاصة بكل سؤال في 0.1.110؛ الاعتماد التحريري ما زال مطلوباً."
+        }
+      ]
+    },
     {
       "id": "0.1.108",
       "version": "0.1.108",

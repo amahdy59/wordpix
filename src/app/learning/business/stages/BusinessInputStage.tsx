@@ -1,3 +1,4 @@
+import writtenCases from "../businessWrittenCases.json";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Pause, Volume2 } from "lucide-react";
 import { useI18n } from "../../../../i18n";
@@ -130,140 +131,162 @@ export function BusinessInputStage({ unit, onNext }: Props) {
     audio.source === "recording" && (audio.isPlaying || audio.isPaused) ? audio.currentTime : null;
   return (
     <div className="wp-container-reading space-y-6 py-2">
-      <article
-        aria-labelledby="case-study-title"
-        className="min-w-0 rounded-2xl border border-border bg-card p-4 sm:p-8"
-      >
-        <div className="wp-prose mx-auto space-y-6">
-          <header className="space-y-2">
-            <p className="text-sm font-semibold text-foreground">
-              {t("business.input.scenarioTag", { level: unit.level })}
-            </p>
-            <h2
-              id="case-study-title"
-              className="wp-type-stage-title text-foreground"
-              lang="en"
-              dir="ltr"
-            >
-              <RichPassageText
-                text={presentation.title}
-                vocabTerms={vocabTerms}
-                onTermClick={openTerm}
-                interactiveVocabulary={true}
-              />
+      {unit.id === "unit-22" && (
+        <article
+          className="space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-8"
+          aria-labelledby="performance-case-title"
+        >
+          <p className="text-sm text-muted-foreground">{t("business.writtenCaseNote")}</p>
+          <div lang="en" dir="ltr" className="wp-prose space-y-4">
+            <h2 id="performance-case-title" className="text-xl font-bold">
+              {writtenCases["unit-22"].title}
             </h2>
-          </header>
-          <ReadingAudioPlayer
-            audio={audio}
-            active={playingIdx !== null}
-            onPlay={() => playFullScenario(0)}
-            onRestart={() => playFullScenario(0)}
-            rate={playbackRate}
-            onRateChange={setPlaybackRate}
-            enabled={listeningEnabled}
-          />
-          <div
-            className="space-y-6 text-base leading-relaxed text-foreground sm:text-lg"
-            lang="en"
-            dir="ltr"
-          >
-            {presentation.showContext && (
-              <p>
-                <TimedPassageText
-                  text={unit.mainInput.context}
-                  spans={
-                    fullRecording
-                      ? fullRecording.spans
-                      : getBusinessReadingAudio(unit.id, unit.mainInput.context)?.spans
-                  }
-                  time={
-                    fullRecording
-                      ? playingIdx === "full"
-                        ? time
-                        : null
-                      : playingIdx === "full" &&
-                          fullStep !== null &&
-                          scenarioQueue[fullStep]?.idx === "context"
-                        ? time
-                        : null
-                  }
-                  offset={fullRecording ? unit.mainInput.title.length + 2 : 0}
+            {writtenCases["unit-22"].paragraphs.map((paragraph) => (
+              <p key={paragraph.id}>
+                {paragraph.speaker && <strong>{paragraph.speaker} </strong>}
+                {paragraph.text}
+              </p>
+            ))}
+          </div>
+        </article>
+      )}
+
+      {unit.id !== "unit-22" && (
+        <article
+          aria-labelledby="case-study-title"
+          className="min-w-0 rounded-2xl border border-border bg-card p-4 sm:p-8"
+        >
+          <div className="wp-prose mx-auto space-y-6">
+            <header className="space-y-2">
+              <p className="text-sm font-semibold text-foreground">
+                {t("business.input.scenarioTag", { level: unit.level })}
+              </p>
+              <h2
+                id="case-study-title"
+                className="wp-type-stage-title text-foreground"
+                lang="en"
+                dir="ltr"
+              >
+                <RichPassageText
+                  text={presentation.title}
                   vocabTerms={vocabTerms}
                   onTermClick={openTerm}
                   interactiveVocabulary={true}
                 />
-              </p>
-            )}
-            {unit.mainInput.dialogue.map((line, idx) => {
-              if (!presentation.visibleLineIndices.has(idx)) return null;
-              const narrator = line.speaker.trim().toLowerCase() === "narrator";
-              const selected = playingIdx === idx;
-              const isLineActiveInFull =
-                playingIdx === "full" &&
-                !fullRecording &&
-                fullStep !== null &&
-                scenarioQueue[fullStep]?.idx === idx;
-              const isFullMonolithic = playingIdx === "full" && Boolean(fullRecording);
-              const recording = isFullMonolithic
-                ? fullRecording
-                : getBusinessReadingAudio(unit.id, line.text);
-              const offset = isFullMonolithic
-                ? unit.mainInput.title.length +
-                  2 +
-                  unit.mainInput.context.length +
-                  1 +
-                  unit.mainInput.dialogue
-                    .slice(0, idx)
-                    .reduce((sum, previous) => sum + previous.text.length + 1, 0)
-                : 0;
-              return (
-                <div key={idx} className="flex min-w-0 items-start gap-2 sm:gap-4">
-                  <div className="min-w-0 flex-1">
-                    {!narrator && (
-                      <p className="mb-1 text-sm font-semibold text-foreground">{line.speaker}</p>
+              </h2>
+            </header>
+            <ReadingAudioPlayer
+              audio={audio}
+              active={playingIdx !== null}
+              onPlay={() => playFullScenario(0)}
+              onRestart={() => playFullScenario(0)}
+              rate={playbackRate}
+              onRateChange={setPlaybackRate}
+              enabled={listeningEnabled}
+            />
+            <div
+              className="space-y-6 text-base leading-relaxed text-foreground sm:text-lg"
+              lang="en"
+              dir="ltr"
+            >
+              {presentation.showContext && (
+                <p>
+                  <TimedPassageText
+                    text={unit.mainInput.context}
+                    spans={
+                      fullRecording
+                        ? fullRecording.spans
+                        : getBusinessReadingAudio(unit.id, unit.mainInput.context)?.spans
+                    }
+                    time={
+                      fullRecording
+                        ? playingIdx === "full"
+                          ? time
+                          : null
+                        : playingIdx === "full" &&
+                            fullStep !== null &&
+                            scenarioQueue[fullStep]?.idx === "context"
+                          ? time
+                          : null
+                    }
+                    offset={fullRecording ? unit.mainInput.title.length + 2 : 0}
+                    vocabTerms={vocabTerms}
+                    onTermClick={openTerm}
+                    interactiveVocabulary={true}
+                  />
+                </p>
+              )}
+              {unit.mainInput.dialogue.map((line, idx) => {
+                if (!presentation.visibleLineIndices.has(idx)) return null;
+                const narrator = line.speaker.trim().toLowerCase() === "narrator";
+                const selected = playingIdx === idx;
+                const isLineActiveInFull =
+                  playingIdx === "full" &&
+                  !fullRecording &&
+                  fullStep !== null &&
+                  scenarioQueue[fullStep]?.idx === idx;
+                const isFullMonolithic = playingIdx === "full" && Boolean(fullRecording);
+                const recording = isFullMonolithic
+                  ? fullRecording
+                  : getBusinessReadingAudio(unit.id, line.text);
+                const offset = isFullMonolithic
+                  ? unit.mainInput.title.length +
+                    2 +
+                    unit.mainInput.context.length +
+                    1 +
+                    unit.mainInput.dialogue
+                      .slice(0, idx)
+                      .reduce((sum, previous) => sum + previous.text.length + 1, 0)
+                  : 0;
+                return (
+                  <div key={idx} className="flex min-w-0 items-start gap-2 sm:gap-4">
+                    <div className="min-w-0 flex-1">
+                      {!narrator && (
+                        <p className="mb-1 text-sm font-semibold text-foreground">{line.speaker}</p>
+                      )}
+                      <p>
+                        <TimedPassageText
+                          text={line.text}
+                          spans={recording?.spans}
+                          time={isFullMonolithic || isLineActiveInFull || selected ? time : null}
+                          offset={offset}
+                          vocabTerms={vocabTerms}
+                          onTermClick={openTerm}
+                          interactiveVocabulary={true}
+                        />
+                      </p>
+                    </div>
+                    {listeningEnabled && (
+                      <button
+                        type="button"
+                        onClick={() => playParagraph(line.text, idx)}
+                        disabled={!audio.isSupported}
+                        aria-pressed={(selected || isLineActiveInFull) && audio.isPlaying}
+                        aria-label={t(
+                          (selected || isLineActiveInFull) && audio.isPaused
+                            ? "readingPlayer.resumeParagraph"
+                            : (selected || isLineActiveInFull) && audio.isPlaying
+                              ? "readingPlayer.pauseParagraph"
+                              : "conversation.listenParagraph",
+                          { number: idx + 1 }
+                        )}
+                        className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-foreground hover:bg-secondary disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        {(selected || isLineActiveInFull) && audio.isPlaying ? (
+                          <Pause className="size-4" aria-hidden />
+                        ) : (
+                          <Volume2 className="size-4" aria-hidden />
+                        )}
+                      </button>
                     )}
-                    <p>
-                      <TimedPassageText
-                        text={line.text}
-                        spans={recording?.spans}
-                        time={isFullMonolithic || isLineActiveInFull || selected ? time : null}
-                        offset={offset}
-                        vocabTerms={vocabTerms}
-                        onTermClick={openTerm}
-                        interactiveVocabulary={true}
-                      />
-                    </p>
                   </div>
-                  {listeningEnabled && (
-                    <button
-                      type="button"
-                      onClick={() => playParagraph(line.text, idx)}
-                      disabled={!audio.isSupported}
-                      aria-pressed={(selected || isLineActiveInFull) && audio.isPlaying}
-                      aria-label={t(
-                        (selected || isLineActiveInFull) && audio.isPaused
-                          ? "readingPlayer.resumeParagraph"
-                          : (selected || isLineActiveInFull) && audio.isPlaying
-                            ? "readingPlayer.pauseParagraph"
-                            : "conversation.listenParagraph",
-                        { number: idx + 1 }
-                      )}
-                      className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-foreground hover:bg-secondary disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                    >
-                      {(selected || isLineActiveInFull) && audio.isPlaying ? (
-                        <Pause className="size-4" aria-hidden />
-                      ) : (
-                        <Volume2 className="size-4" aria-hidden />
-                      )}
-                    </button>
-                  )}
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
+            <ReadingVocabulary terms={presentTerms} onSelect={openTerm} />
           </div>
-          <ReadingVocabulary terms={presentTerms} onSelect={openTerm} />
-        </div>
-      </article>
+        </article>
+      )}
       <div className="flex justify-end">
         <button
           type="button"

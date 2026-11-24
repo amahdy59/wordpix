@@ -45,6 +45,7 @@ import {
 import { hasReportedPronunciationAudioIssue } from "./pronunciationAudioQuality";
 import { getPronunciationAudioClip } from "./pronunciationAudioManifest";
 import { resolveAssetUrl } from "../../../utils/assetUrl";
+import { getReviewedVocabularyMedia } from "../../content/reviewedVocabularyMedia";
 import {
   pronunciationEvidenceKey,
   pronunciationTargetId,
@@ -98,6 +99,10 @@ function populateUnassessedSpeaking(
 
 function WordImage({ item, className }: { item: FigmaPronunciationImage; className: string }) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const { t } = useI18n();
+  const sourcePath = pronunciationImagePath(item.imageRef);
+  const reviewed = getReviewedVocabularyMedia(sourcePath);
   return failed ? (
     <span
       className={`${className} flex items-center justify-center bg-muted text-foreground`}
@@ -107,14 +112,26 @@ function WordImage({ item, className }: { item: FigmaPronunciationImage; classNa
       {item.label}
     </span>
   ) : (
-    <img
-      src={resolveAssetUrl(pronunciationImagePath(item.imageRef))}
-      alt=""
-      aria-hidden
-      loading="lazy"
-      onError={() => setFailed(true)}
-      className={className}
-    />
+    <span className={`${className} relative block`}>
+      {!loaded && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 flex items-center justify-center p-3 text-center text-sm text-muted-foreground"
+        >
+          {t("pronunciation.imageLoading")}
+        </span>
+      )}
+      <img
+        src={resolveAssetUrl(sourcePath)}
+        style={reviewed ? { objectFit: "contain", objectPosition: "center" } : undefined}
+        alt=""
+        aria-hidden
+        loading="lazy"
+        onLoad={() => setLoaded(true)}
+        onError={() => setFailed(true)}
+        className={`${className} ${loaded ? "" : "invisible"}`}
+      />
+    </span>
   );
 }
 
@@ -938,38 +955,36 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                     )}
                   </div>
 
-                  {/* Top Control Bar: Audio, Speed, Persistent Auto-Advance toggle, and Next button — strictly ONE single line */}
-                  <div className="flex items-center justify-between gap-2 pt-1 w-full min-w-0 flex-nowrap overflow-x-auto no-scrollbar">
-                    {/* Left controls */}
-                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                      {stage === 0 && previewPairs.length > 1 && (
-                        <div className="inline-flex items-center gap-1.5 shrink-0">
-                          <button
-                            type="button"
-                            disabled={previewPairIndex === 0}
-                            onClick={() => setPreviewPairIndex((prev) => Math.max(0, prev - 1))}
-                            className={`min-h-11 px-3 py-2 rounded-xl border border-border bg-card font-semibold text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 shrink-0 ${focusRing}`}
-                            aria-label={t("action.previous")}
-                          >
-                            <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
-                            <span className="hidden sm:inline">{t("action.previous")}</span>
-                          </button>
-                          <span className="text-sm font-bold text-muted-foreground whitespace-nowrap px-1">
-                            {previewPairIndex + 1} / {previewPairs.length}
-                          </span>
-                          <button
-                            type="button"
-                            disabled={previewPairIndex === previewPairs.length - 1}
-                            onClick={() => setPreviewPairIndex((prev) => prev + 1)}
-                            className={`min-h-11 px-3 py-2 rounded-xl border border-border bg-card font-semibold text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 shrink-0 ${focusRing}`}
-                            aria-label={t("action.next")}
-                          >
-                            <span className="hidden sm:inline">{t("action.next")}</span>
-                            <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
-                          </button>
-                        </div>
-                      )}
+                  {/* Top Control Bar: Audio, Speed, Persistent Auto-Advance toggle, and Next button — wraps gracefully without horizontal scrolling */}
+                  <div className="wp-pronunciation-toolbar flex flex-wrap items-center gap-2 pt-1 w-full min-w-0">
+                    {stage === 0 && previewPairs.length > 1 && (
+                      <div className="inline-flex min-w-0 flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={previewPairIndex === 0}
+                          onClick={() => setPreviewPairIndex((prev) => Math.max(0, prev - 1))}
+                          className={`min-h-11 min-w-11 p-2 rounded-xl border border-border bg-card font-semibold text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 shrink-0 ${focusRing}`}
+                          aria-label={t("pronunciation.previousPair")}
+                        >
+                          <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
+                        </button>
+                        <span className="text-sm font-bold text-muted-foreground whitespace-nowrap px-2">
+                          {previewPairIndex + 1} / {previewPairs.length}
+                        </span>
+                        <button
+                          type="button"
+                          disabled={previewPairIndex === previewPairs.length - 1}
+                          onClick={() => setPreviewPairIndex((prev) => prev + 1)}
+                          className={`min-h-11 min-w-11 p-2 rounded-xl border border-border bg-card font-semibold text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 shrink-0 ${focusRing}`}
+                          aria-label={t("pronunciation.nextPair")}
+                        >
+                          <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+                        </button>
+                      </div>
+                    )}
 
+                    {/* Left controls */}
+                    <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 sm:gap-2 [&>button]:min-w-11 [&>button]:max-w-full [&>button]:shrink [&>button>span]:whitespace-normal">
                       {stage !== 3 && (
                         <>
                           <button
@@ -983,7 +998,7 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                                   ? t("readingPlayer.retry")
                                   : t("pronunciation.play")
                             }
-                            className={`min-h-11 px-2.5 sm:px-3.5 rounded-xl border-2 border-primary bg-primary/10 text-primary hover:bg-primary/20 font-bold inline-flex items-center gap-1.5 sm:gap-2 shrink-0 ${focusRing}`}
+                            className={`min-h-11 max-w-full min-w-0 px-2.5 sm:px-3.5 rounded-xl border-2 border-primary bg-primary/10 text-primary hover:bg-primary/20 font-bold inline-flex items-center gap-1.5 sm:gap-2 shrink-0 ${focusRing}`}
                             onClick={() =>
                               status === "playing"
                                 ? stop()
@@ -996,12 +1011,19 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                                 ? t("lessonShell.stopAudio")
                                 : isError && !clipUnavailable
                                   ? t("readingPlayer.retry")
-                                  : t("pronunciation.play")}
+                                  : t("pronunciation.playShort")}
                             </span>
                           </button>
                           <button
                             type="button"
-                            className={`min-h-11 px-2.5 sm:px-3 rounded-xl border border-border bg-card hover:bg-muted font-semibold text-foreground inline-flex items-center gap-1 sm:gap-1.5 shrink-0 text-sm ${focusRing}`}
+                            className={`min-h-11 min-w-11 px-2.5 sm:px-3 rounded-xl border border-border bg-card hover:bg-muted font-semibold text-foreground inline-flex items-center gap-1 sm:gap-1.5 shrink-0 text-sm ${focusRing}`}
+                            aria-label={t("lessonShell.playback", {
+                              speed: t(
+                                slowPlayback
+                                  ? "pronunciation.slowSpeed"
+                                  : "pronunciation.normalSpeed"
+                              ),
+                            })}
                             aria-pressed={slowPlayback}
                             onClick={() => setSlowPlayback(!slowPlayback)}
                             title={t("lessonShell.playback", {
@@ -1012,16 +1034,7 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                               ),
                             })}
                           >
-                            <span className="hidden md:inline">
-                              {t("lessonShell.playback", {
-                                speed: t(
-                                  slowPlayback
-                                    ? "pronunciation.slowSpeed"
-                                    : "pronunciation.normalSpeed"
-                                ),
-                              })}
-                            </span>
-                            <span className="md:hidden">{slowPlayback ? "0.75x" : "1.0x"}</span>
+                            <span aria-hidden="true">{slowPlayback ? "0.75×" : "1×"}</span>
                           </button>
                           {stage === 4 &&
                             clip?.speaker ===
@@ -1107,12 +1120,12 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                     </div>
 
                     {/* Right action: Next Question button (inline, never full-width, single line) */}
-                    <div className="flex items-center gap-2 shrink-0 ms-auto">
+                    <div className="flex min-w-0 max-w-full items-center gap-2 ms-auto">
                       {canAdvance && (
                         <button
                           type="button"
                           onClick={advance}
-                          className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 sm:gap-2 rounded-xl bg-primary px-3 sm:px-4 py-2 text-sm sm:text-base font-bold text-primary-foreground shadow-wp-xs hover:bg-primary/90 transition-all ${focusRing}`}
+                          className={`inline-flex min-h-11 min-w-0 max-w-full items-center gap-1.5 sm:gap-2 rounded-xl bg-primary px-3 sm:px-4 py-2 text-sm sm:text-base font-bold text-primary-foreground shadow-wp-xs hover:bg-primary/90 transition-all ${focusRing}`}
                         >
                           <span>
                             {stage === 0
@@ -1156,7 +1169,7 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                 {/* Stage Exercise Area */}
                 {stage === 0 ? (
                   <div className="flex-1 min-h-0 flex flex-col justify-between gap-4">
-                    <div className="grid grid-cols-2 gap-3 sm:gap-4 flex-1 min-h-0 items-stretch auto-rows-fr">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4 min-h-0 items-start">
                       {currentPair.map((item) => (
                         <button
                           key={item.label}
@@ -1169,12 +1182,12 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                               : undefined
                           }
                           onClick={() => play(item.label)}
-                          className={`group flex flex-col h-full min-h-0 w-full overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-border bg-card transition-all hover:border-primary hover:shadow-wp-sm justify-between ${focusRing}`}
+                          className={`group flex flex-col min-h-0 w-full overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-border bg-card transition-all hover:border-primary hover:shadow-wp-sm justify-between ${focusRing}`}
                         >
-                          <div className="wp-pronunciation-choice-media relative w-full flex-1 min-h-0 overflow-hidden bg-muted flex items-center justify-center">
+                          <div className="wp-pronunciation-choice-media relative w-full  min-h-0 overflow-hidden bg-muted flex items-center justify-center">
                             <WordImage
                               item={item}
-                              className="size-full object-cover object-center transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+                              className="size-full object-contain object-center transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                             />
                           </div>
                           <span
@@ -1293,7 +1306,7 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                 ) : (
                   <div className="flex-1 min-h-0 flex flex-col">
                     <div
-                      className={`grid min-h-0 w-full flex-1 gap-3 sm:gap-4 items-stretch auto-rows-fr ${
+                      className={`grid min-h-0 w-full gap-3 sm:gap-4 items-start ${
                         question?.choices.length === 2 ? "grid-cols-2" : "grid-cols-2 grid-rows-2"
                       }`}
                     >
@@ -1320,10 +1333,10 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                           dir="ltr"
                         >
                           {Boolean(item.imageRef) && (
-                            <div className="wp-pronunciation-choice-media relative w-full flex-1 min-h-0 overflow-hidden bg-muted flex items-center justify-center">
+                            <div className="wp-pronunciation-choice-media relative w-full  min-h-0 overflow-hidden bg-muted flex items-center justify-center">
                               <WordImage
                                 item={item}
-                                className="size-full object-cover object-center transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+                                className="size-full object-contain object-center transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                               />
                             </div>
                           )}

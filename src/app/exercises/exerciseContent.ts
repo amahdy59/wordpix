@@ -23,6 +23,8 @@ export const CONFUSION_PAIRS: Record<string, string[]> = {
 };
 
 export interface RichSentence {
+  /** False for word-identification frames, which cannot assess contextual usage. */
+  contextual?: boolean;
   clozeBefore: string;
   clozeAfter: string;
   full: string;
@@ -595,21 +597,35 @@ export function getRichSentence(
   const fallback = `${lead.join(" ")} ${spoken}.`;
   // Keep valid illustrated examples available when a richer dictionary example
   // is added. An image is eligible only for the exact wording it supports.
-  const illustratedCandidates = [
+  const illustratedContextual = [
     authoredSentence?.full,
     curatedSentence?.full,
     ...lessonContextSentences,
     word.exampleUsage,
-    fallback,
   ].filter(
     (sentence): sentence is string =>
       filterCandidate(sentence, false) && hasSentenceMediaCandidate(word.id, sentence, usage)
   );
+
+  const illustratedFallback = [fallback].filter(
+    (sentence): sentence is string =>
+      isUsefulExample(sentence) && hasSentenceMediaCandidate(word.id, sentence, usage)
+  );
+
   const uniqueCandidates = [
     ...new Set(
-      illustratedCandidates.length > 0 && (usage || contextIndex === 0)
-        ? illustratedCandidates
-        : candidates
+      !usage
+        ? (illustratedContextual.length > 0
+            ? [...illustratedContextual, ...candidates, ...illustratedFallback]
+            : illustratedFallback.length > 0
+            ? [...illustratedFallback, ...candidates]
+            : candidates)
+        : [
+            ...(candidates.length > 0 ? [candidates[0]] : []),
+            ...illustratedContextual,
+            ...illustratedFallback,
+            ...(candidates.length > 1 ? candidates.slice(1) : []),
+          ]
     ),
   ];
   const selected =
@@ -621,18 +637,21 @@ export function getRichSentence(
         clozeAfter: "",
         full: selected,
         words: authoredSentence.words,
+        contextual: true,
       };
     }
-    if (selected === curatedSentence?.full) return curatedSentence;
+    if (selected === curatedSentence?.full) return { ...curatedSentence, contextual: true };
     return {
       clozeBefore: "",
       clozeAfter: "",
       full: selected,
       words: sentenceToTiles(selected),
+      contextual: selected !== fallback,
     };
   }
   const clozeBefore = lead.join(" ");
   return {
+    contextual: false,
     clozeBefore,
     clozeAfter: ".",
     full: `${clozeBefore} ${spoken}.`,

@@ -1,6 +1,7 @@
 import { FIGMA_IMAGE_REPLACEMENTS } from "../generated/figmaImageReplacements";
 import vocabularySelections from "../app/generated/reviewedVocabularyImageSelections.json";
 import localAssetOverrides from "../app/generated/localAssetOverrides.json";
+import { getReviewedVocabularyMedia } from "../app/content/reviewedVocabularyMedia";
 
 /**
  * Resolves an app-relative asset path against Vite's configured base.
@@ -29,7 +30,10 @@ export function resolveAssetUrl(path: string): string {
   // A human-approved display choice preserves the original vocabulary mapping
   // and its R2 object while selecting the preferred immutable reference.
   const selections: Readonly<Record<string, string>> = vocabularySelections;
-  const relative = selections[originalRelative] ?? originalRelative;
+  const relative =
+    getReviewedVocabularyMedia(originalRelative)?.imagePath ??
+    selections[originalRelative] ??
+    originalRelative;
   if (relative !== originalRelative) path = relative;
 
   // Reviewed usage illustrations use immutable, content-hashed object keys.

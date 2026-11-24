@@ -17,7 +17,6 @@ import {
   Sparkles,
   MessageSquare,
   Layers,
-  Play,
   Info,
   HelpCircle,
   CheckCircle2,
@@ -30,6 +29,7 @@ import {
   ImageOff,
 } from "lucide-react";
 import { WordInspectorModal } from "../shared/WordInspectorModal";
+import { ContentUnavailable } from "../shared/ContentUnavailable";
 import { getOrGenerateStoryBundle } from "../data/storyTalesDictionary";
 import { resolveAssetUrl } from "../../utils/assetUrl";
 import { useI18n } from "../context/I18nContext";
@@ -63,7 +63,8 @@ export const ExerciseStory = memo(function ExerciseStory({
 }: Props) {
   const { t } = useI18n();
   const group = resolveGroup(lessonId);
-  const [usageData, setUsageData] = useState<LessonUsageData | null>(null);
+  const [loadedUsageData, setUsageData] = useState<LessonUsageData | null>(null);
+  const usageData = loadedUsageData?.lessonId === lessonId ? loadedUsageData : null;
   const [showOptionalPhrases, setShowOptionalPhrases] = useState(false);
   const [activeChunkIndex, setActiveChunkIndex] = useStageCheckpoint(
     "story-chunk",
@@ -123,11 +124,14 @@ export const ExerciseStory = memo(function ExerciseStory({
 
   useEffect(() => {
     let cancelled = false;
-    loadLessonUsage(lessonId).then((data) => {
-      if (!cancelled && data) {
-        setUsageData(data);
+    loadLessonUsage(lessonId).then(
+      (data) => {
+        if (!cancelled) setUsageData(data);
+      },
+      () => {
+        if (!cancelled) setUsageData(null);
       }
-    });
+    );
     return () => {
       cancelled = true;
     };
@@ -170,6 +174,7 @@ export const ExerciseStory = memo(function ExerciseStory({
   const storyBundle = useMemo(() => {
     return getOrGenerateStoryBundle(group.id, group.name, words, usageData);
   }, [group.id, group.name, usageData, words]);
+  const quizQuestions = useMemo(() => storyBundle?.quiz ?? [], [storyBundle]);
 
   const wordMap = useMemo(() => {
     const map = new Map<string, VocabularyItem>();
@@ -226,44 +231,6 @@ export const ExerciseStory = memo(function ExerciseStory({
     });
   };
 
-  // Generate a natural two-speaker dialogue using the group vocabulary
-  const dialogueLines = useMemo(() => {
-    const list = words.slice(0, 4);
-    if (list.length < 2) return [];
-
-    return [
-      {
-        speaker: "Alex",
-        text: "Have you seen the new " + list[0]?.label.toLowerCase() + " over there?",
-        highlight: list[0]?.label.toLowerCase(),
-      },
-      {
-        speaker: "Sam",
-        text: "Yes! It looks great next to the " + list[1]?.label.toLowerCase() + ".",
-        highlight: list[1]?.label.toLowerCase(),
-      },
-      ...(list[2]
-        ? [
-            {
-              speaker: "Alex",
-              text:
-                "We should also check the " + list[2]?.label.toLowerCase() + " before we finish.",
-              highlight: list[2]?.label.toLowerCase(),
-            },
-          ]
-        : []),
-      ...(list[3]
-        ? [
-            {
-              speaker: "Sam",
-              text: "Good idea, let's put it near the " + list[3]?.label.toLowerCase() + ".",
-              highlight: list[3]?.label.toLowerCase(),
-            },
-          ]
-        : []),
-    ];
-  }, [words]);
-
   const toggleTranslation = (partIdx: number) => {
     setExpandedTranslations((prev) => ({
       ...prev,
@@ -277,10 +244,12 @@ export const ExerciseStory = memo(function ExerciseStory({
         // Prevent clicking again if already answered
         if (prev[questionId] !== undefined) return prev;
 
-        const q = storyBundle.quiz.find((q) => q.id === questionId);
+        const q = quizQuestions.find((q) => q.id === questionId);
         if (q) {
-          const questionIndex = storyBundle.quiz.findIndex((item) => item.id === questionId);
-          const assessedWord = words[Math.max(0, questionIndex) % Math.max(1, words.length)];
+          // A comprehension answer does not establish mastery of an arbitrary
+          // word at the same array position. Credit only an explicit word answer.
+          const answer = q.options[q.correctIndex]?.trim().toLowerCase();
+          const assessedWord = words.find((word) => word.label.trim().toLowerCase() === answer);
           if (assessedWord) {
             dispatch({
               type: "LESSON_ATTEMPT",
@@ -304,13 +273,13 @@ export const ExerciseStory = memo(function ExerciseStory({
         };
       });
     },
-    [dispatch, storyBundle.quiz, speak, words]
+    [dispatch, quizQuestions, speak, words]
   );
 
   // Keyboard number hotkeys (1, 2, 3, 4) for active quiz question
   useEffect(() => {
     if (activeSection !== "story-quiz") return;
-    const activeQ = storyBundle.quiz[activeQuizIndex];
+    const activeQ = quizQuestions[activeQuizIndex];
     if (!activeQ) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -327,16 +296,16 @@ export const ExerciseStory = memo(function ExerciseStory({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeSection, activeQuizIndex, storyBundle.quiz, handleSelectQuizAnswer]);
+  }, [activeSection, activeQuizIndex, quizQuestions, handleSelectQuizAnswer]);
 
   const score = useMemo(() => {
-    return storyBundle.quiz.reduce((acc, q) => {
+    return quizQuestions.reduce((acc, q) => {
       return quizAnswers[q.id] === q.correctIndex ? acc + 1 : acc;
     }, 0);
-  }, [storyBundle.quiz, quizAnswers]);
+  }, [quizQuestions, quizAnswers]);
 
   const answeredCount = Object.keys(quizAnswers).length;
-  const isQuizComplete = answeredCount === storyBundle.quiz.length;
+  const isQuizComplete = quizQuestions.length > 0 && answeredCount === quizQuestions.length;
 
   const footerContent = (
     <div className="w-full">
@@ -441,7 +410,9 @@ export const ExerciseStory = memo(function ExerciseStory({
             onClick={() => dispatch({ type: "LESSON_NEXT" })}
             className="flex-1 flex items-center justify-center gap-2 min-h-[56px] rounded-2xl bg-primary text-primary-foreground font-sans font-bold text-base shadow-wp-xs transition-opacity focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
           >
-            <span>{t("story.completeAndContinue")}</span>
+            <span>
+              {quizQuestions.length > 0 ? t("story.completeAndContinue") : t("action.continue")}
+            </span>
             <ArrowRight className="size-5" aria-hidden />
           </button>
         </div>
@@ -460,13 +431,13 @@ export const ExerciseStory = memo(function ExerciseStory({
       case "story-tales":
         return { current: 4, total: 5 };
       case "story-quiz": {
-        const quizFrac = answeredCount / Math.max(1, storyBundle.quiz.length);
+        const quizFrac = answeredCount / Math.max(1, quizQuestions.length);
         return { current: Math.min(5, Math.round((4 + quizFrac) * 10) / 10), total: 5 };
       }
       default:
         return { current: 1, total: 5 };
     }
-  }, [activeSection, answeredCount, storyBundle.quiz.length]);
+  }, [activeSection, answeredCount, quizQuestions.length]);
 
   return (
     <ExerciseShell
@@ -784,7 +755,7 @@ export const ExerciseStory = memo(function ExerciseStory({
           </div>
         )}
 
-        {/* ── SECTION 3: USAGE SCENES (OR FALLBACK DIALOGUE) ─────────────── */}
+        {/* ── SECTION 3: AUTHORED USAGE SCENES ─────────────────────────── */}
         {activeSection === "dialogue" && (
           <div className="flex flex-col gap-4">
             {lessonScenario && (
@@ -1273,90 +1244,14 @@ export const ExerciseStory = memo(function ExerciseStory({
                 )}
               </div>
             ) : (
-              /* Fallback to original Casual Dialogue */
-              <div className="bg-wp-card border border-border rounded-3xl p-5 sm:p-6 shadow-wp-xs flex flex-col gap-4">
-                <div className="flex items-center justify-between border-b border-border/60 pb-3 flex-wrap gap-2">
-                  <div className="flex items-center gap-2">
-                    <MessageSquare className="size-4 text-primary" />
-                    <h3 className="font-sans font-bold text-foreground text-sm">
-                      {t("story.dialogueTitle")}
-                    </h3>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const fullDialogue = dialogueLines
-                        .map((d) => d.speaker + " says: " + d.text)
-                        .join(". ");
-                      speak(fullDialogue);
-                    }}
-                    className="flex min-h-11 items-center gap-1.5 rounded-xl border border-primary/20 bg-secondary px-3 py-1.5 font-sans text-xs font-bold text-primary hover:bg-secondary cursor-pointer"
-                  >
-                    <Play className="size-3.5" />
-                    <span>{t("story.playDialogue")}</span>
-                  </button>
-                </div>
-
-                {/* Dialogue bubbles */}
-                <div className="flex flex-col gap-3">
-                  {dialogueLines.map((line, idx) => (
-                    <div
-                      key={idx}
-                      className={
-                        "flex flex-col gap-1 " +
-                        (line.speaker === "Alex" ? "items-start" : "items-end")
-                      }
-                    >
-                      <span className="text-[11px] font-sans font-bold text-muted-foreground px-2">
-                        {line.speaker}
-                      </span>
-                      <div
-                        className={
-                          "max-w-[85%] rounded-2xl px-4 py-3 text-sm font-sans leading-relaxed flex items-center gap-2.5 shadow-wp-xs " +
-                          (line.speaker === "Alex"
-                            ? "bg-secondary text-foreground rounded-tl-sm border border-border"
-                            : "bg-primary text-primary-foreground rounded-tr-sm")
-                        }
-                      >
-                        <p className="flex-1">{line.text}</p>
-                        <button
-                          type="button"
-                          onClick={() => speak(line.text)}
-                          aria-label={"Play line by " + line.speaker}
-                          className={
-                            "size-11 rounded-lg flex items-center justify-center shrink-0 transition-opacity cursor-pointer " +
-                            (line.speaker === "Alex"
-                              ? "bg-wp-card text-primary border border-border"
-                              : "bg-white/20 text-white")
-                          }
-                        >
-                          <Volume2 className="size-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="bg-secondary border border-primary/20 rounded-2xl p-4 flex items-center gap-3.5 mt-2">
-                  <div className="size-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shrink-0">
-                    <Sparkles className="size-5" />
-                  </div>
-                  <div className="flex-1">
-                    <h4 className="font-sans font-bold text-foreground text-sm">
-                      {t("story.spokenDrillTitle")}
-                    </h4>
-                    <p className="font-sans text-xs text-muted-foreground mt-0.5">
-                      {t("story.spokenDrillDesc")}
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <ContentUnavailable />
             )}
           </div>
         )}
 
         {/* ── SECTION 4: 3-PASSAGE EXTENDED NARRATIVE STORY ──────────────── */}
-        {activeSection === "story-tales" && (
+        {activeSection === "story-tales" && !storyBundle && <ContentUnavailable />}
+        {activeSection === "story-tales" && storyBundle && (
           <div className="flex flex-col gap-4">
             {/* Story Header Banner */}
             <div className="bg-gradient-to-r from-primary/15 via-secondary to-primary/10 border border-primary/20 rounded-3xl p-5 sm:p-6 flex flex-col gap-3">
@@ -1489,7 +1384,8 @@ export const ExerciseStory = memo(function ExerciseStory({
         )}
 
         {/* ── SECTION 5: STORY & VOCABULARY MCQ QUIZ (INTERACTIVE CARD STEPPER) ─ */}
-        {activeSection === "story-quiz" && (
+        {activeSection === "story-quiz" && quizQuestions.length === 0 && <ContentUnavailable />}
+        {activeSection === "story-quiz" && quizQuestions.length > 0 && (
           <div className="flex flex-col gap-4">
             {/* Quiz Banner & Overall Progress */}
             <div className="bg-wp-card border border-border rounded-3xl p-5 sm:p-6 shadow-wp-xs flex flex-col gap-3">
@@ -1511,14 +1407,14 @@ export const ExerciseStory = memo(function ExerciseStory({
                 <div className="flex items-center gap-2 bg-secondary px-3.5 py-1.5 rounded-xl border border-border">
                   <Award className="size-4 text-wp-amber-foreground" />
                   <span className="font-sans font-bold text-xs text-foreground">
-                    {t("story.quizScore", { score, total: storyBundle.quiz.length })}
+                    {t("story.quizScore", { score, total: quizQuestions.length })}
                   </span>
                 </div>
               </div>
 
               {/* Question Navigation Dots / Indicator */}
               <div className="flex items-center gap-2 pt-2 border-t border-border/60">
-                {storyBundle.quiz.map((q, qIndex) => {
+                {quizQuestions.map((q, qIndex) => {
                   const isAnswered = quizAnswers[q.id] !== undefined;
                   const isCurrent = activeQuizIndex === qIndex;
                   const isCorrect = isAnswered && quizAnswers[q.id] === q.correctIndex;
@@ -1530,7 +1426,7 @@ export const ExerciseStory = memo(function ExerciseStory({
                       onClick={() => setActiveQuizIndex(qIndex)}
                       aria-label={t("exercise.questionOf", {
                         current: qIndex + 1,
-                        total: storyBundle.quiz.length,
+                        total: quizQuestions.length,
                       })}
                       className={`flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border px-2 py-1.5 font-sans text-xs font-bold transition-all cursor-pointer ${
                         isCurrent
@@ -1552,7 +1448,7 @@ export const ExerciseStory = memo(function ExerciseStory({
 
             {/* Active Question Interactive Card */}
             {(() => {
-              const currentQ = storyBundle.quiz[activeQuizIndex] || storyBundle.quiz[0];
+              const currentQ = quizQuestions[activeQuizIndex] || quizQuestions[0];
               const selected = quizAnswers[currentQ.id];
               const isAnswered = selected !== undefined;
               const isCorrect = isAnswered && selected === currentQ.correctIndex;
@@ -1565,7 +1461,7 @@ export const ExerciseStory = memo(function ExerciseStory({
                     <span className="text-xs font-sans font-bold text-primary bg-secondary px-3 py-1 rounded-full border border-primary/20">
                       {t("exercise.questionOf", {
                         current: activeQuizIndex + 1,
-                        total: storyBundle.quiz.length,
+                        total: quizQuestions.length,
                       })}
                     </span>
 
@@ -1678,13 +1574,11 @@ export const ExerciseStory = memo(function ExerciseStory({
                       <span>{t("story.prevQuestion")}</span>
                     </button>
 
-                    {activeQuizIndex < storyBundle.quiz.length - 1 ? (
+                    {activeQuizIndex < quizQuestions.length - 1 ? (
                       <button
                         type="button"
                         onClick={() =>
-                          setActiveQuizIndex((prev) =>
-                            Math.min(storyBundle.quiz.length - 1, prev + 1)
-                          )
+                          setActiveQuizIndex((prev) => Math.min(quizQuestions.length - 1, prev + 1))
                         }
                         className="px-5 py-2 min-h-[44px] rounded-xl font-sans font-bold text-xs bg-primary text-primary-foreground transition-opacity cursor-pointer flex items-center gap-1.5"
                       >
@@ -1719,8 +1613,8 @@ export const ExerciseStory = memo(function ExerciseStory({
                       <p className="font-sans text-xs text-muted-foreground">
                         {t("story.quizCompleteDesc", {
                           score,
-                          total: storyBundle.quiz.length,
-                          percent: Math.round((score / storyBundle.quiz.length) * 100),
+                          total: quizQuestions.length,
+                          percent: Math.round((score / quizQuestions.length) * 100),
                         })}
                       </p>
                     </div>

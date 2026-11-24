@@ -17,7 +17,7 @@ export const Badge = memo(function Badge({
   className = "",
 }: Props) {
   const baseStyles =
-    "font-sans font-bold rounded-full border flex items-center justify-center gap-1.5 whitespace-nowrap";
+    "font-sans font-bold rounded-full border flex items-center justify-center gap-1.5 min-w-0 max-w-full whitespace-normal break-words";
 
   const sizeStyles = size === "sm" ? "text-xs px-2.5 py-0.5" : "text-sm px-3 py-1";
 

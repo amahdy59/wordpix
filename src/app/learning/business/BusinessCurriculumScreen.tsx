@@ -166,12 +166,12 @@ export function BusinessCurriculumScreen({ dispatch }: Props) {
 
         {/* Controls: Search and CEFR Level Filter */}
         <div className="flex flex-col gap-3">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <div className="flex flex-col items-stretch gap-4">
             {/* CEFR Level Tabs */}
             <div
               role="tablist"
               aria-label={t("conversation.levelsLabel")}
-              className="flex items-center gap-1.5 overflow-x-auto py-1.5"
+              className="flex flex-wrap items-center gap-1.5 py-1.5"
             >
               {CEFR_TABS.map((tab, idx) => {
                 const isSelected = selectedLevel === tab.id;
@@ -206,7 +206,7 @@ export function BusinessCurriculumScreen({ dispatch }: Props) {
             </div>
 
             {/* Search Box */}
-            <div className="relative min-w-[260px]">
+            <div className="relative order-first w-full">
               <Search
                 className="absolute start-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground"
                 aria-hidden
@@ -255,7 +255,7 @@ export function BusinessCurriculumScreen({ dispatch }: Props) {
 
         {/* Units Grid */}
         <section aria-label="Business English Units">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="wp-specialist-grid">
             {filteredUnits.map((unit) => {
               const progress = progressState[unit.id];
               const isMastered = progress?.status === "mastered";

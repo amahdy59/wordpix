@@ -65,6 +65,7 @@ def write_loaders() -> None:
         "  definition?: string;",
         "  arabicTranslation?: string;",
         "  exampleUsage?: string;",
+        "  exampleArabic?: string;",
         "}",
         "",
         "export type UnitBilingualContent = Record<string, BilingualVocabularyContent>;",

@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { Home, Route, Library, Dumbbell, UserCircle } from "lucide-react";
+import { Home, Route, Library, Dumbbell, UserCircle, ChevronUp } from "lucide-react";
 import type { TabId, Action } from "../types";
 
 import { useI18n } from "../context/I18nContext";
@@ -64,6 +64,49 @@ export const BottomTabBar = memo(function BottomTabBar({ activeTab }: Props) {
           );
         })}
       </div>
+      <details className="wp-compact-navigation relative">
+        <summary
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              const details = event.currentTarget.closest("details");
+              if (details) details.open = false;
+              event.currentTarget.focus();
+            }
+          }}
+          className="flex min-h-12 cursor-pointer items-center justify-between gap-2 px-4 py-3 text-base font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          <span>{t(TABS.find((tab) => tab.id === activeTab)?.labelKey ?? "nav.home")}</span>
+          <ChevronUp className="size-5 shrink-0" aria-hidden />
+        </summary>
+        <ul className="absolute bottom-full inset-x-0 max-h-[65dvh] overflow-y-auto rounded-t-2xl border border-border bg-card p-2 shadow-wp-md">
+          {TABS.map(({ id, labelKey, icon: Icon }) => (
+            <li key={id}>
+              <a
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    const details = event.currentTarget.closest("details");
+                    if (details) {
+                      details.open = false;
+                      details.querySelector("summary")?.focus();
+                    }
+                  }
+                }}
+                href={`#/${id}`}
+                aria-current={activeTab === id ? "page" : undefined}
+                onClick={(event) => {
+                  const details = event.currentTarget.closest("details");
+                  if (details) details.open = false;
+                  triggerHaptic("selection");
+                }}
+                className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-base font-semibold text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <Icon className="size-5 shrink-0" aria-hidden />
+                <span>{t(labelKey)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
     </nav>
   );
 });

@@ -289,7 +289,7 @@ describe("Business Learning Screens & Spaced Repetition", () => {
     expect(vocabBtn.hasAttribute("disabled")).toBe(false);
   });
 
-  it("renders multiple-choice warm-up questions with instant feedback and thumbnail image", async () => {
+  it("renders unscored warm-up reflection with explanatory guidance and thumbnail image", async () => {
     const { BusinessWarmupStage } = await import("../learning/business/stages/BusinessWarmupStage");
     const { getBusinessUnit } = await import("../learning/business/businessCatalog");
 
@@ -325,14 +325,16 @@ describe("Business Learning Screens & Spaced Repetition", () => {
     expect(q1RadioButtons.length).toBeGreaterThanOrEqual(2);
 
     // Initially, no feedback is revealed for Question 1
-    expect(screen.queryByText(/Strategic Workplace Feedback/i)).toBeNull();
+    expect(screen.queryByText(/A workplace perspective/i)).toBeNull();
+
+    expect(screen.getByText(/This warm-up is not scored/i)).toBeInTheDocument();
 
     // 4. Select an option
     fireEvent.click(q1RadioButtons[0]);
     expect(onSaveNote).toHaveBeenCalledWith("warmup-1-1", "A");
 
     // 5. Instant feedback card is displayed with explanation
-    expect(screen.getByText(/Strategic Workplace Feedback/i)).toBeDefined();
+    expect(screen.getByText(/A workplace perspective/i)).toBeDefined();
     expect(screen.getByText(unit.warmup.prompts[0].explanation!)).toBeDefined();
 
     // 6. Continue to next stage invokes onNext

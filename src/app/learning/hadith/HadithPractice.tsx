@@ -1,22 +1,62 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { RotateCcw, X } from "lucide-react";
+import { RotateCcw, X, ImageOff } from "lucide-react";
 import { useI18n } from "../../../i18n";
 import type { HadithExerciseSet } from "./hadithExerciseCatalog";
 import { QuizQuestionCard } from "../../shared/QuizQuestionCard";
 import { playCorrectSound, playIncorrectSound } from "../../shared/useSound";
-import { ScenePlaceholder } from "../../shared/SentenceQuestionSupport";
 import { QuestionImage } from "../../shared/QuestionImage";
 
-function HadithImageClue({ imageRef, clue, alt }: { imageRef: string; clue: string; alt: string }) {
+function HadithImageClue({
+  imageRef,
+  prompt,
+  alt,
+  onAvailability,
+}: {
+  imageRef: string;
+  prompt: string;
+  alt: string;
+  onAvailability: (available: boolean) => void;
+}) {
+  const { t } = useI18n();
   const [failed, setFailed] = useState(false);
+
   return failed || !imageRef ? (
-    <ScenePlaceholder clue={clue} />
+    <div
+      className="flex min-h-36 w-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-secondary p-5 text-center"
+      role="status"
+      aria-label={t("hadith.imageUnavailable") || "Illustration unavailable"}
+    >
+      <ImageOff className="size-8 text-muted-foreground" aria-hidden />
+      <span className="font-semibold text-foreground">
+        {t("hadith.imageUnavailable") || "Illustration unavailable"}
+      </span>
+      <span className="text-sm text-muted-foreground max-w-sm">
+        {t("hadith.imageUnavailableDesc") ||
+          "The visual illustration could not be displayed. You can retry or answer using the lesson context."}
+      </span>
+      {imageRef && (
+        <button
+          type="button"
+          onClick={() => {
+            setFailed(false);
+            onAvailability(false);
+          }}
+          className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-border bg-card px-4 py-2 text-sm font-bold text-primary hover:bg-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {t("action.retry") || "Retry"}
+        </button>
+      )}
+    </div>
   ) : (
     <div className="relative">
       <QuestionImage
         media={{ imagePath: `hadith/v1/images/${imageRef}.png`, imageAlt: alt }}
-        reportContext={{ kind: "illustration", wordId: imageRef, text: clue }}
-        onExhausted={() => setFailed(true)}
+        reportContext={{ kind: "illustration", wordId: imageRef, text: prompt }}
+        onExhausted={() => {
+          setFailed(true);
+          onAvailability(false);
+        }}
+        onLoad={() => onAvailability(true)}
         className="block h-auto w-full"
         loading="eager"
       />
@@ -27,13 +67,18 @@ function HadithImageClue({ imageRef, clue, alt }: { imageRef: string; clue: stri
 interface Props {
   exerciseSet: HadithExerciseSet;
   onScoreChange: (scorePercent: number) => void;
+  onAssessmentAvailability?: (complete: boolean) => void;
 }
 
-export function HadithPractice({ exerciseSet, onScoreChange }: Props) {
+export function HadithPractice({ exerciseSet, onScoreChange, onAssessmentAvailability }: Props) {
   const { t } = useI18n();
   const [choices, setChoices] = useState<Record<string, string>>({});
   const [sequences, setSequences] = useState<Record<string, string[]>>({});
   const [questionIndex, setQuestionIndex] = useState(0);
+  const [availablePictures, setAvailablePictures] = useState<Record<string, boolean>>({});
+  const unavailable = exerciseSet.exercises.some(
+    (exercise) => exercise.type === "image-choice" && !availablePictures[exercise.id]
+  );
   const questionRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     questionRef.current?.focus();
@@ -60,28 +105,21 @@ export function HadithPractice({ exerciseSet, onScoreChange }: Props) {
   const scorePercent = Math.round((correct / exerciseSet.exercises.length) * 100);
   const answered = results.filter((result) => result.answered).length;
 
-  const publishScore = (
-    nextChoices: Record<string, string>,
-    nextSequences: Record<string, string[]>
-  ) => {
-    const nextCorrect = exerciseSet.exercises.filter((exercise) => {
-      if (exercise.type === "single-choice" || exercise.type === "image-choice") {
-        return nextChoices[exercise.id] === exercise.answerId;
-      }
-      const answer = nextSequences[exercise.id] ?? [];
-      return (
-        answer.length === exercise.answerOrder.length &&
-        answer.every((itemId, index) => itemId === exercise.answerOrder[index])
-      );
-    }).length;
-    onScoreChange(Math.round((nextCorrect / exerciseSet.exercises.length) * 100));
-  };
+  useEffect(() => {
+    onScoreChange(scorePercent);
+  }, [scorePercent, onScoreChange]);
+  useEffect(() => {
+    onAssessmentAvailability?.(!unavailable && answered === exerciseSet.exercises.length);
+  }, [unavailable, answered, exerciseSet.exercises.length, onAssessmentAvailability]);
 
   return (
     <section
       className="wp-container-content py-3 sm:py-5"
       aria-labelledby="hadith-practice-heading"
     >
+      {Number(exerciseSet.lessonId.slice(-2)) > 5 && (
+        <p className="mb-3 text-sm text-muted-foreground">{t("hadith.editorialPreview")}</p>
+      )}
       <p className="sr-only">{t("hadith.practiceLabel")}</p>
       <h2
         id="hadith-practice-heading"
@@ -119,6 +157,11 @@ export function HadithPractice({ exerciseSet, onScoreChange }: Props) {
         </div>
       </div>
 
+      {unavailable && (
+        <p role="status" className="mt-3 text-base text-muted-foreground">
+          {t("hadith.unavailablePractice")}
+        </p>
+      )}
       <div ref={questionRef} tabIndex={-1} className="mt-3 space-y-3 outline-none">
         {exerciseSet.exercises.slice(questionIndex, questionIndex + 1).map((exercise) => {
           const exerciseIndex = questionIndex;
@@ -132,11 +175,12 @@ export function HadithPractice({ exerciseSet, onScoreChange }: Props) {
                 question={exercise.prompt}
                 value={choices[exercise.id]}
                 correctValue={exercise.answerId}
-                feedback={exercise.feedback}
+                feedback={<bdi lang="en" dir="ltr">{exercise.feedback}</bdi>}
+                disabled={exercise.type === "image-choice" && !availablePictures[exercise.id]}
                 onChange={(optionId) => {
+                  if (exercise.type === "image-choice" && !availablePictures[exercise.id]) return;
                   const nextChoices = { ...choices, [exercise.id]: optionId };
                   setChoices(nextChoices);
-                  publishScore(nextChoices, sequences);
                 }}
                 options={exercise.options.map((option) => ({
                   value: option.id,
@@ -149,11 +193,22 @@ export function HadithPractice({ exerciseSet, onScoreChange }: Props) {
                       <HadithImageClue
                         key={exercise.id}
                         imageRef={exercise.imageRef}
-                        clue={
-                          exercise.options.find((option) => option.id === exercise.answerId)
-                            ?.label ?? exercise.prompt
-                        }
+                        prompt={exercise.prompt}
                         alt={t("hadith.practiceImageAlt")}
+                        onAvailability={(available) => {
+                          setAvailablePictures((previous) =>
+                            previous[exercise.id] === available
+                              ? previous
+                              : { ...previous, [exercise.id]: available }
+                          );
+                          if (!available)
+                            setChoices((previous) => {
+                              if (!previous[exercise.id]) return previous;
+                              const next = { ...previous };
+                              delete next[exercise.id];
+                              return next;
+                            });
+                        }}
                       />
                     </figure>
                   ) : undefined
@@ -183,7 +238,6 @@ export function HadithPractice({ exerciseSet, onScoreChange }: Props) {
                             [exercise.id]: selectedOrder.filter((id) => id !== item.id),
                           };
                           setSequences(nextSequences);
-                          publishScore(choices, nextSequences);
                         }}
                         className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-primary bg-secondary px-4 text-start text-base font-bold focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
                       >
@@ -213,7 +267,6 @@ export function HadithPractice({ exerciseSet, onScoreChange }: Props) {
                           [exercise.id]: newOrder,
                         };
                         setSequences(nextSequences);
-                        publishScore(choices, nextSequences);
                         if (newOrder.length === exercise.answerOrder.length) {
                           const isCorrect = exercise.answerOrder.every(
                             (id, idx) => id === newOrder[idx]
@@ -235,7 +288,6 @@ export function HadithPractice({ exerciseSet, onScoreChange }: Props) {
                   onClick={() => {
                     const nextSequences = { ...sequences, [exercise.id]: [] };
                     setSequences(nextSequences);
-                    publishScore(choices, nextSequences);
                   }}
                   className="mt-4 min-h-11 rounded-xl px-3 text-base font-black text-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >

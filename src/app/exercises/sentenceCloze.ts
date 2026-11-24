@@ -27,6 +27,13 @@ const NATURAL_TARGET_PATTERNS: Readonly<Record<string, string>> = {
   "double boil": "use\\s+a\\s+double\\s+boiler",
   "motive / niyyah": "motive",
   "migration / hijrah": "migration",
+  "fly kite": "fly\\s+(?:a|the|our|their)?\\s*kites?",
+  "roast marshmallow": "roast\\s+(?:a|the|our|their)?\\s*marshmallows?",
+  "set up tent": "set\\s+up\\s+(?:a|the|our|their)?\\s*tent",
+  "washing windshield": "washing\\s+(?:the|a|our|their)?\\s*windshield",
+  "farmers market": "farmers'?\\s+market",
+  "pinata": "piñata",
+  "bridge of nose": "bridge\\s+of\\s+(?:the|my|your|his|her|our|their|a)\\s+nose",
 };
 
 export function findSentenceTarget(

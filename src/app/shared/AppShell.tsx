@@ -68,7 +68,7 @@ export const AppShell = memo(function AppShell({ activeTab, dispatch, children }
   }, [shortcutsEnabled]);
 
   return (
-    <div className="h-dvh max-h-dvh w-full max-w-full overflow-hidden bg-background flex flex-col lg:flex-row relative">
+    <div className="wp-app-shell h-dvh max-h-dvh w-full max-w-full overflow-hidden bg-background flex flex-col lg:flex-row relative">
       <KeyboardShortcutsModal
         isOpen={showShortcutsModal}
         onClose={() => setShowShortcutsModal(false)}
@@ -90,7 +90,7 @@ export const AppShell = memo(function AppShell({ activeTab, dispatch, children }
         <main
           id="main-content"
           onScroll={handleScroll}
-          className="flex-1 overflow-y-auto overscroll-y-contain pb-[var(--wp-bottom-nav-height,96px)] scroll-pb-[var(--wp-bottom-nav-height,96px)] lg:pb-8 lg:scroll-pb-6 pt-4 sm:pt-6 lg:pt-8 -webkit-overflow-scrolling-touch"
+          className="wp-app-main flex-1 overflow-y-auto overscroll-y-contain pb-[var(--wp-bottom-nav-height,96px)] scroll-pb-[var(--wp-bottom-nav-height,96px)] lg:pb-8 lg:scroll-pb-6 pt-4 sm:pt-6 lg:pt-8 -webkit-overflow-scrolling-touch"
           tabIndex={-1}
         >
           {/* A single fluid canvas keeps every tab aligned while still using wide screens well. */}
@@ -104,7 +104,7 @@ export const AppShell = memo(function AppShell({ activeTab, dispatch, children }
       {/* Mobile bottom bar — hidden on lg+ */}
       <div
         ref={bottomNavRef}
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40"
+        className="wp-bottom-navigation lg:hidden fixed bottom-0 inset-x-0 z-40"
         aria-hidden="false"
       >
         <BottomTabBar activeTab={activeTab} dispatch={dispatch} />

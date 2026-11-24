@@ -71,6 +71,54 @@ async function capture(page: Page, name: string, info: TestInfo) {
   await info.attach(`${name}.png`, { path: screenshotPath, contentType: "image/png" });
 }
 
+for (const language of ["en", "ar"]) {
+  test(`Vegetables 1 uses vocabulary references and separates retries (${language})`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.route("**/*", (route) =>
+      route.request().resourceType() === "image"
+        ? route.fulfill({
+            contentType: "image/svg+xml",
+            body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"/>',
+          })
+        : route.continue()
+    );
+    await prepare(page, language);
+    await openCore(page, 3, "vegetables");
+
+    const arabic = language === "ar";
+    const progress = page.getByRole("progressbar", {
+      name: arabic ? "تقدّم التدريب على الجمل" : "Sentence practice progress",
+    });
+    const picture = page.locator('[data-exercise-zone="media"]').getByRole("img");
+    const targets = ["carrot", "potato", "sweet-potato", "beet", "turnip"];
+    const prompt = page.locator("[data-question-prompt]");
+    await expect(page.locator("html")).toHaveAttribute("dir", arabic ? "rtl" : "ltr");
+
+    for (const [index, wordId] of targets.entries()) {
+      const count = arabic ? `الجملة ${index + 1} من 5` : `Sentence ${index + 1} of 5`;
+      await expect(progress).toHaveAttribute("aria-valuetext", count);
+      await expect(page.getByText(count, { exact: true })).toBeVisible();
+      if (wordId !== "beet") {
+        await expect(picture).toHaveAttribute("src", new RegExp(`/vegetables/${wordId}\\.avif$`));
+      }
+      if (index === 0) {
+        await page.getByRole("button").and(page.locator('[data-is-target="false"]')).first().click();
+        await expect(prompt).toHaveText("Hala chooses a carrot for soup.");
+        await page.getByRole("button", { name: arabic ? "متابعة" : "Continue" }).click();
+      } else {
+        await page.getByRole("button").and(page.locator('[data-is-target="true"]')).click();
+      }
+    }
+
+    const retry = arabic ? "إعادة المحاولة 1 من 1" : "Retry 1 of 1";
+    await expect(progress).toHaveAttribute("aria-valuetext", retry);
+    await expect(page.getByText(retry, { exact: true })).toBeVisible();
+    await expect(picture).toHaveAttribute("src", /\/vegetables\/carrot\.avif$/);
+    expect(errors).toEqual([]);
+  });
+}
+
 test("sentence stays usable when its image is unavailable", async ({ page }, info) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route("**/*", (route) =>

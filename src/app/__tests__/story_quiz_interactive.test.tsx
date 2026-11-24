@@ -1,18 +1,23 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { ExerciseStory } from "../exercises/ExerciseStory";
-import { getOrGenerateStoryBundle } from "../data/storyTalesDictionary";
+import { getOrGenerateStoryBundle, STORY_TALES_DICTIONARY } from "../data/storyTalesDictionary";
 import { BEDROOM_VOCABULARY, BEDROOM_GROUPS } from "../data/lessons";
 
 describe("Story Suite & Vocabulary-Centric Quizzes", () => {
-  it("ensures all bedroom groups have bespoke stories and 3 quiz questions", () => {
+  it("distinguishes authored bedroom bundles from missing content", () => {
     BEDROOM_GROUPS.forEach((group) => {
       const bundle = getOrGenerateStoryBundle(
         group.id,
         group.name,
         BEDROOM_VOCABULARY.filter((w) => group.wordIds.includes(w.id))
       );
-      expect(bundle, `Group ${group.id} must have bespoke story bundle`).toBeDefined();
+      if (!STORY_TALES_DICTIONARY[group.id]) {
+        expect(bundle).toBeNull();
+        return;
+      }
+      expect(bundle).not.toBeNull();
+      if (!bundle) throw new Error("Authored story missing");
       expect(bundle.passages.length).toBe(3);
 
       // Verify each passage has English and Arabic

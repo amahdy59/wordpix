@@ -43,9 +43,8 @@ describe("Lexicon Dictionary & Inspector", () => {
     expect(fallback.id).toBe("custom-gadget-xyz");
     expect(getReviewedCollocations(fallback)).toEqual([]);
     expect(hasReviewedLexiconExamples(fallback)).toBe(false);
-    // The English sentence has to be grammatical for whatever kind of word
-    // reached the fallback, not `The ${label} is used in daily life.`
-    expect(fallback.exampleSentence).toBe("This is a custom gadget XYZ.");
+    expect(fallback.exampleSentence).toBe("");
+    expect(fallback.sentences).toEqual([]);
   });
 
   it("leaves the Arabic gloss empty rather than echoing the English label", () => {

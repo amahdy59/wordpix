@@ -34,6 +34,8 @@ export interface VocabularyItem {
   arabicTranslation?: string;
   /** Unit-specific English usage example imported from the reviewed catalogue. */
   exampleUsage?: string;
+  /** Unit-specific Arabic translation of the usage example. */
+  exampleArabic?: string;
   hasWoman?: boolean;
   collocations?: string[];
   wordFamily?: WordFamily;

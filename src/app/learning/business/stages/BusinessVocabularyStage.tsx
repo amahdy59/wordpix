@@ -9,6 +9,7 @@ import { CurriculumVocabularyTable } from "../../../shared/CurriculumVocabularyT
 import type { VocabularyTableItem } from "../../../shared/CurriculumVocabularyTable";
 import { getCurriculumAudioKey } from "../../shared/curriculumAudioManifest";
 import { getBusinessReadingAudio } from "../businessReadingAudio";
+import { LanguageToggle } from "../../../shared/BilingualText";
 
 interface Props {
   unit: BusinessUnit;
@@ -20,6 +21,7 @@ export function BusinessVocabularyStage({ unit, onNext }: Props) {
   const { state: learnerState } = useLearner();
   const [selectedType, setSelectedType] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [showArabic, setShowArabic] = useState(false);
   const [activeAudioText, setActiveAudioText] = useState<string | null>(null);
   const listeningEnabled = learnerState.accessibility.includeListening;
   const audio = useAudio({ lang: "en-US", rate: 0.9, preferLocal: true });
@@ -50,6 +52,7 @@ export function BusinessVocabularyStage({ unit, onNext }: Props) {
         !searchQuery.trim() ||
         item.term.toLowerCase().includes(searchQuery.toLowerCase()) ||
         item.definition.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.termAr?.includes(searchQuery.trim()) ||
         item.example.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesType && matchesSearch;
     });
@@ -59,6 +62,7 @@ export function BusinessVocabularyStage({ unit, onNext }: Props) {
   const tableItems: VocabularyTableItem[] = filteredItems.map((item) => ({
     id: item.id,
     term: item.term,
+    termAr: item.termAr,
     type: item.type,
     definition: item.definition,
     example: item.example,
@@ -77,6 +81,13 @@ export function BusinessVocabularyStage({ unit, onNext }: Props) {
           {t("business.vocabStage.targetTermsCount", { count: unit.languageBank.length })}
         </span>
       </div>
+
+      <LanguageToggle
+        showArabic={showArabic}
+        onToggle={() => setShowArabic((value) => !value)}
+        showLabel={t("conversation.arabicTranslation")}
+        hideLabel={t("conversation.englishOnly")}
+      />
 
       {/* Intro & Controls Header */}
       <section
@@ -162,6 +173,9 @@ export function BusinessVocabularyStage({ unit, onNext }: Props) {
         </p>
       )}
 
+      {showArabic && (
+        <p className="text-sm text-muted-foreground">{t("business.vocabStage.glossNote")}</p>
+      )}
       {/* Unified Vocabulary Table */}
       {filteredItems.length === 0 ? (
         <div className="rounded-3xl border border-border bg-card p-12 text-center text-base font-medium text-muted-foreground shadow-wp-xs">
@@ -170,6 +184,7 @@ export function BusinessVocabularyStage({ unit, onNext }: Props) {
       ) : (
         <CurriculumVocabularyTable
           items={tableItems}
+          showArabic={showArabic}
           onPlayAudio={listeningEnabled && audio.isSupported ? handleSpeakTerm : undefined}
           activeAudioText={activeAudioText}
           isPlaying={audio.isPlaying}

@@ -78,7 +78,10 @@
     "returnToExplore": "العودة إلى مسار التعلّم",
     "checkAnswer": "تحقّق من الإجابة",
     "playing": "جارٍ التشغيل…",
-    "all": "الكل"
+    "all": "الكل",
+    "previous": "السابق",
+    "expand": "عرض",
+    "collapse": "إخفاء"
   },
   "auth": {
     "email": "البريد الإلكتروني",
@@ -102,44 +105,7 @@
     "step1": "الخطوة 1 من 2",
     "step2": "الخطوة 2 من 3",
     "step3": "الخطوة 3 من 3",
-    "enterpriseProven": "معتمد لدى المؤسسات والشركات",
-    "clientPortfolio": "الشركات وفرق العمل المدعومة",
-    "trustedTitle": "موثوق به من كبرى المؤسسات وفرق العمل العالمية",
-    "trustedSubtitle": "يُمكّن WordPix فرق العمل في كبرى الشركات العالمية من إتقان التواصل الإنجليزي والمفردات المهنية بطلاقة واقعية.",
-    "trustedHeroHeading": "معتمد ومجرّب لدى رواد الصناعات العالمية",
-    "trustedHeroDesc": "من عمالقة التكنولوجيا العالميين إلى المؤسسات الصحية والمالية الكبرى، يمنح محركنا البصري الكفاءات طلاقة حقيقية في بيئة العمل.",
-    "trustedQuote": "أحدث WordPix نقلة نوعية في ثقة فرقنا التقنية بالتواصل وتقديم العروض بالإنجليزية عبر الانغماس البصري العملي.",
-    "trustedAuthor": "مدير التطوير المؤسسي والتعلم، حلول المؤسسات",
-    "trustedFooterNote": "ندعم تمكين الكفاءات والطلاقة الإنجليزية البصرية حول العالم.",
-    "filterAll": "جميع القطاعات",
-    "filterTech": "التكنولوجيا والسحابية",
-    "filterTelecom": "الاتصالات",
-    "filterHealthcare": "الرعاية الصحية",
-    "filterFinance": "المالية والطيران",
-    "statLearners": "متعلم نشط في الشركات",
-    "statLearnersValue": "+50,000",
-    "statCompanies": "برنامج ومؤسسة مدعومة",
-    "statCompaniesValue": "+100",
-    "statFluency": "نسبة إتقان الطلاقة العملية",
-    "statFluencyValue": "99.4%",
-    "supportedInTraining": "تدريب مهني مدعوم",
     "continueToGoal": "المتابعة: حدد أهدافك",
-    "partnerVodafoneSector": "الاتصالات والشبكات",
-    "partnerVodafoneDesc": "عمليات الشبكات الدولية والتعاون العابر للحدود",
-    "partnerMicrosoftSector": "التقنية السحابية والمؤسسية",
-    "partnerMicrosoftDesc": "الريادة الهندسية وتطوير المنتجات التقنية",
-    "partnerSiemensSector": "الهندسة الصناعية والتشغيل",
-    "partnerSiemensDesc": "الأتمتة الصناعية ونظم الطاقة المتقدمة",
-    "partnerEtisalatSector": "الاتصالات والتحول الرقمي",
-    "partnerEtisalatDesc": "البنية التحتية الرقمية وحلول الذكاء الاصطناعي",
-    "partnerAstraZenecaSector": "الرعاية الصحية والعلوم",
-    "partnerAstraZenecaDesc": "البحث العلمي والامتثال الطبي والتواصل متعدد التخصصات",
-    "partnerHsbcSector": "الخدمات المصرفية والمالية",
-    "partnerHsbcDesc": "المعاملات المصرفية الدولية والتمويل المؤسسي التنفيذي",
-    "partnerEmiratesSector": "الطيران والخدمات اللوجستية",
-    "partnerEmiratesDesc": "سلامة الطيران الدولية والعمليات الجوية وخدمة الركاب",
-    "partnerDeloitteSector": "الاستشارات واستراتيجية الأعمال",
-    "partnerDeloitteDesc": "استشارات الأعمال العابرة للحدود والتدقيق المالي",
     "chooseLevel": "اختر مستواك",
     "chooseLevelDesc": "حدد نقطة انطلاقك وسرعة تدرّبك اليومي.",
     "selectProficiency": "اختر مستوى الإتقان",
@@ -197,7 +163,18 @@
     "heroPhotoAlt": "شخصان ينظران إلى حاسوب محمول",
     "heroPhotoCaption": "الإنجليزية للحياة اليومية",
     "guestSavingNote": "يتم حفظ تقدمك محليًا على هذا الجهاز. لا يلزم إنشاء حساب للبدء.",
-    "selectLanguage": "اللغة"
+    "selectLanguage": "اللغة",
+    "courseWelcomeTitle": "اختر ما تريد التدرب عليه",
+    "courseWelcomeDescription": "ابدأ بمسار تعلّم المفردات. وتساعدك أربع دورات اختيارية على التدريب على مهارات محددة.",
+    "courseWelcomeLocal": "يمكنك البدء دون حساب. يُحفظ تقدمك على هذا الجهاز، وتعتمد المزامنة بالحساب على الاتصال والإعداد المتاحين.",
+    "course_pronunciation": "النطق",
+    "course_pronunciationDescription": "استمع إلى الفروق بين الأصوات وتدرّب بتسجيلات خاصة اختيارية.",
+    "course_hadith": "الإنجليزية من الحديث",
+    "course_hadithDescription": "اقرأ النصوص وتدرّب على مفرداتها ومعانيها باللغة الإنجليزية.",
+    "course_conversation": "المحادثة",
+    "course_conversationDescription": "اقرأ وناقش وتدرّب على ردود مفيدة.",
+    "course_business": "إنجليزية الأعمال",
+    "course_businessDescription": "تدرّب على لغة مواقف العمل واتخاذ القرارات."
   },
   "dashboard": {
     "greetingMorning": "صباح الخير",
@@ -1228,6 +1205,8 @@
   "exercise": {
     "questionOf": "السؤال {current} من {total}",
     "sentenceOf": "الجملة {current} من {total}",
+    "sentenceRetryOf": "إعادة المحاولة {current} من {total}",
+    "gapFillProgressAria": "تقدّم التدريب على الجمل",
     "positionOf": "{current} من {total}",
     "pressNumberToChoose": "اضغط 1–{count} لاختيار خيار",
     "pressNumberToChooseWord": "اضغط 1–{count} لاختيار كلمة",
@@ -1651,7 +1630,19 @@
     "rhythmBeatAria": "إيقاع النبر: {beat}",
     "previousLesson": "الدرس السابق",
     "nextLesson": "الدرس التالي",
-    "answerPrompt": "اختر إجابة للمتابعة"
+    "answerPrompt": "اختر إجابة للمتابعة",
+    "weakReviewTitle": "راجع أهداف الاستماع التي تحتاج تدريباً",
+    "weakReviewDescription": "حتى أربعة أهداف من أخطاء استماع سابقة. هذا تدريب داعم؛ تبقى نتائج الدرس الأصلية محفوظة. افتح الدرس الكامل لتدريب التحدث والنبر والإيقاع.",
+    "weakReviewListen": "تشغيل التسجيل",
+    "weakReviewQuestion": "ما التعبير الذي سمعته؟",
+    "weakReviewModel": "قارن بالنموذج:",
+    "weakReviewUnavailable": "التسجيل غير متاح. أعد المحاولة من الدرس أو تابع من دون نتيجة تقييم.",
+    "weakReviewLesson": "فتح الدرس الكامل",
+    "weakReviewComplete": "انتهت هذه المراجعة القصيرة. تابع درساً عندما تكون مستعداً.",
+    "imageLoading": "جارٍ تحميل الصورة…",
+    "previousPair": "زوج الكلمات السابق",
+    "nextPair": "زوج الكلمات التالي",
+    "playShort": "تشغيل النموذج"
   },
   "hadith": {
     "backToCurriculum": "العودة إلى المنهج",
@@ -1771,8 +1762,8 @@
     "practiceInstructions": "أكمل أسئلة الاسترجاع العشرة. استخدم الصورة لتذكّر المفردات؛ وفي أنشطة الترتيب اختر العناصر بالترتيب واختر العنصر مرة أخرى لإزالته.",
     "reviewTomorrow": "راجع غدًا",
     "reviewInDays": "راجع بعد {days} أيام",
-    "reviewPlanTomorrowConfirmed": "تمت جدولة مراجعتك التالية غدًا. سيعرضها WordPix عند استحقاقها.",
-    "reviewPlanConfirmed": "تمت جدولة مراجعتك التالية بعد {days} أيام. سيعرضها WordPix عند استحقاقها.",
+    "reviewPlanTomorrowConfirmed": "المراجعة المقترحة: غداً. أكمل التقييم لحفظ هذه الخطة.",
+    "reviewPlanConfirmed": "المراجعة المقترحة: بعد {days} أيام. أكمل التقييم لحفظ هذه الخطة.",
     "practiceCompletion": "تقدم التدريب",
     "practiceImageAlt": "صورة تلميحية للمفردات",
     "chooseMatchingWord": "اختر الكلمة أو التعبير الأنسب للصورة.",
@@ -1931,7 +1922,12 @@
     "howDidYouDo": "كيف كان أداؤك؟",
     "gotIt": "عرفت الإجابة",
     "needReview": "أحتاج إلى مزيد من المراجعة",
-    "sentenceFrame": "بداية جملة مفيدة"
+    "sentenceFrame": "بداية جملة مفيدة",
+    "imageUnavailable": "الصورة التوضيحية غير متوفرة",
+    "imageUnavailableDesc": "هذه الصورة غير متاحة. أعد المحاولة أو تجاوز السؤال؛ لن يُحتسب بوصفه تعرّفاً مستقلاً.",
+    "unavailablePractice": "بعض أسئلة الصور غير متاحة. يمكنك متابعة التعلّم، ويبقى تقييمها المستقل قيد الانتظار.",
+    "editorialPreview": "أسئلة الفهم الجديدة معاينة تحريرية مبنية على الترجمة المحفوظة؛ مراجعة مختص بالمصدر ما زالت مطلوبة.",
+    "assessmentPending": "هذا التقييم معلّق. أكمل جميع أسئلة التدريب المتاحة قبل حفظ نتيجة مقيمة أو موعد مراجعة. يمكنك متابعة القراءة من دون احتساب نجاح أو محاولة خاطئة."
   },
   "speechPractice": {
     "title": "استمع وسجّل وقارن",
@@ -2091,8 +2087,8 @@
     "realWorldChallenge": "تحدٍ من الواقع",
     "taskChecklist": "قائمة مهام التحدي",
     "challengeResponse": "إجابتك",
-    "challengeResponseHelp": "اكتب مخططًا قصيرًا أو نصًا لما ستقوله. ضمّن موقفًا واضحًا وأسبابًا داعمة (20 حرفًا على الأقل).",
-    "challengeResponsePlaceholder": "اكتب مسودة للمقدمة والأسباب والأدلة والرد على وجهة نظر أخرى...",
+    "challengeResponseHelp": "اكتب مخططاً قصيراً أو نصاً لما ستقوله، مع موقف واضح وأسباب داعمة.",
+    "challengeResponsePlaceholder": "اكتب إجابتك عن الموقف مع سبب أو مثال.",
     "challengeResponseCount": "تمت كتابة {count} حرفًا",
     "challengeSpeakingStudio": "التدريب الشفهي النهائي",
     "challengeSpeakingHelp": "استمع إلى القوالب المفيدة، وسجّل إجابتك الكاملة، وراجع وضوحها قبل الإنهاء.",
@@ -2109,7 +2105,11 @@
     "responseOptionClarify": "اطرح سؤالًا للتوضيح",
     "responseOptionCompromise": "اقترح حلًا متوازنًا",
     "targetTermDesc": "تعلّم كيفية استخدام «{{term}}» في هذه المحادثة.",
-    "optionalVote": "اختر موقفًا إن أردت، أو تابع وأجب لاحقًا."
+    "optionalVote": "اختر موقفًا إن أردت، أو تابع وأجب لاحقًا.",
+    "discussionPurpose": "استكشف سؤالاً واحداً وتدرّب على إجابة قصيرة. إذا كنت وحدك، اعرض رأياً ثم أجب عنه من وجهة نظر أخرى.",
+    "challengePurpose": "اجمع ما تعلمته في إجابة نهائية واحدة. هل تتدرب وحدك؟ سجّل الدورين أو اكتب إجابتك، ثم استخدم قائمة المراجعة للتأمل.",
+    "phraseReference": "مرجع التعبيرات",
+    "challengeResponseRequirement": "استخدم ثلاث كلمات على الأقل وراعِ قائمة المهمة. تُحفظ مسودتك؛ هذا تدريب وليس تقييماً آلياً للتحدث."
   },
   "business": {
     "title": "الإنجليزية المهنية المتقدمة",
@@ -2182,7 +2182,7 @@
       "noRecallTitle": "لا توجد مراجعة مطلوبة",
       "noRecallBody": "لا توجد مهام تكرار متباعد سابقة لهذه الوحدة. أنت جاهز لبدء التهيئة!",
       "beginWarmup": "بدء التهيئة",
-      "stageTag": "المرحلة 0 · استرجاع بالتكرار المتباعد",
+      "stageTag": "استرجاع بالتكرار المتباعد",
       "srBadge": "التكرار المتباعد",
       "sourceUnitLang": "لغة الوحدة {number}",
       "heading": "استرجاع سريع · الوحدة {number}: {title}",
@@ -2214,12 +2214,12 @@
       "choicesLabel": "خيارات الاسترجاع"
     },
     "warmup": {
-      "stageTag": "المرحلة 1 · مناقشات التهيئة",
+      "stageTag": "مناقشات التهيئة",
       "essentialQuestion": "السؤال الجوهري",
       "speakingGoalLabel": "هدف التحدث:",
       "reflectHeading": "سيناريوهات التهيئة في بيئة العمل",
-      "instructionsFallback": "اختر أفضل إجابة.",
-      "feedbackTitle": "ملاحظات استراتيجية لبيئة العمل",
+      "instructionsFallback": "اختر إجابة للتأمل فيها. هذه التهيئة لا تُحتسب في التقييم.",
+      "feedbackTitle": "وجهة نظر من بيئة العمل",
       "recommendedBadge": "أفضل الممارسات الموصى بها",
       "alternativeBadge": "نهج بديل",
       "selectedOptionNote": "لقد اخترت الخيار {key}. راجع الملاحظات الاستراتيجية أدناه:",
@@ -2228,7 +2228,7 @@
       "bestPracticeOption": "الإجابة الموصى بها: الخيار {option}"
     },
     "input": {
-      "stageTag": "المرحلة 2 · النص الأساسي",
+      "stageTag": "النص الأساسي",
       "scenarioTag": "{level} · سيناريو عمل واقعي",
       "executiveBriefing": "إحاطة تنفيذية",
       "contextAndSetting": "السياق والإطار العام",
@@ -2238,7 +2238,7 @@
       "continueToVocab": "المتابعة إلى بنك المصطلحات"
     },
     "vocabStage": {
-      "stageTag": "المرحلة 3 · بنك المصطلحات",
+      "stageTag": "بنك المصطلحات",
       "targetTermsCount": "{count} مصطلحاً مهنياً مستهدفاً",
       "heading": "3. بنك المصطلحات — المفردات الأساسية",
       "subtitle": "تعلّم كلمات وعبارات مفيدة.",
@@ -2247,28 +2247,29 @@
       "showingCount": "عرض {shown} من أصل {total} مصطلحاً",
       "emptyFilter": "لا توجد مصطلحات تطابق معايير التصفية.",
       "catalogedFooter": "تمت فهرسة جميع المصطلحات ({count}) مع أمثلة واقعية من بيئة العمل.",
-      "continueToUsage": "المتابعة إلى دقة الاستخدام"
+      "continueToUsage": "المتابعة إلى دقة الاستخدام",
+      "glossNote": "المعاني العربية وسائل مساعدة في معاينة تحريرية، وليست ترجمة كاملة للمقرر."
     },
     "usage": {
-      "stageTag": "المرحلة 4 · دقة الاستخدام",
+      "stageTag": "دقة الاستخدام",
       "functionalPatternTag": "{level} · النمط الوظيفي",
       "linguisticFramework": "الإطار اللغوي",
       "contextFunctionLabel": "السياق / الوظيفة",
       "continueToExercises": "المتابعة إلى التدريبات التطبيقية"
     },
     "exercises": {
-      "stageTag": "المرحلة 5 · مجموعة التدريبات التطبيقية",
+      "stageTag": "مجموعة التدريبات التطبيقية",
       "bestScore": "الأفضل: {score}/{total}",
       "proceedToDiscussion": "المتابعة إلى المناقشة"
     },
     "discussion": {
-      "stageTag": "المرحلة 6 · أسئلة المناقشة",
+      "stageTag": "أسئلة المناقشة",
       "analysisTag": "{level} · تحليل استراتيجي معمق",
       "subtitle": "اختر رأيك.",
       "continueToSpeaking": "المتابعة إلى مهمة التحدث"
     },
     "speaking": {
-      "stageTag": "المرحلة 7 · مهمة التحدث الرئيسية",
+      "stageTag": "مهمة التحدث الرئيسية",
       "simulationTag": "{level} · محاكاة واقعية",
       "RolePlayBrief": "لعب الأدوار والمحاكاة",
       "keySpeakingPrinciple": "مبدأ التحدث الأساسي",
@@ -2286,10 +2287,11 @@
       "SelfEvaluationChecklist": "قائمة التقييم الذاتي (Can-Do)",
       "checklistCompletedCount": "اكتمل {completed} / {total}",
       "checklistInstructions": "استمع إلى تسجيلك وحدد كل معيار طبقته:",
-      "continueToReview": "المتابعة إلى المراجعة والثقة"
+      "continueToReview": "المتابعة إلى المراجعة والثقة",
+      "soloPractice": "هل تتدرب وحدك؟ أدّ الدورين بالتناوب أو سجّل إجابة واحدة للموقف. استخدم القائمة للتأمل؛ فهي ليست تقييماً مستقلاً لمهارة التحدث."
     },
     "review": {
-      "stageTag": "المرحلة 8 · المراجعة والتثبيت",
+      "stageTag": "المراجعة والتثبيت",
       "retentionTag": "{level} · الاحتفاظ طويل المدى",
       "lessonCompletedBadge": "اكتمل الدرس",
       "congratsTitle": "تهانينا! لقد أكملت {title}",
@@ -2297,14 +2299,23 @@
       "recycledHeading": "القواعد والتراكيب اللغوية المراجَعة",
       "selfRatingHeading": "التكرار المتباعد والتقييم الذاتي",
       "selfRatingPrompt": "قيّم مدى ثقتك في تطبيق لغة هذه الوحدة في العمل:",
-      "proceedToNextUnit": "الانتقال إلى الوحدة التالية"
+      "proceedToNextUnit": "الانتقال إلى الوحدة التالية",
+      "confidenceNotYet": "ليس بعد · بحاجة إلى مراجعة",
+      "confidenceAlmost": "تقريباً · أشعر بارتياح",
+      "confidenceReady": "جاهز · مستعد للاستخدام",
+      "reviewPendingTitle": "مراجعة هذا الدرس",
+      "reviewPendingBody": "أكمل الأنشطة المطلوبة لإنهاء هذا الدرس وتحقيق الإتقان.",
+      "pendingExercises": "إكمال مجموعة التدريبات التطبيقية",
+      "pendingSpeaking": "إكمال مهمة التحدث الرئيسية",
+      "remainingRequirements": "المتطلبات المتبقية:"
     },
     "choiceAgree": "أوافق",
     "choiceUnsure": "لست متأكدًا",
     "choiceDisagree": "لا أوافق",
     "searchPlaceholder": "ابحث عن الوحدات أو الموضوعات أو المهارات…",
     "vocabularySearchPlaceholder": "ابحث عن المصطلحات أو التعريفات أو الأمثلة…",
-    "curriculumTitle": "منهج الإنجليزية للأعمال"
+    "curriculumTitle": "منهج الإنجليزية للأعمال",
+    "writtenCaseNote": "تدريب كتابي إضافي · لا يتوفر تسجيل لهذه الحالة الجديدة."
   },
   "wordInspector": {
     "pronounce": "انطق {word}"
@@ -2351,7 +2362,14 @@
     "questionPillLabel": "السؤال {number}",
     "pageOf": "الصفحة {current} من {total}",
     "previousPage": "السابق",
-    "nextPage": "الأسئلة التالية"
+    "nextPage": "الأسئلة التالية",
+    "emptyTitle": "أسئلة التدريب غير متوفرة",
+    "emptyDescription": "لم يتم ضبط أسئلة تدريبية لهذا النشاط بعد. يمكنك متابعة بقية الدرس.",
+    "jumpToQuestion": "الانتقال إلى سؤال",
+    "progressLabel": "التقدم في الاختبار",
+    "practiseMissed": "تدرّب على الأسئلة التي أخطأت فيها",
+    "practiceEvidence": "هذا تدريب مدعوم. تبقى نتيجة تقييمك الأصلي محفوظة.",
+    "revisedAttempt": "تغيّرت هذه الأسئلة. يبقى تقدمك السابق محفوظاً في السجل، وهذه محاولة جديدة."
   },
   "listening": {
     "missingWordPlaceholder": "اكتب الكلمة الناقصة…"
@@ -2701,5 +2719,9 @@
     "pack_removing": "جارٍ إزالة صور هذه الوحدة المحفوظة…",
     "packStorageError": "لا توجد مساحة تخزين كافية، أو تعذّرت الكتابة إليها. أخلِ مساحة وحاول مجدداً.",
     "wordReferenceHint": "صورة مرجعية للمفردة. اقرأ الجملة لفهم الموقف كاملاً."
+  },
+  "contentReview": {
+    "unavailableTitle": "هذا النشاط غير متاح حالياً",
+    "unavailableDescription": "يمكنك المتابعة إلى النشاط التالي. لن تُسجَّل نتيجة لهذا النشاط."
   }
 }

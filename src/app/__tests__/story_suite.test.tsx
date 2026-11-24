@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { getOrGenerateStoryBundle } from "../data/storyTalesDictionary";
+import { getOrGenerateStoryBundle, STORY_TALES_DICTIONARY } from "../data/storyTalesDictionary";
 import { BEDROOM_GROUPS, BEDROOM_VOCABULARY } from "../data/lessons";
 
 describe("Story Mastery Suite & Comprehension Quiz Integrity", () => {
-  it("ensures every curated bedroom group has a 3-passage extended story bundle", () => {
+  it("preserves authored bedroom stories and leaves unauthored groups unavailable", () => {
     for (const group of BEDROOM_GROUPS) {
       const bundle = getOrGenerateStoryBundle(
         group.id,
@@ -11,7 +11,12 @@ describe("Story Mastery Suite & Comprehension Quiz Integrity", () => {
         BEDROOM_VOCABULARY.filter((w) => group.wordIds.includes(w.id))
       );
 
-      expect(bundle).toBeDefined();
+      if (!STORY_TALES_DICTIONARY[group.id]) {
+        expect(bundle).toBeNull();
+        continue;
+      }
+      expect(bundle).not.toBeNull();
+      if (!bundle) throw new Error("Authored story missing");
       expect(bundle.passages.length).toBeGreaterThanOrEqual(3);
       expect(bundle.quiz.length).toBeGreaterThanOrEqual(3);
 
@@ -35,15 +40,13 @@ describe("Story Mastery Suite & Comprehension Quiz Integrity", () => {
     }
   });
 
-  it("ensures fallback generator works for any custom group without crash", () => {
+  it("leaves missing stories unavailable instead of inventing a narrative", () => {
     const customBundle = getOrGenerateStoryBundle("custom_group", "Art & Craft", [
       { id: "brush", label: "Brush" },
       { id: "canvas", label: "Canvas" },
       { id: "paint", label: "Paint" },
     ]);
 
-    expect(customBundle.passages.length).toBe(3);
-    expect(customBundle.quiz.length).toBe(3);
-    expect(customBundle.themeTitle).toContain("Art & Craft");
+    expect(customBundle).toBeNull();
   });
 });

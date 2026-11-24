@@ -1,4 +1,5 @@
 import { parseHadithVocabulary } from "./hadithVocabularyContent";
+import understandingDrafts from "./hadithUnderstandingDrafts.json";
 import { z } from "zod";
 import {
   FIGMA_HADITH_VISUAL_VOCABULARY,
@@ -348,7 +349,8 @@ export function getHadithExerciseSet(lessonId: string): HadithExerciseSet | unde
   const lesson = getFigmaHadithLesson(lessonId);
   if (!lesson) return undefined;
 
-  const authored = HADITH_EXERCISE_SETS.find((set) => set.lessonId === lessonId);
+  const authored = HADITH_EXERCISE_SETS.find((set) => set.lessonId === lessonId)
+    ?? z.array(authoredSetSchema).parse(understandingDrafts).find(set => set.lessonId === lessonId);
   const exercises = authored
     ? [...authored.exercises, ...generatedExercises(lesson).slice(0, 7)]
     : generatedExercises(lesson).slice(0, 10);

@@ -1,3 +1,4 @@
+import { UnavailableExercise } from "../shared/UnavailableExercise";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -57,9 +58,14 @@ export const ExerciseContextFill = memo(function ExerciseContextFill({
     () => getAuthoredSentence(currentTargetWord.id),
     [currentTargetWord.id]
   );
+  const richSentence = useMemo(
+    () => getRichSentence(currentTargetWord, usage),
+    [currentTargetWord, usage]
+  );
+  const contextual = Boolean(authoredSentence) || richSentence.contextual !== false;
   const answerSentence = useMemo(
-    () => authoredSentence?.full ?? getRichSentence(currentTargetWord, usage).full,
-    [authoredSentence, currentTargetWord, usage]
+    () => authoredSentence?.full ?? richSentence.full,
+    [authoredSentence, richSentence.full]
   );
   const media = resolveSentenceMedia(currentTargetWord.id, answerSentence, usage);
 
@@ -79,7 +85,7 @@ export const ExerciseContextFill = memo(function ExerciseContextFill({
 
   const handleSelect = useCallback(
     (id: string) => {
-      if (feedback !== null) return;
+      if (feedback !== null || !contextual) return;
       playClick();
       setSelectedId(id);
       const correct = id === currentTargetWord.id;
@@ -110,6 +116,7 @@ export const ExerciseContextFill = memo(function ExerciseContextFill({
     },
     [
       feedback,
+      contextual,
       playClick,
       playCorrect,
       playIncorrect,
@@ -137,7 +144,7 @@ export const ExerciseContextFill = memo(function ExerciseContextFill({
     optionCount: options.length,
     onSelectIndex: selectByIndex,
     onContinue: feedback !== null ? handleContinue : undefined,
-    disabled: feedback !== null,
+    disabled: feedback !== null || !contextual,
   });
 
   const group = useMemo(
@@ -155,6 +162,17 @@ export const ExerciseContextFill = memo(function ExerciseContextFill({
     setLastTargetId(currentTargetWord.id);
     setImageUnavailable(false);
   }
+
+  if (!contextual)
+    return (
+      <UnavailableExercise
+        step={step}
+        words={words}
+        lessonId={lessonId}
+        dispatch={dispatch}
+        pending={usageState.status === "loading"}
+      />
+    );
 
   return (
     <ExerciseShell

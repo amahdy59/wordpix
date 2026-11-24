@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { resolveUnitForLesson, getNextGroupChronological } from "../data/courseCatalog";
 import { getWords, loadUnitVocabulary } from "../data/vocabulary";
 import { preloadAudioClip } from "./useAudio";
-import { getCurriculumAudioKey } from "../learning/shared/curriculumAudioManifest";
 import { getWordImageSrc } from "./WordImage";
 
 // Track preloaded lesson IDs across the application lifecycle so we never redundantly preload.
@@ -58,27 +57,28 @@ export function usePredictiveLessonPreload(lessonId: string | undefined, step: n
         const words = getWords(nextGroup.wordIds, unit.id);
         if (words.length === 0) return;
 
-        // Mark as preloaded
-        // Warm up hero & card images
-        for (const word of words.slice(0, 2)) {
-          if (isCancelled) break;
+        const upcomingWords = words.slice(0, 2);
+        for (const word of upcomingWords) {
           const heroUrl = getWordImageSrc(word, "hero");
           if (heroUrl) {
             const img = new Image();
             img.src = heroUrl;
           }
+        }
 
-          // Warm up primary curriculum audio
+        // Only load the audio index when idle preloading actually has words to warm.
+        const { getCurriculumAudioKey } =
+          await import("../learning/shared/curriculumAudioManifest");
+        if (isCancelled) return;
+        for (const word of upcomingWords) {
           const audioKey = getCurriculumAudioKey(word.label);
           if (audioKey) {
             preloadAudioClip(audioKey);
           }
         }
-        if (!isCancelled) {
-          preloadedLessonIds.add(lessonId);
-          if (preloadedLessonIds.size > 64)
-            preloadedLessonIds.delete(preloadedLessonIds.values().next().value!);
-        }
+        preloadedLessonIds.add(lessonId);
+        if (preloadedLessonIds.size > 64)
+          preloadedLessonIds.delete(preloadedLessonIds.values().next().value!);
       } catch {
         // Preloading is strictly best-effort and non-fatal; swallow errors
       }

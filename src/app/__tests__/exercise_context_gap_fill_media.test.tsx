@@ -6,6 +6,7 @@ import { I18nProvider } from "../context/I18nContext";
 import type { VocabularyItem } from "../data/lessons";
 import { ExerciseContextGapFill } from "../exercises/ExerciseContextGapFill";
 import { loadUnitVocabulary } from "../data/vocabulary";
+import { LessonSessionContext } from "../shared/LessonSessionContext";
 
 beforeAll(() => loadUnitVocabulary("colors"));
 
@@ -36,6 +37,39 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 
 describe("ExerciseContextGapFill sentence media", () => {
   beforeEach(() => localStorage.clear());
+
+  it("shows the meaning clue with a vocabulary reference in independent practice", async () => {
+    const vocabulary = await loadUnitVocabulary("vegetables");
+    const lessonWords = ["potato", "carrot", "beet"].map((id) =>
+      vocabulary.find((word) => word.id === id)!
+    );
+    render(
+      <LessonSessionContext.Provider
+        value={{
+          current: 3,
+          total: 6,
+          nextExercise: "builder",
+          onExit: vi.fn(),
+          scaffolding: "independent",
+        }}
+      >
+        <ExerciseContextGapFill
+          step={2}
+          lessonId="vegetables-1"
+          words={lessonWords}
+          dispatch={vi.fn()}
+        />
+      </LessonSessionContext.Provider>,
+      { wrapper }
+    );
+
+    const disclosure = screen.getByText(/Meaning support/).closest("details");
+    expect(disclosure).toHaveAttribute("open");
+    expect(screen.getByRole("img")).toHaveAttribute(
+      "alt",
+      expect.not.stringMatching(/\bpotato\b/i)
+    );
+  });
 
   it("shows the authored image above its usage question without revealing the answer", () => {
     render(

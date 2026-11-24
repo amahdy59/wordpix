@@ -17,47 +17,12 @@ describe("PartnersWelcome slide", () => {
     return { ...result, dispatch };
   };
 
-  it("renders partner company names and headings", () => {
+  it("presents the four factual course descriptions without endorsements or invented statistics", () => {
     setup();
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
-    expect(screen.getByText("Vodafone")).toBeInTheDocument();
-    expect(screen.getByText("Microsoft")).toBeInTheDocument();
-    expect(screen.getByText("Siemens")).toBeInTheDocument();
-    expect(screen.getByText("e& (Etisalat)")).toBeInTheDocument();
-    expect(screen.getByText("AstraZeneca")).toBeInTheDocument();
-    expect(screen.getByText("HSBC")).toBeInTheDocument();
-    expect(screen.getByText("Emirates")).toBeInTheDocument();
-    expect(screen.getByText("Deloitte")).toBeInTheDocument();
-  });
-
-  it("filters company cards by sector when clicking filter chips", () => {
-    setup();
-    // Default displays all 8 companies
-    expect(screen.getByText("Vodafone")).toBeInTheDocument();
-    expect(screen.getByText("Microsoft")).toBeInTheDocument();
-
-    // Click Telecom filter
-    const telecomBtn = screen.getByRole("button", { name: /telecom/i });
-    fireEvent.click(telecomBtn);
-
-    expect(screen.getByText("Vodafone")).toBeInTheDocument();
-    expect(screen.getByText("e& (Etisalat)")).toBeInTheDocument();
-    expect(screen.queryByText("Microsoft")).not.toBeInTheDocument();
-    expect(screen.queryByText("AstraZeneca")).not.toBeInTheDocument();
-
-    // Click Healthcare filter
-    const healthcareBtn = screen.getByRole("button", { name: /healthcare/i });
-    fireEvent.click(healthcareBtn);
-
-    expect(screen.getByText("AstraZeneca")).toBeInTheDocument();
-    expect(screen.queryByText("Vodafone")).not.toBeInTheDocument();
-
-    // Return to All Sectors
-    const allBtn = screen.getByRole("button", { name: /all sectors/i });
-    fireEvent.click(allBtn);
-
-    expect(screen.getByText("Vodafone")).toBeInTheDocument();
-    expect(screen.getByText("Microsoft")).toBeInTheDocument();
+    for (const name of ["Pronunciation", "Hadith English", "Conversation", "Business English"]) expect(screen.getByRole("heading", { name })).toBeInTheDocument();
+    expect(screen.queryByText(/Vodafone|Microsoft|Siemens|Etisalat|AstraZeneca|HSBC|Emirates|Deloitte|99.4|50,000|corporate programs/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("list").children).toHaveLength(4);
   });
 
   it("dispatches ONBOARD_NEXT when clicking continue", () => {

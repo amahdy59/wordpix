@@ -41,8 +41,12 @@ import {
   completeConversationUnit,
   normalizeConversationProgress,
   saveConversationChallengeResponse,
+  saveConversationChallengeTasks,
   saveConversationNotes,
+  saveConversationQuizAttempt,
+  recordConversationQuizResult,
   type ConversationProgress,
+  type QuizAttempt as ConversationQuizAttempt,
 } from "../learning/conversation/conversationProgress";
 import type { ConversationStageId } from "../learning/conversation/conversationTypes";
 import {
@@ -53,7 +57,10 @@ import {
   saveBusinessChecklist as applyBusinessChecklist,
   saveBusinessConfidence as applyBusinessConfidence,
   saveBusinessReflection as applyBusinessReflection,
+  saveBusinessQuizAttempt,
+  recordBusinessQuizResult,
   type BusinessProgress,
+  type QuizAttempt as BusinessQuizAttempt,
 } from "../learning/business/businessProgress";
 import type { BusinessStageId } from "../learning/business/businessTypes";
 
@@ -285,6 +292,15 @@ interface LearnerContextType {
   recordConversationCompletion: (unitId: string) => void;
   saveConversationReflection: (unitId: string, notes: string) => void;
   saveConversationChallenge: (unitId: string, response: string) => void;
+  saveConversationChallengeTasks: (unitId: string, tasks: string[]) => void;
+  saveConversationQuizAttempt: (unitId: string, attempt: ConversationQuizAttempt) => void;
+  recordConversationQuizResult: (
+    unitId: string,
+    score: number,
+    total: number,
+    attemptId: string,
+    revision?: string
+  ) => void;
   checkpointBusiness: (
     unitId: string,
     currentStage: number,
@@ -295,6 +311,14 @@ interface LearnerContextType {
   saveBusinessReflection: (unitId: string, promptId: string, text: string) => void;
   saveBusinessChecklist: (unitId: string, checklist: string[]) => void;
   saveBusinessConfidence: (unitId: string, rating: "not-yet" | "almost" | "ready") => void;
+  saveBusinessQuizAttempt: (unitId: string, attempt: BusinessQuizAttempt) => void;
+  recordBusinessQuizResult: (
+    unitId: string,
+    score: number,
+    total: number,
+    attemptId: string,
+    revision?: string
+  ) => void;
   setPreferences: (patch: Partial<LearnerPreferences>) => void;
   setAccessibility: (patch: Partial<AccessibilityPreferences>) => void;
   resetToZero: () => void;
@@ -837,6 +861,63 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
     [updateStateAndPersist]
   );
 
+  const saveConversationChallengeTasksCallback = useCallback(
+    (unitId: string, tasks: string[]) => {
+      updateStateAndPersist((prev) => ({
+        nextState: {
+          ...prev,
+          conversationProgress: saveConversationChallengeTasks(
+            prev.conversationProgress,
+            unitId,
+            tasks
+          ),
+        },
+      }));
+    },
+    [updateStateAndPersist]
+  );
+
+  const saveConversationQuizAttemptCallback = useCallback(
+    (unitId: string, attempt: ConversationQuizAttempt) => {
+      updateStateAndPersist((prev) => ({
+        nextState: {
+          ...prev,
+          conversationProgress: saveConversationQuizAttempt(
+            prev.conversationProgress,
+            unitId,
+            attempt
+          ),
+        },
+      }));
+    },
+    [updateStateAndPersist]
+  );
+
+  const recordConversationQuizResultCallback = useCallback(
+    (
+      unitId: string,
+      score: number,
+      total: number,
+      attemptId: string,
+      revision?: string
+    ) => {
+      updateStateAndPersist((prev) => ({
+        nextState: {
+          ...prev,
+          conversationProgress: recordConversationQuizResult(
+            prev.conversationProgress,
+            unitId,
+            score,
+            total,
+            attemptId,
+            revision
+          ),
+        },
+      }));
+    },
+    [updateStateAndPersist]
+  );
+
   const checkpointBusiness = useCallback(
     (
       unitId: string,
@@ -922,6 +1003,47 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
     [updateStateAndPersist]
   );
 
+  const saveBusinessQuizAttemptCallback = useCallback(
+    (unitId: string, attempt: BusinessQuizAttempt) => {
+      updateStateAndPersist((prev) => ({
+        nextState: {
+          ...prev,
+          businessProgress: saveBusinessQuizAttempt(
+            prev.businessProgress,
+            unitId,
+            attempt
+          ),
+        },
+      }));
+    },
+    [updateStateAndPersist]
+  );
+
+  const recordBusinessQuizResultCallback = useCallback(
+    (
+      unitId: string,
+      score: number,
+      total: number,
+      attemptId: string,
+      revision?: string
+    ) => {
+      updateStateAndPersist((prev) => ({
+        nextState: {
+          ...prev,
+          businessProgress: recordBusinessQuizResult(
+            prev.businessProgress,
+            unitId,
+            score,
+            total,
+            attemptId,
+            revision
+          ),
+        },
+      }));
+    },
+    [updateStateAndPersist]
+  );
+
   const setPreferences = useCallback(
     (patch: Partial<LearnerPreferences>) => {
       updateStateAndPersist((prev) => {
@@ -975,11 +1097,16 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
         recordConversationCompletion,
         saveConversationReflection,
         saveConversationChallenge,
+        saveConversationChallengeTasks: saveConversationChallengeTasksCallback,
+        saveConversationQuizAttempt: saveConversationQuizAttemptCallback,
+        recordConversationQuizResult: recordConversationQuizResultCallback,
         checkpointBusiness,
         recordBusinessCompletion,
         saveBusinessReflection,
         saveBusinessChecklist,
         saveBusinessConfidence,
+        saveBusinessQuizAttempt: saveBusinessQuizAttemptCallback,
+        recordBusinessQuizResult: recordBusinessQuizResultCallback,
         setPreferences,
         setAccessibility,
         resetToZero,
@@ -998,11 +1125,16 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
       recordConversationCompletion,
       saveConversationReflection,
       saveConversationChallenge,
+      saveConversationChallengeTasks: saveConversationChallengeTasksCallback,
+      saveConversationQuizAttempt: saveConversationQuizAttemptCallback,
+      recordConversationQuizResult: recordConversationQuizResultCallback,
       checkpointBusiness,
       recordBusinessCompletion,
       saveBusinessReflection,
       saveBusinessChecklist,
       saveBusinessConfidence,
+      saveBusinessQuizAttempt: saveBusinessQuizAttemptCallback,
+      recordBusinessQuizResult: recordBusinessQuizResultCallback,
       setPreferences,
       setAccessibility,
       resetToZero,
@@ -1020,11 +1152,16 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
     recordConversationCompletion,
     saveConversationReflection,
     saveConversationChallenge,
+    saveConversationChallengeTasksCallback,
+    saveConversationQuizAttemptCallback,
+    recordConversationQuizResultCallback,
     checkpointBusiness,
     recordBusinessCompletion,
     saveBusinessReflection,
     saveBusinessChecklist,
     saveBusinessConfidence,
+    saveBusinessQuizAttemptCallback,
+    recordBusinessQuizResultCallback,
     setPreferences,
     setAccessibility,
     resetToZero,
@@ -1076,11 +1213,16 @@ const DEFAULT_FALLBACK_CONTEXT: LearnerContextType = {
   recordConversationCompletion: () => {},
   saveConversationReflection: () => {},
   saveConversationChallenge: () => {},
+  saveConversationChallengeTasks: () => {},
+  saveConversationQuizAttempt: () => {},
+  recordConversationQuizResult: () => {},
   checkpointBusiness: () => {},
   recordBusinessCompletion: () => {},
   saveBusinessReflection: () => {},
   saveBusinessChecklist: () => {},
   saveBusinessConfidence: () => {},
+  saveBusinessQuizAttempt: () => {},
+  recordBusinessQuizResult: () => {},
   setPreferences: () => {},
   setAccessibility: () => {},
   resetToZero: () => {},

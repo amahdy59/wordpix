@@ -151,6 +151,6 @@ describe("CurriculumQuizEngine", () => {
     await userEvent.click(screen.getByRole("radio", { name: /B: with/i }));
     await userEvent.click(screen.getByRole("button", { name: /view results/i }));
 
-    expect(onComplete).toHaveBeenCalledWith({ correct: 2, total: 2 });
+    expect(onComplete).toHaveBeenCalledWith(expect.objectContaining({ correct: 2, total: 2, attemptId: expect.any(String), revision: expect.stringMatching(/^quiz-2-/), mode: "assessment" }));
   });
 });

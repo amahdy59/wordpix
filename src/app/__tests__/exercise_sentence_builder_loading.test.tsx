@@ -31,7 +31,7 @@ describe("Sentence builder content readiness", () => {
     vi.mocked(useLessonUsage).mockReturnValue({ status: "loading", lessonId: "computer-lab-2" });
   });
 
-  it("waits before exposing word tiles, then retains the fallback when no approved usage exists", () => {
+  it("waits for content, then leaves missing contextual examples unassessed", () => {
     const dispatch = vi.fn();
     const { rerender } = render(
       <ExerciseSentenceBuilder
@@ -44,7 +44,7 @@ describe("Sentence builder content readiness", () => {
     );
     expect(screen.queryByRole("group", { name: "Available words" })).not.toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true");
-    expect(screen.getByRole("status")).toHaveTextContent("Loading screen…");
+    expect(screen.getByRole("status")).toHaveTextContent("Loading study materials…");
     vi.mocked(useLessonUsage).mockReturnValue({
       status: "ready",
       lessonId: "computer-lab-2",
@@ -58,11 +58,15 @@ describe("Sentence builder content readiness", () => {
         dispatch={dispatch}
       />
     );
-    const tile = screen.getByRole("button", { name: /Place network in blank 1/i });
-    tile.focus();
-    expect(tile).toHaveFocus();
-    fireEvent.click(tile);
-    expect(tile).toBeDisabled();
+    expect(screen.queryByRole("group", { name: "Available words" })).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "No result is recorded for this activity."
+    );
+    const next = screen.getByRole("button", { name: "Continue" });
+    next.focus();
+    expect(next).toHaveFocus();
+    fireEvent.click(next);
+    expect(dispatch).toHaveBeenCalledExactlyOnceWith({ type: "LESSON_NEXT" });
   });
 
   it("keeps the optional reading path available while lesson content is pending", () => {

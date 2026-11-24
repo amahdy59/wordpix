@@ -95,6 +95,36 @@ export function mergeSpecialistRecord<T extends { updatedAt: string }>(left: T, 
         ]),
       ];
   }
+  for (const field of ["quizHistory", "archivedQuizAttempts"]) {
+    const entries = new Map<string, Record<string, unknown>>();
+    const candidates = [a[field], b[field]];
+    if (
+      field === "archivedQuizAttempts" &&
+      a.quizAttempt &&
+      b.quizAttempt &&
+      (a.quizAttempt as { attemptId?: string }).attemptId !==
+        (b.quizAttempt as { attemptId?: string }).attemptId
+    ) {
+      candidates.push([a.quizAttempt, b.quizAttempt].filter((item) => item !== merged.quizAttempt));
+    }
+    for (const list of candidates)
+      for (const item of Array.isArray(list) ? list : []) {
+        if (
+          item &&
+          typeof item === "object" &&
+          "attemptId" in item &&
+          typeof item.attemptId === "string"
+        ) {
+          const old = entries.get(item.attemptId);
+          if (
+            !old ||
+            String(item.updatedAt ?? item.completedAt) >= String(old.updatedAt ?? old.completedAt)
+          )
+            entries.set(item.attemptId, item);
+        }
+      }
+    if (entries.size) merged[field] = [...entries.values()];
+  }
   const targetA = a.targetEvidence as Record<string, { updatedAt: string }> | undefined;
   const targetB = b.targetEvidence as Record<string, { updatedAt: string }> | undefined;
   if (targetA || targetB) {

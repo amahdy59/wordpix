@@ -17,6 +17,7 @@ interface Props<T extends string> {
   feedback?: ReactNode;
   media?: ReactNode;
   optionColumns?: "one" | "two";
+  disabled?: boolean;
 }
 
 export function QuizQuestionCard<T extends string>({
@@ -30,6 +31,7 @@ export function QuizQuestionCard<T extends string>({
   feedback,
   media,
   optionColumns = "one",
+  disabled = false,
 }: Props<T>) {
   const { t } = useI18n();
   const answered = value !== undefined;
@@ -43,7 +45,7 @@ export function QuizQuestionCard<T extends string>({
           media ? "grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(12rem,30%)]" : ""
         }
       >
-        <div className="contents">
+        <div className="contents" lang="en" dir="ltr">
           <div className="flex items-start gap-3 md:col-start-1">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-sm font-black text-primary">
               {index + 1}
@@ -70,7 +72,7 @@ export function QuizQuestionCard<T extends string>({
               }
               onChange(val);
             }}
-            disabled={answered}
+            disabled={answered || disabled}
             correctValue={correctValue}
             revealFeedback={answered}
           />

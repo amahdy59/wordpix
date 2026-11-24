@@ -25,7 +25,6 @@ export type { ExerciseFamilyTemplateProps, ExerciseFamily } from "./ExerciseFami
 export { FilterChip } from "./FilterChip";
 export type { FilterChipProps } from "./FilterChip";
 export { RichPassageText } from "./RichPassageText";
-export { VocabularyDetailModal } from "./VocabularyDetailModal";
 export {
   CurriculumVocabularyTable,
   CurriculumVocabularyTable as UniversalVocabularyTable,

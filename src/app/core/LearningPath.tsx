@@ -153,7 +153,7 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
   return (
     <PageContainer size="wide">
       <PageHeader
-        variant="hero"
+        variant="plain"
         eyebrow={
           <span className="flex items-center gap-2 text-sm font-bold text-primary">
             <Route className="size-4" aria-hidden />
@@ -177,7 +177,7 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
       {/* Sticky CEFR Level Switcher */}
       <nav
         aria-label={t("learn.cefrLevels", { defaultValue: "CEFR Levels" })}
-        className="wp-sticky-controls sticky top-0 z-20 -mx-[var(--wp-layout-gutter-inline)] px-[var(--wp-layout-gutter-inline)] py-2.5 bg-background/90 backdrop-blur-md border-b border-border transition-colors"
+        className="wp-sticky-controls relative -mx-[var(--wp-layout-gutter-inline)] px-[var(--wp-layout-gutter-inline)] py-2.5 bg-background/90 backdrop-blur-md border-b border-border transition-colors"
       >
         <div className="flex flex-wrap items-center gap-2">
           {CEFR_STAGES.map((stage, idx) => {
@@ -217,17 +217,17 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
 
       <section
         aria-labelledby="recommended-heading"
-        className="grid gap-4 rounded-2xl border border-primary/35 bg-card p-4 sm:p-5 lg:grid-cols-[1fr_auto] lg:items-center"
+        className="grid min-w-0 grid-cols-1 gap-4 rounded-2xl border border-primary/35 bg-card p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center"
       >
         <div>
           <div className="mb-2 flex items-center gap-2 text-sm font-bold text-primary">
             <Sparkles className="size-4" aria-hidden />
             <span>{t("learn.recommendedWorld")}</span>
           </div>
-          <h2 id="recommended-heading" className="text-xl font-bold text-foreground sm:text-2xl">
+          <h2 lang="en" dir="ltr" id="recommended-heading" className="text-xl font-bold text-foreground sm:text-2xl">
             {recommendedUnit.name}
           </h2>
-          <p className="mt-1 text-sm sm:text-base text-muted-foreground font-medium">
+          <p lang="en" dir="ltr" className="mt-1 text-sm sm:text-base text-muted-foreground font-medium">
             {getUnitCurriculumDesign(recommendedUnit).outcome}
           </p>
         </div>
@@ -291,7 +291,6 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
             <p className="text-sm font-bold uppercase tracking-wide text-primary">
               {t("learn.routeLabel")}
             </p>
-            <h2 className="mt-1 text-xl font-bold text-foreground">{t("learn.routeHeading")}</h2>
 
             <p className="text-base font-semibold text-foreground">
               {t("reviewUpdate.nextMilestone", { unit: recommendedUnit.name })}
@@ -433,7 +432,7 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="wp-specialist-grid">
           {learnerState.accessibility?.includePronunciation !== false && (
             <button
               type="button"

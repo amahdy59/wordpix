@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, RotateCcw, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronUp, RotateCcw, SlidersHorizontal, Sparkles } from "lucide-react";
 import type { Action } from "../../types";
 import { useI18n } from "../../../i18n";
 import { useAudio } from "../../shared/useAudio";
@@ -72,6 +72,8 @@ export function HadithLessonScreen({ dispatch, lessonId }: Props) {
     preferLocal: true,
   });
   const [activeTrack, setActiveTrack] = useState<"ar" | "en" | null>(null);
+  const [isWarmupOpen, setIsWarmupOpen] = useState(false);
+  const [assessmentAvailable, setAssessmentAvailable] = useState(false);
 
   const stageContainerRef = useRef<HTMLDivElement>(null);
 
@@ -126,8 +128,8 @@ export function HadithLessonScreen({ dispatch, lessonId }: Props) {
       recordHadithCheckpoint(
         lesson.id,
         nextStage,
-        stage,
-        stage === "practice" && exerciseSet ? practiceScore : undefined
+        stage === "practice" && !assessmentAvailable ? undefined : stage,
+        stage === "practice" && exerciseSet && assessmentAvailable ? practiceScore : undefined
       );
       return;
     }
@@ -142,7 +144,12 @@ export function HadithLessonScreen({ dispatch, lessonId }: Props) {
       return;
     }
 
-    recordHadithCompletion(lesson.id, practiceScore, confidence);
+    if (assessmentAvailable) {
+      recordHadithCompletion(lesson.id, practiceScore, confidence);
+    } else {
+      // Unavailable media is neither an independent pass nor an incorrect attempt.
+      recordHadithCheckpoint(lesson.id, stageIndex);
+    }
     if (lesson.number < HADITH_LESSONS.length) {
       openLesson(lesson.number + 1);
     } else {
@@ -289,16 +296,49 @@ export function HadithLessonScreen({ dispatch, lessonId }: Props) {
             {stage === "read-listen" && (
               <div className="space-y-6">
                 <section
-                  className="rounded-2xl border border-border bg-card p-4 sm:p-5"
-                  aria-label={t("ux.beforeReading")}
+                  className="rounded-3xl border border-border bg-card shadow-wp-xs overflow-hidden"
+                  aria-label={t("ux.beforeReading") || "Before reading (optional)"}
                 >
-                  <h2 className="mb-3 text-base font-bold text-foreground">
-                    {t("ux.beforeReading")}
-                  </h2>
-                  <HadithWarmupStage
-                    warmup={parsedStages.warmup}
-                    onProceedToText={scrollToHadithText}
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setIsWarmupOpen((open) => !open)}
+                    aria-expanded={isWarmupOpen}
+                    aria-controls="hadith-warmup-content"
+                    className={`flex w-full min-h-[52px] items-center justify-between p-4 sm:p-5 text-start hover:bg-muted/30 transition-colors ${focusRing}`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="flex size-9 items-center justify-center rounded-xl bg-secondary text-primary shrink-0">
+                        <Sparkles className="size-4" aria-hidden />
+                      </div>
+                      <div>
+                        <h2 className="text-base font-bold text-foreground">
+                          {t("ux.beforeReading") || "Before reading (optional)"}
+                        </h2>
+                        <p className="text-xs sm:text-sm text-muted-foreground font-medium">
+                          {t("hadith.pilot.warmup.eyebrow") || "Notice Before Reading · Key expressions"}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-semibold text-muted-foreground hidden sm:inline">
+                        {isWarmupOpen ? t("action.collapse") || "Hide" : t("action.expand") || "Show"}
+                      </span>
+                      {isWarmupOpen ? (
+                        <ChevronUp className="size-5 text-muted-foreground shrink-0" aria-hidden />
+                      ) : (
+                        <ChevronDown className="size-5 text-muted-foreground shrink-0" aria-hidden />
+                      )}
+                    </div>
+                  </button>
+
+                  {isWarmupOpen && (
+                    <div id="hadith-warmup-content" className="border-t border-border p-4 sm:p-6">
+                      <HadithWarmupStage
+                        warmup={parsedStages.warmup}
+                        onProceedToText={scrollToHadithText}
+                      />
+                    </div>
+                  )}
                 </section>
                 <HadithReadListenStage
                   source={lesson.source}
@@ -321,7 +361,7 @@ export function HadithLessonScreen({ dispatch, lessonId }: Props) {
             )}
 
             {stage === "practice" && exerciseSet && (
-              <HadithPractice exerciseSet={exerciseSet} onScoreChange={setPracticeScore} />
+              <HadithPractice exerciseSet={exerciseSet} onScoreChange={setPracticeScore} onAssessmentAvailability={setAssessmentAvailable} />
             )}
 
             {stage === "review" && (
@@ -331,7 +371,8 @@ export function HadithLessonScreen({ dispatch, lessonId }: Props) {
                 lessonTitle={lesson.title}
                 translation={lesson.source.translation}
                 confidence={confidence}
-                practiceScore={practiceScore}
+                practiceScore={assessmentAvailable ? practiceScore : undefined}
+                lessonId={lesson.id}
                 onSelectConfidence={(c) => {
                   setConfidence(c);
                   setConfidenceError(false);

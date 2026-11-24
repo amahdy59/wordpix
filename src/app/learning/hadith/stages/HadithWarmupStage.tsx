@@ -30,8 +30,8 @@ export function HadithWarmupStage({
   };
 
   return (
-    <section
-      className="wp-container-content min-w-0 rounded-2xl border border-border bg-card p-4 sm:p-5"
+    <div
+      className="min-w-0 space-y-4"
       aria-labelledby="stage-warmup-heading"
     >
       {/* Top Header Row */}
@@ -84,7 +84,7 @@ export function HadithWarmupStage({
           </div>
 
           {warmup.previewTerms.length > 0 && (
-            <div className="overflow-hidden rounded-2xl border border-border bg-card p-4">
+            <div className="overflow-hidden rounded-2xl border border-border/70 bg-muted/20 p-4">
               <span className="mb-3 inline-flex items-center gap-2 text-sm font-black text-foreground">
                 <Sparkles className="size-4 text-primary" aria-hidden />
                 {t("hadith.pilot.warmup.previewTitle") || "Key expressions"}
@@ -164,6 +164,6 @@ export function HadithWarmupStage({
           )}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -73,7 +73,7 @@ describe("AppShell responsive components", () => {
     expect(source).toMatch(/sticky/);
     expect(source).toMatch(/top-0/);
     expect(source).toMatch(/h-dvh/);
-    expect(source).toMatch(/w-\[240px\]/);
+    expect(source).toMatch(/w-\[15rem\]/);
     expect(source).not.toMatch(/w-\[80px\]/);
   });
 
@@ -172,10 +172,11 @@ describe("Information architecture avoids nested shells", () => {
 describe("HomeDashboard 2-Column Responsive Desktop Grid", () => {
   const source = stripComments(read("core/HomeDashboard.tsx"));
 
-  it("keeps the dashboard single-column beside the 1024px sidebar and splits at xl", () => {
-    expect(source).toMatch(/grid[^\n]*grid-cols-1[^\n]*xl:grid-cols-12/);
-    expect(source).toMatch(/xl:col-span-7/);
-    expect(source).toMatch(/xl:col-span-5/);
+  it("uses a content-width container for the dashboard so enlarged text retains usable columns", () => {
+    expect(source).toContain("wp-home-grid");
+    const styles = readFileSync(resolve(appDir, "../styles/globals.css"), "utf8");
+    expect(styles).toContain("@container app (min-width: 68em)");
+    expect(source).not.toContain("xl:col-span-");
   });
 
   it("stacks identity and connection status on narrow phones", () => {

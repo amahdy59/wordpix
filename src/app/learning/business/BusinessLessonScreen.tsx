@@ -34,6 +34,8 @@ export function BusinessLessonScreen({ unitId, initialStage, dispatch }: Props) 
     saveBusinessReflection,
     saveBusinessChecklist,
     saveBusinessConfidence,
+    saveBusinessQuizAttempt,
+    recordBusinessQuizResult,
   } = useLearner();
 
   const unit = getBusinessUnit(unitId);
@@ -261,9 +263,18 @@ export function BusinessLessonScreen({ unitId, initialStage, dispatch }: Props) 
                 unit={unit}
                 onSkip={() => navigateToStage(activeStageIdx + 1)}
                 savedScore={progress?.quizBestScore}
-                onCompleteExercises={(score) =>
-                  checkpointBusiness(unit.id, activeStageIdx, "exercises", score)
-                }
+                initialAttempt={progress?.quizAttempt}
+                onSaveAttempt={(attempt) => saveBusinessQuizAttempt(unit.id, attempt)}
+                onCompleteExercises={(score, result) => {
+                  checkpointBusiness(unit.id, activeStageIdx, "exercises", score);
+                  recordBusinessQuizResult(
+                    unit.id,
+                    score,
+                    unit.exercises.length,
+                    result.attemptId ?? crypto.randomUUID(),
+                    result.revision
+                  );
+                }}
                 onNext={() => navigateToStage(activeStageIdx + 1)}
               />
             )}
@@ -302,6 +313,17 @@ export function BusinessLessonScreen({ unitId, initialStage, dispatch }: Props) 
                 nextUnitId={nextUnit?.id}
                 savedConfidence={progress?.confidenceRating}
                 onSaveConfidence={(rating) => saveBusinessConfidence(unit.id, rating)}
+                canComplete={canCompleteBusinessUnit(learnerState.businessProgress, unit.id)}
+                hasCompletedExercises={progress?.completedStages.includes("exercises") ?? false}
+                hasCompletedSpeaking={progress?.completedStages.includes("speaking") ?? false}
+                onJumpToExercises={() => {
+                  const idx = availableStages.indexOf("exercises");
+                  if (idx >= 0) navigateToStage(idx);
+                }}
+                onJumpToSpeaking={() => {
+                  const idx = availableStages.indexOf("speaking");
+                  if (idx >= 0) navigateToStage(idx);
+                }}
                 onCompleteUnit={() => {
                   if (canCompleteBusinessUnit(learnerState.businessProgress, unit.id)) {
                     recordBusinessCompletion(unit.id);

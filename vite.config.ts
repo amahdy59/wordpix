@@ -33,6 +33,7 @@ function readOnlyPublicShell(): PluginOption {
         "icon.svg",
         "icon-maskable.svg",
         "listening-scenarios-player.html",
+        "scene-images/splash-hero.jpg",
       ]) {
         this.emitFile({
           type: "asset",
