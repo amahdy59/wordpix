@@ -299,6 +299,7 @@ for (const unit of Object.values(COURSE_UNITS)) {
     add(lesson?.reading.text ?? stories[group.id], `reading:${group.id}`);
     for (const context of [undefined, lesson]) {
       const bundle = getOrGenerateStoryBundle(group.id, group.name, groupWords, context);
+      if (!bundle) continue;
       for (const passage of bundle.passages)
         add(`${passage.title}. ${passage.text}`, `story:${group.id}`);
       add(
@@ -306,39 +307,6 @@ for (const unit of Object.values(COURSE_UNITS)) {
         `story-full:${group.id}`
       );
       for (const question of bundle.quiz) add(question.explanation, `story-quiz:${group.id}`);
-    }
-    if (groupWords.length >= 2) {
-      const lines = [
-        {
-          speaker: "Alex",
-          text: `Have you seen the new ${groupWords[0].label.toLowerCase()} over there?`,
-        },
-        {
-          speaker: "Sam",
-          text: `Yes! It looks great next to the ${groupWords[1].label.toLowerCase()}.`,
-        },
-        ...(groupWords[2]
-          ? [
-              {
-                speaker: "Alex",
-                text: `We should also check the ${groupWords[2].label.toLowerCase()} before we finish.`,
-              },
-            ]
-          : []),
-        ...(groupWords[3]
-          ? [
-              {
-                speaker: "Sam",
-                text: `Good idea, let's put it near the ${groupWords[3].label.toLowerCase()}.`,
-              },
-            ]
-          : []),
-      ];
-      for (const line of lines) add(line.text, `story-dialogue:${group.id}`);
-      add(
-        lines.map((line) => `${line.speaker} says: ${line.text}`).join(". "),
-        `story-dialogue-full:${group.id}`
-      );
     }
   }
 }

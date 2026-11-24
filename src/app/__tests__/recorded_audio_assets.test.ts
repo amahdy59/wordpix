@@ -70,6 +70,13 @@ describe("immutable prerecorded audio", () => {
     ).toBeNull();
   });
 
+  it("resolves newly published HeyGen recordings via additionalRecordingKey", async () => {
+    const key = await additionalRecordingKey("I hope to gain experience by helping with the project.");
+    expect(key).toBe(
+      "audio/heygen-v1/nadine/a03beff178b0cb767d335080d742ef22a59c417fddbc679d7e2951d3b5758851.mp3"
+    );
+  });
+
   it("only prioritizes uploaded Edge clips included in the verified index", async () => {
     const verified = await edgeRecordingKey("Hello! Welcome to WordPix.");
     expect(await isEdgeRecordingAvailable(verified!)).toBe(true);

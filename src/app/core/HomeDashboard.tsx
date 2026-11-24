@@ -102,7 +102,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
       {/* Top Learner Greeting & Header Actions */}
       <header className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-3.5">
-          <div className="relative size-12 lg:size-14 shrink-0 rounded-full overflow-hidden border-2 border-primary/20 shadow-wp-xs">
+          <div className="wp-home-avatar relative size-12 lg:size-14 shrink-0 rounded-full overflow-hidden border-2 border-primary/20 shadow-wp-xs">
             <LearnerAvatar />
           </div>
           <div className="min-w-0">
@@ -124,10 +124,10 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
-        className="grid w-full grid-cols-1 gap-4 mt-2 sm:gap-5 xl:grid-cols-12"
+        className="wp-home-grid grid w-full grid-cols-1 gap-4 mt-2 sm:gap-5"
       >
         {/* LEFT COLUMN: Main Learning Loop */}
-        <div className="flex flex-col gap-4 xl:col-span-7">
+        <div className="flex min-w-0 flex-col gap-4">
           {/* SECTION 1: TODAY'S LESSON */}
           <motion.div variants={staggerItem}>
             <Section id="section-today" title={t("dashboard.today")}>
@@ -150,7 +150,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                 </div>
 
                 <div>
-                  <h2 className="font-sans font-bold text-foreground text-2xl lg:text-3xl mt-4">
+                  <h2 lang="en" dir="ltr" className="font-sans font-semibold text-foreground text-xl sm:text-2xl mt-3">
                     {activeUnit.name}
                   </h2>
                   <p
@@ -217,7 +217,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
         </div>
 
         {/* RIGHT COLUMN: Review Queue & Spaced Repetition */}
-        <div className="flex flex-col gap-4 xl:col-span-5">
+        <div className="flex min-w-0 flex-col gap-4">
           {/* SECTION 2: REVIEW */}
           <motion.div variants={staggerItem}>
             <Section id="section-review" title={t("dashboard.review")}>

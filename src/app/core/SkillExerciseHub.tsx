@@ -239,11 +239,11 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
           </div>
         ) : hasLearningHistory ? (
           <div className="rounded-2xl border border-border bg-wp-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
+            <div className="flex flex-wrap items-center gap-3.5">
               <div className="size-12 rounded-xl bg-wp-green/10 text-wp-green flex items-center justify-center shrink-0">
                 <CheckCircle2 className="size-6" aria-hidden="true" />
               </div>
-              <div className="flex flex-col gap-0.5">
+              <div className="flex min-w-0 flex-1 basis-48 flex-col gap-0.5">
                 <div className="flex items-center gap-2">
                   <h2 className="font-sans font-bold text-base sm:text-lg text-foreground">
                     {t("masteryReview.allCaughtUp")}
@@ -281,11 +281,11 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
           </div>
         ) : (
           <div className="rounded-2xl border border-primary/25 bg-secondary p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
+            <div className="flex flex-wrap items-center gap-3.5">
               <div className="size-12 rounded-xl bg-secondary text-primary flex items-center justify-center shrink-0">
                 <BookOpen className="size-6" aria-hidden="true" />
               </div>
-              <div className="flex flex-col gap-0.5">
+              <div className="flex min-w-0 flex-1 basis-48 flex-col gap-0.5">
                 <h2 className="font-sans font-bold text-base sm:text-lg text-foreground">
                   {t("practice.noReviewsTitle", { defaultValue: "No reviews due yet" })}
                 </h2>
@@ -395,9 +395,9 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
 
         <p className="text-sm text-muted-foreground">{t("ux.practicePace")}</p>
         {/* Exercises Grid */}
-        <div className="flex flex-col divide-y divide-border">
+        <div className="wp-skill-grid">
           {categoryExercises.map((ex) => (
-            <article key={ex.id} className="relative">
+            <article key={ex.id} className="wp-skill-card relative min-w-0">
               <button
                 type="button"
                 onClick={() => dispatch({ type: "OPEN_SKILL_EXERCISE", exerciseId: ex.id })}

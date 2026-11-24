@@ -43,58 +43,51 @@ export function DiscussionStage({ unit, onNext, onPrev }: Props) {
       </div>
 
       {/* 6 Discussion Prompts */}
-      <div className="grid gap-3 sm:grid-cols-2">
-        {unit.discussion.map((item) => (
-          <article
-            key={item.id}
-            className="flex flex-col justify-between rounded-2xl border border-border bg-card p-4"
-          >
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="flex size-6 items-center justify-center rounded-md bg-secondary font-black text-sm text-primary">
-                  {item.id}
-                </span>
-                <h2 className="text-base font-bold text-foreground">{item.title}</h2>
-              </div>
-              <BilingualTextBlock
-                english={<RichPassageText text={item.prompt} />}
-                arabic={item.promptAr}
-                showArabic={showArabic}
-                className="mt-2"
-                englishClassName="text-base font-semibold leading-relaxed text-foreground"
-                arabicClassName="text-base font-medium leading-relaxed text-muted-foreground"
-              />
-            </div>
-          </article>
-        ))}
-      </div>
-
+      <p className="text-base text-muted-foreground">{t("conversation.discussionPurpose")}</p>
       <DiscussionPromptSelect
         prompts={unit.discussion}
         selectedIndex={practicePromptIndex}
         onSelect={setPracticePromptIndex}
       />
+      <div className="grid gap-3">
+        {unit.discussion
+          .filter((_, index) => index === practicePromptIndex)
+          .map((item) => (
+            <article
+              key={item.id}
+              className="flex flex-col justify-between rounded-2xl border border-border bg-card p-4"
+            >
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="flex size-6 items-center justify-center rounded-md bg-secondary font-black text-sm text-primary">
+                    {item.id}
+                  </span>
+                  <h2 className="text-base font-bold text-foreground">{item.title}</h2>
+                </div>
+                <BilingualTextBlock
+                  english={<RichPassageText text={item.prompt} />}
+                  arabic={item.promptAr}
+                  showArabic={showArabic}
+                  className="mt-2"
+                  englishClassName="text-base font-semibold leading-relaxed text-foreground"
+                  arabicClassName="text-base font-medium leading-relaxed text-muted-foreground"
+                />
+              </div>
+            </article>
+          ))}
+      </div>
+
       <SpeechRecordCompare
         defaultOpen={false}
         compact
         key={unit.discussion[practicePromptIndex]?.id}
         target={unit.discussion[practicePromptIndex]?.prompt ?? unit.discussion[0]?.prompt ?? ""}
+        modelLabel={t("conversation.phraseReference")}
         modelText={unit.toolkit.phrases.map((phrase) => phrase.example).join(" ")}
         title={t("conversation.discussionSpeakingStudio")}
         description={t("conversation.discussionSpeakingHelp")}
         maxDurationSeconds={90}
       />
-
-      <div className="grid gap-3 md:grid-cols-3" aria-label={t("hadith.discussionLabel")}>
-        {["discussionReason", "discussionAlternative", "discussionRole"].map((key) => (
-          <article key={key} className="rounded-2xl border border-primary/25 bg-secondary p-4">
-            <MessageSquareText className="mb-3 size-6 text-primary" aria-hidden />
-            <h3 className="text-base font-bold leading-7 text-foreground">
-              {t(`courseLesson.${key}`)}
-            </h3>
-          </article>
-        ))}
-      </div>
 
       {/* Stage Navigation Footer */}
       <CourseActionFooter>

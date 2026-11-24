@@ -20,8 +20,8 @@ export const SidebarNav = memo(function SidebarNav({
 
   return (
     <aside
-      className="hidden lg:flex flex-col items-stretch bg-wp-card border-e border-border
-                 w-[240px] shrink-0 h-dvh sticky top-0 start-0 overflow-y-auto py-5 justify-between select-none z-30"
+      className="wp-sidebar hidden lg:flex flex-col items-stretch bg-wp-card border-e border-border
+                 w-[15rem] shrink-0 h-dvh sticky top-0 start-0 overflow-y-auto py-5 justify-between select-none z-30"
       aria-label={t("nav.sidebarLabel")}
     >
       {/* Top Brand Logo */}
@@ -36,7 +36,7 @@ export const SidebarNav = memo(function SidebarNav({
           <div className="size-11 rounded-2xl bg-primary flex items-center justify-center shadow-wp-xs motion-safe:transition-transform motion-safe:group-hover:scale-105 duration-200 shrink-0">
             <BookOpen className="size-5 text-primary-foreground" />
           </div>
-          <span className="font-sans font-bold text-foreground tracking-tight text-xl">
+          <span className="font-sans font-bold text-foreground tracking-tight text-xl break-words min-w-0">
             {`WordPix`}
           </span>
         </button>

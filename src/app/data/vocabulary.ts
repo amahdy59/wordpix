@@ -279,6 +279,10 @@ function applyBilingualContent(
         reviewed.exampleUsage && !isGenericLearningExample(reviewed.exampleUsage)
           ? reviewed.exampleUsage
           : undefined,
+      exampleArabic:
+        reviewed.exampleUsage && !isGenericLearningExample(reviewed.exampleUsage)
+          ? reviewed.exampleArabic
+          : undefined,
     };
   });
 }

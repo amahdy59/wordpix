@@ -3,6 +3,9 @@ import { BUSINESS_STAGE_IDS, type BusinessStageId } from "./businessTypes";
 
 export type BusinessLessonStatus = "in-progress" | "mastered";
 
+import { quizAttemptSchema, quizHistoryItemSchema, type QuizAttempt, type QuizHistoryItem } from "../shared/quizAttempt";
+export { quizAttemptSchema, quizHistoryItemSchema, type QuizAttempt, type QuizHistoryItem } from "../shared/quizAttempt";
+
 export const businessUnitProgressSchema = z.object({
   status: z.enum(["in-progress", "mastered"]),
   currentStage: z
@@ -12,6 +15,9 @@ export const businessUnitProgressSchema = z.object({
     .max(BUSINESS_STAGE_IDS.length - 1),
   completedStages: z.array(z.enum(BUSINESS_STAGE_IDS)),
   quizBestScore: z.number().int().min(0).max(10).optional(),
+  quizAttempt: quizAttemptSchema.optional().catch(undefined),
+  quizHistory: z.array(quizHistoryItemSchema).optional(),
+  archivedQuizAttempts: z.array(quizAttemptSchema).optional(),
   checklistCompleted: z.array(z.string()).optional(),
   reflectionNotes: z.record(z.string(), z.string()).optional(),
   confidenceRating: z.enum(["not-yet", "almost", "ready"]).optional(),
@@ -71,6 +77,75 @@ export function checkpointBusinessUnit(
   return {
     ...progress,
     [unitId]: updated,
+  };
+}
+
+export function saveBusinessQuizAttempt(
+  progress: BusinessProgress,
+  unitId: string,
+  attempt: QuizAttempt,
+  now = new Date()
+): BusinessProgress {
+  const current = progress[unitId] ?? {
+    status: "in-progress" as const,
+    currentStage: 0,
+    completedStages: [],
+    updatedAt: now.toISOString(),
+  };
+  return {
+    ...progress,
+    [unitId]: {
+      ...current,
+      archivedQuizAttempts: current.quizAttempt && current.quizAttempt.attemptId !== attempt.attemptId
+        ? [...(current.archivedQuizAttempts ?? []), current.quizAttempt] : current.archivedQuizAttempts,
+      quizAttempt: attempt,
+      updatedAt: now.toISOString(),
+    },
+  };
+}
+
+export function recordBusinessQuizResult(
+  progress: BusinessProgress,
+  unitId: string,
+  score: number,
+  total: number,
+  attemptId: string,
+  revision?: string,
+  now = new Date()
+): BusinessProgress {
+  const current = progress[unitId] ?? {
+    status: "in-progress" as const,
+    currentStage: 0,
+    completedStages: [],
+    updatedAt: now.toISOString(),
+  };
+  if (current.quizHistory?.some(item => item.attemptId === attemptId) || total <= 0 || !Number.isFinite(score)) return progress;
+  const clampedScore = Math.max(0, Math.min(total, Math.round(score)));
+  const quizBestScore =
+    typeof current.quizBestScore === "number"
+      ? Math.max(current.quizBestScore, clampedScore)
+      : clampedScore;
+  const completedStages = Array.from(new Set([...current.completedStages, "exercises" as const]));
+
+  const historyItem: QuizHistoryItem = {
+    attemptId,
+    score: clampedScore,
+    total,
+    completedAt: now.toISOString(),
+    revision,
+  };
+  const quizHistory = [...(current.quizHistory || []), historyItem];
+
+  return {
+    ...progress,
+    [unitId]: {
+      ...current,
+      completedStages,
+      quizBestScore,
+      quizHistory,
+      quizAttempt: current.quizAttempt,
+      updatedAt: now.toISOString(),
+    },
   };
 }
 
@@ -167,6 +242,9 @@ export function completeBusinessUnit(
     currentStage: BUSINESS_STAGE_IDS.length - 1,
     completedStages,
     quizBestScore: current?.quizBestScore,
+    quizAttempt: current?.quizAttempt,
+    quizHistory: current?.quizHistory,
+    archivedQuizAttempts: current?.archivedQuizAttempts,
     checklistCompleted: current?.checklistCompleted,
     reflectionNotes: current?.reflectionNotes,
     confidenceRating: current?.confidenceRating,

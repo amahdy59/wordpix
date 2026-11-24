@@ -51,6 +51,9 @@ export function ConversationLessonScreen({ unitId, initialStage, dispatch }: Pro
     recordConversationCompletion,
     saveConversationReflection,
     saveConversationChallenge,
+    saveConversationChallengeTasks: saveTasks,
+    saveConversationQuizAttempt,
+    recordConversationQuizResult,
   } = useLearner();
   const { t } = useI18n();
   const unit = getConversationUnit(unitId);
@@ -226,7 +229,18 @@ export function ConversationLessonScreen({ unitId, initialStage, dispatch }: Pro
               <QuizStage
                 unit={unit}
                 savedScore={progress?.quizBestScore}
-                onSaveScore={handleSaveQuizScore}
+                initialAttempt={progress?.quizAttempt}
+                onSaveAttempt={(attempt) => saveConversationQuizAttempt(unit.id, attempt)}
+                onSaveScore={(score, result) => {
+                  handleSaveQuizScore(score);
+                  recordConversationQuizResult(
+                    unit.id,
+                    score,
+                    unit.quiz.length,
+                    result.attemptId ?? crypto.randomUUID(),
+                    result.revision
+                  );
+                }}
                 onNext={() => completeStageAndAdvance(5)}
                 onSkip={() => navigateToStage(5)}
                 onPrev={() => navigateToStage(3)}
@@ -252,7 +266,9 @@ export function ConversationLessonScreen({ unitId, initialStage, dispatch }: Pro
                   unit.id
                 )}
                 initialResponse={progress?.challengeResponse ?? ""}
+                initialTasksCompleted={progress?.challengeTasksCompleted}
                 onSaveResponse={(response) => saveConversationChallenge(unit.id, response)}
+                onSaveTasksCompleted={(tasks) => saveTasks(unit.id, tasks)}
                 onComplete={handleCompleteUnit}
                 onPrev={() => navigateToStage(5)}
                 onExit={() => dispatch({ type: "GO", to: "conversation-curriculum" })}

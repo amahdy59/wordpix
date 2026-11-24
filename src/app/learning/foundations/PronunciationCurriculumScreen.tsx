@@ -1,3 +1,4 @@
+import { PronunciationWeakTargetReview, selectWeakPronunciationTargets } from "./PronunciationWeakTargetReview";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { pronunciationMatches } from "./pronunciationSearch";
 import { ArrowLeft, ChevronDown, Headphones, Search } from "lucide-react";
@@ -36,6 +37,7 @@ function readBrowseState(): { query: string; filter: Filter } {
 export function PronunciationCurriculumScreen({ dispatch }: Props) {
   const { t } = useI18n();
   const { state, setAccessibility } = useLearner();
+  const [weakReview, setWeakReview] = useState(false);
   const [query, setQuery] = useState(() => readBrowseState().query);
   const [filter, setFilter] = useState<Filter>(() => readBrowseState().filter);
   const [selectedLessonForInfo, setSelectedLessonForInfo] = useState<number | null>(null);
@@ -121,6 +123,7 @@ export function PronunciationCurriculumScreen({ dispatch }: Props) {
     [filter, isDue, query, state.pronunciationProgress]
   );
 
+  if (weakReview) return <PronunciationWeakTargetReview onBack={() => setWeakReview(false)} onOpenLesson={lessonNumber => dispatch({ type: "OPEN_FIGMA_PRONUNCIATION", lessonNumber })} />;
   if (state.accessibility.includePronunciation === false) {
     return (
       <div
@@ -224,36 +227,13 @@ export function PronunciationCurriculumScreen({ dispatch }: Props) {
               )}
             </Button>
           }
-        >
-          <CurriculumFilterTabs
-            label={t("pronunciation.filtersLabel")}
-            value={filter}
-            onChange={setFilter}
-            panelId="pronunciation-lesson-results"
-            options={[
-              {
-                value: "all",
-                label: t("pronunciation.filterAll"),
-                count: FIGMA_PRONUNCIATION_LESSONS.length,
-              },
-              { value: "due", label: t("pronunciation.filterDue"), count: due },
-              {
-                value: "in-progress",
-                label: t("pronunciation.filterInProgress"),
-                count: Object.values(state.pronunciationProgress).filter(
-                  (entry) => entry.status === "in-progress"
-                ).length,
-              },
-              { value: "mastered", label: t("pronunciation.filterMastered"), count: completed },
-            ]}
-          />
-        </CurriculumHeroHeader>
+        />
 
         <div>
-          <label htmlFor="pronunciation-search" className="text-base font-bold text-foreground">
+          <label htmlFor="pronunciation-search" className="sr-only">
             {t("pronunciation.searchLabel")}
           </label>
-          <div className="relative mt-2">
+          <div className="relative">
             <Search
               className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
               aria-hidden
@@ -264,10 +244,34 @@ export function PronunciationCurriculumScreen({ dispatch }: Props) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t("pronunciation.searchPlaceholder")}
-              className="min-h-12 w-full rounded-2xl border border-border bg-card py-3 ps-12 pe-4 text-foreground placeholder:text-muted-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="min-h-12 w-full rounded-2xl border border-border bg-card py-3 ps-12 pe-4 text-foreground placeholder:text-muted-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary shadow-wp-xs"
             />
           </div>
         </div>
+
+        {selectWeakPronunciationTargets(state.pronunciationProgress).length > 0 && <Button variant="outline" onClick={() => setWeakReview(true)}>{t("pronunciation.weakReviewTitle")}</Button>}
+        <CurriculumFilterTabs
+          label={t("pronunciation.filtersLabel")}
+          value={filter}
+          onChange={setFilter}
+          panelId="pronunciation-lesson-results"
+          options={[
+            {
+              value: "all",
+              label: t("pronunciation.filterAll"),
+              count: FIGMA_PRONUNCIATION_LESSONS.length,
+            },
+            { value: "due", label: t("pronunciation.filterDue"), count: due },
+            {
+              value: "in-progress",
+              label: t("pronunciation.filterInProgress"),
+              count: Object.values(state.pronunciationProgress).filter(
+                (entry) => entry.status === "in-progress"
+              ).length,
+            },
+            { value: "mastered", label: t("pronunciation.filterMastered"), count: completed },
+          ]}
+        />
 
         {chapters.length > 1 && (
           <nav
@@ -361,7 +365,7 @@ export function PronunciationCurriculumScreen({ dispatch }: Props) {
                       })}
                     </p>
                   </div>
-                  <ol className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+                  <ol className="wp-specialist-grid mt-4">
                     {chapter.lessons.map((lesson) => {
                       const progress =
                         state.pronunciationProgress[

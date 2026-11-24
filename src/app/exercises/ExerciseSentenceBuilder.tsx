@@ -1,3 +1,4 @@
+import { UnavailableExercise } from "../shared/UnavailableExercise";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { SentenceBlank } from "../shared/SentenceBlank";
 import { ArrowRight, BookOpen, CheckCircle2, PenTool, Undo2, XCircle } from "lucide-react";
@@ -52,6 +53,7 @@ export const ExerciseSentenceBuilder = memo(function ExerciseSentenceBuilder({
     () => getRichSentence(currentTargetWord, usage, 1),
     [currentTargetWord, usage]
   );
+  const contextual = richSentence.contextual !== false;
   const completion = useMemo(
     () => buildSentenceCompletion(richSentence.full, currentTargetWord.label),
     [currentTargetWord.label, richSentence.full]
@@ -91,6 +93,7 @@ export const ExerciseSentenceBuilder = memo(function ExerciseSentenceBuilder({
 
   const commit = useCallback(
     (finalPlaced: string[]) => {
+      if (!contextual) return;
       const correct = finalPlaced.join(" ") === answer.join(" ");
       setFeedback(correct ? "correct" : "incorrect");
       if (correct) playCorrect();
@@ -106,18 +109,18 @@ export const ExerciseSentenceBuilder = memo(function ExerciseSentenceBuilder({
         correct
       );
     },
-    [answer, playCorrect, playIncorrect, dispatch, currentTargetWord.id, autoAdvance]
+    [answer, contextual, playCorrect, playIncorrect, dispatch, currentTargetWord.id, autoAdvance]
   );
 
   const handleTileClick = useCallback(
     (item: string) => {
-      if (feedback !== null) return;
+      if (feedback !== null || !contextual) return;
       playClick();
       const next = [...placed, item];
       setPlaced(next);
       if (next.length === answer.length) commit(next);
     },
-    [feedback, playClick, placed, answer.length, commit, setPlaced]
+    [feedback, contextual, playClick, placed, answer.length, commit, setPlaced]
   );
   const handleRemoveTile = useCallback(
     (index: number) => {
@@ -180,6 +183,18 @@ export const ExerciseSentenceBuilder = memo(function ExerciseSentenceBuilder({
   );
   const remaining = answer.length - placed.length;
   const sentence = richSentence.full;
+
+  if (!contextual)
+    return (
+      <UnavailableExercise
+        step={step}
+        words={words}
+        lessonId={lessonId}
+        dispatch={dispatch}
+        pending={usageState.status === "loading"}
+        onSkipToReading={handleSkipToReading}
+      />
+    );
 
   return (
     <ExerciseShell

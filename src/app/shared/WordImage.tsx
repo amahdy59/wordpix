@@ -7,6 +7,7 @@ import { useI18n } from "../context/I18nContext";
 import { ImageOff } from "lucide-react";
 import { PLACEHOLDER_DESCRIPTION } from "../data/placeholderDescription";
 import { getTopicTokens } from "../../styles/topicTokens";
+import { getReviewedVocabularyMedia } from "../content/reviewedVocabularyMedia";
 
 export type ImageAltMode = "learning" | "assessment" | "decorative";
 export type ImageSizePreset = "thumb" | "card" | "hero";
@@ -128,12 +129,14 @@ export function getImageAltText(
   checked = false
 ): string {
   if (altMode === "decorative") return "";
+  const reviewed = getReviewedVocabularyMedia(word.img);
+  const description = reviewed?.description ?? word.description;
   if (altMode === "assessment") {
     const letter = OPTION_LABELS[optionIndex] ?? String(optionIndex + 1);
-    if (checked) return `Picture option ${letter}: ${word.label}. ${word.description}`;
-    return `Picture option ${letter}: ${word.description}`;
+    if (checked) return `Picture option ${letter}: ${word.label}. ${description}`;
+    return `Picture option ${letter}: ${description}`;
   }
-  return word.label;
+  return reviewed ? `${word.label}. ${description}` : word.label;
 }
 
 const loadedUrls = new Set<string>();
@@ -153,6 +156,7 @@ export const WordImage = memo(function WordImage({
   checked = false,
 }: Props) {
   const { t } = useI18n();
+  const reviewed = getReviewedVocabularyMedia(word.img);
   const [failed, setFailed] = useState(false);
   // One retry with a cache-busting param before giving up: a transient network
   // blip on a third-party CDN shouldn't permanently swap a lesson's picture
@@ -207,9 +211,10 @@ export const WordImage = memo(function WordImage({
 
   if ((failed || !word.img.trim()) && altMode !== "decorative") {
     const clue =
-      word.description.trim() && word.description !== PLACEHOLDER_DESCRIPTION
+      reviewed?.description ??
+      (word.description.trim() && word.description !== PLACEHOLDER_DESCRIPTION
         ? word.description
-        : word.label;
+        : word.label);
     return (
       <div
         className={`${className ?? ""} flex flex-col items-center justify-center gap-2 border border-dashed border-border bg-secondary p-4 text-center text-foreground`}
@@ -236,7 +241,10 @@ export const WordImage = memo(function WordImage({
       srcSet={failed || retryToken > 0 ? undefined : srcSet}
       alt={failed && altMode !== "decorative" ? `${placeholderLabel}. ${altText}` : altText}
       className={`${className ? className + " object-center" : "object-center"} motion-safe:transition-opacity motion-safe:duration-200 ${isLoaded || failed ? "opacity-100" : "opacity-0"}`}
-      style={{ objectPosition: objectPosition ?? imageObjectPosition(word) }}
+      style={{
+        objectPosition: reviewed ? "center" : objectPosition ?? imageObjectPosition(word),
+        objectFit: reviewed ? "contain" : undefined,
+      }}
       loading={loading}
       decoding={decoding}
       width={width}

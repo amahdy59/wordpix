@@ -163,7 +163,7 @@ export function ConversationCurriculumScreen({ dispatch }: Props) {
           <div
             role="tablist"
             aria-label={t("conversation.levelsLabel")}
-            className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"
+            className="flex flex-wrap items-center gap-2 py-1"
           >
             {CEFR_TABS.map((tab, tabIndex) => {
               const isSelected = selectedLevel === tab.id;
@@ -201,7 +201,7 @@ export function ConversationCurriculumScreen({ dispatch }: Props) {
         {/* 40 Units Grid */}
         <section
           aria-label={t("conversation.unitsList")}
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          className="wp-specialist-grid"
         >
           {filteredUnits.map((unit: ConversationUnit) => {
             const p = progressState[unit.id];

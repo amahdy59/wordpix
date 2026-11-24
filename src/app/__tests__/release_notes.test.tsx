@@ -45,7 +45,10 @@ describe("Permanent bilingual release history", () => {
         await screen.findByRole("heading", { name: locale.releaseNotes.pageTitle })
       ).toBeVisible();
       for (const release of releaseNotes.releases) {
-        expect(screen.getByRole("heading", { name: release.title[lang] })).toBeVisible();
+        const heading = document.getElementById(`release-${release.id}`);
+        expect(heading).toBeVisible();
+        expect(heading).toHaveRole("heading");
+        expect(heading).toHaveTextContent(release.title[lang]);
       }
       fireEvent.click(screen.getByRole("button", { name: locale.releaseNotes.backToProfile }));
       expect(dispatch).toHaveBeenCalledWith({ type: "GO", to: "profile" });

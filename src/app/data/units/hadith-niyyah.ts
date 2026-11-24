@@ -59,6 +59,7 @@ export const VOCABULARY: VocabularyItem[] = [
     img: "/word-images/islamic-studies/gain.avif",
     description: "To obtain something useful; also, something obtained. Example: gain knowledge.",
     topic: "hadith-niyyah",
+    exampleUsage: "I hope to gain experience by helping with the project.",
   },
   {
     id: "marry",

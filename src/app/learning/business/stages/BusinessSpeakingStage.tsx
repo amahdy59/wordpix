@@ -43,6 +43,7 @@ export function BusinessSpeakingStage({
         </span>
       </div>
 
+      <p className="text-base text-muted-foreground">{t("business.speaking.soloPractice")}</p>
       {/* Task Hero Card */}
       <section
         className="rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-wp-sm"
@@ -50,7 +51,7 @@ export function BusinessSpeakingStage({
       >
         <p className="text-sm font-semibold text-primary">{t("business.speaking.RolePlayBrief")}</p>
         <h2
-          id="speaking-task-title"
+          id="speaking-task-title" lang="en" dir="ltr"
           className="wp-type-stage-title mt-2 font-black text-foreground tracking-tight"
         >
           {unit.speakingTask.title}
@@ -63,7 +64,7 @@ export function BusinessSpeakingStage({
             <span className="text-sm font-black uppercase tracking-wide block mb-0.5 text-primary">
               {t("business.speaking.keySpeakingPrinciple")}
             </span>
-            <p className="text-base sm:text-base font-semibold italic">
+            <p lang="en" dir="ltr" className="text-base sm:text-base font-semibold italic">
               {`“${unit.speakingTask.rule}”`}
             </p>
           </div>
@@ -95,7 +96,7 @@ export function BusinessSpeakingStage({
                 <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-secondary font-black text-sm text-primary">
                   {idx + 1}
                 </span>
-                <span className="pt-0.5 leading-relaxed">{step}</span>
+                <span lang="en" dir="ltr" className="pt-0.5 leading-relaxed">{step}</span>
               </li>
             ))}
           </ol>
@@ -160,7 +161,7 @@ export function BusinessSpeakingStage({
                 ) : (
                   <Square className="size-5 shrink-0 mt-0.5 text-muted-foreground" aria-hidden />
                 )}
-                <span className="text-base sm:text-base font-semibold leading-relaxed">{item}</span>
+                <span lang="en" dir="ltr" className="text-base sm:text-base font-semibold leading-relaxed">{item}</span>
               </button>
             );
           })}

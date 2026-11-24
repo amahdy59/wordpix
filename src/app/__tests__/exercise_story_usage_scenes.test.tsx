@@ -66,7 +66,7 @@ describe("ExerciseStory — Curriculum Usage Scenes Integration", () => {
     expect(await screen.findByRole("button", { name: /3\. Usage Scenes/i })).toBeInTheDocument();
   });
 
-  it("gracefully falls back to dialogue for lessons without curriculum usage JSON", async () => {
+  it("shows an honest unavailable state instead of a fabricated casual dialogue", async () => {
     const dispatch = vi.fn();
     const bedroomGroup = COURSE_UNITS["bedroom"].groups[0];
     const dummyWords: VocabularyItem[] = [
@@ -90,8 +90,11 @@ describe("ExerciseStory — Curriculum Usage Scenes Integration", () => {
 
     fireEvent.click(dialogueTab);
 
-    // Casual dialogue title is displayed
-    expect(screen.getByText(/Casual Conversation Practice \(Alex & Sam\)/i)).toBeInTheDocument();
+    expect(screen.getByText("This activity is not available yet")).toBeVisible();
+    expect(
+      screen.queryByText(/Casual Conversation Practice \(Alex & Sam\)/i)
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/Have you seen the new/i)).not.toBeInTheDocument();
   });
 
   it("holds a dictionary-reviewed phrase until its whole lesson is approved", async () => {

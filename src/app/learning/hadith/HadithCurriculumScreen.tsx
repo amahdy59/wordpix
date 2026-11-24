@@ -107,19 +107,7 @@ export function HadithCurriculumScreen({ dispatch }: Props) {
           <p className="text-sm text-muted-foreground mt-1">{t("hadith.canonicalScopeNote")}</p>
         </CurriculumHeroHeader>
 
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <CurriculumFilterTabs
-            label={t("hadith.filtersLabel")}
-            value={filter}
-            onChange={setFilter}
-            panelId="hadith-lesson-results"
-            options={[
-              { value: "all", label: t("hadith.filterAll"), count: FIGMA_HADITH_LESSONS.length },
-              { value: "due", label: t("hadith.filterDue"), count: due },
-              { value: "in-progress", label: t("hadith.filterInProgress"), count: inProgress },
-              { value: "mastered", label: t("hadith.filterMastered"), count: completed },
-            ]}
-          />
+        <div className="flex flex-col gap-3 md:flex-row-reverse md:items-center md:justify-between">
           <div className="relative w-full md:w-72 lg:w-80 shrink-0">
             <label htmlFor="hadith-search" className="sr-only">
               {t("hadith.searchLabel")}
@@ -135,9 +123,21 @@ export function HadithCurriculumScreen({ dispatch }: Props) {
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t("hadith.searchPlaceholder")}
               aria-label={t("hadith.searchLabel")}
-              className="min-h-11 w-full rounded-xl border border-border bg-card py-2.5 ps-10 pe-4 text-sm font-medium text-foreground placeholder:text-muted-foreground focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="min-h-11 w-full rounded-xl border border-border bg-card py-2.5 ps-10 pe-4 text-sm font-medium text-foreground placeholder:text-muted-foreground focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-offset-2 focus-visible:outline-primary shadow-wp-xs"
             />
           </div>
+          <CurriculumFilterTabs
+            label={t("hadith.filtersLabel")}
+            value={filter}
+            onChange={setFilter}
+            panelId="hadith-lesson-results"
+            options={[
+              { value: "all", label: t("hadith.filterAll"), count: FIGMA_HADITH_LESSONS.length },
+              { value: "due", label: t("hadith.filterDue"), count: due },
+              { value: "in-progress", label: t("hadith.filterInProgress"), count: inProgress },
+              { value: "mastered", label: t("hadith.filterMastered"), count: completed },
+            ]}
+          />
         </div>
 
         {lessons.length ? (
@@ -167,7 +167,7 @@ export function HadithCurriculumScreen({ dispatch }: Props) {
                   </p>
                 </div>
                 <ol
-                  className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+                  className="wp-specialist-grid mt-4"
                   aria-label={t(theme.titleKey)}
                 >
                   {theme.lessons.map((lesson) => {

@@ -1,11 +1,13 @@
+import { UnavailableExercise } from "../shared/UnavailableExercise";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import type { Action } from "../types";
 import type { VocabularyItem } from "../data/courseCatalog";
+import type { LessonUsageData } from "../data/usageTypes";
 import { ExerciseShell } from "../shared/ExerciseShell";
 import { Button, ExerciseFamilyTemplate, FeedbackPanel } from "../shared";
 import { getAuthoredSentence } from "./content/authoredLessonContent";
-import { sentenceCloze } from "./sentenceCloze";
+import { findSentenceTarget } from "./sentenceCloze";
 import { getRichSentence } from "./exerciseContent";
 import { resolveGroup } from "../data/courseCatalog";
 import { shuffleArray } from "../../utils/shuffle";
@@ -14,19 +16,32 @@ import { useExerciseHotkeys } from "../shared/useExerciseHotkeys";
 import { useAutoAdvance, ADVANCE_DELAY_MS } from "../shared/useAutoAdvance";
 import { useAccessibility } from "../shared/useAccessibilityPreferences";
 import { useDrillQueue } from "./useDrillQueue";
-import { usePrefetchImage } from "../shared/usePrefetchImage";
+import { canPrefetchImages } from "../shared/usePrefetchImage";
 import { useI18n } from "../context/I18nContext";
 import { useLessonUsage } from "../data/useLessonUsage";
-import { SentenceQuestionSupport, SentenceMeaningSupport } from "../shared/SentenceQuestionSupport";
+import {
+  getSentenceVocabularyMedia,
+  SentenceMeaningSupport,
+  SentenceQuestionSupport,
+} from "../shared/SentenceQuestionSupport";
 import { resolveSentenceMedia } from "../content/sentenceMedia";
 import { ClozeText } from "../shared/SentenceBlank";
 import { useKeyboardShortcutsActive } from "../shared/devicePreferences";
+import { resolveAssetUrl } from "../../utils/assetUrl";
 
 interface Props {
   step: number;
   words: VocabularyItem[];
   lessonId: string;
   dispatch: React.Dispatch<Action>;
+}
+
+function getGapFillQuestion(word: VocabularyItem, usage: LessonUsageData | null) {
+  const authored = getAuthoredSentence(word.id);
+  const rich = authored ?? getRichSentence(word, usage);
+  const sentence = rich.full;
+  const contextual = !("contextual" in rich && rich.contextual === false);
+  return { sentence, contextual, media: resolveSentenceMedia(word.id, sentence, usage) };
 }
 
 export const ExerciseContextGapFill = memo(function ExerciseContextGapFill({
@@ -39,20 +54,37 @@ export const ExerciseContextGapFill = memo(function ExerciseContextGapFill({
   const { accessibility } = useAccessibility();
   const { playCorrect, playIncorrect, playClick } = useSound();
   const queue = useDrillQueue(words);
-  usePrefetchImage(queue.next);
   const usageState = useLessonUsage(lessonId);
   const currentTargetWord = queue.current ?? words[0];
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
   const shortcutsActive = useKeyboardShortcutsActive();
 
-  const authoredSentence = getAuthoredSentence(currentTargetWord.id);
   const usage = usageState.status === "ready" ? usageState.data : null;
-  const fullSentence = authoredSentence?.full ?? getRichSentence(currentTargetWord, usage).full;
-  const media = resolveSentenceMedia(currentTargetWord.id, fullSentence, usage);
-  const candidate = sentenceCloze(fullSentence, currentTargetWord.label);
-  const hasBlank = candidate !== fullSentence;
-  const clozeSentence = hasBlank ? candidate : t("exercise.chooseMeaningClue");
+  const { sentence: fullSentence, contextual, media } = useMemo(
+    () => getGapFillQuestion(currentTargetWord, usage),
+    [currentTargetWord, usage]
+  );
+  const target = useMemo(
+    () => findSentenceTarget(fullSentence, currentTargetWord.label),
+    [fullSentence, currentTargetWord.label]
+  );
+  const clozeSentence = target
+    ? `${fullSentence.slice(0, target.start)}_____${fullSentence.slice(target.end)}`.trim()
+    : t("exercise.chooseMeaningClue");
+  const revealedAnswer = feedback ? target?.text : undefined;
+  const nextWord = queue.next;
+  useEffect(() => {
+    if (!nextWord || usageState.status === "loading" || !canPrefetchImages()) return;
+    const next = getGapFillQuestion(nextWord, usage);
+    if (!next.contextual) return;
+    const nextMedia = next.media ?? getSentenceVocabularyMedia(nextWord, next.sentence);
+    // Let the browser select a responsive variant when that question renders.
+    if (!nextMedia || nextMedia.responsiveSources?.length) return;
+    const image = new Image();
+    image.fetchPriority = "low";
+    image.src = resolveAssetUrl(nextMedia.imagePath);
+  }, [nextWord, usage, usageState.status]);
   const options = useMemo(() => {
     const distractors = words.filter((word) => word.id !== currentTargetWord.id);
     return shuffleArray([currentTargetWord, ...shuffleArray(distractors).slice(0, 2)]);
@@ -74,7 +106,7 @@ export const ExerciseContextGapFill = memo(function ExerciseContextGapFill({
 
   const handleSelect = useCallback(
     (id: string) => {
-      if (feedback !== null) return;
+      if (feedback !== null || !contextual) return;
       playClick();
       const correct = id === currentTargetWord.id;
       setSelectedId(id);
@@ -92,7 +124,16 @@ export const ExerciseContextGapFill = memo(function ExerciseContextGapFill({
         correct
       );
     },
-    [autoAdvance, currentTargetWord.id, dispatch, feedback, playClick, playCorrect, playIncorrect]
+    [
+      autoAdvance,
+      currentTargetWord.id,
+      dispatch,
+      feedback,
+      contextual,
+      playClick,
+      playCorrect,
+      playIncorrect,
+    ]
   );
 
   const handleContinue = useCallback(() => {
@@ -110,7 +151,7 @@ export const ExerciseContextGapFill = memo(function ExerciseContextGapFill({
     optionCount: options.length,
     onSelectIndex: selectByIndex,
     onContinue: feedback !== null ? handleContinue : undefined,
-    disabled: feedback !== null,
+    disabled: feedback !== null || !contextual,
   });
 
   const group = useMemo(
@@ -129,6 +170,22 @@ export const ExerciseContextGapFill = memo(function ExerciseContextGapFill({
     setImageUnavailable(false);
   }
 
+  if (!contextual)
+    return (
+      <UnavailableExercise
+        step={step}
+        words={words}
+        lessonId={lessonId}
+        dispatch={dispatch}
+        pending={usageState.status === "loading"}
+      />
+    );
+
+  const progress = queue.isRetry
+    ? { current: queue.position - queue.wordCount, total: queue.total - queue.wordCount }
+    : { current: Math.min(queue.position, queue.wordCount), total: queue.wordCount };
+  const progressText = t(queue.isRetry ? "exercise.sentenceRetryOf" : "exercise.sentenceOf", progress);
+
   return (
     <ExerciseShell
       step={step}
@@ -136,19 +193,22 @@ export const ExerciseContextGapFill = memo(function ExerciseContextGapFill({
       words={words}
       lessonId={lessonId}
       dispatch={dispatch}
-      progress={{ current: queue.position, total: queue.total }}
+      progress={progress}
+      progressAriaLabel={t("exercise.gapFillProgressAria")}
+      progressAriaValueText={progressText}
       subtitle={
         <>
           <span className="hidden sm:inline uppercase tracking-wider">{group.name}</span>
           <span className="rounded-full border border-primary/20 bg-secondary px-2.5 py-0.5 font-semibold text-primary">
-            {t("exercise.sentenceOf", { current: queue.position, total: queue.total })}
+            {progressText}
           </span>
         </>
       }
     >
       <ExerciseFamilyTemplate
         family="visual-choice"
-        instruction={hasBlank ? t("exercise.gapFillInstruction") : t("exercise.chooseMeaningClue")}
+        className="wp-gap-fill"
+        instruction={target ? t("exercise.gapFillInstruction") : t("exercise.chooseMeaningClue")}
         helper={
           shortcutsActive ? (
             <span>{t("exercise.pressNumberToChooseWord", { count: options.length })}</span>
@@ -157,25 +217,21 @@ export const ExerciseContextGapFill = memo(function ExerciseContextGapFill({
         activityLabel={t("exercise.gapFillActivityAria")}
         prompt={
           <div className="flex flex-col gap-3 sm:gap-3.5 w-full">
-            {hasBlank && (
+            {target && (
               <div
                 lang="en"
                 dir="ltr"
                 aria-label={t("exercise.gapFillSentenceAria", {
                   sentence: clozeSentence.replace(
                     /_{2,}/gu,
-                    options.find((option) => option.id === selectedId)?.label ??
-                      t("exercise.missingWord")
+                    () => revealedAnswer ?? t("exercise.missingWord")
                   ),
                 })}
                 data-question-prompt
                 className="text-start font-sans"
               >
                 <p className="wp-question-prompt">
-                  <ClozeText
-                    text={clozeSentence}
-                    answer={options.find((option) => option.id === selectedId)?.label}
-                  />
+                  <ClozeText text={clozeSentence} answer={revealedAnswer} />
                 </p>
               </div>
             )}
@@ -184,8 +240,12 @@ export const ExerciseContextGapFill = memo(function ExerciseContextGapFill({
               sentence={fullSentence}
               prompt={clozeSentence}
               answered={feedback !== null}
-              hasImage={!imageUnavailable && Boolean(media || currentTargetWord.img)}
-              defaultOpen={imageUnavailable}
+              hasImage={!imageUnavailable && Boolean(
+                media ?? getSentenceVocabularyMedia(currentTargetWord, fullSentence)
+              )}
+              defaultOpen={
+                imageUnavailable || !media || media.imagePurpose === "word-reference" || undefined
+              }
             />
           </div>
         }

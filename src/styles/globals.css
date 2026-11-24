@@ -319,31 +319,22 @@
   }
 
   .wp-pronunciation-choice-media {
-    flex: 1 1 auto;
-    width: 100%;
-    min-height: clamp(12rem, 38dvh, 42dvh);
-    height: 100%;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    block-size: clamp(8rem, 25dvh, 18rem);
+    min-block-size: 0;
+    flex: none;
   }
-
   .wp-pronunciation-choice-media > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
     object-position: center;
-  }
-
-  @media (min-width: 64rem) {
-    .wp-pronunciation-choice-media {
-      min-height: 14rem;
-      height: 100%;
-    }
   }
 
   @media (min-width: 48rem) {
@@ -398,6 +389,19 @@
       height: 100%;
       min-height: 14rem;
       max-height: none;
+    }
+
+    .wp-gap-fill .wp-question-layout > [data-exercise-zone="media"] {
+      align-self: start;
+      height: auto;
+    }
+
+    .wp-gap-fill .wp-question-media.wp-question-media--fitted {
+      flex: none;
+      height: auto;
+      min-height: 0;
+      max-height: min(50dvh, 28rem);
+      aspect-ratio: 4 / 3;
     }
 
     @media (min-height: 52rem) {
@@ -998,3 +1002,57 @@ body {
     outline-offset: 2px;
   }
 }
+
+/* Reflow uses the reader's actual font size, including enlarged Arabic text. */
+:root {
+  --wp-bottom-nav-height: 6rem;
+}
+.wp-app-shell { container: app / inline-size; }
+@container app (max-width: 70em) {
+  .wp-sidebar { display: none; }
+  .wp-mobile-header { display: flex; }
+  .wp-bottom-navigation, .wp-bottom-navigation > nav { display: block; }
+  .wp-app-main { padding-block-end: var(--wp-bottom-nav-height, 8rem); }
+}
+.wp-specialist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.wp-skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.wp-skill-card { border: 1px solid var(--border); border-radius: var(--wp-radius-xl); padding: 1rem; background: var(--card); }
+.wp-course-sidebar { container: lesson-context / inline-size; }
+@container lesson-context (max-width: 30em) {
+  .wp-course-nav summary { overflow-wrap: anywhere; }
+}
+@media (max-height: 45rem), (min-resolution: 2dppx) and (max-height: 30rem) {
+  .wp-course-sticky, .wp-quiz-progress { position: static; }
+}
+.wp-lesson-session { overflow-wrap: anywhere; }
+
+@container app (min-width: 68em) { .wp-home-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
+
+.wp-compact-navigation { display: none; }
+.wp-app-main { overflow-wrap: anywhere; }
+.wp-app-main button > span { min-inline-size: 0; }
+@container app (max-width: 18em) {
+  .wp-bottom-tabs { display: none; }
+  .wp-compact-navigation { display: block; }
+  .wp-mobile-header { min-block-size: 56px; padding-inline: 12px; gap: 4px; }
+  .wp-mobile-wordmark { display: none; }
+  .wp-mobile-brand { min-inline-size: 44px; padding: 0; }
+  .wp-mobile-mark { inline-size: 32px; block-size: 32px; }
+  .wp-mobile-utilities button { inline-size: 44px; block-size: 44px; }
+  .wp-mobile-utilities svg { inline-size: 24px; block-size: 24px; }
+}
+@media (max-height: 26rem) {
+  .wp-bottom-tabs { display: none; }
+  .wp-compact-navigation { display: block; }
+  .wp-mobile-header { min-block-size: 56px; padding-inline: 12px; gap: 4px; }
+  .wp-mobile-wordmark { display: none; }
+  .wp-mobile-brand { min-inline-size: 44px; padding: 0; }
+  .wp-mobile-mark { inline-size: 32px; block-size: 32px; }
+  .wp-mobile-utilities button { inline-size: 44px; block-size: 44px; }
+  .wp-mobile-utilities svg { inline-size: 24px; block-size: 24px; }
+}
+
+@container app (max-width: 18em) {
+  .wp-home-avatar { inline-size: 44px; block-size: 44px; }
+}
+.wp-pronunciation-toolbar button { min-inline-size: 44px; }

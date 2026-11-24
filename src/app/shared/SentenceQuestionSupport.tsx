@@ -191,6 +191,26 @@ export function SentenceMeaningSupport({
   );
 }
 
+export function getSentenceVocabularyMedia(
+  word: VocabularyItem,
+  sentence: string,
+  media?: PilotSentenceMedia
+): PilotSentenceMedia | undefined {
+  if (
+    media?.fallbackToVocabulary === false ||
+    !word.img.trim() ||
+    isReviewedImageHeld("sentence", word.id, sentence, word.img)
+  ) return undefined;
+
+  return {
+    imagePath: word.img,
+    imageAlt:
+      word.description && word.description !== PLACEHOLDER_DESCRIPTION
+        ? word.description
+        : word.label,
+  };
+}
+
 export function SentenceQuestionSupport({
   word,
   sentence,
@@ -220,19 +240,9 @@ export function SentenceQuestionSupport({
     setFailedImages(new Set());
   }
 
-  const fallbackMedia: PilotSentenceMedia | undefined =
-    media?.fallbackToVocabulary !== false &&
-    word.img &&
-    !failedImages.has(word.img) &&
-    !isReviewedImageHeld("sentence", word.id, sentence, word.img)
-      ? {
-          imagePath: word.img,
-          imageAlt:
-            word.description && word.description !== PLACEHOLDER_DESCRIPTION
-              ? word.description
-              : word.label,
-        }
-      : undefined;
+  const fallbackMedia = failedImages.has(word.img)
+    ? undefined
+    : getSentenceVocabularyMedia(word, sentence, media);
 
   const activeMedia =
     (media && !failedImages.has(media.imagePath) ? media : undefined) ?? fallbackMedia;

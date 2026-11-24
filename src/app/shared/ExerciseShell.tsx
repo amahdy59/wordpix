@@ -29,6 +29,8 @@ interface Props {
   progress?: { current: number; total: number } | number;
   /** Noun used by the progress bar, for example "Word" or "Question". */
   progressLabel?: string;
+  progressAriaLabel?: string;
+  progressAriaValueText?: string;
   layout?: "standard" | "media";
 }
 
@@ -46,6 +48,8 @@ export const ExerciseShell = memo(function ExerciseShell({
   footer,
   progress,
   progressLabel,
+  progressAriaLabel,
+  progressAriaValueText,
   layout = "standard",
 }: Props) {
   const session = useLessonSession();
@@ -125,6 +129,8 @@ export const ExerciseShell = memo(function ExerciseShell({
           current={currentProgress}
           total={totalProgress}
           progressLabel={progressLabel}
+          progressAriaLabel={progressAriaLabel}
+          progressAriaValueText={progressAriaValueText}
           onBack={() => dispatch({ type: "LESSON_PREVIOUS" })}
           onClose={() => setShowExitModal(true)}
           onOpenShortcuts={() => setShowShortcutsModal(true)}

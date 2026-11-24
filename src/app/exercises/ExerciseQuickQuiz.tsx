@@ -231,7 +231,7 @@ export const ExerciseQuickQuiz = memo(function ExerciseQuickQuiz({
         {/* Screen-reader announcement */}
         <span aria-live="polite" aria-atomic="true" className="sr-only">
           {feedback === "correct"
-            ? `Correct! ${identifySentence(currentTargetWord.label, currentTargetWord.topic)} ${richSentence.full}`
+            ? `Correct! ${identifySentence(currentTargetWord.label, currentTargetWord.topic)} ${richSentence.contextual === false ? "" : richSentence.full}`
             : feedback === "incorrect"
               ? `Incorrect. The correct answer is ${currentTargetWord.label}.`
               : ""}

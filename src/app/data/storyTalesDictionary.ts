@@ -2641,9 +2641,9 @@ export const STORY_TALES_DICTIONARY: Record<string, GroupStoryBundle> = {
 export function getOrGenerateStoryBundle(
   groupId: string,
   groupName: string,
-  words: { id: string; label: string; topic?: string }[],
+  _words: { id: string; label: string; topic?: string }[],
   usage?: LessonUsageData | null
-): GroupStoryBundle {
+): GroupStoryBundle | null {
   if (STORY_TALES_DICTIONARY[groupId]) {
     return STORY_TALES_DICTIONARY[groupId];
   }
@@ -2654,23 +2654,45 @@ export function getOrGenerateStoryBundle(
     const laterScenes = usage.usage.scenes.slice(midpoint);
     const joinScenes = (scenes: typeof usage.usage.scenes) =>
       scenes.map((scene) => scene.scenario).join(" ");
-    const contextualQuiz = usage.usage.scenes.slice(0, 3).map((scene, index) => {
+    const contextualQuiz = usage.usage.scenes.slice(0, 3).flatMap((scene, index) => {
       const options = rotateOptions(scene.check.options, usage.globalOrder + index);
+      const escapedAnswer = Array.from(scene.check.expectedAnswer)
+        .map((character) => ("\\^$.*+?()[]{}|".includes(character) ? "\\" + character : character))
+        .join("");
       const targetPattern = new RegExp(
-        scene.check.expectedAnswer.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+        String.raw`(?<![\p{L}\p{N}])${escapedAnswer}(?![\p{L}\p{N}])`,
         "iu"
       );
-      const cloze = targetPattern.test(scene.scenario)
-        ? scene.scenario.replace(targetPattern, "_____")
-        : scene.scenario;
-      return {
-        id: `${groupId}-context-${scene.chunkNumber}`,
-        question: `Which word completes this situation? ${cloze}`,
-        options,
-        correctIndex: options.indexOf(scene.check.expectedAnswer),
-        explanation: scene.scenario,
-        explanationArabic: "",
-      };
+      // Valid choices required
+      if (
+        options.length < 2 ||
+        new Set(options.map((option) => option.trim().toLowerCase())).size !== options.length
+      )
+        return [];
+
+      let question = scene.check.question?.trim();
+      if (!question) {
+        // A completion question needs a real gap and distinguishable choices.
+        // Never manufacture a question whose answer is absent or remains visible in the prompt.
+        if (!targetPattern.test(scene.scenario)) return [];
+        const cloze = scene.scenario.replace(new RegExp(targetPattern.source, "giu"), "_____");
+        if (targetPattern.test(cloze)) return [];
+        question = `Which word completes this situation? ${cloze}`;
+      } else {
+        // An authored question must not name its own answer.
+        if (targetPattern.test(question)) return [];
+      }
+
+      return [
+        {
+          id: `${groupId}-context-${scene.chunkNumber}`,
+          question,
+          options,
+          correctIndex: options.indexOf(scene.check.expectedAnswer),
+          explanation: scene.scenario,
+          explanationArabic: "",
+        },
+      ];
     });
 
     return {
@@ -2704,121 +2726,6 @@ export function getOrGenerateStoryBundle(
     };
   }
 
-  const labels = words.map((w) => w.label);
-  const w1 = labels[0] || "item";
-  const w2 = labels[1] || "object";
-  const w3 = labels[2] || "tool";
-  const w4 = labels[3] || "item";
-  const w5 = labels[4] || "feature";
-
-  return {
-    groupId,
-    groupName,
-    themeTitle: "The Story of " + groupName,
-    passages: [
-      {
-        partNumber: 1,
-        title: "Part 1: Discovering the Scene",
-        titleArabic: "الجزء الأول: استكشاف المشهد",
-        text:
-          "Alex arrived at the " +
-          groupName.toLowerCase() +
-          " area early in the morning. Looking around carefully, the first thing that caught attention was the clean " +
-          w1.toLowerCase() +
-          ", placed conveniently next to the " +
-          w2.toLowerCase() +
-          ".",
-        textArabic:
-          "وصل أليكس إلى منطقة " +
-          groupName +
-          " في وقت مبكر من الصباح. وبالنظر حوله بعناية، كان أول ما لفت انتباهه هو " +
-          w1 +
-          " النظيف، الموضوع بجوار " +
-          w2 +
-          ".",
-      },
-      {
-        partNumber: 2,
-        title: "Part 2: Getting into Action",
-        titleArabic: "الجزء الثاني: بدء العمل والنشاط",
-        text:
-          "It was time to get everything prepared. Alex carefully used the " +
-          w3.toLowerCase() +
-          " to inspect the area and made sure the " +
-          w4.toLowerCase() +
-          " was set up properly for everyone to use.",
-        textArabic:
-          "حان الوقت لتجهيز كل شيء. استخدم أليكس " +
-          w3 +
-          " بعناية لفحص المكان وتأكد من تجهيز " +
-          w4 +
-          " بالشكل المناسب ليستخدمه الجميع.",
-      },
-      {
-        partNumber: 3,
-        title: "Part 3: A Successful Day",
-        titleArabic: "الجزء الثالث: يوم ناجح ومكتمل",
-        text:
-          "By the end of the day, all tasks were completed smoothly. Checking the " +
-          w5.toLowerCase() +
-          " one last time, Alex smiled knowing that the " +
-          groupName.toLowerCase() +
-          " was in perfect shape.",
-        textArabic:
-          "بحلول نهاية اليوم، اكتملت جميع المهام بسلاسة. وبالتحقق من " +
-          w5 +
-          " للمرة الأخيرة، ابتسم أليكس وهو يعلم أن كل شيء في " +
-          groupName +
-          " بأفضل حال.",
-      },
-    ],
-    quiz: [
-      {
-        id: groupId + "_q1",
-        question:
-          "Which essential vocabulary item or feature is featured prominently as the " +
-          w1.toLowerCase() +
-          " in Part 1?",
-        options: ["The " + w1.toLowerCase(), "An empty crate", "A broken tool", "A noisy engine"],
-        correctIndex: 0,
-        explanation:
-          "The narrative focuses on the " +
-          w1.toLowerCase() +
-          " as a key element of the " +
-          groupName.toLowerCase() +
-          " scene.",
-        explanationArabic: "يركز النص على " + w1 + " كعنصر رئيسي في المشهد.",
-      },
-      {
-        id: groupId + "_q2",
-        question: "How was the " + w3.toLowerCase() + " utilized during the activity in Part 2?",
-        options: [
-          "To carefully inspect, organize, and prepare the " + groupName.toLowerCase() + " area",
-          "It was discarded and forgotten",
-          "It was painted bright blue",
-          "It was left outdoors in the rain",
-        ],
-        correctIndex: 0,
-        explanation:
-          "Alex used the " + w3.toLowerCase() + " to inspect and organize the area properly.",
-        explanationArabic: "استخدم أليكس " + w3 + " لتنظيم وتجهيز المكان بالشكل المناسب.",
-      },
-      {
-        id: groupId + "_q3",
-        question: "What was the overall outcome of Alex's efforts by the end of the day in Part 3?",
-        options: [
-          "All tasks were successfully completed and the " +
-            groupName.toLowerCase() +
-            " was in perfect condition",
-          "Everything was left unfinished and disorganized",
-          "The project was canceled due to bad weather",
-          "Alex moved away to another town",
-        ],
-        correctIndex: 0,
-        explanation:
-          "By the end of the story, Alex completed all tasks smoothly and the space was perfectly arranged.",
-        explanationArabic: "بحلول نهاية القصة، اكتملت جميع المهام بنجاح وأصبح المكان في أفضل حال.",
-      },
-    ],
-  };
+  // Missing authored content is unavailable, never a vocabulary-substitution story.
+  return null;
 }

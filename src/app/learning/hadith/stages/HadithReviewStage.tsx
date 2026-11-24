@@ -1,3 +1,4 @@
+import understandingDrafts from "../hadithUnderstandingDrafts.json";
 import { useState } from "react";
 import {
   Check,
@@ -21,7 +22,8 @@ interface Props {
   lessonTitle: string;
   translation: string;
   confidence: HadithConfidence | null;
-  practiceScore: number;
+  practiceScore?: number;
+  lessonId?: string;
   onSelectConfidence: (confidence: HadithConfidence) => void;
   confidenceError?: boolean;
 }
@@ -36,23 +38,21 @@ export function HadithReviewStage({
   translation,
   confidence,
   practiceScore,
+  lessonId,
   onSelectConfidence,
   confidenceError,
 }: Props) {
   const { t } = useI18n();
 
-  const reviewItems: ParsedReviewItem[] = [
-    ...authoredReviewItems,
-    { question: t("courseLesson.recallSource"), answer: translation },
-    {
-      question: t("courseLesson.recallExplain"),
-      answer: authoredReviewItems[0]?.answer ?? translation,
-    },
-    {
-      question: t("courseLesson.recallExample"),
-      answer: speakTask?.frames.join("\n\n") || t("courseLesson.recallExampleAnswer"),
-    },
-  ];
+  const understanding = understandingDrafts.find((set) => set.lessonId === lessonId);
+  const reviewItems: ParsedReviewItem[] = understanding
+    ? understanding.exercises.map((item) => ({
+        question: item.prompt,
+        answer: `${item.options.find((option) => option.id === item.answerId)?.label ?? ""}. ${item.feedback}`,
+      }))
+    : authoredReviewItems.length
+      ? authoredReviewItems
+      : [{ question: t("courseLesson.recallSource"), answer: translation }];
 
   // Track which active retrieval items have had their model answer revealed
   const [revealedAnswers, setRevealedAnswers] = useState<Record<number, boolean>>({});
@@ -82,6 +82,11 @@ export function HadithReviewStage({
 
   return (
     <section className="wp-container-content space-y-4" aria-labelledby="stage-review-heading">
+      {practiceScore === undefined && (
+        <p role="status" className="text-base text-muted-foreground">
+          {t("hadith.assessmentPending")}
+        </p>
+      )}
       {/* Stage Header */}
       <header className="space-y-3 py-3">
         <div className="flex items-center gap-2">
@@ -136,7 +141,11 @@ export function HadithReviewStage({
                     {index + 1}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-base font-black text-foreground leading-snug sm:text-lg">
+                    <p
+                      lang={understanding || authoredReviewItems.length ? "en" : undefined}
+                      dir={understanding || authoredReviewItems.length ? "ltr" : undefined}
+                      className="text-base font-black text-foreground leading-snug sm:text-lg"
+                    >
                       {item.question}
                     </p>
 
@@ -169,12 +178,16 @@ export function HadithReviewStage({
                           {t("hadith.modelLabel") || "Model Answer"}
                         </p>
                         <p className="wp-prose mt-1 text-base font-semibold leading-relaxed text-foreground">
-                          {item.answer}
+                          <bdi lang="en" dir="ltr">
+                            {item.answer}
+                          </bdi>
                         </p>
                         {item.feedback && (
                           <div className="mt-2.5 flex items-start gap-2 border-t border-primary/10 pt-2.5 text-sm font-medium text-muted-foreground">
                             <Lightbulb className="size-4 shrink-0 text-primary" aria-hidden />
-                            <span>{item.feedback}</span>
+                            <bdi lang="en" dir="ltr">
+                              {item.feedback}
+                            </bdi>
                           </div>
                         )}
                       </div>
@@ -337,7 +350,10 @@ export function HadithReviewStage({
           onChange={onSelectConfidence}
           className="mt-5 grid gap-3 sm:grid-cols-3"
           options={(["again", "supported", "ready"] as const).map((value) => {
-            const reviewDays = getHadithReviewIntervalDays(practiceScore, value);
+            const reviewDays =
+              practiceScore === undefined
+                ? undefined
+                : getHadithReviewIntervalDays(practiceScore, value);
             return {
               value,
               label:
@@ -349,10 +365,12 @@ export function HadithReviewStage({
                     : "I feel ready"),
               accessibleLabel: t(`hadith.confidence.${value}`) || value,
               secondary:
-                reviewDays === 1
-                  ? t("hadith.reviewTomorrow") || "Review tomorrow"
-                  : t("hadith.reviewInDays", { days: reviewDays }) ||
-                    `Review in ${reviewDays} days`,
+                reviewDays === undefined
+                  ? t("hadith.assessmentPending")
+                  : reviewDays === 1
+                    ? t("hadith.reviewTomorrow") || "Review tomorrow"
+                    : t("hadith.reviewInDays", { days: reviewDays }) ||
+                      `Review in ${reviewDays} days`,
             };
           })}
         />
@@ -368,7 +386,7 @@ export function HadithReviewStage({
           </p>
         )}
 
-        {confidence && (
+        {confidence && practiceScore !== undefined && (
           <p
             className="mt-5 rounded-2xl border border-primary/25 bg-secondary p-4 text-base font-bold text-foreground"
             role="status"

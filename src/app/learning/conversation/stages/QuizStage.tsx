@@ -4,17 +4,29 @@ import type { ConversationUnit } from "../conversationTypes";
 import { useI18n } from "../../../../i18n";
 import { CurriculumQuizEngine } from "../../../shared/CurriculumQuizEngine";
 import type { QuizQuestion, QuizResult } from "../../../shared/CurriculumQuizEngine";
+import type { QuizAttempt } from "../conversationProgress";
 
 interface Props {
   unit: ConversationUnit;
   savedScore?: number;
-  onSaveScore: (score: number) => void;
+  initialAttempt?: QuizAttempt;
+  onSaveAttempt?: (attempt: QuizAttempt) => void;
+  onSaveScore: (score: number, result: QuizResult) => void;
   onNext: () => void;
   onSkip: () => void;
   onPrev: () => void;
 }
 
-export function QuizStage({ unit, savedScore, onSaveScore, onNext, onPrev, onSkip }: Props) {
+export function QuizStage({
+  unit,
+  savedScore,
+  initialAttempt,
+  onSaveAttempt,
+  onSaveScore,
+  onNext,
+  onPrev,
+  onSkip,
+}: Props) {
   const { t } = useI18n();
 
   // Map conversation quiz format → unified QuizQuestion shape with 2-column option layout
@@ -36,7 +48,7 @@ export function QuizStage({ unit, savedScore, onSaveScore, onNext, onPrev, onSki
   }));
 
   const handleComplete = (result: QuizResult) => {
-    onSaveScore(result.correct);
+    onSaveScore(result.correct, result);
   };
 
   return (
@@ -60,6 +72,12 @@ export function QuizStage({ unit, savedScore, onSaveScore, onNext, onPrev, onSki
         onComplete={handleComplete}
         desktopPageSize={1}
         unitId={unit.id}
+        deliberateSubmission={true}
+        randomizeOptions={true}
+        suppressGenericCanDo={true}
+        initialAttempt={initialAttempt}
+        onSaveAttempt={onSaveAttempt}
+        emptyAction={<button type="button" onClick={onSkip} className="min-h-11 rounded-xl border border-border px-4 py-2">{t("action.continue")}</button>}
         renderCompletionAction={() => (
           <div className="flex justify-end pt-4">
             <button

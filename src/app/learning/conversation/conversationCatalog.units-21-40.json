@@ -14,15 +14,15 @@
       "prompts": [
         {
           "en": "Can a tool be creative, or only the person using it?",
-          "ar": ""
+          "ar": "هل يمكن للأداة أن تكون مبدعة، أم أن الإبداع يقتصر على الإنسان الذي يستخدمها؟"
         },
         {
           "en": "Does using AI to generate ideas differ from using a camera, editing software, or a search engine?",
-          "ar": ""
+          "ar": "هل يختلف استخدام الذكاء الاصطناعي لتوليد الأفكار عن استخدام الكاميرا أو برامج التحرير أو محركات البحث؟"
         },
         {
           "en": "What makes a creative work feel original?",
-          "ar": ""
+          "ar": "ما الذي يجعل العمل الإبداعي يبدو أصيلاً؟"
         }
       ],
       "quickVote": {
@@ -44,7 +44,8 @@
             "textAr": "It changes creativity in ways that contain both gains and losses."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يهدد الذكاء الاصطناعي الإبداع البشري أم يوسّع آفاقه؟"
     },
     "reading": {
       "title": "When the Tool Starts Creating",
@@ -206,7 +207,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"who is responsible for creating it\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Authorship concerns creative responsibility and origin. Using a tool does not by itself settle who made the meaningful creative decisions."
       },
       {
         "id": "q-21-2",
@@ -230,7 +231,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"is too strongly based on existing work\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Derivative describes work that relies heavily on existing material, rather than merely using a familiar tool."
       },
       {
         "id": "q-21-3",
@@ -254,7 +255,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"make a distinction less clear\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Blur the line makes a distinction harder to maintain, such as the boundary between assistance and authorship."
       },
       {
         "id": "q-21-4",
@@ -278,7 +279,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"increase the standard expected\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Raise the bar means increase the quality or standard people are expected to achieve."
       },
       {
         "id": "q-21-5",
@@ -302,7 +303,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"AI can help people express ideas without all previous technical skills.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "AI can lower technical barriers to expressing an idea, allowing participation by people without advanced production skills."
       },
       {
         "id": "q-21-6",
@@ -326,7 +327,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"It can raise questions about consent, influence, and appropriation.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Training on others' work raises questions about permission and influence; availability online is not the same as documented consent."
       },
       {
         "id": "q-21-7",
@@ -350,7 +351,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Generative AI can produce substantial finished-looking content itself.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Unlike a passive brush or camera, generative AI can supply much of an apparent finished work, changing the nature of the comparison."
       },
       {
         "id": "q-21-8",
@@ -374,7 +375,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Lower production costs may help some users while threatening some paid creative work.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Cheaper production can widen access while also reducing demand for some paid tasks; both effects can occur together."
       },
       {
         "id": "q-21-9",
@@ -398,7 +399,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Creative skill may shift toward selection, refinement, combination, and meaning.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Selecting, refining and giving meaning to outputs may become more important creative skills, rather than creativity simply disappearing."
       },
       {
         "id": "q-21-10",
@@ -418,11 +419,11 @@
           },
           {
             "key": "D",
-            "text": "build from up an idea ---"
+            "text": "build from up an idea"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"build on an idea\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Build on an idea means develop it further; on links the new development to the existing starting point."
       }
     ],
     "discussion": [
@@ -499,15 +500,15 @@
       "prompts": [
         {
           "en": "Would you object to facial recognition at an airport?",
-          "ar": ""
+          "ar": "هل تعترض على استخدام تقنية التعرف على الوجوه في المطارات؟"
         },
         {
           "en": "Would your answer change if it were used continuously on city streets?",
-          "ar": ""
+          "ar": "هل يتغير رأيك إذا تم استخدامها بشكل مستمر في شوارع المدينة؟"
         },
         {
           "en": "What matters more: how accurate the system is or why it is being used?",
-          "ar": ""
+          "ar": "ما هو الأهم: مدى دقة النظام أم الغرض الذي يُستخدم لأجله؟"
         }
       ],
       "quickVote": {
@@ -529,7 +530,8 @@
             "textAr": "لا، غير ممكن على الإطلاق"
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي استخدام التعرّف على الوجوه في الأماكن العامة؟"
     },
     "reading": {
       "title": "Recognition, Surveillance, and the Problem of Scale",
@@ -693,7 +695,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"physical or behavioural characteristics\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Biometric information derives from physical or behavioural features used to distinguish people, such as facial characteristics."
       },
       {
         "id": "q-22-2",
@@ -717,7 +719,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"wrongly reports a match\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A false positive incorrectly signals a match; a false negative instead misses a match that should have been found."
       },
       {
         "id": "q-22-3",
@@ -741,7 +743,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"no more intrusive than justified by its goal\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Proportionality compares an intrusion with its legitimate purpose and asks whether a less intrusive approach could achieve it."
       },
       {
         "id": "q-22-4",
@@ -765,7 +767,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"select them for special attention\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Single out means select a person for particular treatment or scrutiny, rather than include everyone in the same way."
       },
       {
         "id": "q-22-5",
@@ -789,7 +791,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Narrow verification and mass identification can have very different risks.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Confirming one claimed identity and searching many people for possible matches differ in purpose, scale and risk."
       },
       {
         "id": "q-22-6",
@@ -813,7 +815,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Demographic differentials and substantial variation among algorithms.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The reading describes differences across demographic groups and algorithms, so one headline accuracy figure cannot describe every system."
       },
       {
         "id": "q-22-7",
@@ -837,7 +839,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Large numbers of scans can still create many incorrect matches.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A small error rate multiplied by a very large number of scans can still produce many mistaken matches."
       },
       {
         "id": "q-22-8",
@@ -861,7 +863,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"A second check is different from arrest or denial based directly on the match.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Consequences determine the stakes: using a match as a prompt for further checks differs from treating it as conclusive proof."
       },
       {
         "id": "q-22-9",
@@ -885,7 +887,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Examine purpose, scale, accuracy, consent, oversight, retention, and consequences.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The framework examines the whole deployment, including governance and consequences, rather than judging the technology from accuracy alone."
       },
       {
         "id": "q-22-10",
@@ -905,11 +907,11 @@
           },
           {
             "key": "D",
-            "text": "weigh the risk to benefit on ---"
+            "text": "weigh the risk to benefit on"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"weigh the benefit against the risk\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Weigh one thing against another compares benefits and risks; against introduces the competing consideration."
       }
     ],
     "discussion": [
@@ -986,15 +988,15 @@
       "prompts": [
         {
           "en": "What kinds of work are organised through digital platforms?",
-          "ar": ""
+          "ar": "ما هي أنواع الأعمال التي تُدار من خلال المنصات الرقمية؟"
         },
         {
           "en": "Why might a worker choose freelance or platform work over a regular job?",
-          "ar": ""
+          "ar": "لماذا قد يفضل العامل العمل المستقل أو عبر المنصات على الوظيفة التقليدية؟"
         },
         {
           "en": "Which protections normally come with employment in your country?",
-          "ar": ""
+          "ar": "ما هي الحمايات التي تتوفر عادةً مع عقود التوظيف في بلدك؟"
         }
       ],
       "quickVote": {
@@ -1016,7 +1018,8 @@
             "textAr": "It creates both, depending on who controls the terms."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يوفر اقتصاد العمل المؤقت الحرية أم يخلق انعدام الأمان؟"
     },
     "reading": {
       "title": "Flexible Work, Uneven Risk",
@@ -1180,7 +1183,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"insecurity and instability\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Precarity describes unstable work or income that makes future planning difficult, rather than simply flexible hours."
       },
       {
         "id": "q-23-2",
@@ -1204,7 +1207,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"software allocating or monitoring work\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Algorithmic management uses software to assign, monitor or evaluate work; a human manager need not make each individual decision."
       },
       {
         "id": "q-23-3",
@@ -1228,7 +1231,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"combine several sources\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Piece together combines several parts into a whole; here, several sources make up one person's income."
       },
       {
         "id": "q-23-4",
@@ -1252,7 +1255,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"being strongly affected by something you cannot control\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "At the mercy of indicates dependence on conditions one cannot adequately control, rather than freely choosing them."
       },
       {
         "id": "q-23-5",
@@ -1276,7 +1279,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Flexible timing and access to clients\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Flexible timing and access to customers can be valuable, especially when conventional work is inaccessible or inflexible."
       },
       {
         "id": "q-23-6",
@@ -1300,7 +1303,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Income and work-availability uncertainty\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Workers may bear fluctuations in demand and unpaid waiting time, shifting uncertainty away from the platform."
       },
       {
         "id": "q-23-7",
@@ -1324,7 +1327,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"It can determine rights, protections, and obligations.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Classification can affect applicable protections and duties, so it has practical significance beyond a job title."
       },
       {
         "id": "q-23-8",
@@ -1348,7 +1351,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Platforms may set prices, allocate work, monitor performance, and deactivate accounts.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Control over prices, access and evaluation can constrain independence even when a worker is labelled self-employed."
       },
       {
         "id": "q-23-9",
@@ -1372,7 +1375,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Who controls the work and carries the risk\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The analysis asks where control and risk actually sit, rather than assuming flexibility always means freedom."
       },
       {
         "id": "q-23-10",
@@ -1392,11 +1395,11 @@
           },
           {
             "key": "D",
-            "text": "piece together on income ---"
+            "text": "piece together on income"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"piece together an income\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Piece together an income treats separate earnings as parts of an overall livelihood; together is essential to the expression."
       }
     ],
     "discussion": [
@@ -1473,15 +1476,15 @@
       "prompts": [
         {
           "en": "Do you answer work messages outside working hours?",
-          "ar": ""
+          "ar": "هل تجيب على رسائل العمل خارج ساعات الدوام؟"
         },
         {
           "en": "Is a message after work a problem if no reply is expected?",
-          "ar": ""
+          "ar": "هل تمثل رسالة العمل بعد الدوام مشكلة إذا لم يكن مطلوباً الرد عليها فوراً؟"
         },
         {
           "en": "Who should define when an employee is unavailable?",
-          "ar": ""
+          "ar": "من الذي يجب أن يحدد أوقات عدم توافر الموظف للعمل؟"
         }
       ],
       "quickVote": {
@@ -1503,7 +1506,8 @@
             "textAr": "لا، غير ممكن على الإطلاق"
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي أن يكون للموظفين حقّ الانفصال عن العمل بعد الدوام؟"
     },
     "reading": {
       "title": "When the Workday Has No Clear End",
@@ -1666,7 +1670,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"a clear limit or division\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A boundary separates acceptable demands from protected time or activity; it needs to be understandable to others."
       },
       {
         "id": "q-24-2",
@@ -1690,7 +1694,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"outside normal work time\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "After-hours describes timing outside a person's normal working period, which can differ across roles and time zones."
       },
       {
         "id": "q-24-3",
@@ -1714,7 +1718,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"set a limit\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Draw a line means establish a limit that should not be crossed, rather than merely describe a preference."
       },
       {
         "id": "q-24-4",
@@ -1738,7 +1742,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"begins affecting that area\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Spill over into means extend beyond an original area and affect another, as work interruptions affect family time."
       },
       {
         "id": "q-24-5",
@@ -1762,7 +1766,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"The ability not to engage with work communication during non-work time without penalty\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The reading frames disconnection as freedom from work contact without penalty during non-work periods; particular legal rules vary."
       },
       {
         "id": "q-24-6",
@@ -1786,7 +1790,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Repeated small interruptions can create an always-on expectation.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Small interruptions can cumulatively create an expectation of constant availability, even when each message appears minor."
       },
       {
         "id": "q-24-7",
@@ -1810,7 +1814,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Some workers intentionally arrange work at different times.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A fixed clock rule may conflict with deliberately flexible schedules, so boundaries should account for genuine worker choice."
       },
       {
         "id": "q-24-8",
@@ -1834,7 +1838,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Written rules can say one thing while rewards favour constant responsiveness.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Informal rewards for constant replies can undermine a written policy; organisational behaviour matters alongside formal wording."
       },
       {
         "id": "q-24-9",
@@ -1858,7 +1862,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Control over the boundary and organisation of one’s time\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Time sovereignty includes control over how time is organised, not merely a reduction in total working hours."
       },
       {
         "id": "q-24-10",
@@ -1878,11 +1882,11 @@
           },
           {
             "key": "D",
-            "text": "be on calling ---"
+            "text": "be on calling"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"be on call\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "On call means available to respond when needed; it is a particular duty rather than ordinary free time."
       }
     ],
     "discussion": [
@@ -1959,15 +1963,15 @@
       "prompts": [
         {
           "en": "Would you support editing genes to treat a life-threatening disease in an adult?",
-          "ar": ""
+          "ar": "هل تؤيد التعديل الجيني لعلاج مرض يهدد حياة شخص بالغ؟"
         },
         {
           "en": "Does your answer change if the edit could be inherited by future children?",
-          "ar": ""
+          "ar": "هل يتغير رأيك إذا كان هذا التعديل سينتقل وراثياً إلى الأبناء في المستقبل؟"
         },
         {
           "en": "Where might treatment end and enhancement begin?",
-          "ar": ""
+          "ar": "أين ينتهي العلاج ويبدأ التحسين الوراثي؟"
         }
       ],
       "quickVote": {
@@ -1989,7 +1993,8 @@
             "textAr": "Human gene editing is too risky."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي استخدام تعديل الجينات للوقاية من أمراض وراثية خطيرة؟"
     },
     "reading": {
       "title": "Treating One Patient—or Changing Future Generations?",
@@ -2154,7 +2159,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"body cells in an existing patient\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Somatic refers to body cells in the treated individual, distinguishing it from interventions intended to affect descendants."
       },
       {
         "id": "q-25-2",
@@ -2178,7 +2183,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"capable of being passed to descendants\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Heritable means capable of passing to later generations; it does not mean a change affects only one patient."
       },
       {
         "id": "q-25-3",
@@ -2202,7 +2207,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"effects that were not expected\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Unintended consequences are effects outside the planned outcome, including effects decision-makers did not anticipate."
       },
       {
         "id": "q-25-4",
@@ -2226,7 +2231,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"make it more possible\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Open the door to means make a future development possible; it does not mean that development is inevitable."
       },
       {
         "id": "q-25-5",
@@ -2250,7 +2255,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Somatic and heritable interventions create different issues.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Separating somatic from heritable interventions prevents unlike risks and ethical questions being treated as one case."
       },
       {
         "id": "q-25-6",
@@ -2274,7 +2279,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"It can affect people in future generations who cannot consent.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Future people may be affected by inherited changes without having an opportunity to consent, extending the ethical scope."
       },
       {
         "id": "q-25-7",
@@ -2298,7 +2303,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Robust governance and caution about premature clinical germline editing\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The reading describes a cautious governance approach, rather than treating technical possibility as sufficient permission for clinical use."
       },
       {
         "id": "q-25-8",
@@ -2322,7 +2327,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Some traits fall between severe disease and clearly non-medical characteristics.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The boundary is difficult because not every trait fits neatly into either severe disease or optional enhancement."
       },
       {
         "id": "q-25-9",
@@ -2346,7 +2351,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Consider cell type, purpose, evidence, risk, alternatives, and future generations.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The proposed comparison considers the intervention, evidence and alternatives as well as who bears present and future risk."
       },
       {
         "id": "q-25-10",
@@ -2366,11 +2371,11 @@
           },
           {
             "key": "D",
-            "text": "rule at out alternative ---"
+            "text": "rule at out alternative"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"rule out an alternative\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Rule out means exclude an option from consideration; an alternative remains possible until there is a reason to exclude it."
       }
     ],
     "discussion": [
@@ -2447,15 +2452,15 @@
       "prompts": [
         {
           "en": "Do you actively seek opinions you disagree with?",
-          "ar": ""
+          "ar": "هل تبحث بنشاط عن الآراء التي تختلف معها؟"
         },
         {
           "en": "Can a recommendation system know what interests you without narrowing what you see?",
-          "ar": ""
+          "ar": "هل يستطيع نظام التوصيات معرفة اهتماماتك دون تضييق دائرة ما تراه؟"
         },
         {
           "en": "Which has more influence on your information diet: your choices or the platform?",
-          "ar": ""
+          "ar": "ما الذي يؤثر أكثر في معلوماتك اليومية: اختياراتك الشخصية أم المنصة؟"
         }
       ],
       "quickVote": {
@@ -2477,7 +2482,8 @@
             "textAr": "لا، غير ممكن على الإطلاق"
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل تحصرنا الخوارزميات المخصصة داخل معتقداتنا الحالية؟"
     },
     "reading": {
       "title": "The Feed That Learns You",
@@ -2642,7 +2648,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"prefer information supporting existing beliefs\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Confirmation bias favours information consistent with existing beliefs, making contrary evidence easier to dismiss."
       },
       {
         "id": "q-26-2",
@@ -2666,7 +2672,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"useful accidental discovery\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Serendipity is a useful unplanned discovery; a completely predictable feed may leave less room for it."
       },
       {
         "id": "q-26-3",
@@ -2690,7 +2696,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"an output influences later inputs and outcomes\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A feedback loop links earlier outputs to later inputs, so user behaviour and recommendations can reinforce one another."
       },
       {
         "id": "q-26-4",
@@ -2714,7 +2720,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"actively look for it\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Seek out implies an active effort to find something, rather than passively accepting whatever appears first."
       },
       {
         "id": "q-26-5",
@@ -2738,7 +2744,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"They can repeatedly show similar material and reduce unfamiliar exposure.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Repeatedly similar recommendations can reduce exposure to unfamiliar perspectives even without hiding all alternatives."
       },
       {
         "id": "q-26-6",
@@ -2762,7 +2768,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"People also choose communities, sources, searches, and what to ignore.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Belief formation also involves personal choices and social environments, so a single one-way causal story is incomplete."
       },
       {
         "id": "q-26-7",
@@ -2786,7 +2792,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"It can expose users to experts or communities they would not otherwise find.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Recommendations may connect users with valuable expertise or communities outside their immediate surroundings, widening access."
       },
       {
         "id": "q-26-8",
@@ -2810,7 +2816,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"A feedback loop between user preference and algorithmic recommendation\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The loop model allows both user preferences and system recommendations to influence subsequent behaviour."
       },
       {
         "id": "q-26-9",
@@ -2834,7 +2840,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Whether users have meaningful control and easy access to diverse exploration\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Control should be practical: users need usable ways to change recommendations and discover diverse material."
       },
       {
         "id": "q-26-10",
@@ -2854,11 +2860,11 @@
           },
           {
             "key": "D",
-            "text": "seek sources at out ---"
+            "text": "seek sources at out"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"seek out different sources\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Seek out different sources uses out to emphasise deliberate searching, rather than accidental exposure."
       }
     ],
     "discussion": [
@@ -2935,15 +2941,15 @@
       "prompts": [
         {
           "en": "What does “economic growth” mean to you?",
-          "ar": ""
+          "ar": "ماذا يعني 'النمو الاقتصادي' بالنسبة لك؟"
         },
         {
           "en": "Can a country produce more while using fewer resources?",
-          "ar": ""
+          "ar": "هل تستطيع أي دولة إنتاج المزيد باستخدام موارد أقل؟"
         },
         {
           "en": "Should environmental progress be measured by total impact or impact per unit of output?",
-          "ar": ""
+          "ar": "هل يجب قياس التقدم البيئي بالأثر الكلي أم بالأثر لكل وحدة إنتاج؟"
         }
       ],
       "quickVote": {
@@ -2965,7 +2971,8 @@
             "textAr": "Continued growth will eventually conflict with ecological limits."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكن أن يستمر النمو الاقتصادي من دون الإضرار بالبيئة؟"
     },
     "reading": {
       "title": "Can More Output Mean Less Damage?",
@@ -3129,7 +3136,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"the economy grows while total pressure falls\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Absolute decoupling requires total environmental pressure to fall while economic output grows; lower pressure per unit alone is relative decoupling."
       },
       {
         "id": "q-27-2",
@@ -3153,7 +3160,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"a cost or benefit affecting people outside the direct transaction\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "An externality affects people outside the immediate buyer-seller exchange, such as neighbours bearing pollution costs."
       },
       {
         "id": "q-27-3",
@@ -3177,7 +3184,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"gradually stop using it\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Phase out means withdraw gradually, allowing a transition rather than stopping everything at once."
       },
       {
         "id": "q-27-4",
@@ -3201,7 +3208,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"efficiency encourages more use and reduces expected savings\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Efficiency may reduce cost and encourage more consumption, partly offsetting the environmental saving initially expected."
       },
       {
         "id": "q-27-5",
@@ -3225,7 +3232,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Economic growth and territorial emissions have decoupled in many countries during some periods.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The reading acknowledges some territorial-emissions examples while distinguishing those from proof of a global, comprehensive solution."
       },
       {
         "id": "q-27-6",
@@ -3249,7 +3256,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Other pressures and imported environmental impacts may still rise.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Domestic figures can omit impacts embedded in imports and other environmental pressures, leaving an incomplete picture."
       },
       {
         "id": "q-27-7",
@@ -3273,7 +3280,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Different sectors create different material and environmental pressures.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A shift towards different sectors changes resource demand, so growth's composition matters alongside its size."
       },
       {
         "id": "q-27-8",
@@ -3297,7 +3304,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Moving environmental damage elsewhere through production or trade\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Shifting the burden relocates damage rather than eliminating it, for example through production abroad."
       },
       {
         "id": "q-27-9",
@@ -3321,7 +3328,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Improving living standards while reducing total pressures across dimensions without exporting harm\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The test requires broader wellbeing gains with falling total pressures and no exported harm, making it stronger than one favourable indicator."
       },
       {
         "id": "q-27-10",
@@ -3341,11 +3348,11 @@
           },
           {
             "key": "D",
-            "text": "scale energy to up ---"
+            "text": "scale energy to up"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"scale up renewable energy\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Scale up renewable energy means expand its use or capacity; up indicates an increase in scale."
       }
     ],
     "discussion": [
@@ -3422,15 +3429,15 @@
       "prompts": [
         {
           "en": "Which technologies have made opportunities more widely available?",
-          "ar": ""
+          "ar": "ما هي التقنيات التي جعلت الفرص متاحة على نطاق أوسع؟"
         },
         {
           "en": "What happens when essential services move online but some people remain disconnected?",
-          "ar": ""
+          "ar": "ما الذي يحدث عندما تنتقل الخدمات الأساسية إلى الإنترنت بينما يظل بعض الناس غير متصلين؟"
         },
         {
           "en": "Is access to a device enough to close a digital divide?",
-          "ar": ""
+          "ar": "هل يكفي توفير جهاز رقمي لسد الفجوة الرقمية؟"
         }
       ],
       "quickVote": {
@@ -3452,7 +3459,8 @@
             "textAr": "It can do either depending on access, skills, and institutions."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل تقلّل التكنولوجيا عدم المساواة أم تزيده؟"
     },
     "reading": {
       "title": "A Tool That Multiplies Opportunity—and Advantage",
@@ -3616,7 +3624,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"differences in effective access to and use of technology\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The digital divide includes effective use as well as a connection: devices, skills and reliable access all matter."
       },
       {
         "id": "q-28-2",
@@ -3640,7 +3648,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"cheap enough to use\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Affordability concerns whether cost is manageable for the user, rather than whether a technology exists somewhere."
       },
       {
         "id": "q-28-3",
@@ -3664,7 +3672,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"reduce a difference\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Bridge the gap means reduce a difference between groups; it does not promise all differences disappear immediately."
       },
       {
         "id": "q-28-4",
@@ -3688,31 +3696,31 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"make an existing advantage stronger\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Compound an advantage means build on an existing benefit so its effect becomes stronger over time."
       },
       {
-        "id": "q-28-5",
-        "question": "Roughly how many people did ITU estimate remained offline in 2025?",
+        "id": "q-28-context-5",
+        "question": "Why is counting internet connections insufficient to measure digital opportunity?",
         "options": [
           {
             "key": "A",
-            "text": "220 million"
+            "text": "Effective use also depends on quality, cost, devices and skills"
           },
           {
             "key": "B",
-            "text": "2.2 billion"
+            "text": "A connection guarantees equal outcomes for every user"
           },
           {
             "key": "C",
-            "text": "22 million"
+            "text": "Only the number of websites determines access"
           },
           {
             "key": "D",
-            "text": "5 billion"
+            "text": "Digital skills become irrelevant once a device is available."
           }
         ],
-        "correctAnswer": "B",
-        "explanation": "Option B (\"2.2 billion\") is the correct answer according to the lesson reading and language bank."
+        "correctAnswer": "A",
+        "explanation": "Access needs to be usable and affordable; a nominal connection does not establish equal opportunities."
       },
       {
         "id": "q-28-6",
@@ -3736,7 +3744,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Connection quality, devices, cost, skills, and study environments can differ.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A connection alone does not provide equal devices, speed, skills or study space, so connected students can still face different opportunities."
       },
       {
         "id": "q-28-7",
@@ -3760,7 +3768,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Better-resourced people and firms may have complementary skills, data, and infrastructure.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Technology can complement resources already held by better-equipped groups, increasing the return on those advantages."
       },
       {
         "id": "q-28-8",
@@ -3784,7 +3792,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Translation, accessibility, online learning, and remote opportunities can lower barriers.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Accessible tools, translation and remote learning can reduce barriers, showing that exclusion is not the only possible outcome."
       },
       {
         "id": "q-28-9",
@@ -3808,7 +3816,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Distribution of access, skills, and supporting resources shapes whether inequality rises or falls.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The distribution of complementary resources shapes outcomes; the technology alone does not determine equality."
       },
       {
         "id": "q-28-10",
@@ -3828,11 +3836,11 @@
           },
           {
             "key": "D",
-            "text": "bridge up gap ---"
+            "text": "bridge up gap"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"bridge the gap\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Bridge the gap is the natural idiom for reducing a difference, with the gap as the thing being bridged."
       }
     ],
     "discussion": [
@@ -3909,15 +3917,15 @@
       "prompts": [
         {
           "en": "Can a machine itself be “responsible”?",
-          "ar": ""
+          "ar": "هل يمكن للآلة نفسها أن تكون 'مسؤولة'؟"
         },
         {
           "en": "If a company buys an AI system from another company, who should check it?",
-          "ar": ""
+          "ar": "إذا اشترت شركة نظام ذكاء اصطناعي من شركة أخرى، فمن يجب أن يتحقق منه؟"
         },
         {
           "en": "Does a human remain responsible if they had no realistic way to understand the system’s reasoning?",
-          "ar": ""
+          "ar": "هل يظل الإنسان مسؤولاً إذا لم تكن لديه طريقة واقعية لفهم أسباب قرارات النظام؟"
         }
       ],
       "quickVote": {
@@ -3939,7 +3947,8 @@
             "textAr": "Existing ideas of responsibility are inadequate for advanced AI."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "من ينبغي أن يتحمل المسؤولية عندما يتخذ الذكاء الاصطناعي قراراً ضاراً؟"
     },
     "reading": {
       "title": "When “The Algorithm Did It” Is Not an Answer",
@@ -4104,7 +4113,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"being answerable for decisions and consequences\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Accountability means being answerable for what was done and its consequences, rather than merely being involved in a process."
       },
       {
         "id": "q-29-2",
@@ -4128,7 +4137,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"reconstruct how a decision occurred\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Traceability preserves enough information to reconstruct a decision pathway, supporting investigation when an outcome is disputed."
       },
       {
         "id": "q-29-3",
@@ -4152,7 +4161,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"be missed because responsibility is unclear\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Fall through the cracks describes something overlooked between responsibilities or processes, not a deliberate handover."
       },
       {
         "id": "q-29-4",
@@ -4176,7 +4185,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"have some ability to review or intervene\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A human in the loop needs a meaningful opportunity to review or intervene; physical presence alone is not effective oversight."
       },
       {
         "id": "q-29-5",
@@ -4200,7 +4209,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"AI actors should be accountable according to their roles and context.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The reading connects accountability to an actor's role and context, rather than assigning every duty to a single generic user."
       },
       {
         "id": "q-29-6",
@@ -4224,7 +4233,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Ultimate human responsibility and accountability should remain.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Human responsibility remains important because an automated system cannot replace the institutions and people responsible for its deployment."
       },
       {
         "id": "q-29-7",
@@ -4248,7 +4257,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Modern systems often involve multiple models, vendors, data sources, and deployers.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Multiple suppliers, models and decisions can contribute to one outcome, making responsibility harder to trace without clear duties."
       },
       {
         "id": "q-29-8",
@@ -4272,7 +4281,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"When reviewers lack time, information, or authority to challenge output.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Review is symbolic if a person lacks enough information, time or authority to challenge the system's recommendation."
       },
       {
         "id": "q-29-9",
@@ -4296,7 +4305,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Assign duties before harm occurs.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Assigning duties in advance supports prevention and response; waiting for harm leaves avoidable gaps in responsibility."
       },
       {
         "id": "q-29-10",
@@ -4316,11 +4325,11 @@
           },
           {
             "key": "D",
-            "text": "hand on responsibility to off ---"
+            "text": "hand on responsibility to off"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"hand off responsibility\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Hand off responsibility describes transferring it to another party; the receiving party and scope should be clear."
       }
     ],
     "discussion": [
@@ -4401,15 +4410,15 @@
       "prompts": [
         {
           "en": "Which privacy settings have you changed recently?",
-          "ar": ""
+          "ar": "ما هي إعدادات الخصوصية التي قمت بتغييرها مؤخراً؟"
         },
         {
           "en": "Would you use a less convenient app if it collected much less data?",
-          "ar": ""
+          "ar": "هل تستخدم تطبيقاً أقل سهولة إذا كان يجمع قدراً أقل بكثير من بياناتك؟"
         },
         {
           "en": "Why do people worry about privacy but still accept tracking?",
-          "ar": ""
+          "ar": "لماذا يقلق الناس بشأن الخصوصية ومع ذلك يستمرون في قبول التتبع؟"
         }
       ],
       "quickVote": {
@@ -4431,7 +4440,8 @@
             "textAr": "The important issue is whether users have genuine control over the trade-off."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي التضحية بالراحة من أجل الخصوصية في بعض الحالات؟"
     },
     "reading": {
       "title": "The Privacy Choice That Is Not Really a Choice",
@@ -4596,7 +4606,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"people valuing privacy while often behaving in data-sharing ways\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The privacy paradox names a mismatch between stated concern and sharing behaviour; it does not explain the cause by itself."
       },
       {
         "id": "q-30-2",
@@ -4620,7 +4630,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"extra effort or difficulty in completing an action\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Friction is additional effort in an interaction. It can discourage an action even without formally prohibiting it."
       },
       {
         "id": "q-30-3",
@@ -4644,7 +4654,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"automatically selected unless changed\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A default applies unless actively changed, so its design can strongly influence outcomes without an explicit new choice."
       },
       {
         "id": "q-30-4",
@@ -4668,7 +4678,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"building privacy safeguards into a system from the start\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Privacy by design incorporates safeguards early instead of adding them only after a problem occurs."
       },
       {
         "id": "q-30-5",
@@ -4692,7 +4702,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"They can steer or manipulate users’ choices.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Dark patterns can steer choices through presentation and effort, weakening the meaning of apparent user agreement."
       },
       {
         "id": "q-30-6",
@@ -4716,7 +4726,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"High privacy concern alongside frequent acceptance of policies without reading.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The reading contrasts expressed concern with agreement to unread policies, illustrating behaviour that looks inconsistent at first."
       },
       {
         "id": "q-30-7",
@@ -4740,7 +4750,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"They may lack realistic alternatives or meaningful control.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Limited alternatives, confusing terms and weak controls may explain the mismatch without assuming users are indifferent."
       },
       {
         "id": "q-30-8",
@@ -4764,7 +4774,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Sharing location during navigation but objecting to long-term unrelated use\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Permission to use location for navigation is purpose-specific; it does not imply approval of indefinite unrelated reuse."
       },
       {
         "id": "q-30-9",
@@ -4788,7 +4798,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Ask how much data is actually necessary for the convenience.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The reframing asks whether the service really needs the data requested, rather than assuming maximum collection is necessary for ease."
       },
       {
         "id": "q-30-10",
@@ -4808,11 +4818,11 @@
           },
           {
             "key": "D",
-            "text": "draw this use on line ---"
+            "text": "draw this use on line"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"draw the line at this use\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Draw the line at takes the unacceptable use after at, identifying a boundary on what the speaker will permit."
       }
     ],
     "discussion": [
@@ -4889,15 +4899,15 @@
       "prompts": [
         {
           "en": "When people succeed, how much credit should go to effort and how much to circumstances?",
-          "ar": ""
+          "ar": "عندما ينجح الناس، ما المقدار الذي يُنسب إلى الجهد وما المقدار الذي يُنسب إلى الظروف؟"
         },
         {
           "en": "Is a competition fair if everyone follows the same rules but starts from a different position?",
-          "ar": ""
+          "ar": "هل تكون المنافسة عادلة إذا اتبع الجميع نفس القواعد ولكن من نقاط بداية مختلفة؟"
         },
         {
           "en": "What should count as “merit”: talent, effort, results, contribution, or something else?",
-          "ar": ""
+          "ar": "ما الذي يجب اعتباره 'استحقاقاً': الموهبة، أم الجهد، أم النتائج، أم المساهمة، أم شيء آخر؟"
         }
       ],
       "quickVote": {
@@ -4919,7 +4929,8 @@
             "textAr": "لا، غير ممكن على الإطلاق"
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكن أن يوجد مجتمع يقوم بالكامل على الجدارة؟"
     },
     "reading": {
       "title": "The Problem Hidden Inside “Merit”",
@@ -5081,7 +5092,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"ability and achievement\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Meritocracy aims to allocate rewards by ability and achievement, rather than inheritance or social connections."
       },
       {
         "id": "q-31-2",
@@ -5105,7 +5116,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"a system-level obstacle\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A structural barrier arises from how a system works, so individual effort alone may not remove it."
       },
       {
         "id": "q-31-3",
@@ -5129,7 +5140,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"make conditions fairer\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Level the playing field means make opportunities or conditions fairer; it does not require identical results."
       },
       {
         "id": "q-31-4",
@@ -5153,7 +5164,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"unfairly disadvantage them\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Stack the deck is a metaphor for arranging conditions unfairly against someone before they begin."
       },
       {
         "id": "q-31-5",
@@ -5177,31 +5188,31 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Talent, effort, qualifications, and results can point in different directions.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Effort, talent, credentials and output are different criteria, so deciding what counts as merit already involves a value judgment."
       },
       {
-        "id": "q-31-6",
-        "question": "What did the cited OECD analysis estimate?",
+        "id": "q-31-context-6",
+        "question": "Why does the reading distinguish circumstances from individual effort?",
         "options": [
           {
             "key": "A",
-            "text": "All inequality is inherited."
+            "text": "Some advantages arise before a person can choose or earn them"
           },
           {
             "key": "B",
-            "text": "Over a quarter of market-income inequality across the studied OECD countries was associated with circumstances beyond individual control."
+            "text": "Effort has no possible effect on any outcome"
           },
           {
             "key": "C",
-            "text": "Parents determine every outcome."
+            "text": "All observed inequalities prove one individual cause"
           },
           {
             "key": "D",
-            "text": "Effort has no effect."
+            "text": "Identical rewards necessarily show equal starting conditions."
           }
         ],
-        "correctAnswer": "B",
-        "explanation": "Option B (\"Over a quarter of market-income inequality across the studied OECD countries was associated with circumstances beyond individual control.\") is the correct answer according to the lesson reading and language bank."
+        "correctAnswer": "A",
+        "explanation": "Separating starting conditions from effort makes the argument more precise without claiming either explains every result."
       },
       {
         "id": "q-31-7",
@@ -5225,7 +5236,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Earned resources can later become inherited advantages for children.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A parent's earned success can fund a child's education and networks, turning an earned advantage in one generation into an inherited one."
       },
       {
         "id": "q-31-8",
@@ -5249,7 +5260,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"They describe statistical patterns and vary across countries.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Cross-country statistical patterns describe populations and vary by context; they do not determine every individual's life."
       },
       {
         "id": "q-31-9",
@@ -5273,7 +5284,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"How to reward effort while recognising unequal circumstances\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The central tension is how to recognise effort without treating unequal starting conditions as if they were freely chosen."
       },
       {
         "id": "q-31-10",
@@ -5293,11 +5304,11 @@
           },
           {
             "key": "D",
-            "text": "We need to playing field level. ---"
+            "text": "We need to playing field level."
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"We need to level the playing field.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Level the playing field is the established idiom; the field represents the conditions under which people compete."
       }
     ],
     "discussion": [
@@ -5374,15 +5385,15 @@
       "prompts": [
         {
           "en": "What qualities make an entity deserving of moral consideration?",
-          "ar": ""
+          "ar": "ما هي الصفات التي تجعل الكيان جديراً بالاعتبار الأخلاقي؟"
         },
         {
           "en": "Do intelligence and consciousness mean the same thing?",
-          "ar": ""
+          "ar": "هل يعني الذكاء والوعي نفس الشيء؟"
         },
         {
           "en": "Can we have duties toward something that cannot have duties toward us?",
-          "ar": ""
+          "ar": "هل يمكن أن تكون لدينا واجبات تجاه كيان لا يمكن أن تكون له واجبات تجاهنا؟"
         }
       ],
       "quickVote": {
@@ -5404,7 +5415,8 @@
             "textAr": "لا، غير ممكن على الإطلاق"
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكن أن يستحق ذكاء اصطناعي متقدم حقوقاً يوماً ما؟"
     },
     "reading": {
       "title": "A Right for Something That Might Not Feel Anything",
@@ -5567,7 +5579,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"capacity for felt experience\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Sentience concerns felt experience, such as experiencing pleasure or pain; it is distinct from solving difficult problems."
       },
       {
         "id": "q-32-2",
@@ -5591,7 +5603,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"may be owed moral consideration\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A moral patient can be owed consideration even without being able to make moral decisions or accept duties."
       },
       {
         "id": "q-32-3",
@@ -5615,7 +5627,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"give it human-like qualities in our interpretation\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Anthropomorphising projects human qualities onto a system, potentially mistaking familiar language for evidence of an inner life."
       },
       {
         "id": "q-32-4",
@@ -5639,7 +5651,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"responsibility for providing evidence\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Burden of proof identifies who must support a claim with evidence, rather than simply state a strong belief."
       },
       {
         "id": "q-32-5",
@@ -5663,7 +5675,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Problem-solving ability does not by itself establish subjective experience.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Intelligence concerns capabilities, while consciousness concerns experience; successful problem-solving does not logically establish the latter."
       },
       {
         "id": "q-32-6",
@@ -5687,7 +5699,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"AI and robotic systems have no moral status, although that view is debated.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The reading describes a historically common position while acknowledging debate, rather than presenting moral status as a settled empirical test."
       },
       {
         "id": "q-32-7",
@@ -5711,7 +5723,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"To show legal rights/capacities and consciousness are different questions\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Legal personality can serve organisational purposes without implying that an entity feels anything, separating legal capacities from consciousness."
       },
       {
         "id": "q-32-8",
@@ -5735,7 +5747,7 @@
           }
         ],
         "correctAnswer": "C",
-        "explanation": "Option C (\"Human-like behaviour, but not necessarily subjective experience\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A system can generate fluent first-person language without that language alone proving the experiences it describes."
       },
       {
         "id": "q-32-9",
@@ -5759,7 +5771,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"What evidence should count for an unobservable inner experience\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The difficulty is identifying evidence for a private inner experience that cannot be directly observed from behaviour alone."
       },
       {
         "id": "q-32-10",
@@ -5779,11 +5791,11 @@
           },
           {
             "key": "D",
-            "text": "line draw between cases ---"
+            "text": "line draw between cases"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"draw the line between two cases\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Draw the line between compares two cases and establishes a boundary; between introduces the cases being distinguished."
       }
     ],
     "discussion": [
@@ -5860,15 +5872,15 @@
       "prompts": [
         {
           "en": "What does it cost—in money, time, or effort—to protect your privacy online?",
-          "ar": ""
+          "ar": "ما تكلفة حماية خصوصيتك عبر الإنترنت — بالمال أو الوقت أو الجهد؟"
         },
         {
           "en": "Can a service be called “free” if users pay with personal data?",
-          "ar": ""
+          "ar": "هل يمكن وصف الخدمة بأنها 'مجانية' إذا كان المستخدمون يدفعون ثمنها ببياناتهم الشخصية؟"
         },
         {
           "en": "Do people with more money or technical knowledge have more control over their digital lives?",
-          "ar": ""
+          "ar": "هل يمتلك الأشخاص ذوو الموارد المالية أو المعرفة التقنية سيطرة أكبر على حياتهم الرقمية؟"
         }
       ],
       "quickVote": {
@@ -5890,7 +5902,8 @@
             "textAr": "لا، غير ممكن على الإطلاق"
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل أصبحت الخصوصية امتيازاً لمن يستطيع تحمّل تكلفتها؟"
     },
     "reading": {
       "title": "Paying for Privacy Without Seeing the Price",
@@ -6051,7 +6064,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"one side has much more relevant information\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Information asymmetry means relevant knowledge is unevenly distributed, giving one side an advantage in understanding an exchange."
       },
       {
         "id": "q-33-2",
@@ -6075,7 +6088,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"choose not to participate\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Opt out is an active choice not to participate, rather than a guarantee that declining has no consequences."
       },
       {
         "id": "q-33-3",
@@ -6099,7 +6112,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"protective settings apply automatically\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Privacy by default starts with protective settings, reducing the need for every user to find and change them."
       },
       {
         "id": "q-33-4",
@@ -6123,7 +6136,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"exchanging one advantage for another\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A trade-off exchanges some benefit for another; it recognises a cost rather than promising every advantage at once."
       },
       {
         "id": "q-33-5",
@@ -6147,7 +6160,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Many reported little control and limited understanding of company data practices.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The reported responses concern perceived control and understanding of company practices, not proof that every respondent understood the underlying systems."
       },
       {
         "id": "q-33-6",
@@ -6171,7 +6184,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"It may reduce access to useful or socially necessary services.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Declining a service can impose social or practical costs even without a financial fee, limiting the realism of a nominal choice."
       },
       {
         "id": "q-33-7",
@@ -6195,7 +6208,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Building protection into systems and defaults\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "System safeguards and protective defaults reduce dependence on each individual's time, expertise and negotiating power."
       },
       {
         "id": "q-33-8",
@@ -6219,7 +6232,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Resources can affect people’s ability to protect privacy.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The luxury metaphor highlights unequal resources for protecting privacy, including money, time and access to alternatives."
       },
       {
         "id": "q-33-9",
@@ -6243,7 +6256,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Because the word privacy has several dimensions and the core issue is meaningful control.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A precise question separates kinds of privacy and asks what control people actually have, making the debate more useful than a broad slogan."
       },
       {
         "id": "q-33-10",
@@ -6263,11 +6276,11 @@
           },
           {
             "key": "D",
-            "text": "out opt data ---"
+            "text": "out opt data"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"opt out of data sharing\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Opt out of data sharing names the activity after of; it describes declining participation in that practice."
       }
     ],
     "discussion": [
@@ -6344,15 +6357,15 @@
       "prompts": [
         {
           "en": "Is all advertising a form of manipulation?",
-          "ar": ""
+          "ar": "هل تُعد جميع الإعلانات شكلاً من أشكال التلاعب؟"
         },
         {
           "en": "Can someone manipulate you while telling you the truth?",
-          "ar": ""
+          "ar": "هل يمكن لشخص ما التلاعب بك بينما يخبرك بالحقيقة؟"
         },
         {
           "en": "Does influence become wrong when the influencer understands your weaknesses better than you do?",
-          "ar": ""
+          "ar": "متى يصبح التأثير أمراً خاطئاً إذا كان المؤثر يفهم نقاط ضعفك أكثر منك؟"
         }
       ],
       "quickVote": {
@@ -6374,7 +6387,8 @@
             "textAr": "لا، غير ممكن على الإطلاق"
           }
         ]
-      }
+      },
+      "bigQuestionAr": "متى يتحول الإقناع إلى تلاعب؟"
     },
     "reading": {
       "title": "Influence Is Everywhere—But Not All Influence Is the Same",
@@ -6537,7 +6551,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"independent decision-making\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Autonomy is the capacity to make one's own decisions with meaningful understanding and freedom."
       },
       {
         "id": "q-34-2",
@@ -6561,7 +6575,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"a design that can trick or steer users unfairly\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A dark pattern uses interface design to mislead or unfairly steer choices, rather than simply make an interface visually dark."
       },
       {
         "id": "q-34-3",
@@ -6585,7 +6599,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"exploit it to influence someone\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Play on a fear means exploit that fear to influence behaviour; the phrase suggests using vulnerability rather than providing balanced reasons."
       },
       {
         "id": "q-34-4",
@@ -6609,7 +6623,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"extra difficulty in completing an action\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Friction adds effort to an action, such as making cancellation much harder than joining."
       },
       {
         "id": "q-34-5",
@@ -6633,7 +6647,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Influence can also exploit confusion, pressure, or hidden design without directly lying.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Manipulation can exploit pressure or confusion without stating a literal falsehood, so truthfulness alone is not the entire test."
       },
       {
         "id": "q-34-6",
@@ -6657,7 +6671,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Disguised ads, buried terms, difficult cancellation, and data-sharing tricks\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The examples share a pattern of obscuring information or making a user's preferred choice harder to carry out."
       },
       {
         "id": "q-34-7",
@@ -6681,7 +6695,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"By giving useful reasons and information a person can evaluate\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Persuasion can respect agency when it provides reasons a person can understand, question and reject."
       },
       {
         "id": "q-34-8",
@@ -6705,7 +6719,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"One side may have far more data and influence tools than the other understands.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Unequal access to data and influence tools can let one party shape another's decisions in ways the latter cannot recognise."
       },
       {
         "id": "q-34-9",
@@ -6729,7 +6743,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"A cluster of questions about truth, transparency, refusal, vulnerability, and control over choice\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The article proposes several practical tests because no single feature, such as accuracy alone, draws every boundary."
       },
       {
         "id": "q-34-10",
@@ -6749,11 +6763,11 @@
           },
           {
             "key": "D",
-            "text": "toward steer a choice ---"
+            "text": "toward steer a choice"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"steer someone toward a choice\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Steer someone toward a choice means influence the direction of their decision; toward introduces the encouraged option."
       }
     ],
     "discussion": [
@@ -6830,15 +6844,15 @@
       "prompts": [
         {
           "en": "If you did not need a job for money, would you still choose to work?",
-          "ar": ""
+          "ar": "إذا لم تكن بحاجة إلى وظيفة من أجل المال، فهل ستختار العمل مع ذلك؟"
         },
         {
           "en": "Which functions does paid work provide besides income?",
-          "ar": ""
+          "ar": "ما هي الوظائف الحيوية التي يوفرها العمل مدفوع الأجر إلى جانب الدخل؟"
         },
         {
           "en": "Would a society with much less necessary work become more creative, more unequal, or both?",
-          "ar": ""
+          "ar": "هل سيصبح المجتمع ذو الحاجة الأقل للعمل أكثر إبداعاً، أم أكثر تفاوتاً، أم كلاهما معاً؟"
         }
       ],
       "quickVote": {
@@ -6860,7 +6874,8 @@
             "textAr": "لا، غير ممكن على الإطلاق"
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكن للمجتمع أن يعمل إذا لم يعد معظم الناس بحاجة إلى العمل؟"
     },
     "reading": {
       "title": "What Happens When Work Stops Being Necessary?",
@@ -7022,7 +7037,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"jobs being lost or reduced because work changes\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Job displacement means existing work is lost or reduced as tasks change; exposure to a tool does not necessarily mean complete elimination."
       },
       {
         "id": "q-35-2",
@@ -7046,7 +7061,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"make more time available\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Free up time makes previously occupied time available for other activities, though how it is used remains another decision."
       },
       {
         "id": "q-35-3",
@@ -7070,7 +7085,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"gradually stop using it\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Phase out a task means withdraw it gradually, allowing a transition rather than an immediate stop."
       },
       {
         "id": "q-35-4",
@@ -7094,7 +7109,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"earn enough to support oneself\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Make a living refers to earning the resources needed to support oneself, rather than merely being occupied."
       },
       {
         "id": "q-35-5",
@@ -7118,7 +7133,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Productivity effects exist but are uneven, and large-scale displacement remains limited so far.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The review described in the passage distinguishes uneven productivity changes from evidence of widespread job loss; it is a dated observation, not a forecast guaranteed to hold."
       },
       {
         "id": "q-35-6",
@@ -7142,7 +7157,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Many exposed jobs are more likely to be transformed than fully eliminated.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Exposure identifies tasks technology could affect; many affected jobs can be reorganised rather than removed entirely."
       },
       {
         "id": "q-35-7",
@@ -7166,7 +7181,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Production alone does not determine who can access the goods produced.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Producing enough goods does not decide who owns them or can access them, so distribution remains a separate institutional question."
       },
       {
         "id": "q-35-8",
@@ -7190,7 +7205,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"It can provide routine, contact, status, skill, and purpose.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Work can supply social structure, identity and purpose in addition to income, leaving questions even if basic financial needs are met."
       },
       {
         "id": "q-35-9",
@@ -7214,7 +7229,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"making a living and making a contribution\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Making a living concerns income; making a contribution concerns useful participation, which need not always take the form of paid employment."
       },
       {
         "id": "q-35-10",
@@ -7234,11 +7249,11 @@
           },
           {
             "key": "D",
-            "text": "time free at ---"
+            "text": "time free at"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"free up time\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Free up time is the natural phrasal expression, with time as the resource made available."
       }
     ],
     "discussion": [
@@ -7315,15 +7330,15 @@
       "prompts": [
         {
           "en": "What makes a photograph, song, or message feel authentic?",
-          "ar": ""
+          "ar": "ما الذي يجعل الصورة أو الأغنية أو الرسالة تبدو أصيلة وحقيقية؟"
         },
         {
           "en": "Does authenticity depend on who made something, how it was made, or whether it is truthful?",
-          "ar": ""
+          "ar": "هل تعتمد الأصالة على من صنع الشيء، أم كيف صُنع، أم على كونه صادقاً؟"
         },
         {
           "en": "Would you value a handmade object more if machine-made copies became almost perfect?",
-          "ar": ""
+          "ar": "هل ستقدّر القطعة المصنوعة يدوياً أكثر إذا أصبحت النسخ المصنوعة بالآلات شبه مثالية؟"
         }
       ],
       "quickVote": {
@@ -7345,7 +7360,8 @@
             "textAr": "Both can happen at once: authenticity may become more valuable precisely because it is harder to prove."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل سيجعل الذكاء الاصطناعي الأصالة أكثر قيمة أم يفقدها معناها؟"
     },
     "reading": {
       "title": "When “Real” Becomes a Feature",
@@ -7508,7 +7524,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"origin and history\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Provenance records origin and history, helping establish where a piece of content came from and how it changed."
       },
       {
         "id": "q-36-2",
@@ -7532,7 +7548,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"follow it to its origin\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Trace back follows evidence towards an earlier source, rather than merely finding another copy."
       },
       {
         "id": "q-36-3",
@@ -7556,7 +7572,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"falsely present it as genuine\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Pass something off as genuine describes false presentation of origin or identity, regardless of whether the content looks convincing."
       },
       {
         "id": "q-36-4",
@@ -7580,7 +7596,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"rare or difficult to obtain\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Scarcity can increase value when trustworthy examples are rare, although rarity alone does not make every object valuable."
       },
       {
         "id": "q-36-5",
@@ -7604,31 +7620,31 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Origin, sincere expression, and perceived sincerity\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Origin, sincerity of expression and an audience's perception are different dimensions; a work can be authentic in one sense but not another."
       },
       {
-        "id": "q-36-6",
-        "question": "What EU change is described?",
+        "id": "q-36-context-6",
+        "question": "Why can a provenance label help without settling every question about authenticity?",
         "options": [
           {
             "key": "A",
-            "text": "All AI content became illegal."
+            "text": "Origin and sincere expression are different dimensions"
           },
           {
             "key": "B",
-            "text": "Specified AI transparency obligations began applying on 2 August 2026."
+            "text": "A label proves every statement in an image is true"
           },
           {
             "key": "C",
-            "text": "Europe banned labels."
+            "text": "Origin records make interpretation unnecessary"
           },
           {
             "key": "D",
-            "text": "All content requires government approval."
+            "text": "An audience’s impression always proves the creator’s intent."
           }
         ],
-        "correctAnswer": "B",
-        "explanation": "Option B (\"Specified AI transparency obligations began applying on 2 August 2026.\") is the correct answer according to the lesson reading and language bank."
+        "correctAnswer": "A",
+        "explanation": "A provenance record can support a claim about origin while leaving sincerity, meaning and truthfulness open to evaluation."
       },
       {
         "id": "q-36-7",
@@ -7652,7 +7668,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Metadata and labels can be lost, ignored, or separated from content.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Labels and metadata help only when preserved and understood; they can become detached from the media they describe."
       },
       {
         "id": "q-36-8",
@@ -7676,7 +7692,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"AI may make authenticity harder to establish while increasing the value of trustworthy origin.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Abundant synthetic media may make verification harder while making trustworthy provenance more desirable, producing the apparent paradox."
       },
       {
         "id": "q-36-9",
@@ -7700,7 +7716,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Hybrid works can combine substantial human and AI contributions.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A work can contain substantial contributions from both people and tools, so a simple either-or label may hide important creative detail."
       },
       {
         "id": "q-36-10",
@@ -7720,11 +7736,11 @@
           },
           {
             "key": "D",
-            "text": "back trace at image ---"
+            "text": "back trace at image"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"trace the image back to its source\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Trace the image back to its source combines the object with back to, identifying the origin being investigated."
       }
     ],
     "discussion": [
@@ -7805,15 +7821,15 @@
       "prompts": [
         {
           "en": "Would you rather choose from three excellent options or fifty reasonable ones?",
-          "ar": ""
+          "ar": "هل تفضل الاختيار من بين ثلاثة خيارات ممتازة أم خمسين خياراً مقبولاً؟"
         },
         {
           "en": "When does choice feel empowering, and when does it become exhausting?",
-          "ar": ""
+          "ar": "متى يمنحك الاختيار شعوراً بالقوة، ومتى يتحول إلى عبء مرهق؟"
         },
         {
           "en": "Should a good service show every possible option or help you narrow them down?",
-          "ar": ""
+          "ar": "هل ينبغي للخدمة الجيدة عرض كل خيار متاح أم مساعدتك في تضييق الخيارات؟"
         }
       ],
       "quickVote": {
@@ -7835,7 +7851,8 @@
             "textAr": "Fewer well-designed choices are usually better."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل منح الناس مزيداً من الخيارات أمر جيد دائماً؟"
     },
     "reading": {
       "title": "The Paradox of Having Everything to Choose From",
@@ -7997,7 +8014,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"difficulty that can arise from too many or complex options\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Choice overload describes difficulty under some conditions of number or complexity, rather than a rule that all extra options are harmful."
       },
       {
         "id": "q-37-2",
@@ -8021,7 +8038,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"mental effort required to process information\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Cognitive load is the mental effort needed to process information; unfamiliar comparisons can increase it."
       },
       {
         "id": "q-37-3",
@@ -8045,7 +8062,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"reduce them to a smaller set\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Narrow down reduces a broad set to a smaller group that is easier to compare."
       },
       {
         "id": "q-37-4",
@@ -8069,7 +8086,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"doubt it afterward or while making it\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Second-guess means question or doubt a judgment, including after making what initially seemed a satisfactory choice."
       },
       {
         "id": "q-37-5",
@@ -8093,7 +8110,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Choice-overload effects depend strongly on conditions such as complexity and preference uncertainty.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The described findings make overload conditional on factors such as complexity and uncertainty, rather than showing an automatic effect of choice count."
       },
       {
         "id": "q-37-6",
@@ -8117,7 +8134,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"The expert may know which criteria and preferences matter.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "An expert often has established criteria that simplify comparison, while a beginner may first need to discover what matters."
       },
       {
         "id": "q-37-7",
@@ -8141,7 +8158,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Through filters, categories, comparisons, defaults, and staged decisions\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Staging decisions and offering useful comparisons reduces simultaneous mental demands while preserving access to alternatives."
       },
       {
         "id": "q-37-8",
@@ -8165,7 +8182,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"They may reflect the interests of whoever designs them.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A recommendation may optimise the provider's aims rather than the user's priorities, so its origin and incentives matter."
       },
       {
         "id": "q-37-9",
@@ -8189,7 +8206,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Choice architecture that balances variety with usability\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The aim is usable variety: preserve meaningful options while designing a manageable route through them."
       },
       {
         "id": "q-37-10",
@@ -8209,11 +8226,11 @@
           },
           {
             "key": "D",
-            "text": "options narrow on ---"
+            "text": "options narrow on"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"narrow down the options\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Narrow down the options is the established expression for reducing the set under consideration."
       }
     ],
     "discussion": [
@@ -8290,15 +8307,15 @@
       "prompts": [
         {
           "en": "Can someone have interests before they exist?",
-          "ar": ""
+          "ar": "هل يمكن أن تكون هناك مصالح لأشخاص لم يولدوا بعد؟"
         },
         {
           "en": "Should future people have a voice in decisions that will affect them for decades?",
-          "ar": ""
+          "ar": "هل ينبغي أن يكون للأجيال القادمة صوت في القرارات التي ستؤثر عليهم لعقود؟"
         },
         {
           "en": "Which present-day decisions create consequences that future generations cannot easily reverse?",
-          "ar": ""
+          "ar": "ما هي قرارات الحاضر التي تخلف نتائج لا يمكن للأجيال القادمة عكسها بسهولة؟"
         }
       ],
       "quickVote": {
@@ -8320,7 +8337,8 @@
             "textAr": "Our obligations should be limited because future preferences and circumstances are too uncertain."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "ما مسؤوليتنا تجاه الأشخاص الذين لم يولدوا بعد؟"
     },
     "reading": {
       "title": "Decisions With Stakeholders Who Cannot Speak",
@@ -8482,7 +8500,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"responsible care on behalf of others or the future\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Stewardship involves caring for resources or interests on behalf of others, including people who cannot yet speak for themselves."
       },
       {
         "id": "q-38-2",
@@ -8506,7 +8524,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"impossible or extremely difficult to undo\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Irreversible consequences cannot readily be undone, making prevention particularly important when later repair is impossible."
       },
       {
         "id": "q-38-3",
@@ -8530,7 +8548,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"make it difficult to change later\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Lock in describes choices that constrain future alternatives, often through infrastructure or long-term commitments."
       },
       {
         "id": "q-38-4",
@@ -8554,7 +8572,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"postpone a problem so others face it later\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Kick the can down the road means postpone dealing with a problem so it remains for someone later."
       },
       {
         "id": "q-38-5",
@@ -8578,7 +8596,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Present actions and inactions can have intergenerational effects.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The declaration described in the reading recognises that both action and inaction today can affect later generations."
       },
       {
         "id": "q-38-6",
@@ -8602,7 +8620,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"They cannot directly express preferences and their circumstances are uncertain.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Future people cannot directly consent or vote now, and uncertainty makes it harder to represent their likely needs accurately."
       },
       {
         "id": "q-38-7",
@@ -8626,7 +8644,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Present people also have urgent needs, and future conditions are uncertain.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Present urgent needs also deserve attention, so future-oriented policy has to justify trade-offs rather than ignore people alive now."
       },
       {
         "id": "q-38-8",
@@ -8650,7 +8668,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Future people may be unable to restore the lost option.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "An irreversible loss can remove a future option permanently, unlike a decision that later people can easily revise."
       },
       {
         "id": "q-38-9",
@@ -8674,7 +8692,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Preserve future people’s capacity to choose by avoiding unnecessary lock-in\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Preserving capacity to choose focuses on avoiding unnecessary constraints while allowing future people to respond to their own circumstances."
       },
       {
         "id": "q-38-10",
@@ -8694,11 +8712,11 @@
           },
           {
             "key": "D",
-            "text": "bear to cost ---"
+            "text": "bear to cost"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"bear the cost\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Bear the cost means carry a burden or expense, which can fall on someone other than the person making a decision."
       }
     ],
     "discussion": [
@@ -8775,15 +8793,15 @@
       "prompts": [
         {
           "en": "Can two accurate reports of the same event create different impressions?",
-          "ar": ""
+          "ar": "هل يمكن لتقريرين دقيقين عن نفس الحدث أن يتركا انطباعين مختلفين تماماً؟"
         },
         {
           "en": "Is choosing which facts to include already a form of bias?",
-          "ar": ""
+          "ar": "هل يُعد اختيار الحقائق التي يتم تضمينها شكلاً من أشكال التحيز بحد ذاته؟"
         },
         {
           "en": "What is the difference between neutrality, impartiality, objectivity, and balance?",
-          "ar": ""
+          "ar": "ما هو الفرق بين الحياد، والإنصاف، والموضوعية، والتوازن؟"
         }
       ],
       "quickVote": {
@@ -8805,7 +8823,8 @@
             "textAr": "لا، غير ممكن على الإطلاق"
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكن أن تكون المعلومات محايدة تماماً؟"
     },
     "reading": {
       "title": "Facts Do Not Arrive Already Edited",
@@ -8822,7 +8841,12 @@
       ],
       "inShort": {
         "summary": "**Framing** is unavoidable whenever information is selected and organised, but that does not make all claims equally subjective. **Impartiality** can function as a method even if perfect neutrality is difficult, while **false balance** can occur when unequal evidence is presented as equal. **Procedural fairness** and transparent sourcing help audiences distinguish evidence from interpretation.",
-        "targetTerms": ["Framing", "Impartiality", "false balance", "Procedural fairness"]
+        "targetTerms": [
+          "Framing",
+          "Impartiality",
+          "false balance",
+          "Procedural fairness"
+        ]
       }
     },
     "languageBank": [
@@ -8962,7 +8986,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"selecting and organising information in ways that shape emphasis\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Framing selects and organises information, influencing what appears important even when individual statements are accurate."
       },
       {
         "id": "q-39-2",
@@ -8986,7 +9010,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"positions with very unequal evidence are presented as equally credible\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "False balance presents unequal evidential positions as equally credible, confusing equal airtime with equal support."
       },
       {
         "id": "q-39-3",
@@ -9010,7 +9034,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"select only convenient evidence while ignoring contrary evidence\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Cherry-picking chooses favourable evidence while leaving out relevant contrary findings, distorting the overall picture."
       },
       {
         "id": "q-39-4",
@@ -9034,7 +9058,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"remains convincing after careful examination\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Holds up under scrutiny means a claim remains credible after careful checking, rather than merely sounding persuasive initially."
       },
       {
         "id": "q-39-5",
@@ -9058,31 +9082,31 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Messages are not always value-neutral or free of bias, and this should be transparent.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The framework described asks audiences to recognise values and bias and make them transparent, rather than assume every message is neutral."
       },
       {
-        "id": "q-39-6",
-        "question": "What did the 2026 Reuters Institute survey measure?",
+        "id": "q-39-context-6",
+        "question": "Why distinguish self-reported news preferences from observed behaviour?",
         "options": [
           {
             "key": "A",
-            "text": "The objective neutrality of every news source"
+            "text": "What people say they prefer may differ from what they actually consume"
           },
           {
             "key": "B",
-            "text": "Self-reported preferences for different kinds of news across 48 markets"
+            "text": "Survey answers are always deliberate lies"
           },
           {
             "key": "C",
-            "text": "Election outcomes"
+            "text": "Observed behaviour reveals every private belief"
           },
           {
             "key": "D",
-            "text": "Journalism salaries"
+            "text": "Actual consumption and stated preference are the same measurement."
           }
         ],
-        "correctAnswer": "B",
-        "explanation": "Option B (\"Self-reported preferences for different kinds of news across 48 markets\") is the correct answer according to the lesson reading and language bank."
+        "correctAnswer": "A",
+        "explanation": "A statement of preference and a record of behaviour are different forms of evidence; neither should silently stand in for the other."
       },
       {
         "id": "q-39-7",
@@ -9106,7 +9130,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Selection exists, but verification methods still create meaningful differences in reliability.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Selection and perspective do not erase the distinction between checked evidence and unsupported assertion; methods still affect reliability."
       },
       {
         "id": "q-39-8",
@@ -9130,7 +9154,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Equal space can imply equal evidentiary support when the evidence is not equal.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Equal presentation can falsely imply equal evidence, so fair coverage should reflect the strength of the available support."
       },
       {
         "id": "q-39-9",
@@ -9154,7 +9178,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Procedural fairness through transparent and consistent methods\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Procedural fairness relies on visible, consistent verification and correction methods, rather than an impossible absence of every perspective."
       },
       {
         "id": "q-39-10",
@@ -9174,11 +9198,11 @@
           },
           {
             "key": "D",
-            "text": "out leave context ---"
+            "text": "out leave context"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"leave out important context\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Leave out important context means omit information needed to interpret a claim, potentially making a technically true statement misleading."
       }
     ],
     "discussion": [
@@ -9255,15 +9279,15 @@
       "prompts": [
         {
           "en": "What invention has improved human life most clearly?",
-          "ar": ""
+          "ar": "ما هو الاختراع الذي حسّن حياة البشر بأوضح صورة؟"
         },
         {
           "en": "Can a technology be successful if it raises productivity but reduces well-being?",
-          "ar": ""
+          "ar": "هل يمكن اعتبار التكنولوجيا ناجحة إذا رفعت الإنتاجية ولكنها قللت من جودة الحياة؟"
         },
         {
           "en": "Who should decide what counts as “progress”?",
-          "ar": ""
+          "ar": "من الذي يجب أن يقرر ما يُعد 'تقدماً' حقيقياً؟"
         }
       ],
       "quickVote": {
@@ -9285,7 +9309,8 @@
             "textAr": "لا، غير ممكن على الإطلاق"
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يعني التقدم التكنولوجي بالضرورة تقدماً إنسانياً؟"
     },
     "reading": {
       "title": "A Better Tool Is Not Automatically a Better World",
@@ -9448,7 +9473,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"a cost or benefit affecting people outside the direct transaction\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "An externality reaches people outside the transaction, so private costs and benefits can differ from society's total costs and benefits."
       },
       {
         "id": "q-40-2",
@@ -9472,7 +9497,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"an effect that was not planned or expected\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "An unintended consequence lies outside the intended outcome; it may be harmful or beneficial."
       },
       {
         "id": "q-40-3",
@@ -9496,7 +9521,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"brings a benefit with some disadvantage or sacrifice\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Comes at a cost pairs a benefit with a sacrifice or disadvantage, often one that is not immediately visible."
       },
       {
         "id": "q-40-4",
@@ -9520,7 +9545,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"a tool or method used to reach a goal\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "A means to an end is a method serving a goal; judging the method requires asking whether that goal is worthwhile."
       },
       {
         "id": "q-40-5",
@@ -9544,7 +9569,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Global life expectancy rose substantially, alongside advances in health, public health, living standards, and other factors.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The long-run comparison links improved life expectancy with several interacting developments, avoiding a claim that one technology caused all gains."
       },
       {
         "id": "q-40-6",
@@ -9568,7 +9593,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Human outcomes also depend on use, distribution, institutions, values, and side effects.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Outcomes depend on institutions, access, values and use as well as technical capability, so technical improvement is insufficient by itself."
       },
       {
         "id": "q-40-7",
@@ -9592,7 +9617,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"They show that people outside a direct transaction can bear costs or receive benefits.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Externalities explain why an exchange beneficial to its participants may still harm or benefit other people."
       },
       {
         "id": "q-40-8",
@@ -9616,7 +9641,7 @@
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"Solving one constraint can raise expectations instead of producing the expected free time or ease.\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "New efficiency can raise expectations and total activity, so relieving one constraint does not always produce more leisure."
       },
       {
         "id": "q-40-9",
@@ -9640,7 +9665,7 @@
           }
         ],
         "correctAnswer": "B",
-        "explanation": "Option B (\"Multiple dimensions such as health, freedom, knowledge, environment, connection, distribution, and meaning\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "The broader scorecard asks about several dimensions and their distribution, rather than reducing progress to output or technical performance alone."
       },
       {
         "id": "q-40-10",
@@ -9660,11 +9685,11 @@
           },
           {
             "key": "D",
-            "text": "come from at cost ---"
+            "text": "come from at cost"
           }
         ],
         "correctAnswer": "A",
-        "explanation": "Option A (\"come at a cost\") is the correct answer according to the lesson reading and language bank."
+        "explanation": "Come at a cost is the natural idiom; the cost can be lost time, privacy or wellbeing as well as money."
       }
     ],
     "discussion": [

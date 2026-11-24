@@ -131,7 +131,6 @@ export function BusinessWarmupStage({
             const hasOptions = Array.isArray(prompt.options) && prompt.options.length > 0;
             const selectedKey = selectedAnswers[prompt.id];
             const isAnswered = Boolean(selectedKey);
-            const isCorrect = selectedKey === prompt.correctAnswer;
 
             return (
               <div key={prompt.id} className="flex flex-col gap-4">
@@ -154,8 +153,8 @@ export function BusinessWarmupStage({
                     label={prompt.question}
                     value={selectedKey}
                     onChange={(value) => handleSelectOption(prompt.id, value)}
-                    correctValue={prompt.correctAnswer}
-                    revealFeedback={isAnswered}
+                    correctValue={undefined}
+                    revealFeedback={false}
                     options={prompt.options!.map((option) => ({
                       value: option.key,
                       label: (
@@ -205,15 +204,6 @@ export function BusinessWarmupStage({
                         <h4 className="font-bold text-sm sm:text-base text-foreground tracking-normal">
                           {t("business.warmup.feedbackTitle")}
                         </h4>
-                        {prompt.correctAnswer && (
-                          <span className="rounded-md bg-secondary px-2 py-0.5 text-sm font-bold text-primary uppercase tracking-wide">
-                            {isCorrect
-                              ? t("business.warmup.recommendedBadge")
-                              : t("business.warmup.bestPracticeOption", {
-                                  option: prompt.correctAnswer,
-                                })}
-                          </span>
-                        )}
                       </div>
                       <p className="wp-prose text-base sm:text-base font-medium text-foreground leading-relaxed">
                         <bdi lang="en" dir="ltr">

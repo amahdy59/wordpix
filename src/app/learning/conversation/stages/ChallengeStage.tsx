@@ -5,17 +5,22 @@ import type { ConversationUnit } from "../conversationTypes";
 import { useI18n } from "../../../../i18n";
 import { SpeechRecordCompare } from "../../../shared/SpeechRecordCompare";
 import { TaskChecklist } from "../../../shared/TaskChecklist";
-import { ChoiceOptionGroup } from "../../../shared/ChoiceOptionGroup";
 
 interface Props {
   unit: ConversationUnit;
   isMastered: boolean;
   prerequisitesComplete: boolean;
   initialResponse: string;
+  initialTasksCompleted?: string[];
   onSaveResponse: (response: string) => void;
+  onSaveTasksCompleted?: (tasks: string[]) => void;
   onComplete: () => void;
   onPrev: () => void;
   onExit: () => void;
+}
+
+function taskId(text: string): string {
+  return `task:${text.trim().toLowerCase()}`;
 }
 
 export function ChallengeStage({
@@ -23,35 +28,49 @@ export function ChallengeStage({
   isMastered,
   prerequisitesComplete,
   initialResponse,
+  initialTasksCompleted,
   onSaveResponse,
+  onSaveTasksCompleted,
   onComplete,
   onPrev,
   onExit,
 }: Props) {
   const { t } = useI18n();
-  const [completedTasks, setCompletedTasks] = useState<Set<number>>(new Set());
+  const [completedTasks, setCompletedTasks] = useState<Set<number>>(
+    () =>
+      new Set(
+        unit.speakingChallenge.tasks.flatMap((task, index) =>
+          initialTasksCompleted?.includes(taskId(task)) ||
+          initialTasksCompleted?.includes(String(index))
+            ? [index]
+            : []
+        )
+      )
+  );
   const [response, setResponse] = useState(initialResponse);
   const [justCompleted, setJustCompleted] = useState(false);
 
   const toggleTask = (idx: number) => {
-    setCompletedTasks((prev) => {
-      const next = new Set(prev);
-      if (next.has(idx)) next.delete(idx);
-      else next.add(idx);
-      return next;
-    });
+    const next = new Set(completedTasks);
+    if (next.has(idx)) next.delete(idx);
+    else next.add(idx);
+    setCompletedTasks(next);
+    onSaveTasksCompleted?.(
+      Array.from(next).map((index) => taskId(unit.speakingChallenge.tasks[index]))
+    );
   };
 
   const handleFinishUnit = () => {
-    if (!canFinish) return;
-    onSaveResponse(response);
+    if (!canFinish || justCompleted) return;
+    onSaveResponse(response.trim());
     onComplete();
     setJustCompleted(true);
   };
   const allTasksComplete = unit.speakingChallenge.tasks.every((_, index) =>
     completedTasks.has(index)
   );
-  const canFinish = prerequisitesComplete && allTasksComplete && response.length > 0;
+  const canFinish =
+    prerequisitesComplete && allTasksComplete && response.trim().split(/\s+/).length >= 3;
 
   return (
     <div className="wp-stage-flow wp-container-content flex flex-col gap-4 py-2">
@@ -70,6 +89,7 @@ export function ChallengeStage({
         )}
       </div>
 
+      <p className="text-base text-muted-foreground">{t("conversation.challengePurpose")}</p>
       {/* Scenario Hero Card */}
       <section
         className="rounded-3xl border-2 border-primary/40 bg-gradient-to-br from-primary/10 via-card to-card p-6 sm:p-8 shadow-wp-sm"
@@ -84,7 +104,11 @@ export function ChallengeStage({
         >
           {unit.speakingChallenge.title}
         </h2>
-        <p className="wp-prose mt-3 text-base sm:text-lg font-medium text-foreground leading-relaxed">
+        <p
+          lang="en"
+          dir="ltr"
+          className="wp-prose mt-3 text-base sm:text-lg font-medium text-foreground leading-relaxed"
+        >
           {unit.speakingChallenge.scenario}
         </p>
       </section>
@@ -105,34 +129,27 @@ export function ChallengeStage({
         >
           {t("conversation.challengeResponseHelp")}
         </p>
-        <div className="mt-4">
-          <ChoiceOptionGroup
-            label={t("conversation.challengeResponse")}
-            value={response}
-            onChange={(value) => {
-              setResponse(value);
-              onSaveResponse(value);
-            }}
-            options={[
-              {
-                value: "direct",
-                label: t("conversation.responseOptionDirect"),
-                accessibleLabel: t("conversation.responseOptionDirect"),
-              },
-              {
-                value: "clarify",
-                label: t("conversation.responseOptionClarify"),
-                accessibleLabel: t("conversation.responseOptionClarify"),
-              },
-              {
-                value: "compromise",
-                label: t("conversation.responseOptionCompromise"),
-                accessibleLabel: t("conversation.responseOptionCompromise"),
-              },
-            ]}
-            className="grid gap-2 sm:grid-cols-3"
-          />
-        </div>
+        <label className="sr-only" htmlFor="challenge-response">
+          {t("conversation.challengeResponse")}
+        </label>
+        <textarea
+          id="challenge-response"
+          aria-describedby="challenge-response-help challenge-response-requirement"
+          lang="en"
+          dir="ltr"
+          rows={5}
+          maxLength={6000}
+          value={response}
+          onChange={(event) => {
+            setResponse(event.target.value);
+            onSaveResponse(event.target.value);
+          }}
+          placeholder={t("conversation.challengeResponsePlaceholder")}
+          className="mt-4 min-h-32 w-full rounded-xl border border-border bg-background p-3 text-base text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+        />
+        <p id="challenge-response-requirement" className="mt-2 text-sm text-muted-foreground">
+          {t("conversation.challengeResponseRequirement")}
+        </p>
       </section>
 
       <SpeechRecordCompare
@@ -157,7 +174,7 @@ export function ChallengeStage({
           </h2>
         </div>
 
-        <div className="mt-4">
+        <div className="mt-4" lang="en" dir="ltr">
           <TaskChecklist
             items={unit.speakingChallenge.tasks}
             checked={completedTasks}

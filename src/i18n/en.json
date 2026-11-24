@@ -78,7 +78,10 @@
     "returnToExplore": "Return to learning path",
     "checkAnswer": "Check answer",
     "playing": "Playing…",
-    "all": "All"
+    "all": "All",
+    "previous": "Previous",
+    "expand": "Show",
+    "collapse": "Hide"
   },
   "auth": {
     "email": "Email address",
@@ -102,44 +105,7 @@
     "step1": "Step 1 of 2",
     "step2": "Step 2 of 3",
     "step3": "Step 3 of 3",
-    "enterpriseProven": "Enterprise & Corporate Proven",
-    "clientPortfolio": "Client Portfolio & Supported Organizations",
-    "trustedTitle": "Trusted by Leading Enterprises & Teams",
-    "trustedSubtitle": "WordPix powers professional English communication and vocabulary fluency for teams across global industry leaders.",
-    "trustedHeroHeading": "Proven Across Global Industry Leaders",
-    "trustedHeroDesc": "From global technology giants to multinational healthcare and financial institutions, our visual learning engine empowers teams with real-world fluency.",
-    "trustedQuote": "WordPix revolutionized our cross-border teams' technical communication and presentation confidence through real-world visual immersion.",
-    "trustedAuthor": "Global Learning & Development Director",
-    "trustedFooterNote": "Supporting workforce transformation and visual English fluency worldwide.",
-    "filterAll": "All Sectors",
-    "filterTech": "Tech & Cloud",
-    "filterTelecom": "Telecom",
-    "filterHealthcare": "Healthcare",
-    "filterFinance": "Finance & Aviation",
-    "statLearners": "Active Enterprise Learners",
-    "statLearnersValue": "50,000+",
-    "statCompanies": "Corporate Programs",
-    "statCompaniesValue": "100+",
-    "statFluency": "Practical Fluency Rate",
-    "statFluencyValue": "99.4%",
-    "supportedInTraining": "Corporate English Supported",
     "continueToGoal": "Continue: Set Your Goals",
-    "partnerVodafoneSector": "Telecommunications",
-    "partnerVodafoneDesc": "Global network operations & international collaboration",
-    "partnerMicrosoftSector": "Cloud & Enterprise Tech",
-    "partnerMicrosoftDesc": "Engineering excellence & technical product leadership",
-    "partnerSiemensSector": "Industrial Engineering",
-    "partnerSiemensDesc": "Automation, energy systems & cross-border manufacturing",
-    "partnerEtisalatSector": "Digital & Telecom",
-    "partnerEtisalatDesc": "Next-generation digital infrastructure & enterprise AI",
-    "partnerAstraZenecaSector": "Healthcare & Life Sciences",
-    "partnerAstraZenecaDesc": "Global research, compliance & cross-functional medical dialogue",
-    "partnerHsbcSector": "Global Banking & Finance",
-    "partnerHsbcDesc": "International corporate transactions & executive finance",
-    "partnerEmiratesSector": "Aviation & Logistics",
-    "partnerEmiratesDesc": "World-class aviation safety, flight ops & passenger service",
-    "partnerDeloitteSector": "Strategy & Advisory",
-    "partnerDeloitteDesc": "Cross-border advisory, audit & executive strategy",
     "chooseLevel": "Choose Your Level",
     "chooseLevelDesc": "Pick your starting point and daily practice pace.",
     "selectProficiency": "Select proficiency level",
@@ -173,7 +139,7 @@
     "startWithWorld": "Start with {world} ({count} words)",
     "startWithFoundations": "Start with the guided foundations path, then explore picture topics",
     "welcomeWordPix": "Welcome to WordPix",
-    "masterFaster": "Master Vocabulary Faster",
+    "masterFaster": "Build vocabulary for everyday life",
     "connectWords": "Learn words through pictures. Practise listening, speaking, spelling, and sentence building.",
     "sceneAlt": "{world} scene as shown in a WordPix lesson",
     "wordsReady": "{count} {world} Words Ready",
@@ -197,7 +163,18 @@
     "heroPhotoAlt": "Two people looking at a laptop",
     "heroPhotoCaption": "English for everyday life",
     "guestSavingNote": "Your progress is saved locally to this device. No account is required to start.",
-    "selectLanguage": "Language"
+    "selectLanguage": "Language",
+    "courseWelcomeTitle": "Choose what you want to practise",
+    "courseWelcomeDescription": "Start with the vocabulary learning path. Four optional courses help you practise specific skills.",
+    "courseWelcomeLocal": "You can start without an account. Progress is saved on this device; account sync depends on the available connection and setup.",
+    "course_pronunciation": "Pronunciation",
+    "course_pronunciationDescription": "Listen to sound contrasts and practise with optional private recordings.",
+    "course_hadith": "Hadith English",
+    "course_hadithDescription": "Read source texts and practise their English vocabulary and meaning.",
+    "course_conversation": "Conversation",
+    "course_conversationDescription": "Read, discuss and rehearse useful responses.",
+    "course_business": "Business English",
+    "course_businessDescription": "Practise language for workplace situations and decisions."
   },
   "dashboard": {
     "greetingMorning": "Good morning",
@@ -1228,6 +1205,8 @@
   "exercise": {
     "questionOf": "Question {current} of {total}",
     "sentenceOf": "Sentence {current} of {total}",
+    "sentenceRetryOf": "Retry {current} of {total}",
+    "gapFillProgressAria": "Sentence practice progress",
     "positionOf": "{current} of {total}",
     "pressNumberToChoose": "Press 1–{count} to choose an option",
     "pressNumberToChooseWord": "Press 1–{count} to choose a word",
@@ -1651,7 +1630,19 @@
     "rhythmBeatAria": "Rhythm beat: {beat}",
     "previousLesson": "Previous lesson",
     "nextLesson": "Next lesson",
-    "answerPrompt": "Select an answer to continue"
+    "answerPrompt": "Select an answer to continue",
+    "weakReviewTitle": "Review weak listening targets",
+    "weakReviewDescription": "Up to four targets from earlier listening errors. This is supported practice; your original lesson evidence stays intact. Open the full lesson for speaking, stress and rhythm practice.",
+    "weakReviewListen": "Play recording",
+    "weakReviewQuestion": "Which expression did you hear?",
+    "weakReviewModel": "Compare with the model:",
+    "weakReviewUnavailable": "Recording unavailable. Retry from the lesson or continue without an assessed result.",
+    "weakReviewLesson": "Open full lesson",
+    "weakReviewComplete": "This short review is finished. Continue with a lesson when you are ready.",
+    "imageLoading": "Loading illustration…",
+    "previousPair": "Previous word pair",
+    "nextPair": "Next word pair",
+    "playShort": "Play model"
   },
   "hadith": {
     "backToCurriculum": "Back to curriculum",
@@ -1771,8 +1762,8 @@
     "practiceInstructions": "Complete all 10 retrieval questions. Use the picture clue to recall vocabulary; for sequence activities, select items in order and select an item again to remove it.",
     "reviewTomorrow": "Review tomorrow",
     "reviewInDays": "Review in {days} days",
-    "reviewPlanTomorrowConfirmed": "Your next review is scheduled for tomorrow. WordPix will show it when it is due.",
-    "reviewPlanConfirmed": "Your next review is scheduled in {days} days. WordPix will show it when it is due.",
+    "reviewPlanTomorrowConfirmed": "Suggested review: tomorrow. Finish the assessment to save this plan.",
+    "reviewPlanConfirmed": "Suggested review: in {days} days. Finish the assessment to save this plan.",
     "practiceCompletion": "Practice completion",
     "practiceImageAlt": "Vocabulary picture clue",
     "chooseMatchingWord": "Choose the word or expression that best matches this picture.",
@@ -1931,7 +1922,12 @@
     "howDidYouDo": "How did you do?",
     "gotIt": "I knew it",
     "needReview": "I need more review",
-    "sentenceFrame": "Useful sentence starter"
+    "sentenceFrame": "Useful sentence starter",
+    "imageUnavailable": "Illustration unavailable",
+    "imageUnavailableDesc": "This picture is unavailable. Retry or skip this item; it will not count as independent recognition.",
+    "unavailablePractice": "Some picture checks are unavailable. You can continue learning; independent assessment remains pending.",
+    "editorialPreview": "New understanding checks are an editorial preview based on the preserved translation; qualified source review is pending.",
+    "assessmentPending": "This assessment is pending. Complete all available practice checks before an assessed result or review schedule is saved. You can continue reading without a pass or a wrong attempt."
   },
   "speechPractice": {
     "title": "Listen, record, and compare",
@@ -2091,8 +2087,8 @@
     "realWorldChallenge": "Real-World Challenge",
     "taskChecklist": "Challenge Tasks Checklist",
     "challengeResponse": "Your response",
-    "challengeResponseHelp": "Write a short outline or transcript of what you will say. Include a clear position and supporting reasons (at least 20 characters).",
-    "challengeResponsePlaceholder": "Draft your opening, reasons, evidence, and response to another viewpoint...",
+    "challengeResponseHelp": "Write a short outline or transcript with a clear position and supporting reasons.",
+    "challengeResponsePlaceholder": "Write your response to the scenario. Give a reason or an example.",
     "challengeResponseCount": "{count} characters written",
     "challengeSpeakingStudio": "Final speaking rehearsal",
     "challengeSpeakingHelp": "Listen to the useful frames, record your complete response, and review your clarity before finishing.",
@@ -2109,7 +2105,11 @@
     "responseOptionClarify": "Ask a clarifying question",
     "responseOptionCompromise": "Offer a balanced compromise",
     "targetTermDesc": "Study how “{{term}}” is used in this conversation.",
-    "optionalVote": "Choose a position if you like, or continue and answer later."
+    "optionalVote": "Choose a position if you like, or continue and answer later.",
+    "discussionPurpose": "Explore one prompt and practise a short response. On your own, give one view and then answer it from another perspective.",
+    "challengePurpose": "Bring the lesson together in one final response. Practising alone? Record both roles or write your response, then use the checklist for reflection.",
+    "phraseReference": "Phrase reference",
+    "challengeResponseRequirement": "Use at least three words and address the task checklist. Your draft is saved; this is practice, not an automatic speaking grade."
   },
   "business": {
     "title": "Beyond Business English",
@@ -2182,7 +2182,7 @@
       "noRecallTitle": "No Recall Required",
       "noRecallBody": "This unit has no preceding spaced repetition tasks. You are ready to begin the warm-up!",
       "beginWarmup": "Begin Warm-Up",
-      "stageTag": "Stage 0 · Spaced Repetition Recall",
+      "stageTag": "Spaced Repetition Recall",
       "srBadge": "Spaced Repetition",
       "sourceUnitLang": "Unit {number} Language",
       "heading": "Quick Recall · Unit {number}: {title}",
@@ -2214,12 +2214,12 @@
       "choicesLabel": "Recall choices"
     },
     "warmup": {
-      "stageTag": "Stage 1 · Warm-Up Discussions",
+      "stageTag": "Warm-Up Discussions",
       "essentialQuestion": "Essential Question",
       "speakingGoalLabel": "Speaking Goal:",
       "reflectHeading": "Warm-Up Workplace Scenarios",
-      "instructionsFallback": "Choose the best answer.",
-      "feedbackTitle": "Strategic Workplace Feedback",
+      "instructionsFallback": "Choose a response to reflect on. This warm-up is not scored.",
+      "feedbackTitle": "A workplace perspective",
       "recommendedBadge": "Recommended Best Practice",
       "alternativeBadge": "Alternative Approach",
       "selectedOptionNote": "You chose Option {key}. Review the strategic workplace feedback below:",
@@ -2228,7 +2228,7 @@
       "bestPracticeOption": "Recommended answer: Option {option}"
     },
     "input": {
-      "stageTag": "Stage 2 · Main Input",
+      "stageTag": "Main Input",
       "scenarioTag": "{level} · Authentic Workplace Scenario",
       "executiveBriefing": "Executive Briefing",
       "contextAndSetting": "Context & Setting",
@@ -2238,7 +2238,7 @@
       "continueToVocab": "Continue to Language Bank"
     },
     "vocabStage": {
-      "stageTag": "Stage 3 · Language Bank",
+      "stageTag": "Language Bank",
       "targetTermsCount": "{count} Target Workplace Terms",
       "heading": "3. Language Bank — Core Vocabulary",
       "subtitle": "Learn useful words and phrases.",
@@ -2247,28 +2247,29 @@
       "showingCount": "Showing {shown} of {total} terms",
       "emptyFilter": "No vocabulary terms match your filter criteria.",
       "catalogedFooter": "All {count} terms cataloged with authentic workplace examples.",
-      "continueToUsage": "Continue to Usage Focus"
+      "continueToUsage": "Continue to Usage Focus",
+      "glossNote": "Arabic glosses are learning aids in editorial preview, not a full translation of the course."
     },
     "usage": {
-      "stageTag": "Stage 4 · Usage Focus",
+      "stageTag": "Usage Focus",
       "functionalPatternTag": "{level} · Functional Pattern",
       "linguisticFramework": "Linguistic Framework",
       "contextFunctionLabel": "Context / Function",
       "continueToExercises": "Continue to Practice Exercises"
     },
     "exercises": {
-      "stageTag": "Stage 5 · Practice Exercise Set",
+      "stageTag": "Practice Exercise Set",
       "bestScore": "Best: {score}/{total}",
       "proceedToDiscussion": "Proceed to Discussion"
     },
     "discussion": {
-      "stageTag": "Stage 6 · Discussion Questions",
+      "stageTag": "Discussion Questions",
       "analysisTag": "{level} · Deep Strategic Analysis",
       "subtitle": "Choose your view.",
       "continueToSpeaking": "Continue to Speaking Task"
     },
     "speaking": {
-      "stageTag": "Stage 7 · Main Speaking Task",
+      "stageTag": "Main Speaking Task",
       "simulationTag": "{level} · Real-World Simulation",
       "RolePlayBrief": "Roleplay & Simulation",
       "keySpeakingPrinciple": "Key Speaking Principle",
@@ -2286,10 +2287,11 @@
       "SelfEvaluationChecklist": "Can-Do Self-Assessment Checklist",
       "checklistCompletedCount": "{completed} / {total} Completed",
       "checklistInstructions": "Listen to your delivery and check each criterion you demonstrated:",
-      "continueToReview": "Continue to Review & Confidence"
+      "continueToReview": "Continue to Review & Confidence",
+      "soloPractice": "Practising alone? Take both roles in turn, or record one response to the brief. Use the checklist to reflect; it is not an independent speaking assessment."
     },
     "review": {
-      "stageTag": "Stage 8 · Review & Recycling",
+      "stageTag": "Review & Recycling",
       "retentionTag": "{level} · Long-Term Retention",
       "lessonCompletedBadge": "Lesson Completed",
       "congratsTitle": "Congratulations! You've Completed {title}",
@@ -2297,14 +2299,23 @@
       "recycledHeading": "Key Grammar & Phrasals Recycled",
       "selfRatingHeading": "Spaced Repetition & Self-Rating",
       "selfRatingPrompt": "Rate your confidence in applying this unit's language at work:",
-      "proceedToNextUnit": "Proceed to Next Unit"
+      "proceedToNextUnit": "Proceed to Next Unit",
+      "confidenceNotYet": "Not Yet · Needs Review",
+      "confidenceAlmost": "Almost · Comfortable",
+      "confidenceReady": "Ready · Ready to Use",
+      "reviewPendingTitle": "Review this lesson",
+      "reviewPendingBody": "Complete the required activities to finish this lesson and earn mastery.",
+      "pendingExercises": "Complete the Practice Exercise Set",
+      "pendingSpeaking": "Complete the Main Speaking Task",
+      "remainingRequirements": "Remaining requirements:"
     },
     "choiceAgree": "Agree",
     "choiceUnsure": "Not sure",
     "choiceDisagree": "Disagree",
     "searchPlaceholder": "Search units, topics, or skills…",
     "vocabularySearchPlaceholder": "Search terms, definitions, or examples…",
-    "curriculumTitle": "Business English curriculum"
+    "curriculumTitle": "Business English curriculum",
+    "writtenCaseNote": "Additional written practice · recording not available for this new case."
   },
   "wordInspector": {
     "pronounce": "Pronounce {word}"
@@ -2351,7 +2362,14 @@
     "questionPillLabel": "Question {number}",
     "pageOf": "Page {current} of {total}",
     "previousPage": "Previous",
-    "nextPage": "Next Questions"
+    "nextPage": "Next Questions",
+    "emptyTitle": "Practice questions are unavailable",
+    "emptyDescription": "No practice questions are configured for this activity yet. You can continue with the rest of the lesson.",
+    "jumpToQuestion": "Jump to question",
+    "progressLabel": "Quiz progress",
+    "practiseMissed": "Practise missed items",
+    "practiceEvidence": "This is supported practice. Your original assessment result is unchanged.",
+    "revisedAttempt": "These questions have changed. Your previous progress is kept in history; this is a new attempt."
   },
   "listening": {
     "missingWordPlaceholder": "Type the missing word…"
@@ -2701,5 +2719,9 @@
     "pack_removing": "Removing this unit’s saved images…",
     "packStorageError": "There is not enough usable storage, or storage could not be written. Free space and retry.",
     "wordReferenceHint": "Vocabulary reference. Read the sentence for the full situation."
+  },
+  "contentReview": {
+    "unavailableTitle": "This activity is not available yet",
+    "unavailableDescription": "You can continue to the next activity. No result is recorded for this activity."
   }
 }

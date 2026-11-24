@@ -18,7 +18,7 @@ export function WarmupStage({ unit, savedVote, onVote, onNext }: Props) {
   const { t } = useI18n();
   const [selectedVote, setSelectedVote] = useState<string | undefined>(savedVote);
   const [showArabic, setShowArabic] = useState(false);
-  const hasArabicTranslation = /[\u0600-\u06ff]/.test(unit.warmup.bigQuestionAr ?? "");
+  const hasArabicTranslation = Boolean(unit.warmup.bigQuestionAr || unit.warmup.prompts.some(prompt => prompt.ar));
 
   const handleSelectVote = (optionId: string) => {
     setSelectedVote(optionId);
@@ -55,7 +55,7 @@ export function WarmupStage({ unit, savedVote, onVote, onNext }: Props) {
         >
           <BilingualTextBlock
             english={`“${unit.warmup.bigQuestion}”`}
-            arabic={`“${unit.warmup.bigQuestionAr}”`}
+            arabic={unit.warmup.bigQuestionAr ? `“${unit.warmup.bigQuestionAr}”` : undefined}
             showArabic={showArabic}
             arabicClassName="text-primary"
           />
