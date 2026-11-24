@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-11-04T09:36:08.026Z",
+  "method": "Exhaustive configured source/selector inventory and rule-based screening; not a claim of complete human semantic approval.",
+  "flagsAreNotVerdicts": true,
+  "sourceFiles": 938,
+  "sourceFingerprint": "818412df0ab524f71b18a3b3e7981289a78103254b9c198e0bf26faa38e72884",
+  "records": 116469,
+  "uniqueTexts": 62085,
+  "byCategory": {
+    "dialogue": 2201,
+    "example": 27361,
+    "other-context": 11740,
+    "quiz": 62639,
+    "story": 12528
+  },
+  "issueCounts": {
+    "answer-visible-in-question-needs-review": 116,
+    "double-sentence-punctuation": 34,
+    "generic-staging-needs-natural-context-review": 256,
+    "long-prose-needs-editorial-read": 130,
+    "number-or-word-list-may-lack-communicative-purpose": 99,
+    "talks-about-word-instead-of-using-it": 5
+  },
+  "uniqueFlaggedTexts": 366,
+  "runtime": {
+    "units": 201,
+    "groups": 865,
+    "words": 11854,
+    "releasedUsageLessons": 864,
+    "availableStoryBundles": 864,
+    "gaps": 1256
+  },
+  "historical": {
+    "sourceGeneratedAt": "2026-11-02T19:08:36.444Z",
+    "transcripts": 8348,
+    "characters": 1434786,
+    "groups": 865
+  }
+}

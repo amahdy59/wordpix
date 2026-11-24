@@ -1,0 +1,2836 @@
+{
+  "schemaVersion": 1,
+  "scope": "58 deduplicated candidate briefs, not a confirmed new-image count.",
+  "mappingChanges": 0,
+  "r2Writes": 0,
+  "briefs": [
+    {
+      "id": "WP-APP-01",
+      "track": "core",
+      "term": "shampoo",
+      "disposition": "replacement-candidate",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-01-shampoo.png",
+      "issue": "Current vocabulary picture shows a dog outdoors, without shampoo. Existing pet-shampoo alternative has prominent product text.",
+      "currentLocations": [
+        {
+          "auditId": "use-16335",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "shampoo",
+          "kind": "vocabulary",
+          "text": "Shampoo",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/shampoo.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/shampoo.avif"
+        },
+        {
+          "auditId": "use-16336",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "shampoo",
+          "kind": "sentence",
+          "text": "The nesting box and shampoo are on a different display.",
+          "resolvedUrl": null,
+          "imagePath": null,
+          "key": null
+        }
+      ],
+      "proposedVisualExample": "The pet shampoo is on the grooming counter.",
+      "description": "A plain unbranded pet-shampoo pump bottle beside a small pet grooming brush and folded towel on a clean grooming counter. A small patch of foam beside the bottle establishes washing context. No animals, people, writing or invented brand. The accompanying caption identifies pet shampoo; a blank bottle cannot uniquely establish its contents.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-02",
+      "track": "core",
+      "term": "hook",
+      "disposition": "replacement-candidate",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-02-hook.png",
+      "issue": "Current image shows a malformed hook apparently embedded in coastal rock; the lesson specifies a fishing hook attached to line.",
+      "currentLocations": [
+        {
+          "auditId": "use-8770",
+          "track": "core",
+          "unitId": "harbor",
+          "lessonId": "harbor-4",
+          "wordId": "hook",
+          "kind": "vocabulary",
+          "text": "Hook",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/harbor/hook.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/harbor/hook.avif"
+        },
+        {
+          "auditId": "use-8771",
+          "track": "core",
+          "unitId": "harbor",
+          "lessonId": "harbor-4",
+          "wordId": "hook",
+          "kind": "sentence",
+          "text": "The fishing hook is attached to the line.",
+          "resolvedUrl": null,
+          "imagePath": null,
+          "key": null
+        }
+      ],
+      "proposedVisualExample": "The fishing hook is attached to the line.",
+      "description": "Close-up of one realistic small curved metal fishing hook with a visible eye and point, correctly tied to a short clear fishing line, lying flat on a neutral pale surface. Entire curve and knot visible. No people, fish, hands or dramatic coastal scenery.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-03",
+      "track": "core",
+      "term": "macula",
+      "disposition": "replacement-candidate",
+      "purpose": "Anatomical reference; expert review required",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-03-macula.png",
+      "issue": "Current diagram contains misspelled labels and anatomically questionable leader-line placement. Do not use it as authoritative anatomy.",
+      "currentLocations": [
+        {
+          "auditId": "use-14246",
+          "track": "core",
+          "unitId": "eye-doctor",
+          "lessonId": "eye-doctor-6",
+          "wordId": "macula",
+          "kind": "vocabulary",
+          "text": "Macula",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/eye-doctor/macula.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/eye-doctor/macula.avif"
+        },
+        {
+          "auditId": "use-14247",
+          "track": "core",
+          "unitId": "eye-doctor",
+          "lessonId": "eye-doctor-6",
+          "wordId": "macula",
+          "kind": "sentence",
+          "text": "The macula is the specialized oval-shaped pigmented area near the center of the retina responsible for sharp, high-resolution central vision.",
+          "resolvedUrl": null,
+          "imagePath": null,
+          "key": null
+        },
+        {
+          "auditId": "use-14248",
+          "track": "core",
+          "unitId": "eye-doctor",
+          "lessonId": "eye-doctor-6",
+          "wordId": "macula",
+          "kind": "sentence",
+          "text": "The doctor examines the macula to rule out early degeneration.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/sentence-eye-doctor-6-macula-89df4deace/c2f2ef2f148836e963f4bc31c8b204c04367b74624b8f2d96cbf378556b04540.webp",
+          "imagePath": null,
+          "key": "question-images/v2/sentence-eye-doctor-6-macula-89df4deace/c2f2ef2f148836e963f4bc31c8b204c04367b74624b8f2d96cbf378556b04540.webp"
+        }
+      ],
+      "proposedVisualExample": "The macula supports detailed central vision.",
+      "description": "A clean educational illustration of the inside back surface of an adult eye, showing the retina, the optic disc offset nasally and branching vessels, and the macula with its small central foveal depression temporally. Highlight the macular region subtly. No printed labels, arrows to incorrect structures or decorative anatomy. Independent anatomical verification is mandatory before use.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-04",
+      "track": "core",
+      "term": "equinox",
+      "disposition": "replacement-candidate",
+      "purpose": "Science reference; specialist review required",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-04-equinox.png",
+      "issue": "Current diagram prints EQUINOX and uses a confusing illumination model. Teaching reference and assessment need separate treatment.",
+      "currentLocations": [
+        {
+          "auditId": "use-19814",
+          "track": "core",
+          "unitId": "seasons-weather",
+          "lessonId": "seasons-weather-1",
+          "wordId": "equinox",
+          "kind": "vocabulary",
+          "text": "Equinox",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/seasons-weather/equinox.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/seasons-weather/equinox.avif"
+        },
+        {
+          "auditId": "use-19815",
+          "track": "core",
+          "unitId": "seasons-weather",
+          "lessonId": "seasons-weather-1",
+          "wordId": "equinox",
+          "kind": "sentence",
+          "text": "This is an equinox.",
+          "resolvedUrl": null,
+          "imagePath": null,
+          "key": null
+        }
+      ],
+      "proposedVisualExample": "At an equinox, day and night are approximately equal in length.",
+      "description": "Scientifically accurate two-panel diagram: sunlight from one direction strikes Earth at an equinox; Earth axis and equator are consistent, and the illumination boundary passes through both poles. A second simple 24-part circular band shows approximately equal light and dark halves, with no numerals or words. Treat equal day/night as approximate, not exact at every location. Scientific review required.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-05",
+      "track": "core",
+      "term": "marine-reserve",
+      "disposition": "optional-context-only; prefer text",
+      "purpose": "Context with explanatory caption",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-05-marine-reserve.png",
+      "issue": "Current image spells out MARINE RESERVE. Removing text alone cannot make legal protection visually identifiable.",
+      "currentLocations": [
+        {
+          "auditId": "use-4787",
+          "track": "core",
+          "unitId": "coral-reef",
+          "lessonId": "coral-reef-4",
+          "wordId": "marine-reserve",
+          "kind": "vocabulary",
+          "text": "Marine Reserve",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/coral-reef/marine-reserve.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/coral-reef/marine-reserve.avif"
+        },
+        {
+          "auditId": "use-4788",
+          "track": "core",
+          "unitId": "coral-reef",
+          "lessonId": "coral-reef-4",
+          "wordId": "marine-reserve",
+          "kind": "sentence",
+          "text": "Fishing is restricted in the marine reserve.",
+          "resolvedUrl": null,
+          "imagePath": null,
+          "key": null
+        }
+      ],
+      "proposedVisualExample": "Fishing is restricted in the marine reserve.",
+      "description": "A clear underwater coral reef with fish and a small plain boundary buoy visible through the water near the surface. No boards, signs, text, fishing equipment or divers. The lesson caption supplies protected-area status; this is context only and must not independently test whether a reef is legally protected.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-06",
+      "track": "core",
+      "term": "emergency-phone",
+      "disposition": "conditional-scene; inspect reuse first",
+      "purpose": "Scene support for held park uses",
+      "aspectRatio": "4:3",
+      "filename": "wp-app-06-emergency-phone.png",
+      "issue": "Three held sentence/scene uses need an emergency phone and illuminated button; current vocabulary candidate may serve a limited reference.",
+      "currentLocations": [
+        {
+          "auditId": "use-1374",
+          "track": "core",
+          "unitId": "park",
+          "lessonId": "park-4",
+          "wordId": "emergency-phone",
+          "kind": "vocabulary",
+          "text": "Emergency Phone",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/park/emergency-phone.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/park/emergency-phone.avif"
+        },
+        {
+          "auditId": "use-1375",
+          "track": "core",
+          "unitId": "park",
+          "lessonId": "park-4",
+          "wordId": "emergency-phone",
+          "kind": "sentence",
+          "text": "A blue pillar housing an illuminated emergency phone provides direct connection to park rangers.",
+          "resolvedUrl": null,
+          "imagePath": null,
+          "key": null
+        },
+        {
+          "auditId": "use-1376",
+          "track": "core",
+          "unitId": "park",
+          "lessonId": "park-4",
+          "wordId": "emergency-phone",
+          "kind": "sentence",
+          "text": "The emergency phone button lights up.",
+          "resolvedUrl": null,
+          "imagePath": null,
+          "key": null
+        }
+      ],
+      "proposedVisualExample": "The emergency phone button lights up.",
+      "description": "An unbranded blue emergency call pillar beside a simple park path. A recognisable handset/intercom, speaker grille and one softly illuminated push button are prominent in the foreground. No people, text, emergency numbers or logos. The lesson text explains the ranger connection, which cannot be proved by the photograph.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-07",
+      "track": "core",
+      "term": "turn",
+      "disposition": "conditional-scene; inspect reuse first",
+      "purpose": "Active action scene",
+      "aspectRatio": "4:3",
+      "filename": "wp-app-07-turn.png",
+      "issue": "Held scene describes an active cyclist turning; vocabulary illustration may provide only a reference.",
+      "currentLocations": [
+        {
+          "auditId": "use-13242",
+          "track": "core",
+          "unitId": "bicycle-shop",
+          "lessonId": "bicycle-shop-4",
+          "wordId": "turn",
+          "kind": "vocabulary",
+          "text": "Turn",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/bicycle-shop/turn.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/bicycle-shop/turn.avif"
+        },
+        {
+          "auditId": "use-13243",
+          "track": "core",
+          "unitId": "bicycle-shop",
+          "lessonId": "bicycle-shop-4",
+          "wordId": "turn",
+          "kind": "sentence",
+          "text": "Stands hold bikes, and wrenches turn spokes.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/bicycle-shop-4-usage-scene-1/2210985883b24a78a173876ccc2fcb2cc9f7a38a43827e8a3636789ac8fff8ed.webp",
+          "imagePath": null,
+          "key": "question-images/v2/bicycle-shop-4-usage-scene-1/2210985883b24a78a173876ccc2fcb2cc9f7a38a43827e8a3636789ac8fff8ed.webp"
+        },
+        {
+          "auditId": "use-13244",
+          "track": "core",
+          "unitId": "bicycle-shop",
+          "lessonId": "bicycle-shop-4",
+          "wordId": "turn",
+          "kind": "sentence",
+          "text": "To execute a balanced turn on a bicycle, the rider looks through the curve, gently counters-steers, and leans the bike into the corner.",
+          "resolvedUrl": null,
+          "imagePath": null,
+          "key": null
+        }
+      ],
+      "proposedVisualExample": "The cyclist makes a controlled right turn.",
+      "description": "One adult male cyclist wearing a properly fitted helmet and modest long-sleeved cycling clothes makes a controlled right-hand turn on a broad empty paved path. Show both wheels, the curved path and a natural modest lean clearly. No traffic, danger, arrows, words or extra people. Do not claim the single frame proves earlier braking or a sequence of steering inputs.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-08",
+      "track": "pronunciation",
+      "term": "feet",
+      "disposition": "replacement-candidate",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-08-feet.png",
+      "issue": "Original shows shoes and prints FEET.",
+      "currentLocations": [
+        {
+          "auditId": "use-30809",
+          "track": "pronunciation",
+          "unitId": "lesson-02",
+          "lessonId": null,
+          "wordId": "feet",
+          "kind": "active-target-image",
+          "text": "feet",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/9a29b95c3e72aa9bb44e85d4f8b13e6406fa54cc.png",
+          "imagePath": "pronunciation/v1/images/9a29b95c3e72aa9bb44e85d4f8b13e6406fa54cc.png",
+          "key": "pronunciation/v1/images/9a29b95c3e72aa9bb44e85d4f8b13e6406fa54cc.png"
+        },
+        {
+          "auditId": "use-31214",
+          "track": "pronunciation",
+          "unitId": "lesson-21",
+          "lessonId": null,
+          "wordId": "feet",
+          "kind": "active-target-image",
+          "text": "feet",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/9a29b95c3e72aa9bb44e85d4f8b13e6406fa54cc.png",
+          "imagePath": "pronunciation/v1/images/9a29b95c3e72aa9bb44e85d4f8b13e6406fa54cc.png",
+          "key": "pronunciation/v1/images/9a29b95c3e72aa9bb44e85d4f8b13e6406fa54cc.png"
+        },
+        {
+          "auditId": "use-31295",
+          "track": "pronunciation",
+          "unitId": "lesson-25",
+          "lessonId": null,
+          "wordId": "feet",
+          "kind": "active-target-image",
+          "text": "feet",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/9a29b95c3e72aa9bb44e85d4f8b13e6406fa54cc.png",
+          "imagePath": "pronunciation/v1/images/9a29b95c3e72aa9bb44e85d4f8b13e6406fa54cc.png",
+          "key": "pronunciation/v1/images/9a29b95c3e72aa9bb44e85d4f8b13e6406fa54cc.png"
+        }
+      ],
+      "proposedVisualExample": "Both feet rest on the mat.",
+      "description": "Close-up of two adult male bare feet resting naturally side by side on a clean neutral mat, framed only from the lower trouser hems downward. All toes, heels and ankles are visible with correct anatomy. No footwear, text, faces or extra people.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-09",
+      "track": "pronunciation",
+      "term": "bit",
+      "disposition": "content-sense-check-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-09-bit.png",
+      "issue": "Original shows a bitten apple with BIT printed on it, confusing bit and bite.",
+      "currentLocations": [
+        {
+          "auditId": "use-30816",
+          "track": "pronunciation",
+          "unitId": "lesson-02",
+          "lessonId": null,
+          "wordId": "bit",
+          "kind": "active-target-image",
+          "text": "bit",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png",
+          "imagePath": "pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png",
+          "key": "pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png"
+        },
+        {
+          "auditId": "use-30829",
+          "track": "pronunciation",
+          "unitId": "lesson-03",
+          "lessonId": null,
+          "wordId": "bit",
+          "kind": "active-target-image",
+          "text": "bit",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png",
+          "imagePath": "pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png",
+          "key": "pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png"
+        },
+        {
+          "auditId": "use-31221",
+          "track": "pronunciation",
+          "unitId": "lesson-21",
+          "lessonId": null,
+          "wordId": "bit",
+          "kind": "active-target-image",
+          "text": "bit",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png",
+          "imagePath": "pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png",
+          "key": "pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png"
+        },
+        {
+          "auditId": "use-31236",
+          "track": "pronunciation",
+          "unitId": "lesson-22",
+          "lessonId": null,
+          "wordId": "bit",
+          "kind": "active-target-image",
+          "text": "bit",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png",
+          "imagePath": "pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png",
+          "key": "pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png"
+        },
+        {
+          "auditId": "use-31302",
+          "track": "pronunciation",
+          "unitId": "lesson-25",
+          "lessonId": null,
+          "wordId": "bit",
+          "kind": "active-target-image",
+          "text": "bit",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png",
+          "imagePath": "pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png",
+          "key": "pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png"
+        },
+        {
+          "auditId": "use-31315",
+          "track": "pronunciation",
+          "unitId": "lesson-26",
+          "lessonId": null,
+          "wordId": "bit",
+          "kind": "active-target-image",
+          "text": "bit",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png",
+          "imagePath": "pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png",
+          "key": "pronunciation/v1/images/7c39605265e022e87f535000cdd455eb96e91d1c.png"
+        }
+      ],
+      "proposedVisualExample": "He ate a small bit of biscuit.",
+      "description": "Close-up of a small broken piece of plain biscuit beside the much larger remaining biscuit on a simple plate. No people, mouths, teeth, words or quantities. The spoken example must specify the intended small-amount sense of bit; if the target is past tense of bite, author a different reviewed scene.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-10",
+      "track": "pronunciation",
+      "term": "eyes",
+      "disposition": "replacement-candidate",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-10-eyes.png",
+      "issue": "Original is a whole smiling face; eyes are not the diagnostic focus.",
+      "currentLocations": [
+        {
+          "auditId": "use-31061",
+          "track": "pronunciation",
+          "unitId": "lesson-13",
+          "lessonId": null,
+          "wordId": "eyes",
+          "kind": "active-target-image",
+          "text": "eyes",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/e758ad5eb696bd009a5f7711ff0f2a69355b8dc9.png",
+          "imagePath": "pronunciation/v1/images/e758ad5eb696bd009a5f7711ff0f2a69355b8dc9.png",
+          "key": "pronunciation/v1/images/e758ad5eb696bd009a5f7711ff0f2a69355b8dc9.png"
+        },
+        {
+          "auditId": "use-31503",
+          "track": "pronunciation",
+          "unitId": "lesson-35",
+          "lessonId": null,
+          "wordId": "eyes",
+          "kind": "active-target-image",
+          "text": "eyes",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/e758ad5eb696bd009a5f7711ff0f2a69355b8dc9.png",
+          "imagePath": "pronunciation/v1/images/e758ad5eb696bd009a5f7711ff0f2a69355b8dc9.png",
+          "key": "pronunciation/v1/images/e758ad5eb696bd009a5f7711ff0f2a69355b8dc9.png"
+        },
+        {
+          "auditId": "use-32016",
+          "track": "pronunciation",
+          "unitId": "lesson-61",
+          "lessonId": null,
+          "wordId": "eyes",
+          "kind": "active-target-image",
+          "text": "eyes",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/e758ad5eb696bd009a5f7711ff0f2a69355b8dc9.png",
+          "imagePath": "pronunciation/v1/images/e758ad5eb696bd009a5f7711ff0f2a69355b8dc9.png",
+          "key": "pronunciation/v1/images/e758ad5eb696bd009a5f7711ff0f2a69355b8dc9.png"
+        }
+      ],
+      "proposedVisualExample": "Both eyes are open.",
+      "description": "Tight frontal close-up of both eyes and eyebrows of one adult man, including the bridge of the nose. Both natural eyes clearly open with correct pupils and matching light. No text, glasses or additional facial features dominating the composition.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-11",
+      "track": "pronunciation",
+      "term": "phase",
+      "disposition": "replacement-candidate",
+      "purpose": "Science context for phase",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-11-phase.png",
+      "issue": "Original shows a full moon and crescent simultaneously in one sky and includes a child unnecessarily.",
+      "currentLocations": [
+        {
+          "auditId": "use-31057",
+          "track": "pronunciation",
+          "unitId": "lesson-13",
+          "lessonId": null,
+          "wordId": "phase",
+          "kind": "active-target-image",
+          "text": "phase",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/4816488dc038f89c67beaf2ce6f952129fd94f5c.png",
+          "imagePath": "pronunciation/v1/images/4816488dc038f89c67beaf2ce6f952129fd94f5c.png",
+          "key": "pronunciation/v1/images/4816488dc038f89c67beaf2ce6f952129fd94f5c.png"
+        },
+        {
+          "auditId": "use-31499",
+          "track": "pronunciation",
+          "unitId": "lesson-35",
+          "lessonId": null,
+          "wordId": "phase",
+          "kind": "active-target-image",
+          "text": "phase",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/4816488dc038f89c67beaf2ce6f952129fd94f5c.png",
+          "imagePath": "pronunciation/v1/images/4816488dc038f89c67beaf2ce6f952129fd94f5c.png",
+          "key": "pronunciation/v1/images/4816488dc038f89c67beaf2ce6f952129fd94f5c.png"
+        }
+      ],
+      "proposedVisualExample": "The Moon changes phase over time.",
+      "description": "Four clean separate panels showing the same Moon at new, first quarter, full and last quarter phases. Identical lunar size and consistent terminator geometry on a quiet dark background. These are different times, not simultaneous moons in one sky. No people, labels, dates or decorative stars. Astronomy review before use.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-12",
+      "track": "pronunciation",
+      "term": "pin",
+      "disposition": "optional-sense-clarification",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-12-pin.png",
+      "issue": "Original safety pin is recognisable but may not match the intended straight-pin sense; conditional clarification.",
+      "currentLocations": [
+        {
+          "auditId": "use-30796",
+          "track": "pronunciation",
+          "unitId": "lesson-01",
+          "lessonId": null,
+          "wordId": "pin",
+          "kind": "active-target-image",
+          "text": "pin",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "imagePath": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "key": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png"
+        },
+        {
+          "auditId": "use-30825",
+          "track": "pronunciation",
+          "unitId": "lesson-03",
+          "lessonId": null,
+          "wordId": "pin",
+          "kind": "active-target-image",
+          "text": "pin",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "imagePath": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "key": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png"
+        },
+        {
+          "auditId": "use-30909",
+          "track": "pronunciation",
+          "unitId": "lesson-07",
+          "lessonId": null,
+          "wordId": "pin",
+          "kind": "active-target-image",
+          "text": "pin",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "imagePath": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "key": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png"
+        },
+        {
+          "auditId": "use-30931",
+          "track": "pronunciation",
+          "unitId": "lesson-08",
+          "lessonId": null,
+          "wordId": "pin",
+          "kind": "active-target-image",
+          "text": "pin",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "imagePath": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "key": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png"
+        },
+        {
+          "auditId": "use-30970",
+          "track": "pronunciation",
+          "unitId": "lesson-09",
+          "lessonId": null,
+          "wordId": "pin",
+          "kind": "active-target-image",
+          "text": "pin",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "imagePath": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "key": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png"
+        },
+        {
+          "auditId": "use-31186",
+          "track": "pronunciation",
+          "unitId": "lesson-19",
+          "lessonId": null,
+          "wordId": "pin",
+          "kind": "active-target-image",
+          "text": "pin",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "imagePath": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "key": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png"
+        },
+        {
+          "auditId": "use-31230",
+          "track": "pronunciation",
+          "unitId": "lesson-22",
+          "lessonId": null,
+          "wordId": "pin",
+          "kind": "active-target-image",
+          "text": "pin",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "imagePath": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "key": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png"
+        },
+        {
+          "auditId": "use-31311",
+          "track": "pronunciation",
+          "unitId": "lesson-26",
+          "lessonId": null,
+          "wordId": "pin",
+          "kind": "active-target-image",
+          "text": "pin",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "imagePath": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "key": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png"
+        },
+        {
+          "auditId": "use-31393",
+          "track": "pronunciation",
+          "unitId": "lesson-30",
+          "lessonId": null,
+          "wordId": "pin",
+          "kind": "active-target-image",
+          "text": "pin",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "imagePath": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "key": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png"
+        },
+        {
+          "auditId": "use-31418",
+          "track": "pronunciation",
+          "unitId": "lesson-31",
+          "lessonId": null,
+          "wordId": "pin",
+          "kind": "active-target-image",
+          "text": "pin",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "imagePath": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "key": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png"
+        },
+        {
+          "auditId": "use-32151",
+          "track": "pronunciation",
+          "unitId": "lesson-68",
+          "lessonId": null,
+          "wordId": "pin",
+          "kind": "active-target-image",
+          "text": "pin",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "imagePath": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png",
+          "key": "pronunciation/v1/images/f02484fd6e3b26958b4f6e01d9f421b45da16f44.png"
+        }
+      ],
+      "proposedVisualExample": "A pin lies on the fabric.",
+      "description": "One straight sewing pin with a small round coloured head and a sharp metal point, lying diagonally on plain fabric. Entire pin visible, realistic proportions. No hand, safety-pin clasp, text or additional objects.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-13",
+      "track": "hadith",
+      "term": "made a mistake",
+      "disposition": "replacement-candidate",
+      "purpose": "Adult everyday vocabulary context",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-13-made-a-mistake.png",
+      "issue": "Existing vocabulary scene is a child in class; existing mistake alternative is a labelled algebra paper.",
+      "currentLocations": [
+        {
+          "auditId": "use-32187",
+          "track": "hadith",
+          "unitId": "hadith-18",
+          "lessonId": null,
+          "wordId": "made a mistake",
+          "kind": "scored-image-choice",
+          "text": "Which word or expression from this lesson matches the picture?",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/hadith/v1/images/fa2b3f7e721299b8ecad36fb73cbea66117a7a24.png",
+          "imagePath": "hadith/v1/images/fa2b3f7e721299b8ecad36fb73cbea66117a7a24.png",
+          "key": "hadith/v1/images/fa2b3f7e721299b8ecad36fb73cbea66117a7a24.png"
+        },
+        {
+          "auditId": "use-35564",
+          "track": "hadith",
+          "unitId": "hadith-18",
+          "lessonId": null,
+          "wordId": "made a mistake",
+          "kind": "vocabulary",
+          "text": "made a mistake",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/hadith/v1/images/fa2b3f7e721299b8ecad36fb73cbea66117a7a24.png",
+          "imagePath": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/hadith/v1/images/fa2b3f7e721299b8ecad36fb73cbea66117a7a24.png",
+          "key": "hadith/v1/images/fa2b3f7e721299b8ecad36fb73cbea66117a7a24.png"
+        }
+      ],
+      "proposedVisualExample": "He accidentally spilled water on the papers.",
+      "description": "At a simple office desk, an adult man has accidentally tipped a plain glass of water onto work papers. The glass, small spill and damp pages are prominent; his hand is near the glass and his expression mildly surprised. One calm colleague only if needed. Papers contain no readable text. No blame, humiliation or religious imagery.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-14",
+      "track": "hadith",
+      "term": "forgive",
+      "disposition": "replacement-candidate",
+      "purpose": "Interpersonal context; no independent picture scoring",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-14-forgive.png",
+      "issue": "Current vocabulary picture contains a FORGIVE sign.",
+      "currentLocations": [
+        {
+          "auditId": "use-35597",
+          "track": "hadith",
+          "unitId": "hadith-24",
+          "lessonId": null,
+          "wordId": "forgive",
+          "kind": "vocabulary",
+          "text": "forgive",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/hadith/v1/images/f51d0ccb77df67228d7cbdae1320ee5fc89535bf.png",
+          "imagePath": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/hadith/v1/images/f51d0ccb77df67228d7cbdae1320ee5fc89535bf.png",
+          "key": "hadith/v1/images/f51d0ccb77df67228d7cbdae1320ee5fc89535bf.png"
+        }
+      ],
+      "proposedVisualExample": "He accepts his neighbour’s apology.",
+      "description": "Two adult male neighbours beside a broken terracotta plant pot. One makes an apologetic open-hand gesture; the other responds warmly and helps move the plant to an intact pot. Simple quiet garden, no readable signs, supernatural imagery or extra people. This illustrates interpersonal reconciliation only, never divine forgiveness.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-31",
+      "track": "core",
+      "term": "duodenum",
+      "disposition": "replacement-candidate",
+      "purpose": "Anatomical reference; independent expert check required",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-31-duodenum.png",
+      "issue": "Original depicts the large intestine/colon rather than the duodenum.",
+      "currentLocations": [
+        {
+          "auditId": "use-16592",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-2",
+          "wordId": "duodenum",
+          "kind": "vocabulary",
+          "text": "Duodenum",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/internal-organs/duodenum-014e052ae7ab.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/internal-organs/duodenum-014e052ae7ab.avif"
+        },
+        {
+          "auditId": "use-16593",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-2",
+          "wordId": "duodenum",
+          "kind": "sentence",
+          "text": "Its first section is the duodenum, followed by the jejunum and ileum.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/sentence-general-1-duodenum-1b345548e2/29f7996b0ea80c8eb51113b0653ccd032da74e809e60f2882d575e792b44b7fe.webp",
+          "imagePath": null,
+          "key": "question-images/v2/sentence-general-1-duodenum-1b345548e2/29f7996b0ea80c8eb51113b0653ccd032da74e809e60f2882d575e792b44b7fe.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed anatomical reference; not a quotation from lesson content.",
+      "description": "Precise clinical illustration showing the stomach outlet connected to the short C-shaped duodenum around the head of the pancreas. Highlight only the duodenal segment; retain muted adjacent anatomy for orientation. No printed words or irrelevant lab props. Anatomical accuracy must be checked against a reliable reference by a qualified reviewer before use.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-32",
+      "track": "core",
+      "term": "ileum",
+      "disposition": "replacement-candidate",
+      "purpose": "Anatomical reference; independent expert check required",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-32-ileum.png",
+      "issue": "Original is a generic short open-ended digestive tube without the required small-intestine location.",
+      "currentLocations": [
+        {
+          "auditId": "use-16596",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-2",
+          "wordId": "ileum",
+          "kind": "vocabulary",
+          "text": "Ileum",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/internal-organs/ileum-a9146f2bec1a.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/internal-organs/ileum-a9146f2bec1a.avif"
+        },
+        {
+          "auditId": "use-16597",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-2",
+          "wordId": "ileum",
+          "kind": "sentence",
+          "text": "Its first section is the duodenum, followed by the jejunum and ileum.",
+          "resolvedUrl": null,
+          "imagePath": null,
+          "key": null
+        }
+      ],
+      "proposedVisualExample": "Proposed anatomical reference; not a quotation from lesson content.",
+      "description": "Precise clinical illustration of the small intestine with the terminal ileum highlighted as it joins the cecum. Show a muted contextual outline of the colon and the other small-intestine segments so the position is unambiguous. No labels or text. Anatomical accuracy must be checked against a reliable reference by a qualified reviewer before use.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-33",
+      "track": "core",
+      "term": "trachea",
+      "disposition": "replacement-candidate",
+      "purpose": "Anatomical reference; independent expert check required",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-33-trachea.png",
+      "issue": "Original combines a curved ringed airway-like tube with a stomach-like structure; it is not a reliable airway reference.",
+      "currentLocations": [
+        {
+          "auditId": "use-16598",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-2",
+          "wordId": "trachea",
+          "kind": "vocabulary",
+          "text": "Trachea",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/internal-organs/trachea-47ecd24de91a.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/internal-organs/trachea-47ecd24de91a.avif"
+        },
+        {
+          "auditId": "use-16599",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-2",
+          "wordId": "trachea",
+          "kind": "sentence",
+          "text": "In a breathing lesson, air passes down the trachea and enters the bronchi.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/sentence-general-1-trachea-edf3ad051d/3ddc8d839f2d378d17ea35274c393b4927a3b45c967ba64a54be9a0c8107cbb2.webp",
+          "imagePath": null,
+          "key": "question-images/v2/sentence-general-1-trachea-edf3ad051d/3ddc8d839f2d378d17ea35274c393b4927a3b45c967ba64a54be9a0c8107cbb2.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed anatomical reference; not a quotation from lesson content.",
+      "description": "Clinical front-view diagram of larynx, straight trachea with cartilage rings and its division into the two main bronchi. The trachea is highlighted and the surrounding airway anatomy muted. No digestive organs, text, invented branching or unnecessary people. Anatomical accuracy must be checked against a reliable reference by a qualified reviewer before use.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-34",
+      "track": "core",
+      "term": "diaphragm",
+      "disposition": "replacement-candidate",
+      "purpose": "Anatomical reference; independent expert check required",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-34-diaphragm.png",
+      "issue": "Original is an isolated circular muscle-like model without its position beneath the lungs.",
+      "currentLocations": [
+        {
+          "auditId": "use-16606",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-2",
+          "wordId": "diaphragm",
+          "kind": "vocabulary",
+          "text": "Diaphragm",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/internal-organs/diaphragm-5b2377d2278f.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/internal-organs/diaphragm-5b2377d2278f.avif"
+        },
+        {
+          "auditId": "use-16607",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-2",
+          "wordId": "diaphragm",
+          "kind": "sentence",
+          "text": "The diaphragm is the muscle below the lungs that helps breathing.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/sentence-internal-organs-2-diaphragm-b89abac853/ce32487ca06a315ed0723e6179e204c8bfb65d7001acef8f3b87b52421d570bb.webp",
+          "imagePath": null,
+          "key": "question-images/v2/sentence-internal-organs-2-diaphragm-b89abac853/ce32487ca06a315ed0723e6179e204c8bfb65d7001acef8f3b87b52421d570bb.webp"
+        },
+        {
+          "auditId": "use-16608",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-2",
+          "wordId": "diaphragm",
+          "kind": "sentence",
+          "text": "The tutor describes the diaphragm moving during breathing.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/sentence-internal-organs-2-diaphragm-d3acb368ed/ffc5a86695495eed281d32747b9bb0a6ac62e2aa1ad00f128412bd296075a21b.webp",
+          "imagePath": null,
+          "key": "question-images/v2/sentence-internal-organs-2-diaphragm-d3acb368ed/ffc5a86695495eed281d32747b9bb0a6ac62e2aa1ad00f128412bd296075a21b.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed anatomical reference; not a quotation from lesson content.",
+      "description": "Clinical cutaway of an adult chest showing two lungs above a continuous dome-shaped diaphragm separating thorax and abdomen. Keep the diaphragm prominent, correctly attached around the lower rib cage, with a central tendon. No labels, decorative organs or text. Anatomical accuracy must be checked against a reliable reference by a qualified reviewer before use.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-35",
+      "track": "core",
+      "term": "larynx",
+      "disposition": "replacement-candidate",
+      "purpose": "Anatomical reference; independent expert check required",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-35-larynx.png",
+      "issue": "Original depicts lungs with a short airway, rather than the voice box.",
+      "currentLocations": [
+        {
+          "auditId": "use-16609",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-2",
+          "wordId": "larynx",
+          "kind": "vocabulary",
+          "text": "Larynx",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/internal-organs/larynx-f54034edce94.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/internal-organs/larynx-f54034edce94.avif"
+        },
+        {
+          "auditId": "use-16610",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-2",
+          "wordId": "larynx",
+          "kind": "sentence",
+          "text": "The larynx is the voice box, and the nasal cavity is inside the nose.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/sentence-general-1-larynx-d2247118bb/7622d00582a01882067d766639f28d75680903527f53a112c921a06fdc8885d7.webp",
+          "imagePath": null,
+          "key": "question-images/v2/sentence-general-1-larynx-d2247118bb/7622d00582a01882067d766639f28d75680903527f53a112c921a06fdc8885d7.webp"
+        },
+        {
+          "auditId": "use-16611",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-2",
+          "wordId": "larynx",
+          "kind": "sentence",
+          "text": "The tutor distinguishes it from the larynx, or voice box.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/sentence-internal-organs-2-larynx-732dec2f0d/d9705c5d5302ac7df7f86e00b22b3e04a19d61d3099e5eed61b5076a9728ec0a.webp",
+          "imagePath": null,
+          "key": "question-images/v2/sentence-internal-organs-2-larynx-732dec2f0d/d9705c5d5302ac7df7f86e00b22b3e04a19d61d3099e5eed61b5076a9728ec0a.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed anatomical reference; not a quotation from lesson content.",
+      "description": "Clean clinical side cutaway of the adult throat with the larynx highlighted above the trachea. Include recognisable thyroid and cricoid cartilage, epiglottis and vocal folds, with correct relationships. No full lungs, text or misleading anatomy. Anatomical accuracy must be checked against a reliable reference by a qualified reviewer before use.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-36",
+      "track": "core",
+      "term": "cerebellum",
+      "disposition": "replacement-candidate",
+      "purpose": "Anatomical reference; independent expert check required",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-36-cerebellum.png",
+      "issue": "Cerebellum is present but small beneath a dominating cerebrum; it is poorly isolated for recognition.",
+      "currentLocations": [
+        {
+          "auditId": "use-16658",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-3",
+          "wordId": "cerebellum",
+          "kind": "vocabulary",
+          "text": "Cerebellum",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/internal-organs/cerebellum-eaa7b3800d00.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/internal-organs/cerebellum-eaa7b3800d00.avif"
+        },
+        {
+          "auditId": "use-16659",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-3",
+          "wordId": "cerebellum",
+          "kind": "sentence",
+          "text": "The cerebellum helps coordinate movement and balance.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/sentence-internal-organs-3-cerebellum-717b3b03eb/a4bf991ad693cba6f58b856574f9d8134a82d773fb784d034b788362800b8cd6.webp",
+          "imagePath": null,
+          "key": "question-images/v2/sentence-internal-organs-3-cerebellum-717b3b03eb/a4bf991ad693cba6f58b856574f9d8134a82d773fb784d034b788362800b8cd6.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed anatomical reference; not a quotation from lesson content.",
+      "description": "Clinical side view of a brain with the cerebrum muted and the cerebellum behind the brainstem clearly highlighted. The finely folded cerebellum occupies a substantial readable portion of the frame. No labels or extra organs. Anatomical accuracy must be checked against a reliable reference by a qualified reviewer before use.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-37",
+      "track": "core",
+      "term": "pituitary-gland",
+      "disposition": "replacement-candidate",
+      "purpose": "Anatomical reference; independent expert check required",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-37-pituitary-gland.png",
+      "issue": "Original depicts a cutaway stomach, not the pituitary gland.",
+      "currentLocations": [
+        {
+          "auditId": "use-16673",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-4",
+          "wordId": "pituitary-gland",
+          "kind": "vocabulary",
+          "text": "Pituitary Gland",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/internal-organs/pituitary-gland-d7678a8323c2.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/internal-organs/pituitary-gland-d7678a8323c2.avif"
+        },
+        {
+          "auditId": "use-16674",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-4",
+          "wordId": "pituitary-gland",
+          "kind": "sentence",
+          "text": "The pituitary gland is beneath the brain, and adrenal glands sit above the kidneys.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/sentence-internal-organs-4-pituitary-gland-98289490f3/d91c36b666e34494157cfd1f4e18ccaf18eeac32247ded6cc3e844b51c8fdc38.webp",
+          "imagePath": null,
+          "key": "question-images/v2/sentence-internal-organs-4-pituitary-gland-98289490f3/d91c36b666e34494157cfd1f4e18ccaf18eeac32247ded6cc3e844b51c8fdc38.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed anatomical reference; not a quotation from lesson content.",
+      "description": "Clinical midsagittal cutaway of the adult head with the small pituitary gland beneath the hypothalamus highlighted, connected by its stalk. Add a nearby inset enlarging the same gland without altering its anatomical position. No stomach, text or giant gland. Anatomical accuracy must be checked against a reliable reference by a qualified reviewer before use.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-38",
+      "track": "core",
+      "term": "cortisol",
+      "disposition": "text/diagram-first; do-not-commission-as-recognition-photo",
+      "purpose": "Hormone source context only",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-38-cortisol.png",
+      "issue": "Original is a generic organ-like model that does not identify the hormone; testosterone also appears over a stomach-like model.",
+      "currentLocations": [
+        {
+          "auditId": "use-16691",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-4",
+          "wordId": "cortisol",
+          "kind": "vocabulary",
+          "text": "Cortisol",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/internal-organs/cortisol-848ef762652e.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/internal-organs/cortisol-848ef762652e.avif"
+        },
+        {
+          "auditId": "use-16692",
+          "track": "core",
+          "unitId": "internal-organs",
+          "lessonId": "internal-organs-4",
+          "wordId": "cortisol",
+          "kind": "sentence",
+          "text": "The class discusses cortisol.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/sentence-internal-organs-4-cortisol-94dbaa8798/f89593f6f097fd230a0713e7682b04f8ccaa2b483c7f907da582466ea629d4db.webp",
+          "imagePath": null,
+          "key": "question-images/v2/sentence-internal-organs-4-cortisol-94dbaa8798/f89593f6f097fd230a0713e7682b04f8ccaa2b483c7f907da582466ea629d4db.webp"
+        }
+      ],
+      "proposedVisualExample": "Cortisol is a hormone; its identity cannot be recognised from an organ photograph.",
+      "description": "Prefer a text-first definition and an accurate authored explanatory diagram. If an illustration is commissioned, show two kidneys with the small adrenal glands in correct positions above them, highlighting the adrenal cortex. This depicts source context, not a visible cortisol molecule. No invented chemical structure, labels, human stress stereotype or text.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-41",
+      "track": "pronunciation",
+      "term": "disk",
+      "disposition": "sense-check-and-reuse-first",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-41-disk.png",
+      "issue": "Contact sheet shows a laptop with the word DISK displayed, without a visible disk.",
+      "currentLocations": [
+        {
+          "auditId": "use-30841",
+          "track": "pronunciation",
+          "unitId": "lesson-03",
+          "lessonId": null,
+          "wordId": "disk",
+          "kind": "active-target-image",
+          "text": "disk",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/3186c3f1e89f0461b2c7bd312abb3e1c86f58f6c.png",
+          "imagePath": "pronunciation/v1/images/3186c3f1e89f0461b2c7bd312abb3e1c86f58f6c.png",
+          "key": "pronunciation/v1/images/3186c3f1e89f0461b2c7bd312abb3e1c86f58f6c.png"
+        },
+        {
+          "auditId": "use-31327",
+          "track": "pronunciation",
+          "unitId": "lesson-26",
+          "lessonId": null,
+          "wordId": "disk",
+          "kind": "active-target-image",
+          "text": "disk",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/3186c3f1e89f0461b2c7bd312abb3e1c86f58f6c.png",
+          "imagePath": "pronunciation/v1/images/3186c3f1e89f0461b2c7bd312abb3e1c86f58f6c.png",
+          "key": "pronunciation/v1/images/3186c3f1e89f0461b2c7bd312abb3e1c86f58f6c.png"
+        }
+      ],
+      "proposedVisualExample": "A disk lies on the desk.",
+      "description": "One plain unbranded optical computer disc lies on a clean desk, with its centre hole and reflective circular surface prominent. No computer, screen, hands or printed writing. Confirm the lesson intends this sense rather than a magnetic disk or geometric disc before commissioning.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-42",
+      "track": "pronunciation",
+      "term": "bed",
+      "disposition": "replacement-candidate; search-existing-bedroom-art-first",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-42-bed.png",
+      "issue": "Contact sheet shows a bare concrete slab in an unfinished room rather than a recognisable bed.",
+      "currentLocations": [
+        {
+          "auditId": "use-30849",
+          "track": "pronunciation",
+          "unitId": "lesson-04",
+          "lessonId": null,
+          "wordId": "bed",
+          "kind": "active-target-image",
+          "text": "bed",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/970e1efe0952d2f4297f5aac8b8ae3b1a5a150bc.png",
+          "imagePath": "pronunciation/v1/images/970e1efe0952d2f4297f5aac8b8ae3b1a5a150bc.png",
+          "key": "pronunciation/v1/images/970e1efe0952d2f4297f5aac8b8ae3b1a5a150bc.png"
+        },
+        {
+          "auditId": "use-31335",
+          "track": "pronunciation",
+          "unitId": "lesson-27",
+          "lessonId": null,
+          "wordId": "bed",
+          "kind": "active-target-image",
+          "text": "bed",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/970e1efe0952d2f4297f5aac8b8ae3b1a5a150bc.png",
+          "imagePath": "pronunciation/v1/images/970e1efe0952d2f4297f5aac8b8ae3b1a5a150bc.png",
+          "key": "pronunciation/v1/images/970e1efe0952d2f4297f5aac8b8ae3b1a5a150bc.png"
+        }
+      ],
+      "proposedVisualExample": "The bed has a pillow and a sheet.",
+      "description": "One ordinary adult bed in a quiet bedroom, with a mattress, simple headboard, plain sheet and pillow clearly visible. No people, text or unnecessary decor. Keep all defining features inside the frame.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-43",
+      "track": "pronunciation",
+      "term": "ten",
+      "disposition": "replacement-candidate; exact-count-review-required",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-43-ten.png",
+      "issue": "Current counting picture relies on a TEN sign and does not show ten countable objects clearly.",
+      "currentLocations": [
+        {
+          "auditId": "use-30834",
+          "track": "pronunciation",
+          "unitId": "lesson-03",
+          "lessonId": null,
+          "wordId": "ten",
+          "kind": "active-target-image",
+          "text": "ten",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "imagePath": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "key": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png"
+        },
+        {
+          "auditId": "use-30948",
+          "track": "pronunciation",
+          "unitId": "lesson-08",
+          "lessonId": null,
+          "wordId": "ten",
+          "kind": "active-target-image",
+          "text": "ten",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "imagePath": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "key": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png"
+        },
+        {
+          "auditId": "use-31008",
+          "track": "pronunciation",
+          "unitId": "lesson-11",
+          "lessonId": null,
+          "wordId": "ten",
+          "kind": "active-target-image",
+          "text": "ten",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "imagePath": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "key": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png"
+        },
+        {
+          "auditId": "use-31192",
+          "track": "pronunciation",
+          "unitId": "lesson-20",
+          "lessonId": null,
+          "wordId": "ten",
+          "kind": "active-target-image",
+          "text": "ten",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "imagePath": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "key": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png"
+        },
+        {
+          "auditId": "use-31240",
+          "track": "pronunciation",
+          "unitId": "lesson-22",
+          "lessonId": null,
+          "wordId": "ten",
+          "kind": "active-target-image",
+          "text": "ten",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "imagePath": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "key": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png"
+        },
+        {
+          "auditId": "use-31275",
+          "track": "pronunciation",
+          "unitId": "lesson-24",
+          "lessonId": null,
+          "wordId": "ten",
+          "kind": "active-target-image",
+          "text": "ten",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "imagePath": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "key": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png"
+        },
+        {
+          "auditId": "use-31320",
+          "track": "pronunciation",
+          "unitId": "lesson-26",
+          "lessonId": null,
+          "wordId": "ten",
+          "kind": "active-target-image",
+          "text": "ten",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "imagePath": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "key": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png"
+        },
+        {
+          "auditId": "use-31402",
+          "track": "pronunciation",
+          "unitId": "lesson-30",
+          "lessonId": null,
+          "wordId": "ten",
+          "kind": "active-target-image",
+          "text": "ten",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "imagePath": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "key": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png"
+        },
+        {
+          "auditId": "use-31430",
+          "track": "pronunciation",
+          "unitId": "lesson-32",
+          "lessonId": null,
+          "wordId": "ten",
+          "kind": "active-target-image",
+          "text": "ten",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "imagePath": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png",
+          "key": "pronunciation/v1/images/c7796ae6b40c511f4530dffdea41fd4db6050ddd.png"
+        }
+      ],
+      "proposedVisualExample": "There are ten counters.",
+      "description": "Exactly ten identical plain wooden counters arranged in two straight rows of five, viewed from above on a neutral surface. All counters separate, equally sized and fully visible. No people, digits, letters or signs. Verify the object count in the actual output.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-44",
+      "track": "pronunciation",
+      "term": "nose",
+      "disposition": "optional-clarity; inspect-existing-nose-art-first",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-44-nose.png",
+      "issue": "Current picture is a whole adult face; the nose is insufficiently isolated.",
+      "currentLocations": [
+        {
+          "auditId": "use-31124",
+          "track": "pronunciation",
+          "unitId": "lesson-16",
+          "lessonId": null,
+          "wordId": "nose",
+          "kind": "active-target-image",
+          "text": "nose",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/a897385c3e5e63fdd20ca11acf49af642586f1cf.png",
+          "imagePath": "pronunciation/v1/images/a897385c3e5e63fdd20ca11acf49af642586f1cf.png",
+          "key": "pronunciation/v1/images/a897385c3e5e63fdd20ca11acf49af642586f1cf.png"
+        },
+        {
+          "auditId": "use-31566",
+          "track": "pronunciation",
+          "unitId": "lesson-38",
+          "lessonId": null,
+          "wordId": "nose",
+          "kind": "active-target-image",
+          "text": "nose",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/pronunciation/v1/images/a897385c3e5e63fdd20ca11acf49af642586f1cf.png",
+          "imagePath": "pronunciation/v1/images/a897385c3e5e63fdd20ca11acf49af642586f1cf.png",
+          "key": "pronunciation/v1/images/a897385c3e5e63fdd20ca11acf49af642586f1cf.png"
+        }
+      ],
+      "proposedVisualExample": "The nose is in the centre of the face.",
+      "description": "Tight, natural three-quarter close-up of an adult male nose, with both nostrils and bridge visible, framed from just below the eyebrows to above the upper lip. No face-wide portrait, text, arrows or decorative background.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-51",
+      "track": "core",
+      "term": "bone",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-51-bone.png",
+      "issue": "The original is a bone-shaped knotted chew toy. This may be acceptable if the definition means a bone-shaped toy; clarify the sense before replacing it.",
+      "currentLocations": [
+        {
+          "auditId": "use-16294",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "bone",
+          "kind": "vocabulary",
+          "text": "Bone",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/bone.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/bone.avif"
+        },
+        {
+          "auditId": "use-16295",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "bone",
+          "kind": "sentence",
+          "text": "Birdseed is a different food, and a bone is not suitable for this order.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-5-usage-scene-2/5ed10591df45249b74ec3aed699ff065476913c183c330f507feb7ce9f0314f8.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-5-usage-scene-2/5ed10591df45249b74ec3aed699ff065476913c183c330f507feb7ce9f0314f8.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One clearly recognisable manufactured bone-shaped dog chew, plain unbranded and intact, on a neutral surface. Caption must identify it as a chew toy, not recommend real bones for pets. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-52",
+      "track": "core",
+      "term": "sweater",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-52-sweater.png",
+      "issue": "A handheld leash/clicker-like device is shown rather than clothing.",
+      "currentLocations": [
+        {
+          "auditId": "use-16296",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "sweater",
+          "kind": "vocabulary",
+          "text": "Sweater",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/sweater.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/sweater.avif"
+        },
+        {
+          "auditId": "use-16297",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "sweater",
+          "kind": "sentence",
+          "text": "The display has a small pet sweater, bandana and bell.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-5-usage-scene-3/b6d17e38c1bdf3a9267e0b5451e5c1ba575439235a61d6f91083597ead3a1e16.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-5-usage-scene-3/b6d17e38c1bdf3a9267e0b5451e5c1ba575439235a61d6f91083597ead3a1e16.webp"
+        },
+        {
+          "auditId": "use-16298",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "sweater",
+          "kind": "sentence",
+          "text": "Hana chooses the knitted sweater after checking whether it is appropriate for her pet.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-5-usage-scene-3/b6d17e38c1bdf3a9267e0b5451e5c1ba575439235a61d6f91083597ead3a1e16.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-5-usage-scene-3/b6d17e38c1bdf3a9267e0b5451e5c1ba575439235a61d6f91083597ead3a1e16.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "A small plain knitted dog sweater lying flat with neck, leg openings and body shape visible; no pet or person. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-53",
+      "track": "core",
+      "term": "bandana",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-53-bandana.png",
+      "issue": "A pet bed is shown rather than a bandana.",
+      "currentLocations": [
+        {
+          "auditId": "use-16299",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "bandana",
+          "kind": "vocabulary",
+          "text": "Bandana",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/bandana.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/bandana.avif"
+        },
+        {
+          "auditId": "use-16300",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "bandana",
+          "kind": "sentence",
+          "text": "The display has a small pet sweater, bandana and bell.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-5-usage-scene-3/b6d17e38c1bdf3a9267e0b5451e5c1ba575439235a61d6f91083597ead3a1e16.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-5-usage-scene-3/b6d17e38c1bdf3a9267e0b5451e5c1ba575439235a61d6f91083597ead3a1e16.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One triangular cotton pet bandana laid flat, with its two tie ends clearly visible, no printed writing. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-54",
+      "track": "core",
+      "term": "bell",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-54-bell.png",
+      "issue": "A cage is shown rather than a bell.",
+      "currentLocations": [
+        {
+          "auditId": "use-16301",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "bell",
+          "kind": "vocabulary",
+          "text": "Bell",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/bell.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/bell.avif"
+        },
+        {
+          "auditId": "use-16302",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "bell",
+          "kind": "sentence",
+          "text": "The display has a small pet sweater, bandana and bell.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-5-usage-scene-3/b6d17e38c1bdf3a9267e0b5451e5c1ba575439235a61d6f91083597ead3a1e16.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-5-usage-scene-3/b6d17e38c1bdf3a9267e0b5451e5c1ba575439235a61d6f91083597ead3a1e16.webp"
+        },
+        {
+          "auditId": "use-16303",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "bell",
+          "kind": "sentence",
+          "text": "This is a bell.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/reuse-playground-bell/364e8e9f14468dc6ce48c085ddc9725d40f4135bb49bf4a67214bdb81d28319d.webp",
+          "imagePath": null,
+          "key": "question-images/v2/reuse-playground-bell/364e8e9f14468dc6ce48c085ddc9725d40f4135bb49bf4a67214bdb81d28319d.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One small metal pet-collar bell beside a plain collar loop, clear bell opening and attachment ring, no writing. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-55",
+      "track": "core",
+      "term": "bow",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-55-bow.png",
+      "issue": "A planted aquarium is shown rather than a bow.",
+      "currentLocations": [
+        {
+          "auditId": "use-16304",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "bow",
+          "kind": "vocabulary",
+          "text": "Bow",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/bow.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/bow.avif"
+        },
+        {
+          "auditId": "use-16305",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "bow",
+          "kind": "sentence",
+          "text": "A groomer displays a ribbon bow as a decorative knot with two loops.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-5-usage-scene-4/8959db525ef437499c074dacc5646cb84166b35c3d95aafded5483e8cb224534.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-5-usage-scene-4/8959db525ef437499c074dacc5646cb84166b35c3d95aafded5483e8cb224534.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One simple ribbon bow tied neatly around a small plain collar, centred and fully visible. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-56",
+      "track": "core",
+      "term": "raincoat",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-56-raincoat.png",
+      "issue": "A pet carrier is shown rather than a raincoat.",
+      "currentLocations": [
+        {
+          "auditId": "use-16306",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "raincoat",
+          "kind": "vocabulary",
+          "text": "Raincoat",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/raincoat.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/raincoat.avif"
+        },
+        {
+          "auditId": "use-16307",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "raincoat",
+          "kind": "sentence",
+          "text": "The raincoat and booties are on another shelf.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-5-usage-scene-4/8959db525ef437499c074dacc5646cb84166b35c3d95aafded5483e8cb224534.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-5-usage-scene-4/8959db525ef437499c074dacc5646cb84166b35c3d95aafded5483e8cb224534.webp"
+        },
+        {
+          "auditId": "use-16308",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "raincoat",
+          "kind": "sentence",
+          "text": "This is a raincoat.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/reuse-weather-station-raincoat/9ef7c777122fe44789806e992f58bd1c9dd3a9382da54031bb2873a0e8a68d38.webp",
+          "imagePath": null,
+          "key": "question-images/v2/reuse-weather-station-raincoat/9ef7c777122fe44789806e992f58bd1c9dd3a9382da54031bb2873a0e8a68d38.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One plain dog raincoat on a neutral display form, with waterproof hood, leg openings and body fastening visible. No animal or person. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-57",
+      "track": "core",
+      "term": "booties",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-57-booties.png",
+      "issue": "A name tag is shown rather than pet footwear.",
+      "currentLocations": [
+        {
+          "auditId": "use-16309",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "booties",
+          "kind": "vocabulary",
+          "text": "Booties",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/booties.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/booties.avif"
+        },
+        {
+          "auditId": "use-16310",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "booties",
+          "kind": "sentence",
+          "text": "The raincoat and booties are on another shelf.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-5-usage-scene-4/8959db525ef437499c074dacc5646cb84166b35c3d95aafded5483e8cb224534.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-5-usage-scene-4/8959db525ef437499c074dacc5646cb84166b35c3d95aafded5483e8cb224534.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "Four small protective dog booties arranged as two pairs, all openings and soles visible; no text or people. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-58",
+      "track": "core",
+      "term": "hamster-cage",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-58-hamster-cage.png",
+      "issue": "A vet examining a white dog is shown rather than a hamster cage.",
+      "currentLocations": [
+        {
+          "auditId": "use-16314",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "hamster-cage",
+          "kind": "vocabulary",
+          "text": "Hamster Cage",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/hamster-cage.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/hamster-cage.avif"
+        },
+        {
+          "auditId": "use-16315",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "hamster-cage",
+          "kind": "sentence",
+          "text": "Maya compares a bird cage with a hamster cage and dog bed.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-5-usage-scene-5/6bb35d463d1554c81724f0b2f5a119dadaa73a81f2b443e9c0c425f73dc84fb2.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-5-usage-scene-5/6bb35d463d1554c81724f0b2f5a119dadaa73a81f2b443e9c0c425f73dc84fb2.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One appropriately sized small-animal enclosure with deep bedding, a solid running wheel, hide and water bottle. No animals or people. Pet welfare and equipment suitability review before use. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-59",
+      "track": "core",
+      "term": "dog-bed",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-59-dog-bed.png",
+      "issue": "Grooming bottles are shown rather than a dog bed.",
+      "currentLocations": [
+        {
+          "auditId": "use-16316",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "dog-bed",
+          "kind": "vocabulary",
+          "text": "Dog Bed",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/dog-bed.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/dog-bed.avif"
+        },
+        {
+          "auditId": "use-16317",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-5",
+          "wordId": "dog-bed",
+          "kind": "sentence",
+          "text": "Maya compares a bird cage with a hamster cage and dog bed.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-5-usage-scene-5/6bb35d463d1554c81724f0b2f5a119dadaa73a81f2b443e9c0c425f73dc84fb2.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-5-usage-scene-5/6bb35d463d1554c81724f0b2f5a119dadaa73a81f2b443e9c0c425f73dc84fb2.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One simple padded oval dog bed with a clearly recessed sleeping area and raised edge, no animal or lettering. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-60",
+      "track": "core",
+      "term": "terrarium",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-60-terrarium.png",
+      "issue": "Nail clippers are shown rather than a terrarium.",
+      "currentLocations": [
+        {
+          "auditId": "use-16323",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "terrarium",
+          "kind": "vocabulary",
+          "text": "Terrarium",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/terrarium.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/terrarium.avif"
+        },
+        {
+          "auditId": "use-16324",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "terrarium",
+          "kind": "sentence",
+          "text": "Rami looks at a terrarium, an enclosed container for suitable plants or land animals.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-6-usage-scene-1/e7ec927072f079cba1c17caac7d1a4beb3fcd2086cca56162a2b1e2abae4a51b.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-6-usage-scene-1/e7ec927072f079cba1c17caac7d1a4beb3fcd2086cca56162a2b1e2abae4a51b.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One glass reptile terrarium with a ventilated lid, dry substrate, simple shelter and branch, clearly different from a water-filled aquarium. No animal or people. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-61",
+      "track": "core",
+      "term": "fish-bowl",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-61-fish-bowl.png",
+      "issue": "A medicine package is shown rather than a bowl.",
+      "currentLocations": [
+        {
+          "auditId": "use-16325",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "fish-bowl",
+          "kind": "vocabulary",
+          "text": "Fish Bowl",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/fish-bowl.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/fish-bowl.avif"
+        },
+        {
+          "auditId": "use-16326",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "fish-bowl",
+          "kind": "sentence",
+          "text": "The empty fish bowl and kennel are different containers.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-6-usage-scene-1/e7ec927072f079cba1c17caac7d1a4beb3fcd2086cca56162a2b1e2abae4a51b.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-6-usage-scene-1/e7ec927072f079cba1c17caac7d1a4beb3fcd2086cca56162a2b1e2abae4a51b.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One empty clear round glass fish bowl on a plain counter. No fish, labels or decoration. Do not imply this small container is appropriate long-term fish housing. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-62",
+      "track": "core",
+      "term": "kennel",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-62-kennel.png",
+      "issue": "A syringe and vial are shown rather than a kennel.",
+      "currentLocations": [
+        {
+          "auditId": "use-16327",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "kennel",
+          "kind": "vocabulary",
+          "text": "Kennel",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/kennel.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/kennel.avif"
+        },
+        {
+          "auditId": "use-16328",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "kennel",
+          "kind": "sentence",
+          "text": "The empty fish bowl and kennel are different containers.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-6-usage-scene-1/e7ec927072f079cba1c17caac7d1a4beb3fcd2086cca56162a2b1e2abae4a51b.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-6-usage-scene-1/e7ec927072f079cba1c17caac7d1a4beb3fcd2086cca56162a2b1e2abae4a51b.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One sturdy outdoor dog kennel with pitched roof and a large unobstructed entrance, plain neutral colour, no animal or people. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-63",
+      "track": "core",
+      "term": "rabbit-hutch",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-63-rabbit-hutch.png",
+      "issue": "A handheld electronic identification scanner is shown rather than a hutch.",
+      "currentLocations": [
+        {
+          "auditId": "use-16329",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "rabbit-hutch",
+          "kind": "vocabulary",
+          "text": "Rabbit Hutch",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/rabbit-hutch.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/rabbit-hutch.avif"
+        },
+        {
+          "auditId": "use-16330",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "rabbit-hutch",
+          "kind": "sentence",
+          "text": "Hana asks about a rabbit hutch as part of suitable rabbit housing.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-6-usage-scene-2/1daae062d5b2135a123ce03eddd78c1ea65bb8ab5e7d50c3512896fa00f7295e.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-6-usage-scene-2/1daae062d5b2135a123ce03eddd78c1ea65bb8ab5e7d50c3512896fa00f7295e.webp"
+        },
+        {
+          "auditId": "use-16331",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "rabbit-hutch",
+          "kind": "sentence",
+          "text": "The rabbit hutch opens onto an exercise area.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/sentence-pet-shop-6-rabbit-hutch-94958cdfc0/012c6e87411bdf0fce871c1d5b51d068fa559eb371035d0a845b7de0eba8330d.webp",
+          "imagePath": null,
+          "key": "question-images/v2/sentence-pet-shop-6-rabbit-hutch-94958cdfc0/012c6e87411bdf0fce871c1d5b51d068fa559eb371035d0a845b7de0eba8330d.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One spacious raised rabbit hutch with protected sleeping compartment and attached secure exercise run, clearly visible door and mesh. No rabbits or people. Housing suitability requires review. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-64",
+      "track": "core",
+      "term": "flea-collar",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-64-flea-collar.png",
+      "issue": "A running dog outdoors is shown without a clearly visible collar.",
+      "currentLocations": [
+        {
+          "auditId": "use-16337",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "flea-collar",
+          "kind": "vocabulary",
+          "text": "Flea Collar",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/flea-collar.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/flea-collar.avif"
+        },
+        {
+          "auditId": "use-16338",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "flea-collar",
+          "kind": "sentence",
+          "text": "Omar asks the vet whether a flea collar is suitable for his dog.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-6-usage-scene-3/b40159a37a2ba14c6596bfda02df7902dce7e0f342962152eb3b4802fcf5a44b.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-6-usage-scene-3/b40159a37a2ba14c6596bfda02df7902dce7e0f342962152eb3b4802fcf5a44b.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One plain adjustable pet flea collar laid open on a clean neutral surface, buckle and strap visible. No packaging, writing or animal. Caption supplies treatment purpose; appearance alone does not prove ingredients. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-65",
+      "track": "core",
+      "term": "litter",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-65-litter.png",
+      "issue": "A grooming scene is shown rather than litter.",
+      "currentLocations": [
+        {
+          "auditId": "use-16339",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "litter",
+          "kind": "vocabulary",
+          "text": "Litter",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/litter.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/litter.avif"
+        },
+        {
+          "auditId": "use-16340",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "litter",
+          "kind": "sentence",
+          "text": "Litter and a poop bag are waste-management items, not flea products.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-6-usage-scene-3/b40159a37a2ba14c6596bfda02df7902dce7e0f342962152eb3b4802fcf5a44b.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-6-usage-scene-3/b40159a37a2ba14c6596bfda02df7902dce7e0f342962152eb3b4802fcf5a44b.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One shallow unbranded litter tray containing clean granules, with a slotted litter scoop beside it. No cats, people or packaging. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-66",
+      "track": "core",
+      "term": "poop-bag",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-66-poop-bag.png",
+      "issue": "A bathing dog is shown rather than a waste bag.",
+      "currentLocations": [
+        {
+          "auditId": "use-16341",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "poop-bag",
+          "kind": "vocabulary",
+          "text": "Poop Bag",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/poop-bag.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/poop-bag.avif"
+        },
+        {
+          "auditId": "use-16342",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "poop-bag",
+          "kind": "sentence",
+          "text": "Litter and a poop bag are waste-management items, not flea products.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-6-usage-scene-3/b40159a37a2ba14c6596bfda02df7902dce7e0f342962152eb3b4802fcf5a44b.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-6-usage-scene-3/b40159a37a2ba14c6596bfda02df7902dce7e0f342962152eb3b4802fcf5a44b.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One roll of plain opaque pet-waste bags beside one empty bag held open by a simple stand, neutral clean background, no waste or people. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-67",
+      "track": "core",
+      "term": "adoption-board",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-67-adoption-board.png",
+      "issue": "A retail price shelf is shown rather than a board for animal adoption.",
+      "currentLocations": [
+        {
+          "auditId": "use-16351",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "adoption-board",
+          "kind": "vocabulary",
+          "text": "Adoption Board",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/adoption-board.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/adoption-board.avif"
+        },
+        {
+          "auditId": "use-16352",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "adoption-board",
+          "kind": "sentence",
+          "text": "The adoption board and cash register have other roles in the shop.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-6-usage-scene-5/e4705d2b86c1c9de34cf111007acfb835928ae97f2b8e1d3436fa573f36f2a80.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-6-usage-scene-5/e4705d2b86c1c9de34cf111007acfb835928ae97f2b8e1d3436fa573f36f2a80.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "A simple wall noticeboard with separate photo cards of three ordinary pets and blank caption spaces. No readable text. Accompanying lesson text establishes adoption purpose; not an independent visual test of that status. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-68",
+      "track": "core",
+      "term": "cash-register",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-68-cash-register.png",
+      "issue": "A standing shop employee dominates the picture; the register is not clear.",
+      "currentLocations": [
+        {
+          "auditId": "use-16353",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "cash-register",
+          "kind": "vocabulary",
+          "text": "Cash Register",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/cash-register.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/cash-register.avif"
+        },
+        {
+          "auditId": "use-16354",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "cash-register",
+          "kind": "sentence",
+          "text": "The adoption board and cash register have other roles in the shop.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-6-usage-scene-5/e4705d2b86c1c9de34cf111007acfb835928ae97f2b8e1d3436fa573f36f2a80.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-6-usage-scene-5/e4705d2b86c1c9de34cf111007acfb835928ae97f2b8e1d3436fa573f36f2a80.webp"
+        },
+        {
+          "auditId": "use-16355",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-6",
+          "wordId": "cash-register",
+          "kind": "sentence",
+          "text": "The cash register is beside the display window.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/sentence-pet-shop-6-cash-register-59b05c0ad5/b3798f8dccb8c02c6ac3f008a0f782a610dcdf1e36253705a96f5d713f3c3890.webp",
+          "imagePath": null,
+          "key": "question-images/v2/sentence-pet-shop-6-cash-register-59b05c0ad5/b3798f8dccb8c02c6ac3f008a0f782a610dcdf1e36253705a96f5d713f3c3890.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One plain retail cash register with keypad, display and closed cash drawer on a simple pet-shop counter. Background shelves out of focus, no employee or readable display. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-69",
+      "track": "core",
+      "term": "tank",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-69-tank.png",
+      "issue": "A receipt printer is shown rather than an animal tank.",
+      "currentLocations": [
+        {
+          "auditId": "use-16364",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-7",
+          "wordId": "tank",
+          "kind": "vocabulary",
+          "text": "Tank",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/tank.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/tank.avif"
+        },
+        {
+          "auditId": "use-16365",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-7",
+          "wordId": "tank",
+          "kind": "sentence",
+          "text": "Food bags stand on a shelf above an empty tank.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-7-usage-scene-1/7a963eaf85f9caaebb8633a8751482965a66e46691d34e7667a90884a7c9b0b7.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-7-usage-scene-1/7a963eaf85f9caaebb8633a8751482965a66e46691d34e7667a90884a7c9b0b7.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One rectangular glass aquarium with water, plain substrate and a few aquatic plants, all four corners visible. No fish, lettering or people. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-70",
+      "track": "core",
+      "term": "price-tag",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-70-price-tag.png",
+      "issue": "A pet-shop logo/card is shown rather than a clear price tag.",
+      "currentLocations": [
+        {
+          "auditId": "use-16366",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-7",
+          "wordId": "price-tag",
+          "kind": "vocabulary",
+          "text": "Price Tag",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/price-tag.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/price-tag.avif"
+        },
+        {
+          "auditId": "use-16367",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-7",
+          "wordId": "price-tag",
+          "kind": "sentence",
+          "text": "Rami checks the price tag before taking one bag.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-7-usage-scene-1/7a963eaf85f9caaebb8633a8751482965a66e46691d34e7667a90884a7c9b0b7.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-7-usage-scene-1/7a963eaf85f9caaebb8633a8751482965a66e46691d34e7667a90884a7c9b0b7.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One small blank hanging retail tag attached by string to a plain pet toy, close-up. No numbers or writing; the lesson caption explains its price-label use. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-71",
+      "track": "core",
+      "term": "shopping-basket",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-71-shopping-basket.png",
+      "issue": "A storefront window is shown rather than a basket.",
+      "currentLocations": [
+        {
+          "auditId": "use-16368",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-7",
+          "wordId": "shopping-basket",
+          "kind": "vocabulary",
+          "text": "Shopping Basket",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/shopping-basket.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/shopping-basket.avif"
+        },
+        {
+          "auditId": "use-16369",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-7",
+          "wordId": "shopping-basket",
+          "kind": "sentence",
+          "text": "Maya carries a shopping basket while choosing supplies.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-7-usage-scene-2/d8aa7ab7476486705dc66456399d1d1e92e9d2f35f2e5aac198d443f127cacbc.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-7-usage-scene-2/d8aa7ab7476486705dc66456399d1d1e92e9d2f35f2e5aac198d443f127cacbc.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One empty hand-held retail shopping basket with two folding handles, plain colour, on a clean shop floor. No people or brand. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-72",
+      "track": "core",
+      "term": "poster",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-72-poster.png",
+      "issue": "A shop doorway is shown rather than a clearly visible poster.",
+      "currentLocations": [
+        {
+          "auditId": "use-16370",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-7",
+          "wordId": "poster",
+          "kind": "vocabulary",
+          "text": "Poster",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/poster.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/poster.avif"
+        },
+        {
+          "auditId": "use-16371",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-7",
+          "wordId": "poster",
+          "kind": "sentence",
+          "text": "He hung a large movie poster on his bedroom wall.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/sentence-dentist-6-poster-d464fa9b9e/c041068dde4d6365e3e410a8c6264bb7ea270940fb1a6567f01ca651afe2666b.webp",
+          "imagePath": null,
+          "key": "question-images/v2/sentence-dentist-6-poster-d464fa9b9e/c041068dde4d6365e3e410a8c6264bb7ea270940fb1a6567f01ca651afe2666b.webp"
+        },
+        {
+          "auditId": "use-16372",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-7",
+          "wordId": "poster",
+          "kind": "sentence",
+          "text": "A poster is on the wall, and a toy rack holds toys.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-7-usage-scene-2/d8aa7ab7476486705dc66456399d1d1e92e9d2f35f2e5aac198d443f127cacbc.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-7-usage-scene-2/d8aa7ab7476486705dc66456399d1d1e92e9d2f35f2e5aac198d443f127cacbc.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One large flat paper poster fixed to a plain interior wall, displaying only a simple pet photograph and blank margins. No text. Keep entire paper boundary visible. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-73",
+      "track": "core",
+      "term": "toy-rack",
+      "disposition": "contact-sheet-mismatch; inspect-original-and-reuse-before-generation",
+      "purpose": "Vocabulary reference",
+      "aspectRatio": "1:1",
+      "filename": "wp-app-73-toy-rack.png",
+      "issue": "A shopping bag is shown rather than a rack.",
+      "currentLocations": [
+        {
+          "auditId": "use-16373",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-7",
+          "wordId": "toy-rack",
+          "kind": "vocabulary",
+          "text": "Toy Rack",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/word-images/pet-shop/toy-rack.avif",
+          "imagePath": null,
+          "key": "images/v1/word-images/pet-shop/toy-rack.avif"
+        },
+        {
+          "auditId": "use-16374",
+          "track": "core",
+          "unitId": "pet-shop",
+          "lessonId": "pet-shop-7",
+          "wordId": "toy-rack",
+          "kind": "sentence",
+          "text": "A poster is on the wall, and a toy rack holds toys.",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/question-images/v2/pet-shop-7-usage-scene-2/d8aa7ab7476486705dc66456399d1d1e92e9d2f35f2e5aac198d443f127cacbc.webp",
+          "imagePath": null,
+          "key": "question-images/v2/pet-shop-7-usage-scene-2/d8aa7ab7476486705dc66456399d1d1e92e9d2f35f2e5aac198d443f127cacbc.webp"
+        }
+      ],
+      "proposedVisualExample": "Proposed object reference; original lesson sentence retained in machine-readable locations.",
+      "description": "One freestanding pet-toy display rack with several plain balls, ropes and chew toys hanging separately from hooks. No text, branding or people. Quiet background and clearly visible object boundaries; no readable text, logos or watermarks.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-21",
+      "track": "core",
+      "term": "thumbnail",
+      "disposition": "optional-thumbnail-improvement",
+      "purpose": "Course thumbnail",
+      "aspectRatio": "16:9",
+      "filename": "wp-app-21-thumbnail.png",
+      "issue": "Open book, cup and potted plant; no person or recognizable emotional expression.",
+      "currentLocations": [
+        {
+          "auditId": "use-30709",
+          "track": "core",
+          "unitId": "basic-emotions",
+          "lessonId": null,
+          "wordId": null,
+          "kind": "unit-thumbnail",
+          "text": "Basic Emotions",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/scene-images/basic-emotions-hero-515e836ed962.avif",
+          "imagePath": "./scene-images/basic-emotions-hero.avif",
+          "key": "images/v1/scene-images/basic-emotions-hero-515e836ed962.avif"
+        }
+      ],
+      "proposedVisualExample": "Proposed course thumbnail; no canonical sentence.",
+      "description": "Three restrained, separate portrait panels of one modestly dressed adult man showing clearly happy, sad and surprised expressions. Identical framing, plain warm background; realistic face and anatomy. No words, emoji or labels.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-22",
+      "track": "core",
+      "term": "thumbnail",
+      "disposition": "optional-thumbnail-improvement",
+      "purpose": "Course thumbnail",
+      "aspectRatio": "16:9",
+      "filename": "wp-app-22-thumbnail.png",
+      "issue": "Art workspace with guitar and art supplies; does not establish a particular feeling.",
+      "currentLocations": [
+        {
+          "auditId": "use-30710",
+          "track": "core",
+          "unitId": "complex-feelings",
+          "lessonId": null,
+          "wordId": null,
+          "kind": "unit-thumbnail",
+          "text": "Complex Feelings",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/scene-images/complex-feelings-hero-52cc4693cf54.avif",
+          "imagePath": "./scene-images/complex-feelings-hero.avif",
+          "key": "images/v1/scene-images/complex-feelings-hero-52cc4693cf54.avif"
+        }
+      ],
+      "proposedVisualExample": "Proposed course thumbnail; no canonical sentence.",
+      "description": "Two clear editorial portrait panels: an adult man looking concerned while considering a difficult task, then the same man visibly relieved after finishing it. Simple neutral desk, minimal props, modest clothing. Emotional context illustration, not proof of an internal state. No words or labels.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-23",
+      "track": "core",
+      "term": "thumbnail",
+      "disposition": "optional-thumbnail-improvement",
+      "purpose": "Course thumbnail",
+      "aspectRatio": "16:9",
+      "filename": "wp-app-23-thumbnail.png",
+      "issue": "Stone portrait busts; facial details are small and mostly neutral.",
+      "currentLocations": [
+        {
+          "auditId": "use-30711",
+          "track": "core",
+          "unitId": "facial-expressions",
+          "lessonId": null,
+          "wordId": null,
+          "kind": "unit-thumbnail",
+          "text": "Facial Expressions",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/scene-images/facial-expressions-hero-c75b92f082d9.avif",
+          "imagePath": "./scene-images/facial-expressions-hero.avif",
+          "key": "images/v1/scene-images/facial-expressions-hero-c75b92f082d9.avif"
+        }
+      ],
+      "proposedVisualExample": "Proposed course thumbnail; no canonical sentence.",
+      "description": "Three close-up panels of an adult male face with distinct smile, frown and raised-eyebrow surprise. Natural anatomy, consistent soft light and plain background, no text, symbols or labels.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-24",
+      "track": "core",
+      "term": "thumbnail",
+      "disposition": "optional-thumbnail-improvement",
+      "purpose": "Course thumbnail",
+      "aspectRatio": "16:9",
+      "filename": "wp-app-24-thumbnail.png",
+      "issue": "Empty living room and books; no family members.",
+      "currentLocations": [
+        {
+          "auditId": "use-30681",
+          "track": "core",
+          "unitId": "family",
+          "lessonId": null,
+          "wordId": null,
+          "kind": "unit-thumbnail",
+          "text": "The Family",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/scene-images/family-hero-2f2aa0cc692e.avif",
+          "imagePath": "./scene-images/family-hero.avif",
+          "key": "images/v1/scene-images/family-hero-2f2aa0cc692e.avif"
+        }
+      ],
+      "proposedVisualExample": "Proposed course thumbnail; no canonical sentence.",
+      "description": "An adult son and elderly father sharing tea at a simple home table, warm attentive interaction, both modestly dressed. Only these two essential people. No writing, logos or other background people. Family context must be explained in accompanying text; the photo cannot establish kinship on its own.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-25",
+      "track": "core",
+      "term": "thumbnail",
+      "disposition": "optional-thumbnail-improvement",
+      "purpose": "Course thumbnail",
+      "aspectRatio": "16:9",
+      "filename": "wp-app-25-thumbnail.png",
+      "issue": "Outdoor dining tables without visible family interaction.",
+      "currentLocations": [
+        {
+          "auditId": "use-30682",
+          "track": "core",
+          "unitId": "extended-family",
+          "lessonId": null,
+          "wordId": null,
+          "kind": "unit-thumbnail",
+          "text": "Extended Family",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/scene-images/extended-family-hero-b8a2d797e6e5.avif",
+          "imagePath": "./scene-images/extended-family-hero.avif",
+          "key": "images/v1/scene-images/extended-family-hero-b8a2d797e6e5.avif"
+        }
+      ],
+      "proposedVisualExample": "Proposed course thumbnail; no canonical sentence.",
+      "description": "A small multigenerational gathering of three modestly dressed adult men, with one elderly and two younger adults seated together in a simple home courtyard. Warm conversation, uncluttered composition, no writing or logos. Accompanying text must explain the relationships; do not imply a photograph proves kinship.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-26",
+      "track": "core",
+      "term": "thumbnail",
+      "disposition": "optional-thumbnail-improvement",
+      "purpose": "Course thumbnail",
+      "aspectRatio": "16:9",
+      "filename": "wp-app-26-thumbnail.png",
+      "issue": "Empty living room; no people interacting.",
+      "currentLocations": [
+        {
+          "auditId": "use-30683",
+          "track": "core",
+          "unitId": "relationships-roles",
+          "lessonId": null,
+          "wordId": null,
+          "kind": "unit-thumbnail",
+          "text": "Relationships & Roles",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/scene-images/relationships-roles-hero-66c9f7201ba2.avif",
+          "imagePath": "./scene-images/relationships-roles-hero.avif",
+          "key": "images/v1/scene-images/relationships-roles-hero-66c9f7201ba2.avif"
+        }
+      ],
+      "proposedVisualExample": "Proposed course thumbnail; no canonical sentence.",
+      "description": "Two modestly dressed adult men conversing supportively at a small table, with clear eye contact and attentive posture. Minimal neutral room, no documents with readable text or decorative clutter. An illustrative social interaction, not visual proof of an unstated relationship.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-27",
+      "track": "core",
+      "term": "thumbnail",
+      "disposition": "optional-thumbnail-improvement",
+      "purpose": "Course thumbnail",
+      "aspectRatio": "16:9",
+      "filename": "wp-app-27-thumbnail.png",
+      "issue": "Books, clock and reading materials without a visible life-stage comparison.",
+      "currentLocations": [
+        {
+          "auditId": "use-30678",
+          "track": "core",
+          "unitId": "ages-life-stages",
+          "lessonId": null,
+          "wordId": null,
+          "kind": "unit-thumbnail",
+          "text": "Ages & Life Stages",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/scene-images/ages-life-stages-hero-4481a2f3252d.avif",
+          "imagePath": "./scene-images/ages-life-stages-hero.avif",
+          "key": "images/v1/scene-images/ages-life-stages-hero-4481a2f3252d.avif"
+        }
+      ],
+      "proposedVisualExample": "Proposed course thumbnail; no canonical sentence.",
+      "description": "A respectful three-panel life-stage comparison showing a young adult man, middle-aged adult man and elderly man in matching head-and-shoulders framing. Realistic age-related features, modest clothing, neutral background. No children, labels, numbers or words.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-28",
+      "track": "core",
+      "term": "thumbnail",
+      "disposition": "optional-thumbnail-improvement",
+      "purpose": "Course thumbnail",
+      "aspectRatio": "16:9",
+      "filename": "wp-app-28-thumbnail.png",
+      "issue": "Clothing on mannequins rather than visible personal appearance.",
+      "currentLocations": [
+        {
+          "auditId": "use-30677",
+          "track": "core",
+          "unitId": "physical-appearance",
+          "lessonId": null,
+          "wordId": null,
+          "kind": "unit-thumbnail",
+          "text": "Physical Appearance",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/scene-images/physical-appearance-hero-0c7c3560bd45.avif",
+          "imagePath": "./scene-images/physical-appearance-hero.avif",
+          "key": "images/v1/scene-images/physical-appearance-hero-0c7c3560bd45.avif"
+        }
+      ],
+      "proposedVisualExample": "Proposed course thumbnail; no canonical sentence.",
+      "description": "Two modestly dressed adult men standing side by side in an evenly lit studio, one taller and one shorter, both visible head to toe. Natural human proportions, simple long-sleeved clothes and full-length trousers, neutral respectful presentation. No body-value judgments, labels or words.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    },
+    {
+      "id": "WP-APP-29",
+      "track": "core",
+      "term": "thumbnail",
+      "disposition": "optional-thumbnail-improvement",
+      "purpose": "Course thumbnail",
+      "aspectRatio": "16:9",
+      "filename": "wp-app-29-thumbnail.png",
+      "issue": "Gym equipment and exercise space rather than lower-body anatomy.",
+      "currentLocations": [
+        {
+          "auditId": "use-30771",
+          "track": "core",
+          "unitId": "human-body-lower-body",
+          "lessonId": null,
+          "wordId": null,
+          "kind": "unit-thumbnail",
+          "text": "The Human Body (Lower Body)",
+          "resolvedUrl": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev/images/v1/scene-images/human-body-lower-body-hero-8364da40b74c.avif",
+          "imagePath": "./scene-images/human-body-lower-body-hero.avif",
+          "key": "images/v1/scene-images/human-body-lower-body-hero-8364da40b74c.avif"
+        }
+      ],
+      "proposedVisualExample": "Proposed course thumbnail; no canonical sentence.",
+      "description": "Clean educational medical illustration of a neutral adult lower-body anatomical model from pelvis to feet, front view, showing correct hip, thigh, knee, calf, ankle and foot relationships. Nonsexual clinical presentation, no patient or realistic nudity, no labels or text. Obtain independent anatomical review before use.",
+      "acceptance": [
+        "Correct visible subject and sense; no target word, labels, logos or watermarks.",
+        "Diagnostic details remain visible at 160px; inspect original and final contained layout.",
+        "Use accompanying text for invisible meaning; independent scored use requires its own evidence and accessible equivalent."
+      ],
+      "reuseStatus": "Search/review existing artwork before commissioning; not an exhaustive no-reuse certification."
+    }
+  ]
+}

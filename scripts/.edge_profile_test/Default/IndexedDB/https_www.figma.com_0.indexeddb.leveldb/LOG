@@ -1,0 +1,13 @@
+2026/10/30-18:54:44.263 dcd4 Reusing MANIFEST C:\Users\AhmedMahdy\OneDrive - Advansys IS\Documents\Antigravity\WordPix\scripts\.edge_profile_test\Default\IndexedDB\https_www.figma.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/10/30-18:54:44.263 dcd4 Recovering log #7
+2026/10/30-18:54:44.264 dcd4 Reusing old log C:\Users\AhmedMahdy\OneDrive - Advansys IS\Documents\Antigravity\WordPix\scripts\.edge_profile_test\Default\IndexedDB\https_www.figma.com_0.indexeddb.leveldb/000007.log 
+2026/10/30-18:54:44.635 c2dc Level-0 table #11: started
+2026/10/30-18:54:44.638 c2dc Level-0 table #11: 644 bytes OK
+2026/10/30-18:54:44.641 c2dc Delete type=0 #7
+2026/10/30-18:54:44.641 14624 Manual compaction at level-0 from '\x00\x07\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x08\x00\x00\x00' @ 0 : 0; will stop at '\x00\x07\x00\x00\x05' @ 412 : 1
+2026/10/30-18:54:44.642 14624 Compacting 1@0 + 1@1 files
+2026/10/30-18:54:44.644 14624 Generated table #12@0: 62 keys, 1371 bytes
+2026/10/30-18:54:44.644 14624 Compacted 1@0 + 1@1 files => 1371 bytes
+2026/10/30-18:54:44.646 14624 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/10/30-18:54:44.647 14624 Delete type=2 #11
+2026/10/30-18:54:44.647 14624 Manual compaction at level-0 from '\x00\x07\x00\x00\x05' @ 412 : 1 .. '\x00\x08\x00\x00\x00' @ 0 : 0; will stop at (end)

@@ -1,0 +1,164 @@
+{
+  "status": "Generation briefs for user-created candidates, not accepted production assets",
+  "scope": "Two replacement briefs and five optional vocabulary-reference briefs; no new course thumbnails or automatic Business/Conversation quiz image batch identified",
+  "examplesNotice": "Visual sentences below are proposed examples for the image briefs, not quotations from the canonical Hadith or claims that these sentences already appear in the app. Current lesson context is listed separately.",
+  "commonPrompt": "Create a premium, realistic editorial photograph for an adult English-learning app. Square 1:1 composition, at least 1536 × 1536 pixels. Natural warm daylight, restrained neutral colours, realistic skin and hands, culturally respectful modest everyday clothing, believable adult proportions. One clear event with a quiet background. Keep the important people, gesture and teaching objects together within the central 70% so the scene remains legible at phone size. No text, letters, numbers, captions, labels, signs, logos, watermarks, speech bubbles, decorative symbols or embedded UI. Documents and screens may have indistinct non-readable marks only. Do not depict Allah, prophets, angels, supernatural beings, divine light or religious rank. Avoid ornamental clutter. Do not print the target word or its translation.",
+  "images": [
+    {
+      "id": "WP-IMG-01",
+      "filename": "wp-img-01-mistake.png",
+      "priority": "Replacement draft; suitable existing adult artwork also exists",
+      "word": "made a mistake / mistake",
+      "unitIds": [
+        "hadith-18",
+        "hadith-39"
+      ],
+      "purpose": "Vocabulary meaning/context illustration; one shared image candidate, not two commissions",
+      "currentContext": "Hadith 18: a junior accountant notices an error in a quarterly report. Hadith 39: a junior clerk makes an honest error entering invoice figures.",
+      "visualSentence": "She made a mistake and accidentally spilled water on the report.",
+      "description": "In a contemporary shared office, an adult woman has accidentally knocked over a plain glass of water onto a small stack of work documents. The tilted glass, modest spill and damp papers are clearly visible in the foreground. Her open hand is still near the glass and her face shows immediate, mild surprise. An adult colleague notices calmly. The papers contain only indistinct non-readable marks. Show the accidental event clearly; no shouting, punishment, ridicule or exaggerated distress. Frame close enough to understand the glass and papers on a small screen.",
+      "acceptance": "Adults only. Accident is visually clear. No text or numerical answer. Do not claim this literally depicts the existing invoice/quarterly-report sentence; it illustrates the word-level meaning.",
+      "alt": "An adult woman looks surprised after accidentally knocking water onto office papers.",
+      "category": "Hadith",
+      "unitTitles": [
+        "Repairing a Mistake With Good",
+        "Mistakes, Forgetfulness, and Duress"
+      ],
+      "format": "Square vocabulary/context image; 1:1; at least 1536 × 1536 px",
+      "generationPrompt": "Create a premium, realistic editorial photograph for an adult English-learning app. Square 1:1 composition, at least 1536 × 1536 pixels. Natural warm daylight, restrained neutral colours, realistic skin and hands, culturally respectful modest everyday clothing, believable adult proportions. One clear event with a quiet background. Keep the important people, gesture and teaching objects together within the central 70% so the scene remains legible at phone size. No text, letters, numbers, captions, labels, signs, logos, watermarks, speech bubbles, decorative symbols or embedded UI. Documents and screens may have indistinct non-readable marks only. Do not depict Allah, prophets, angels, supernatural beings, divine light or religious rank. Avoid ornamental clutter. Do not print the target word or its translation.\n\nIn a contemporary shared office, an adult woman has accidentally knocked over a plain glass of water onto a small stack of work documents. The tilted glass, modest spill and damp papers are clearly visible in the foreground. Her open hand is still near the glass and her face shows immediate, mild surprise. An adult colleague notices calmly. The papers contain only indistinct non-readable marks. Show the accidental event clearly; no shouting, punishment, ridicule or exaggerated distress. Frame close enough to understand the glass and papers on a small screen.",
+      "mappingStatus": "Brief only. Existing media references and R2 mappings remain unchanged."
+    },
+    {
+      "id": "WP-IMG-02",
+      "filename": "wp-img-02-forgive.png",
+      "priority": "Replacement draft for the answer-labelled candidate; semantic acceptance still required",
+      "word": "forgive",
+      "unitIds": [
+        "hadith-24"
+      ],
+      "purpose": "Optional contextual vocabulary reference for interpersonal forgiveness; not an independent scored recognition item",
+      "currentContext": "Hadith 24 vocabulary includes forgive, with an example about people reconciling grievances. This brief supports that interpersonal example, not a depiction of divine forgiveness.",
+      "visualSentence": "He accepts his neighbour’s apology and forgives him.",
+      "description": "Two adult neighbours stand beside a garden table after one has accidentally broken an ordinary terracotta plant pot. The neighbour responsible looks sincerely apologetic, with a relaxed open-hand gesture. The other responds warmly, placing a reassuring hand on his shoulder and offering to help lift the plant into an unbroken pot. Show one calm moment of accepted apology and cooperation. A few broken pot pieces remain visible on the table as context. Give both adults equal visual dignity. No words, signs, hostile gestures, tears used for melodrama, religious symbols or supernatural imagery.",
+      "acceptance": "No FORGIVE sign or other answer text. The scene is interpersonal reconciliation only. It must not be assigned as a literal picture of Allah forgiving someone, including Hadith 42.",
+      "alt": "One adult neighbour reassures another beside a broken plant pot as they begin to repair the damage together.",
+      "category": "Hadith",
+      "unitTitles": [
+        "Do Not Oppress One Another"
+      ],
+      "format": "Square vocabulary/context image; 1:1; at least 1536 × 1536 px",
+      "generationPrompt": "Create a premium, realistic editorial photograph for an adult English-learning app. Square 1:1 composition, at least 1536 × 1536 pixels. Natural warm daylight, restrained neutral colours, realistic skin and hands, culturally respectful modest everyday clothing, believable adult proportions. One clear event with a quiet background. Keep the important people, gesture and teaching objects together within the central 70% so the scene remains legible at phone size. No text, letters, numbers, captions, labels, signs, logos, watermarks, speech bubbles, decorative symbols or embedded UI. Documents and screens may have indistinct non-readable marks only. Do not depict Allah, prophets, angels, supernatural beings, divine light or religious rank. Avoid ornamental clutter. Do not print the target word or its translation.\n\nTwo adult neighbours stand beside a garden table after one has accidentally broken an ordinary terracotta plant pot. The neighbour responsible looks sincerely apologetic, with a relaxed open-hand gesture. The other responds warmly, placing a reassuring hand on his shoulder and offering to help lift the plant into an unbroken pot. Show one calm moment of accepted apology and cooperation. A few broken pot pieces remain visible on the table as context. Give both adults equal visual dignity. No words, signs, hostile gestures, tears used for melodrama, religious symbols or supernatural imagery.",
+      "mappingStatus": "Brief only. Existing media references and R2 mappings remain unchanged."
+    },
+    {
+      "id": "WP-IMG-03",
+      "filename": "wp-img-03-fast-during-ramadan.png",
+      "priority": "Optional fresh reference; an existing Ramadan-context image is already available",
+      "word": "fast during Ramadan",
+      "unitIds": [
+        "hadith-03"
+      ],
+      "purpose": "Contextual vocabulary illustration with accompanying text; not proof of fasting from the image alone",
+      "currentContext": "The Five Pillars of Islam: the vocabulary expression concerns fasting during Ramadan.",
+      "visualSentence": "They are waiting until sunset to break their fast.",
+      "description": "Two adults sit quietly at a modest dining table near a window in the last daylight before sunset. A small plate of dates, plain glasses of water and simple covered dishes sit untouched. Their hands rest away from the food, and their expressions are calm and patient. Outside, the sun is low but remains visible above the horizon. Use a close, simple composition showing the adults waiting and the untouched food together. Respectful everyday clothing, no children, elaborate feast, clocks, calendars, lettering, crescent decorations or religious calligraphy.",
+      "acceptance": "Waiting is apparent; nobody is eating or drinking. This is Ramadan context supplied by the lesson text, not a claim that the picture uniquely proves religious observance.",
+      "alt": "Two adults wait beside an untouched plate of dates and glasses of water as the sun approaches the horizon.",
+      "category": "Hadith",
+      "unitTitles": [
+        "The Five Pillars of Islam"
+      ],
+      "format": "Square vocabulary/context image; 1:1; at least 1536 × 1536 px",
+      "generationPrompt": "Create a premium, realistic editorial photograph for an adult English-learning app. Square 1:1 composition, at least 1536 × 1536 pixels. Natural warm daylight, restrained neutral colours, realistic skin and hands, culturally respectful modest everyday clothing, believable adult proportions. One clear event with a quiet background. Keep the important people, gesture and teaching objects together within the central 70% so the scene remains legible at phone size. No text, letters, numbers, captions, labels, signs, logos, watermarks, speech bubbles, decorative symbols or embedded UI. Documents and screens may have indistinct non-readable marks only. Do not depict Allah, prophets, angels, supernatural beings, divine light or religious rank. Avoid ornamental clutter. Do not print the target word or its translation.\n\nTwo adults sit quietly at a modest dining table near a window in the last daylight before sunset. A small plate of dates, plain glasses of water and simple covered dishes sit untouched. Their hands rest away from the food, and their expressions are calm and patient. Outside, the sun is low but remains visible above the horizon. Use a close, simple composition showing the adults waiting and the untouched food together. Respectful everyday clothing, no children, elaborate feast, clocks, calendars, lettering, crescent decorations or religious calligraphy.",
+      "mappingStatus": "Brief only. Existing media references and R2 mappings remain unchanged."
+    },
+    {
+      "id": "WP-IMG-04",
+      "filename": "wp-img-04-forgetfulness.png",
+      "priority": "Optional; existing forget-related candidates require inspection first",
+      "word": "forgetfulness",
+      "unitIds": [
+        "hadith-39"
+      ],
+      "purpose": "Concrete everyday example of failure to remember; vocabulary reference",
+      "currentContext": "Mistakes, Forgetfulness, and Duress: forgetfulness means failure to remember something.",
+      "visualSentence": "She left her keys inside and remembered them at the door.",
+      "description": "A single realistic scene viewed diagonally through an open apartment doorway. An adult woman is just outside, searching an empty coat pocket with a mildly surprised expression. Her keys are clearly visible on a small entrance table just inside the doorway, close to the camera. Arrange the woman and keys near each other in the composition so both remain visible in the central crop. The door is still open, making the forgotten object apparent without suggesting an emergency. Keep the entryway uncluttered. No thought bubbles, arrows, split panels, words, numbers or labels.",
+      "acceptance": "Keys are visibly separate from the woman and she is searching for them. Show an ordinary lapse, not a diagnosis, moral failure or age stereotype.",
+      "alt": "An adult woman checks her pocket at an open doorway while her keys remain on the entrance table.",
+      "category": "Hadith",
+      "unitTitles": [
+        "Mistakes, Forgetfulness, and Duress"
+      ],
+      "format": "Square vocabulary/context image; 1:1; at least 1536 × 1536 px",
+      "generationPrompt": "Create a premium, realistic editorial photograph for an adult English-learning app. Square 1:1 composition, at least 1536 × 1536 pixels. Natural warm daylight, restrained neutral colours, realistic skin and hands, culturally respectful modest everyday clothing, believable adult proportions. One clear event with a quiet background. Keep the important people, gesture and teaching objects together within the central 70% so the scene remains legible at phone size. No text, letters, numbers, captions, labels, signs, logos, watermarks, speech bubbles, decorative symbols or embedded UI. Documents and screens may have indistinct non-readable marks only. Do not depict Allah, prophets, angels, supernatural beings, divine light or religious rank. Avoid ornamental clutter. Do not print the target word or its translation.\n\nA single realistic scene viewed diagonally through an open apartment doorway. An adult woman is just outside, searching an empty coat pocket with a mildly surprised expression. Her keys are clearly visible on a small entrance table just inside the doorway, close to the camera. Arrange the woman and keys near each other in the composition so both remain visible in the central crop. The door is still open, making the forgotten object apparent without suggesting an emergency. Keep the entryway uncluttered. No thought bubbles, arrows, split panels, words, numbers or labels.",
+      "mappingStatus": "Brief only. Existing media references and R2 mappings remain unchanged."
+    },
+    {
+      "id": "WP-IMG-05",
+      "filename": "wp-img-05-stranger.png",
+      "priority": "Optional; one existing metadata candidate awaits semantic review",
+      "word": "stranger",
+      "unitIds": [
+        "hadith-40"
+      ],
+      "purpose": "Concrete newcomer/unfamiliar-person vocabulary context; not a complete illustration of the Hadith metaphor",
+      "currentContext": "A Traveler in This World: stranger means someone unfamiliar or away from their own community.",
+      "visualSentence": "The visitor does not know anyone at the community centre yet.",
+      "description": "An adult visitor with a small travel bag pauses just inside a bright community-centre reception area, looking around with mild uncertainty. A welcoming adult host approaches with an open hand and indicates a small group of adults conversing farther inside. The visitor is unfamiliar with the setting rather than frightened or threatening. Use an inclusive mix of ordinary adults; do not distinguish the visitor through skin colour, stereotyped nationality or unusual religious clothing. Keep the host and visitor prominent, the group secondary, and the background simple. No readable reception sign, name badges, labels or text.",
+      "acceptance": "The unfamiliar setting and welcome carry the meaning. A stranger is not depicted as dangerous, suspicious, isolated by ethnicity or morally inferior.",
+      "alt": "A visitor carrying a small bag is welcomed by a host at a community centre.",
+      "category": "Hadith",
+      "unitTitles": [
+        "A Traveler in This World"
+      ],
+      "format": "Square vocabulary/context image; 1:1; at least 1536 × 1536 px",
+      "generationPrompt": "Create a premium, realistic editorial photograph for an adult English-learning app. Square 1:1 composition, at least 1536 × 1536 pixels. Natural warm daylight, restrained neutral colours, realistic skin and hands, culturally respectful modest everyday clothing, believable adult proportions. One clear event with a quiet background. Keep the important people, gesture and teaching objects together within the central 70% so the scene remains legible at phone size. No text, letters, numbers, captions, labels, signs, logos, watermarks, speech bubbles, decorative symbols or embedded UI. Documents and screens may have indistinct non-readable marks only. Do not depict Allah, prophets, angels, supernatural beings, divine light or religious rank. Avoid ornamental clutter. Do not print the target word or its translation.\n\nAn adult visitor with a small travel bag pauses just inside a bright community-centre reception area, looking around with mild uncertainty. A welcoming adult host approaches with an open hand and indicates a small group of adults conversing farther inside. The visitor is unfamiliar with the setting rather than frightened or threatening. Use an inclusive mix of ordinary adults; do not distinguish the visitor through skin colour, stereotyped nationality or unusual religious clothing. Keep the host and visitor prominent, the group secondary, and the background simple. No readable reception sign, name badges, labels or text.",
+      "mappingStatus": "Brief only. Existing media references and R2 mappings remain unchanged."
+    },
+    {
+      "id": "WP-IMG-06",
+      "filename": "wp-img-06-wayfarer.png",
+      "priority": "Optional fresh variant; an existing adult-traveller picture is a plausible reuse candidate",
+      "word": "wayfarer",
+      "unitIds": [
+        "hadith-40"
+      ],
+      "purpose": "Literal traveller vocabulary reference; keep source metaphor in the accompanying text",
+      "currentContext": "A Traveler in This World: a wayfarer is a traveller passing through a place.",
+      "visualSentence": "The traveller pauses beside the path with a backpack.",
+      "description": "An adult traveller with a practical backpack pauses beside a quiet walking route at the edge of a small town. A path continues naturally from the foreground past the traveller and into the distance, showing that this is one stop on a longer journey. The traveller checks the route ahead while holding a plain water bottle, wearing ordinary contemporary travel clothing. Use a medium-distance view so the adult and backpack remain recognisable on a phone. Warm natural light, restrained scenery, no dramatic mountain panorama dominating the subject, readable map, sign, text, historical costume or religious figure.",
+      "acceptance": "Travelling equipment and a continuing route are visible. Avoid implying that the picture depicts the afterlife or a named religious person.",
+      "alt": "An adult traveller with a backpack pauses beside a path that continues towards a small town.",
+      "category": "Hadith",
+      "unitTitles": [
+        "A Traveler in This World"
+      ],
+      "format": "Square vocabulary/context image; 1:1; at least 1536 × 1536 px",
+      "generationPrompt": "Create a premium, realistic editorial photograph for an adult English-learning app. Square 1:1 composition, at least 1536 × 1536 pixels. Natural warm daylight, restrained neutral colours, realistic skin and hands, culturally respectful modest everyday clothing, believable adult proportions. One clear event with a quiet background. Keep the important people, gesture and teaching objects together within the central 70% so the scene remains legible at phone size. No text, letters, numbers, captions, labels, signs, logos, watermarks, speech bubbles, decorative symbols or embedded UI. Documents and screens may have indistinct non-readable marks only. Do not depict Allah, prophets, angels, supernatural beings, divine light or religious rank. Avoid ornamental clutter. Do not print the target word or its translation.\n\nAn adult traveller with a practical backpack pauses beside a quiet walking route at the edge of a small town. A path continues naturally from the foreground past the traveller and into the distance, showing that this is one stop on a longer journey. The traveller checks the route ahead while holding a plain water bottle, wearing ordinary contemporary travel clothing. Use a medium-distance view so the adult and backpack remain recognisable on a phone. Warm natural light, restrained scenery, no dramatic mountain panorama dominating the subject, readable map, sign, text, historical costume or religious figure.",
+      "mappingStatus": "Brief only. Existing media references and R2 mappings remain unchanged."
+    },
+    {
+      "id": "WP-IMG-07",
+      "filename": "wp-img-07-health.png",
+      "priority": "Optional; several existing health-context assets may be reusable",
+      "word": "health",
+      "unitIds": [
+        "hadith-40"
+      ],
+      "purpose": "Everyday wellbeing/habit context; not diagnosis or a visual test of whether a person is healthy",
+      "currentContext": "A Traveler in This World includes health as a person’s physical and mental condition and a reminder about making use of present opportunities.",
+      "visualSentence": "She makes time for a gentle walk while she is well.",
+      "description": "An ordinary adult woman takes a comfortable, unhurried walk along a level park path in soft morning daylight. Her posture is relaxed and she carries a plain reusable water bottle. Show the approachable everyday activity rather than athletic achievement: practical modest clothing, natural body proportions, no gym setting, model physique or dramatic exertion. Keep the adult large enough to recognise at mobile size, with a few trees and a bench providing a calm background. No medical charts, diagnostic symbols, healthy/unhealthy comparison, text or labels.",
+      "acceptance": "A contextual wellbeing aid only. Do not infer absence of illness, mental wellbeing, moral worth or health status solely from appearance, age or disability.",
+      "alt": "An adult woman takes a gentle walk along a level park path in the morning.",
+      "category": "Hadith",
+      "unitTitles": [
+        "A Traveler in This World"
+      ],
+      "format": "Square vocabulary/context image; 1:1; at least 1536 × 1536 px",
+      "generationPrompt": "Create a premium, realistic editorial photograph for an adult English-learning app. Square 1:1 composition, at least 1536 × 1536 pixels. Natural warm daylight, restrained neutral colours, realistic skin and hands, culturally respectful modest everyday clothing, believable adult proportions. One clear event with a quiet background. Keep the important people, gesture and teaching objects together within the central 70% so the scene remains legible at phone size. No text, letters, numbers, captions, labels, signs, logos, watermarks, speech bubbles, decorative symbols or embedded UI. Documents and screens may have indistinct non-readable marks only. Do not depict Allah, prophets, angels, supernatural beings, divine light or religious rank. Avoid ornamental clutter. Do not print the target word or its translation.\n\nAn ordinary adult woman takes a comfortable, unhurried walk along a level park path in soft morning daylight. Her posture is relaxed and she carries a plain reusable water bottle. Show the approachable everyday activity rather than athletic achievement: practical modest clothing, natural body proportions, no gym setting, model physique or dramatic exertion. Keep the adult large enough to recognise at mobile size, with a few trees and a bench providing a calm background. No medical charts, diagnostic symbols, healthy/unhealthy comparison, text or labels.",
+      "mappingStatus": "Brief only. Existing media references and R2 mappings remain unchanged."
+    }
+  ]
+}

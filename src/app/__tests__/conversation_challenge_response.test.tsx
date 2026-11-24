@@ -1,0 +1,20 @@
+import { render, screen, fireEvent } from "@testing-library/react";
+import { expect, it, vi } from "vitest";
+import { I18nProvider } from "../context/I18nContext";
+import { ChallengeStage } from "../learning/conversation/stages/ChallengeStage";
+import { conversationUnitSchema } from "../learning/conversation/conversationTypes";
+import catalog from "../learning/conversation/conversationCatalog.json";
+vi.mock("../shared/SpeechRecordCompare", () => ({ SpeechRecordCompare: () => null }));
+it("requires an actual response, saves its draft and does not substitute a generic stance for productive practice", () => {
+  const unit=conversationUnitSchema.parse(catalog[0]);
+  const save=vi.fn(), complete=vi.fn();
+  const tasks=unit.speakingChallenge.tasks.map(text=>`task:${text.trim().toLowerCase()}`);
+  render(<I18nProvider><ChallengeStage unit={unit} isMastered={false} prerequisitesComplete initialResponse="" initialTasksCompleted={tasks} onSaveResponse={save} onComplete={complete} onPrev={vi.fn()} onExit={vi.fn()} /></I18nProvider>);
+  const response=screen.getByRole("textbox",{name:/Your response|Challenge response|response/i});
+  const finish=screen.getByRole("button",{name:/Complete Unit|Finish unit|Complete this unit/i});
+  fireEvent.change(response,{target:{value:"   "}}); expect(finish).toBeDisabled();
+  fireEvent.change(response,{target:{value:"direct"}}); expect(finish).toBeDisabled();
+  fireEvent.change(response,{target:{value:"I would reduce notifications because they interrupt my work."}});
+  expect(save).toHaveBeenLastCalledWith("I would reduce notifications because they interrupt my work.");
+  expect(finish).toBeEnabled();fireEvent.click(finish);fireEvent.click(finish);expect(complete).toHaveBeenCalledTimes(1);
+});
