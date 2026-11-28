@@ -47,6 +47,21 @@
   }
 }
 
+:root.reduce-motion *,
+:root.reduce-motion *::before,
+:root.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+:root.reduce-motion .animate-wp-shake {
+  animation: none !important;
+  outline: 2px solid var(--wp-rose);
+  outline-offset: 2px;
+}
+
 @layer utilities {
   /* Only page/card surfaces carry grain; images and controls stay crisp. */
   :is(body, .bg-background, .bg-card, .bg-wp-card) {
@@ -124,7 +139,8 @@
   .wp-question-screen {
     display: flex;
     flex-direction: column;
-    height: 100dvh;
+    flex: 1;
+    height: 100%;
     min-height: 0;
     overflow: hidden;
   }

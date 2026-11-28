@@ -230,7 +230,7 @@ export const ReviewMasteryReview = memo(function ReviewMasteryReview({ dispatch 
             {totalDue
               ? t("masteryReview.reviewNow", { count: sessionSize })
               : t("masteryReview.browseDrills")}
-            <ArrowRight className="size-4 shrink-0" aria-hidden />
+            <ArrowRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden />
           </button>
         </div>
         <p className="hidden lg:block max-w-48 text-sm text-foreground bg-secondary rounded-xl p-4">
@@ -290,7 +290,10 @@ export const ReviewMasteryReview = memo(function ReviewMasteryReview({ dispatch 
                             : t("masteryReview.inDays", { count: daysDiff })}
                     </span>
                   </span>
-                  <ChevronRight className="size-4 shrink-0 text-primary" aria-hidden />
+                  <ChevronRight
+                    className="size-4 shrink-0 text-primary rtl:rotate-180"
+                    aria-hidden
+                  />
                 </button>
               ))}
             </div>
@@ -326,7 +329,7 @@ export const ReviewMasteryReview = memo(function ReviewMasteryReview({ dispatch 
           className={`min-h-12 px-5 rounded-xl border border-primary/20 bg-secondary text-primary hover:bg-secondary/80 hover:border-primary/40 shadow-wp-xs font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${focus}`}
         >
           {t("masteryReview.browseDrills")}
-          <ArrowRight className="size-4" aria-hidden />
+          <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
         </button>
       </section>
       <WordInspectorModal

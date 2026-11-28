@@ -79,13 +79,19 @@ export const ExerciseShell = memo(function ExerciseShell({
         return;
       }
       if (e.key === "?" || (e.shiftKey && e.key === "/")) {
+        if (
+          !showShortcutsModal &&
+          document.querySelector('[role="dialog"][aria-modal="true"], [role="alertdialog"]')
+        ) {
+          return;
+        }
         e.preventDefault();
         setShowShortcutsModal((prev) => !prev);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [shortcutsEnabled]);
+  }, [shortcutsEnabled, showShortcutsModal]);
 
   // `lessonId` used to default to "essential-furniture" and fall back to the
   // first group on an unknown id, so a review session — or any lesson whose id
@@ -117,7 +123,7 @@ export const ExerciseShell = memo(function ExerciseShell({
         onClose={() => setShowShortcutsModal(false)}
       />
       {/* ── RIGHT PANEL: Desktop & Mobile Exercise Main View ────────────────── */}
-      <div className="wp-question-frame flex-1 flex flex-col h-dvh overflow-hidden relative">
+      <div className="wp-question-frame flex-1 flex flex-col min-h-0 overflow-hidden relative">
         <LessonHeader
           className={canvasClass}
           title={title}
@@ -125,7 +131,10 @@ export const ExerciseShell = memo(function ExerciseShell({
           current={currentProgress}
           total={totalProgress}
           progressLabel={progressLabel}
-          onBack={() => dispatch({ type: "LESSON_PREVIOUS" })}
+          onBack={() => {
+            if (step === 0) setShowExitModal(true);
+            else dispatch({ type: "LESSON_PREVIOUS" });
+          }}
           onClose={() => setShowExitModal(true)}
           onOpenShortcuts={() => setShowShortcutsModal(true)}
         />

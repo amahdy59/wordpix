@@ -98,7 +98,7 @@ describe("shared learning controls", () => {
     await user.keyboard("{Home}");
     expect(listening).toHaveAttribute("aria-checked", "true");
   });
-  it("supports APG radio navigation with wrapping, Home, and End", async () => {
+  it("navigates answers without submitting until Enter or click", async () => {
     const user = userEvent.setup();
     render(<ChoiceHarness />);
 
@@ -109,12 +109,15 @@ describe("shared learning controls", () => {
     first.focus();
     await user.keyboard("{ArrowLeft}");
     expect(third).toHaveFocus();
-    expect(third).toHaveAttribute("aria-checked", "true");
+    expect(third).toHaveAttribute("aria-checked", "false");
+    expect(first).toHaveAttribute("aria-checked", "true");
 
     await user.keyboard("{Home}");
     expect(first).toHaveFocus();
     await user.keyboard("{End}");
     expect(third).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(third).toHaveAttribute("aria-checked", "true");
     await user.keyboard("{ArrowRight}");
     expect(first).toHaveFocus();
 

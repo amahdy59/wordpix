@@ -55,7 +55,7 @@ export const SceneCanvas = memo(function SceneCanvas({
           className="size-11 shrink-0 rounded-xl border border-border bg-wp-card text-foreground flex items-center justify-center"
           aria-label="Back to lesson overview"
         >
-          <ArrowLeft className="size-5" aria-hidden />
+          <ArrowLeft className="size-5 rtl:rotate-180" aria-hidden />
         </button>
         <p
           title={groupName}
@@ -83,7 +83,7 @@ export const SceneCanvas = memo(function SceneCanvas({
             className="min-h-[44px] px-3 rounded-xl border border-border bg-wp-card text-foreground flex items-center gap-2 font-sans font-bold text-sm hover:bg-muted"
             aria-label="Back to lesson overview"
           >
-            <ArrowLeft className="size-4" aria-hidden />
+            <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
             {t("action.back")}
           </button>
           <div

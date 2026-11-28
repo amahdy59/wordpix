@@ -1,9 +1,11 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { I18nProvider } from "../../i18n";
 import { BUSINESS_UNITS, getBusinessUnit } from "../learning/business/businessCatalog";
 import { recallChoices } from "../learning/business/businessRecallChoices";
 import { BusinessRecallStage } from "../learning/business/stages/BusinessRecallStage";
+
+afterEach(() => vi.useRealTimers());
 
 describe("guided Business recall", () => {
   it("handles a lesson without recall and restores checked answers on remount", () => {
@@ -45,7 +47,7 @@ describe("guided Business recall", () => {
     }
   });
 
-  it("can skip, revisit, answer, autoprogress, and continue without recording completion", () => {
+  it("can skip, revisit, answer, and manually continue with auto-advance off", () => {
     vi.useFakeTimers();
     const unit = getBusinessUnit("unit-02")!;
     const onComplete = vi.fn();
@@ -73,10 +75,12 @@ describe("guided Business recall", () => {
     expect(onSaveAnswer).toHaveBeenCalledWith("u02-recall-1", "role");
     // Verify it stays on question 1 before 500ms
     expect(screen.getByText("Question 1 of 7")).toBeInTheDocument();
-    // Advance timers by 500ms -> should autoprogress to Question 2
+    // With auto-advance off, feedback remains until the learner continues.
     act(() => {
       vi.advanceTimersByTime(500);
     });
+    expect(screen.getByText("Question 1 of 7")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /next question/i }));
     expect(screen.getByText("Question 2 of 7")).toBeInTheDocument();
     // User can get back to previous question
     fireEvent.click(screen.getByRole("button", { name: /previous question/i }));

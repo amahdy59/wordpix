@@ -90,12 +90,24 @@ export const ActionCard = forwardRef<HTMLButtonElement, ActionCardProps>(functio
         </div>
 
         {description && (
-          <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-relaxed font-normal">
+          <p
+            className={`text-xs sm:text-sm line-clamp-2 leading-relaxed font-normal ${
+              variant === "accent" ? "text-wp-text-on-panel-muted" : "text-muted-foreground"
+            }`}
+          >
             {description}
           </p>
         )}
 
-        {meta && <div className="mt-1 text-xs text-muted-foreground">{meta}</div>}
+        {meta && (
+          <div
+            className={`mt-1 text-xs ${
+              variant === "accent" ? "text-wp-text-on-panel-muted" : "text-muted-foreground"
+            }`}
+          >
+            {meta}
+          </div>
+        )}
         {children}
       </div>
 
@@ -104,7 +116,9 @@ export const ActionCard = forwardRef<HTMLButtonElement, ActionCardProps>(functio
         {rightElement}
         {showArrow && !rightElement && (
           <ChevronRight
-            className="size-5 text-muted-foreground rtl:rotate-180 transition-transform group-hover:translate-x-0.5"
+            className={`size-5 rtl:rotate-180 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 ${
+              variant === "accent" ? "text-wp-text-on-panel-muted" : "text-muted-foreground"
+            }`}
             aria-hidden="true"
           />
         )}

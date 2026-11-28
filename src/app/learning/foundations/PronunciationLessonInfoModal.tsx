@@ -30,7 +30,7 @@ export function PronunciationLessonInfoModal({
   return createPortal(
     <div
       role="presentation"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/60 p-4 backdrop-blur-sm motion-safe:animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm motion-safe:animate-fade-in"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -40,7 +40,8 @@ export function PronunciationLessonInfoModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="pronunciation-modal-title"
-        className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-wp-lg"
+        tabIndex={-1}
+        className="flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-wp-lg"
       >
         {/* Modal Header */}
         <div className="flex items-start justify-between border-b border-border/60 p-5 sm:p-6">

@@ -1,3 +1,4 @@
+import { usePrefersReducedMotion } from "../shared/usePrefersReducedMotion";
 import { memo, useEffect, useMemo, useRef, useState, useCallback } from "react";
 import type { Action } from "../types";
 import { resolveGroup, type VocabularyItem } from "../data/courseCatalog";
@@ -14,7 +15,7 @@ import { useSpokenFeedback } from "../shared/useSpokenFeedback";
 import { useAccessibility } from "../shared/useAccessibilityPreferences";
 import { useDrillQueue } from "./useDrillQueue";
 import { usePrefetchImage } from "../shared/usePrefetchImage";
-import { useReducedMotion } from "framer-motion";
+
 import { useI18n } from "../context/I18nContext";
 import { ImmersiveImageChoiceGrid } from "../shared/ImmersiveImageChoiceGrid";
 import { ImageChoiceCard } from "../shared/ImageChoiceCard";
@@ -34,7 +35,7 @@ export const ExerciseRecallMatch = memo(function ExerciseRecallMatch({
   dispatch,
 }: Props) {
   const { t } = useI18n();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
   const shortcutsActive = useKeyboardShortcutsActive();
@@ -122,8 +123,7 @@ export const ExerciseRecallMatch = memo(function ExerciseRecallMatch({
         },
         () => {
           autoAdvance.schedule(
-            spoken.enabled ? 200 : correct ? ADVANCE_DELAY_MS.correct : ADVANCE_DELAY_MS.incorrect,
-            correct
+            spoken.enabled ? 200 : correct ? ADVANCE_DELAY_MS.correct : ADVANCE_DELAY_MS.incorrect
           );
         }
       );
@@ -223,7 +223,7 @@ export const ExerciseRecallMatch = memo(function ExerciseRecallMatch({
               />
               <span>{t("exercise.replay")}</span>
             </button>
-            {feedback === "incorrect" && !accessibility.autoAdvance && (
+            {feedback !== null && !accessibility.autoAdvance && (
               <Button
                 onClick={handleContinue}
                 hotkey="↵ Enter"

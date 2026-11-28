@@ -29,6 +29,7 @@ export const LearnWordsScreen = memo(function LearnWordsScreen({ lessonId, dispa
   const [isMobileBrowseOpen, setIsMobileBrowseOpen] = useState(false);
   const { speak, stop, isPlaying, isError } = useAudio({ lang: "en-US", rate: 0.8 });
   const mountedRef = useRef(false);
+  const speakTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const activeWord = words.find((v) => v.id === activeId) ?? words[0];
 
@@ -46,7 +47,15 @@ export const LearnWordsScreen = memo(function LearnWordsScreen({ lessonId, dispa
   }, []);
 
   // Cleanup audio on unmount
-  useEffect(() => () => stop(), [stop]);
+  useEffect(
+    () => () => {
+      if (speakTimeoutRef.current !== null) {
+        clearTimeout(speakTimeoutRef.current);
+      }
+      stop();
+    },
+    [stop]
+  );
 
   const handleSelectWord = useCallback(
     (id: string) => {
@@ -58,7 +67,13 @@ export const LearnWordsScreen = memo(function LearnWordsScreen({ lessonId, dispa
       } else {
         stop();
         setActiveId(id);
-        setTimeout(() => speak(word.label), 160);
+        if (speakTimeoutRef.current !== null) {
+          clearTimeout(speakTimeoutRef.current);
+        }
+        speakTimeoutRef.current = setTimeout(() => {
+          speakTimeoutRef.current = null;
+          speak(word.label);
+        }, 160);
       }
     },
     [activeId, isPlaying, speak, stop, words]
@@ -74,13 +89,13 @@ export const LearnWordsScreen = memo(function LearnWordsScreen({ lessonId, dispa
   const handlePlayGame = useCallback(() => {
     stop();
     const wordQueue = [activeId, ...group.wordIds.filter((id) => id !== activeId)];
-    dispatch({ type: "START_LESSON", lessonId, mode: "SKILL_PRACTICE", wordQueue });
-  }, [stop, dispatch, activeId, group.wordIds, lessonId]);
+    dispatch({ type: "START_LESSON", lessonId, unitId, mode: "SKILL_PRACTICE", wordQueue });
+  }, [stop, dispatch, activeId, group.wordIds, lessonId, unitId]);
 
   const handleClose = useCallback(() => {
     stop();
-    dispatch({ type: "GO", to: "lesson-entry" });
-  }, [stop, dispatch]);
+    dispatch({ type: "GO", to: "lesson-entry", unitId });
+  }, [stop, dispatch, unitId]);
 
   return (
     <div className="fixed inset-0 z-40 bg-background flex flex-col lg:flex-row overflow-hidden overscroll-none">

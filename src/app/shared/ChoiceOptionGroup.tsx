@@ -45,7 +45,6 @@ export function ChoiceOptionGroup<T extends string>({
     const nextIndex = (currentIndex + direction + options.length) % options.length;
     const next = options[nextIndex];
     if (!next) return;
-    onChange(next.value);
     refs.current[nextIndex]?.focus();
   };
 
@@ -114,15 +113,20 @@ export function ChoiceOptionGroup<T extends string>({
               if (disabled) return;
               if (event.key === "ArrowRight" || event.key === "ArrowDown") {
                 event.preventDefault();
-                move(index, 1);
+                move(
+                  index,
+                  event.key === "ArrowRight" && document.documentElement.dir === "rtl" ? -1 : 1
+                );
               } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
                 event.preventDefault();
-                move(index, -1);
+                move(
+                  index,
+                  event.key === "ArrowLeft" && document.documentElement.dir === "rtl" ? 1 : -1
+                );
               } else if (event.key === "Home") {
                 event.preventDefault();
                 const first = options[0];
                 if (first && !disabled) {
-                  onChange(first.value);
                   refs.current[0]?.focus();
                 }
               } else if (event.key === "End") {
@@ -130,7 +134,6 @@ export function ChoiceOptionGroup<T extends string>({
                 const lastIndex = options.length - 1;
                 const last = options[lastIndex];
                 if (last && !disabled) {
-                  onChange(last.value);
                   refs.current[lastIndex]?.focus();
                 }
               }

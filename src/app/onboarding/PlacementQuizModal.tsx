@@ -27,8 +27,12 @@ export const PlacementQuizModal = memo(function PlacementQuizModal({
   const { t } = useI18n();
   const [answers, setAnswers] = useState<boolean[]>([]);
   const [usedTranscript, setUsedTranscript] = useState(false);
-  const containerRef = useModalA11y({ isOpen, onDismiss: onClose });
   const audio = useAudio();
+  const handleClose = () => {
+    audio.stop();
+    onClose();
+  };
+  const containerRef = useModalA11y({ isOpen, onDismiss: handleClose });
   useEffect(() => {
     if (isOpen) {
       setAnswers([]);
@@ -41,18 +45,21 @@ export const PlacementQuizModal = memo(function PlacementQuizModal({
     [item]
   );
   if (!isOpen || !item) return null;
+  const finishPlacement = (finalAnswers: boolean[]) => {
+    const recommendation = recommendFromEvidence(finalAnswers, usedTranscript);
+    emitLearningEvent({
+      name: "placement_completed",
+      properties: { recommendedLevel: recommendation.level, scoreBand: "provisional" },
+    });
+    onComplete(recommendation);
+    handleClose();
+  };
   const answer = (index: number) => {
     audio.stop();
     const next = [...answers, index === item.answer];
     if (next.length < PLACEMENT_ITEMS.length) setAnswers(next);
     else {
-      const recommendation = recommendFromEvidence(next, usedTranscript);
-      emitLearningEvent({
-        name: "placement_completed",
-        properties: { recommendedLevel: recommendation.level, scoreBand: "provisional" },
-      });
-      onComplete(recommendation);
-      onClose();
+      finishPlacement(next);
     }
   };
   return createPortal(
@@ -68,10 +75,7 @@ export const PlacementQuizModal = memo(function PlacementQuizModal({
         <IconButton
           icon={<X aria-hidden className="size-5" />}
           aria-label={t("onboarding.closePlacementAria")}
-          onClick={() => {
-            audio.stop();
-            onClose();
-          }}
+          onClick={handleClose}
           className="absolute end-3 top-3"
         />
         <h2 id="placement-modal-title" className="pe-12 text-xl font-bold text-foreground">
@@ -102,6 +106,7 @@ export const PlacementQuizModal = memo(function PlacementQuizModal({
               {t("reviewUpdate.placementAudioSource")}
             </p>
             <details
+              open={audio.isError ? true : undefined}
               onToggle={(event) => {
                 if (event.currentTarget.open) setUsedTranscript(true);
               }}
@@ -134,13 +139,27 @@ export const PlacementQuizModal = memo(function PlacementQuizModal({
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => answer(-1)}
-          className="min-h-11 rounded-lg py-2 text-start text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          {t("reviewUpdate.notSure")}
-        </button>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => answer(-1)}
+            className="min-h-11 rounded-lg py-2 text-start text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            {t("reviewUpdate.notSure")}
+          </button>
+          {answers.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                audio.stop();
+                setAnswers((prev) => prev.slice(0, -1));
+              }}
+              className="min-h-11 rounded-lg px-3 py-2 text-sm font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {t("action.back")}
+            </button>
+          )}
+        </div>
         <details>
           <summary className="min-h-11 cursor-pointer rounded-lg py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
             {t("reviewUpdate.productionSelfCheck")}

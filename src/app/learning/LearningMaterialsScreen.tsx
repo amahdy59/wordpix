@@ -180,6 +180,8 @@ export const LearningMaterialsScreen = memo(function LearningMaterialsScreen({
           materials={materials}
           initialArea={area}
           initialNodeId={nodeId}
+          returnTo={returnTo}
+          onExit={handleBack}
           dispatch={dispatch}
         />
       </div>

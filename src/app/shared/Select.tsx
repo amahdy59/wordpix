@@ -51,10 +51,10 @@ export function Select({
   // Scroll active option into view when opened or when selection changes
   useEffect(() => {
     if (isOpen && value) {
-      const activeEl = document.getElementById(`opt-${value}`);
+      const activeEl = document.getElementById(`${listboxId}-opt-${value}`);
       activeEl?.scrollIntoView({ block: "nearest" });
     }
-  }, [isOpen, value]);
+  }, [isOpen, value, listboxId]);
 
   // Keep the popup inside the usable viewport. Selects commonly appear near the
   // bottom of scroll panels, where always opening downward makes the final
@@ -127,11 +127,11 @@ export function Select({
         aria-controls={listboxId}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
+        aria-activedescendant={isOpen && value ? `${listboxId}-opt-${value}` : undefined}
         aria-label={ariaLabel}
         onClick={() => setIsOpen(!isOpen)}
         onKeyDown={handleKeyDown}
-        className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[44px] rounded-xl outline-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary hover:border-primary/50 transition-colors bg-inherit border-inherit text-inherit font-inherit cursor-pointer"
-        style={{ minWidth: 0 }}
+        className="w-full min-w-0 flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[44px] rounded-xl outline-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary hover:border-primary/50 transition-colors bg-inherit border-inherit text-inherit font-inherit cursor-pointer"
       >
         <span className="truncate block">
           {selectedOption ? selectedOption.label : placeholder}
@@ -158,7 +158,7 @@ export function Select({
               id={listboxId}
               role="listbox"
               tabIndex={-1}
-              aria-activedescendant={value ? `opt-${value}` : undefined}
+              aria-activedescendant={value ? `${listboxId}-opt-${value}` : undefined}
               className="max-h-[min(15rem,calc(100dvh-2rem))] overflow-y-auto overscroll-contain py-1"
             >
               {options.map((option) => {
@@ -167,7 +167,7 @@ export function Select({
                   <li
                     key={option.value}
                     role="option"
-                    id={`opt-${option.value}`}
+                    id={`${listboxId}-opt-${option.value}`}
                     aria-selected={isSelected}
                     onClick={() => {
                       onChange(option.value);

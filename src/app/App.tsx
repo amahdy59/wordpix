@@ -6,7 +6,6 @@ import { LearnerProvider, useLearner } from "./context/LearnerContext";
 import { I18nProvider, useI18n } from "./context/I18nContext";
 import { AuthProvider } from "./context/AuthContext";
 import { useHashRouter, hashToScreen } from "./router/useHashRouter";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import { registerServiceWorker } from "../pwa";
 
@@ -58,7 +57,7 @@ function AppInner() {
 
     const { screen } = intent;
     if (screen.id === "onboarding") {
-      dispatch({ type: "GO", to: "onboarding" });
+      dispatch({ type: "ONBOARD_GOTO", step: screen.step });
       return;
     }
     if (screen.id === "skill-exercise") {
@@ -218,27 +217,16 @@ function AppInner() {
   );
 }
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 1000 * 60 * 5, // 5 minutes
-      retry: 2,
-    },
-  },
-});
-
 export default function App() {
   return (
     <ErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <AuthProvider>
-          <LearnerProvider>
-            <I18nProvider>
-              <AppInner />
-            </I18nProvider>
-          </LearnerProvider>
-        </AuthProvider>
-      </QueryClientProvider>
+      <AuthProvider>
+        <LearnerProvider>
+          <I18nProvider>
+            <AppInner />
+          </I18nProvider>
+        </LearnerProvider>
+      </AuthProvider>
     </ErrorBoundary>
   );
 }

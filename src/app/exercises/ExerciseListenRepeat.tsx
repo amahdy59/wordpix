@@ -29,7 +29,7 @@ interface Props {
 }
 
 export const ExerciseListenRepeat = memo(function ExerciseListenRepeat({
-  step: _step,
+  step,
   words,
   lessonId,
   dispatch,
@@ -304,7 +304,11 @@ export const ExerciseListenRepeat = memo(function ExerciseListenRepeat({
             type="button"
             onClick={() => {
               pausePlayback();
-              dispatch({ type: "GO", to: "lesson-entry", unitId: unit.id });
+              if (step > 0) {
+                dispatch({ type: "LESSON_PREVIOUS" });
+              } else {
+                dispatch({ type: "GO", to: "lesson-entry", unitId: unit.id });
+              }
             }}
             aria-label={t("listenRepeat.backToUnit", { unit: unit.name })}
             className="justify-self-start inline-flex items-center gap-2 min-h-11 min-w-11 rounded-xl px-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"

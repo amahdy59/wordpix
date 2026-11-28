@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
+import { useModalA11y } from "../../shared/useModalA11y";
 import { unitWordMemory } from "../wordIdentity";
 import {
   BookOpen,
@@ -41,6 +43,8 @@ interface Props {
   materials: UnitLearningMaterials;
   initialArea?: string;
   initialNodeId?: string;
+  returnTo?: "home" | "explore" | "library" | "learn" | "profile" | "practice" | "lesson-entry";
+  onExit?: () => void;
   dispatch: React.Dispatch<Action>;
 }
 
@@ -50,6 +54,8 @@ export function StudyShell({
   materials,
   initialArea,
   initialNodeId,
+  returnTo,
+  onExit,
   dispatch,
 }: Props) {
   const { t } = useI18n();
@@ -122,11 +128,8 @@ export function StudyShell({
   // Mobile drawer state
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
   const contentsBtnRef = React.useRef<HTMLButtonElement>(null);
-  const drawerRef = React.useRef<HTMLElement>(null);
-  const restoreDrawerFocus = React.useRef(false);
 
   const closeDrawer = () => {
-    restoreDrawerFocus.current = true;
     setIsMobileDrawerOpen(false);
   };
 
@@ -144,41 +147,6 @@ export function StudyShell({
     }
   }, [currentNodeId, currentArea]);
 
-  // Focus trap and Escape key listener for mobile drawer modal
-  useEffect(() => {
-    if (!isMobileDrawerOpen) {
-      if (restoreDrawerFocus.current) {
-        contentsBtnRef.current?.focus();
-        restoreDrawerFocus.current = false;
-      }
-      return;
-    }
-    drawerRef.current?.querySelector<HTMLElement>("button")?.focus();
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        closeDrawer();
-        return;
-      }
-      if (event.key === "Tab" && drawerRef.current) {
-        const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
-        if (focusable.length === 0) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          last.focus();
-          event.preventDefault();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          first.focus();
-          event.preventDefault();
-        }
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isMobileDrawerOpen]);
-
   const handleContinue = () => {
     // 1. Resume last unfinished
     if (progress.lastNodeId) {
@@ -190,6 +158,7 @@ export function StudyShell({
           unitId: unit.id,
           area: node.area,
           nodeId: node.id,
+          returnTo,
         });
         return;
       }
@@ -210,6 +179,7 @@ export function StudyShell({
         unitId: unit.id,
         area: firstNode.area,
         nodeId: firstNode.id,
+        returnTo,
       });
     }
   };
@@ -223,6 +193,7 @@ export function StudyShell({
         unitId: unit.id,
         area: node.area,
         nodeId: node.id,
+        returnTo,
       });
       setStoredProgress((prev) => ({ ...prev, lastNodeId: node.id }));
       setExpandedAreas((current) => new Set(current).add(node.area));
@@ -251,7 +222,7 @@ export function StudyShell({
 
   const handleBackToHome = () => {
     setIsMobileDrawerOpen(false);
-    dispatch({ type: "GO", to: "learning-materials", unitId: unit.id });
+    dispatch({ type: "GO", to: "learning-materials", unitId: unit.id, returnTo });
   };
 
   const handleAreaSelect = (area: StudyArea) => {
@@ -262,6 +233,7 @@ export function StudyShell({
       unitId: unit.id,
       area: area,
       nodeId: firstNode?.id,
+      returnTo,
     });
     setExpandedAreas((current) => new Set(current).add(area));
     setIsMobileDrawerOpen(false);
@@ -311,7 +283,9 @@ export function StudyShell({
             type="button"
             onClick={() =>
               currentArea === "home"
-                ? dispatch({ type: "GO", to: "lesson-entry", unitId: unit.id })
+                ? onExit
+                  ? onExit()
+                  : dispatch({ type: "GO", to: "lesson-entry", unitId: unit.id })
                 : handleBackToHome()
             }
             aria-label={
@@ -370,17 +344,11 @@ export function StudyShell({
         )}
 
         {/* Sticky Desktop Left Sidebar & Mobile Drawer Modal */}
-        <aside
-          id="study-activities"
-          ref={drawerRef}
-          role={isMobileDrawerOpen ? "dialog" : undefined}
-          aria-modal={isMobileDrawerOpen ? "true" : undefined}
-          aria-label={t("study.unitActivities")}
-          className={`
-            fixed inset-0 z-40 bg-card pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]
-            lg:static lg:flex lg:w-80 lg:shrink-0 lg:flex-col lg:h-full lg:overflow-y-auto lg:border-e lg:border-border lg:bg-card/70 lg:backdrop-blur
-            ${isMobileDrawerOpen ? "flex flex-col overflow-y-auto" : "hidden"}
-          `}
+        <StudyActivityNavigation
+          open={isMobileDrawerOpen}
+          onClose={closeDrawer}
+          label={t("study.unitActivities")}
+          returnFocusRef={contentsBtnRef}
         >
           <div className="sticky top-0 z-10 border-b border-border bg-card/95 p-4 backdrop-blur flex justify-between items-start gap-2">
             <div className="flex-1 min-w-0">
@@ -565,7 +533,7 @@ export function StudyShell({
               );
             })}
           </nav>
-        </aside>
+        </StudyActivityNavigation>
 
         {/* Main Content Area */}
         <div
@@ -680,4 +648,37 @@ export function StudyShell({
       />
     </div>
   );
+}
+
+/** The mobile navigation shares the same modal stack as word details and help. */
+function StudyActivityNavigation({
+  open,
+  onClose,
+  label,
+  returnFocusRef,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  label: string;
+  returnFocusRef: React.RefObject<HTMLButtonElement | null>;
+  children: React.ReactNode;
+}) {
+  const ref = useModalA11y<HTMLElement>({ isOpen: open, onDismiss: onClose, returnFocusRef });
+  const panel = (
+    <aside
+      id="study-activities"
+      ref={ref}
+      tabIndex={open ? -1 : undefined}
+      role={open ? "dialog" : undefined}
+      aria-modal={open ? "true" : undefined}
+      aria-label={label}
+      className={`fixed inset-0 z-40 bg-card pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]
+        lg:static lg:flex lg:w-80 lg:shrink-0 lg:flex-col lg:h-full lg:overflow-y-auto lg:border-e lg:border-border lg:bg-card/70 lg:backdrop-blur
+        ${open ? "flex flex-col overflow-y-auto" : "hidden"}`}
+    >
+      {children}
+    </aside>
+  );
+  return open ? createPortal(panel, document.body) : panel;
 }

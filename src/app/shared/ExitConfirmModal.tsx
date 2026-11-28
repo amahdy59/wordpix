@@ -31,7 +31,7 @@ export const ExitConfirmModal = memo(function ExitConfirmModal({
         aria-labelledby="exit-modal-title"
         aria-describedby="exit-modal-description"
         tabIndex={-1}
-        className="bg-wp-card border border-border rounded-3xl p-6 w-full max-w-sm flex flex-col items-center gap-4 text-center shadow-2xl outline-none motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-200"
+        className="bg-wp-card border border-border rounded-3xl p-6 w-full max-w-sm max-h-[92dvh] overflow-y-auto flex flex-col items-center gap-4 text-center shadow-2xl outline-none motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-200"
       >
         <div
           className="size-14 rounded-2xl bg-wp-rose-light text-wp-rose border border-wp-rose/20 flex items-center justify-center"

@@ -242,11 +242,15 @@
   --wp-card: #ffffff;
   --wp-surface: #ffffff;
   --wp-brand: #3b0764; /* violet-950 — 15.1:1 on white */
+  --wp-brand-dark: #2e1065;
   --wp-brand-light: #ffffff;
   --wp-blue: #0b2a80;
+  --wp-blue-foreground: #0b2a80;
   --wp-green: #04372a;
   --wp-rose: #6b0620;
   --wp-teal: #04322f;
+  --wp-teal-foreground: #04322f;
+  --wp-amber-foreground: #451a03;
 }
 
 .dark.high-contrast {
@@ -260,24 +264,37 @@
   --wp-panel-raised: #000000;
   --wp-panel-border: #ffffff;
   --wp-brand: #ddd6fe; /* violet-200 */
+  --wp-brand-dark: #ddd6fe;
+  --wp-brand-light: #111111;
   --wp-text-on-brand: #000000;
   --wp-green: #a7f3d0;
   --wp-text-on-green: #000000;
   --wp-rose: #fecdd3;
   --wp-text-on-rose: #000000;
   --wp-teal: #99f6e4;
+  --wp-teal-foreground: #99f6e4;
   --wp-amber: #fde68a;
+  --wp-amber-foreground: #fde68a;
   --wp-text-on-amber: #000000;
+  --wp-blue: #bfdbfe;
+  --wp-blue-foreground: #bfdbfe;
+  --wp-text-on-blue: #000000;
+  --feedback-success-foreground: #a7f3d0;
+  --feedback-error-foreground: #fecdd3;
 }
 
 /* Borders must be visible, not hairline-faint, when contrast is boosted. */
-.high-contrast * {
-  border-color: var(--wp-border);
+@layer base {
+  .high-contrast * {
+    border-color: var(--wp-border);
+  }
 }
 
 .high-contrast .backdrop-blur-md,
 .high-contrast .backdrop-blur-xl,
-.high-contrast .backdrop-blur-sm {
+.high-contrast .backdrop-blur-sm,
+.high-contrast .backdrop-blur-xs,
+.high-contrast .backdrop-blur {
   backdrop-filter: none;
 }
 

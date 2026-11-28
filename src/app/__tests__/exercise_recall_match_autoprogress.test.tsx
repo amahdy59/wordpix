@@ -37,7 +37,7 @@ describe("ExerciseRecallMatch autoprogress", () => {
     vi.useFakeTimers();
   });
 
-  it("autoprogresses on correct answer and does not show the continue button", () => {
+  it("keeps correct feedback and a Continue button when auto-advance is off", () => {
     const dispatch = vi.fn();
     const words = BEDROOM_VOCABULARY.slice(0, 3);
     const targetWord = words[0]; // first word in queue
@@ -67,15 +67,16 @@ describe("ExerciseRecallMatch autoprogress", () => {
       fireEvent.click(correctButton!);
     });
 
-    // Continue button must NOT be in the document
-    expect(screen.queryByRole("button", { name: /continue/i })).toBeNull();
+    const continueButton = screen.getByRole("button", { name: /continue/i });
 
     // Advance timer past ADVANCE_DELAY_MS.correct
     act(() => {
       vi.advanceTimersByTime(ADVANCE_DELAY_MS.correct + 50);
     });
 
-    // Feedback is cleared and queue moves to the next question
+    expect(continueButton).toBeInTheDocument();
+    expect(correctButton).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(continueButton);
     expect(screen.queryByRole("button", { name: /continue/i })).toBeNull();
   });
 

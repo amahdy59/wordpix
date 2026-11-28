@@ -24,7 +24,7 @@ export const TOPIC_TOKENS: Record<string, TopicColorToken> = {
   },
   features: {
     bgLight: "#ccfbf1",
-    fgLight: "#115e59",
+    fgLight: "#134e4a",
     bgDark: "#134e4a",
     fgDark: "#99f6e4",
   },
@@ -36,7 +36,7 @@ export const TOPIC_TOKENS: Record<string, TopicColorToken> = {
   },
   personal: {
     bgLight: "#fce7f3",
-    fgLight: "#9f1239",
+    fgLight: "#881337",
     bgDark: "#4c0519",
     fgDark: "#fbcfe8",
   },
@@ -48,7 +48,7 @@ export const TOPIC_TOKENS: Record<string, TopicColorToken> = {
   },
   flowers: {
     bgLight: "#fce7f3",
-    fgLight: "#9f1239",
+    fgLight: "#881337",
     bgDark: "#4c0519",
     fgDark: "#fbcfe8",
   },
@@ -78,7 +78,7 @@ export const TOPIC_TOKENS: Record<string, TopicColorToken> = {
   },
   "garden-features": {
     bgLight: "#d1fae5",
-    fgLight: "#065f46",
+    fgLight: "#064e3b",
     bgDark: "#022c22",
     fgDark: "#a7f3d0",
   },

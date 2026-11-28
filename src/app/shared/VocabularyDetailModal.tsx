@@ -1,4 +1,4 @@
-import { memo, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { X, Volume2, Image as ImageIcon, Layers, Sparkles } from "lucide-react";
 import { useI18n } from "../../i18n";
@@ -60,12 +60,16 @@ export const VocabularyDetailModal = memo(function VocabularyDetailModal({
   const { state } = useLearner();
   const [imgError, setImgError] = useState(false);
 
+  useEffect(() => {
+    setImgError(false);
+  }, [item?.id, item?.imageSrc]);
+
   const containerRef = useModalA11y({
     isOpen: Boolean(isOpen && item),
     onDismiss: onClose,
   });
 
-  const audio = useAudio({ lang: "en-US", rate: 0.9, preferLocal: true });
+  const audio = useAudio({ lang: "en-US", preferLocal: true });
 
   if (!isOpen || !item || typeof document === "undefined") {
     return null;

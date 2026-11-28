@@ -317,13 +317,16 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
     return searchUnits(list, searchQuery);
   }, [allCurriculumUnits, selectedStageId, masteryFilter, searchQuery, unitStatsMap]);
 
+  const hasSearchQuery = Boolean(searchQuery.trim());
+  const searchIndexLoaded = useRef(false);
   useEffect(() => {
-    if (!searchQuery.trim()) return;
+    if (!hasSearchQuery || searchIndexLoaded.current) return;
     let cancelled = false;
     setIndexStatus("loading");
     void loadVocabularySearch().then(
       (entries) => {
         if (!cancelled) {
+          searchIndexLoaded.current = true;
           setSearchIndex(entries);
           setIndexStatus("ready");
         }
@@ -335,7 +338,7 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
     return () => {
       cancelled = true;
     };
-  }, [searchQuery, indexRetry]);
+  }, [hasSearchQuery, indexRetry]);
   useEffect(() => {
     setWordLimit(36);
   }, [searchQuery, selectedStageId, masteryFilter]);
@@ -527,7 +530,7 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
               }}
               placeholder={t("explore.searchPlaceholder")}
               aria-label={t("explore.searchLabel")}
-              className="w-full bg-transparent text-foreground placeholder:text-muted-foreground/70 py-3 pe-24 text-base focus:outline-none min-h-[48px] [&::-webkit-search-cancel-button]:appearance-none"
+              className="w-full bg-transparent text-foreground placeholder:text-muted-foreground py-3 pe-24 text-base focus:outline-none min-h-[48px] [&::-webkit-search-cancel-button]:appearance-none"
             />
             {/* Action buttons / Shortcut Badge */}
             <div className="absolute inset-y-0 end-0 flex items-center pe-2.5 gap-1.5">
@@ -942,8 +945,25 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
           <div className="flex flex-col gap-5 sm:gap-6">
             {stageGroups
               .filter(({ stage }) => selectedStageId === "all" || selectedStageId === stage.id)
+              .map((group) => {
+                if (masteryFilter === "all") return group;
+                const filteredStageUnits = group.units.filter((unit) => {
+                  const s = unitStatsMap.get(unit.id);
+                  if (!s) return false;
+                  if (masteryFilter === "mastered") return s.isComplete;
+                  if (masteryFilter === "in-progress") return s.startedWords > 0 && !s.isComplete;
+                  if (masteryFilter === "not-started") return s.startedWords === 0;
+                  return true;
+                });
+                return {
+                  ...group,
+                  units: filteredStageUnits,
+                };
+              })
+              .filter(({ units }) => masteryFilter === "all" || units.length > 0)
               .map(({ stage, units, stats }) => {
-                const isExpanded = expandedModules[stage.id] ?? false;
+                const isExpanded =
+                  masteryFilter !== "all" ? true : (expandedModules[stage.id] ?? false);
                 const sampleUnits = units.slice(0, 3);
 
                 return (

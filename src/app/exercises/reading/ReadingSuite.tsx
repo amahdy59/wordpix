@@ -39,8 +39,8 @@ export const ExReadingVisualContext = memo(function ExReadingVisualContext({ dis
         title={t("suites.visualContext")}
         current={1}
         total={1}
-        onBack={() => dispatch({ type: "GO", to: "explore" })}
-        onClose={() => dispatch({ type: "GO", to: "explore" })}
+        onBack={() => dispatch({ type: "GO", to: "practice" })}
+        onClose={() => dispatch({ type: "GO", to: "home" })}
       />
 
       <div className="wp-question-scroll wp-layout-gutter flex flex-col">
@@ -49,7 +49,10 @@ export const ExReadingVisualContext = memo(function ExReadingVisualContext({ dis
             {t("exercise.chooseCorrectWord")}
           </h2>
           <div className="wp-question-layout wp-question-with-media">
-            <div className="wp-question-media wp-question-media--fitted rounded-2xl overflow-hidden border border-border bg-muted relative">
+            <div
+              data-exercise-zone="media"
+              className="wp-question-media wp-question-media--fitted rounded-2xl overflow-hidden border border-border bg-muted relative"
+            >
               <WordImage
                 word={target}
                 width="600"
@@ -60,7 +63,7 @@ export const ExReadingVisualContext = memo(function ExReadingVisualContext({ dis
               />
             </div>
 
-            <div className="flex min-w-0 flex-col gap-4">
+            <div data-exercise-zone="activity" className="flex min-w-0 flex-col gap-4">
               <div
                 className={answerLayout(choices)}
                 role="group"
@@ -70,6 +73,7 @@ export const ExReadingVisualContext = memo(function ExReadingVisualContext({ dis
                   <button
                     key={c}
                     type="button"
+                    disabled={checked}
                     onClick={() => setSelected(c)}
                     aria-pressed={selected === c}
                     className={`wp-question-option border font-sans font-semibold transition-all motion-reduce:transition-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary ${
@@ -101,7 +105,7 @@ export const ExReadingVisualContext = memo(function ExReadingVisualContext({ dis
 
               <PrimaryButton
                 label={checked ? t("action.continue") : t("action.checkAnswer")}
-                onClick={checked ? () => dispatch({ type: "GO", to: "explore" }) : handleCheck}
+                onClick={checked ? () => dispatch({ type: "GO", to: "practice" }) : handleCheck}
                 disabled={!checked && selected === null}
               />
             </div>
@@ -116,7 +120,7 @@ export const ExReadingVisualContext = memo(function ExReadingVisualContext({ dis
 export const ExReadingResults = memo(function ExReadingResults({ dispatch }: Props) {
   const { t } = useI18n();
   return (
-    <div className="min-h-dvh bg-secondary flex flex-col items-center justify-center p-6 text-center">
+    <div className="flex-1 min-h-0 overflow-y-auto bg-secondary flex flex-col items-center justify-center-safe p-6 text-center">
       <div className="size-24 rounded-3xl bg-secondary border border-primary/30 flex items-center justify-center shadow-2xl mb-4">
         <BookOpen className="size-12 text-primary" />
       </div>
@@ -128,7 +132,7 @@ export const ExReadingResults = memo(function ExReadingResults({ dispatch }: Pro
       </p>
       <PrimaryButton
         label={t("action.continue")}
-        onClick={() => dispatch({ type: "GO", to: "explore" })}
+        onClick={() => dispatch({ type: "GO", to: "practice" })}
       />
     </div>
   );

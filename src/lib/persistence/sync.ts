@@ -398,6 +398,9 @@ export async function migrateGuestToAccount(userId: string) {
         },
         LEARNER_STATE_KEY
       );
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event("wordpix:learner-state-replaced"));
+    }
     return;
   }
   const snapshot = metadata.migration;
@@ -491,4 +494,7 @@ export async function migrateGuestToAccount(userId: string) {
   await finish.objectStore("sync_metadata").put({ ownerId: userId }, "account");
   await finish.done;
   notifySyncQueueChanged();
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("wordpix:learner-state-replaced"));
+  }
 }

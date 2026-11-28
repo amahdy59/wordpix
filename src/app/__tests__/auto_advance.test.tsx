@@ -105,15 +105,17 @@ describe("useAutoAdvance", () => {
     expect(result.current.isPending).toBe(false);
   });
 
-  it("forces advance when force is true even if auto-advance is disabled", () => {
+  it("does not schedule when disabled even after an earlier opt-in", () => {
     const onAdvance = vi.fn();
-    const { result } = renderHook(() => useAutoAdvance({ enabled: false, onAdvance }));
-
-    act(() => result.current.schedule(ADVANCE_DELAY_MS.correct, true));
+    const { result, rerender } = renderHook(
+      ({ enabled }) => useAutoAdvance({ enabled, onAdvance }),
+      { initialProps: { enabled: true } }
+    );
+    rerender({ enabled: false });
+    act(() => result.current.schedule(ADVANCE_DELAY_MS.correct));
+    act(() => vi.advanceTimersByTime(60_000));
     expect(onAdvance).not.toHaveBeenCalled();
-
-    act(() => vi.advanceTimersByTime(ADVANCE_DELAY_MS.correct));
-    expect(onAdvance).toHaveBeenCalledTimes(1);
+    expect(result.current.isPending).toBe(false);
   });
 
   it("cancels a pending advance", () => {

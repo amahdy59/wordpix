@@ -1,12 +1,47 @@
 {
-  "version": "0.1.121",
+  "version": "0.1.122",
   "notes": [
-    "Added 1,226 Tier 3 vocabulary and sentence recordings with Nadine across parallel 5-key synthesis (6,866/27,766 Tier 3; 22,093 published)."
+    "Improved lesson return paths, quiz keyboard controls, Auto-advance preferences, reduced motion, modal focus, Library search, and Settings."
   ],
   "notesAr": [
-    "إضافة ١٢٢٦ تسجيلاً جديداً من المستوى الثالث بصوت نادين للمفردات والجمل عبر التوليد المتوازي بالـ ٥ مفاتيح (٦٨٦٦/٢٧٧٦٦ من المستوى الثالث؛ بإجمالي ٢٢٠٩٣ تسجيلاً منشوراً)."
+    "تحسين مسارات العودة من الدروس والتحكم بالاختبارات عبر لوحة المفاتيح وإعدادات الانتقال التلقائي وتقليل الحركة والتركيز في النوافذ المنبثقة والبحث في المكتبة والإعدادات."
   ],
   "releases": [
+    {
+      "id": "0.1.122",
+      "version": "0.1.122",
+      "date": "2026-11-28",
+      "title": {
+        "en": "UX, accessibility, navigation, and performance improvements",
+        "ar": "تحسينات تجربة المستخدم وإمكانية الوصول والتنقل والأداء"
+      },
+      "changes": [
+        {
+          "id": "ux-navigation-and-library-filters",
+          "category": "fixed",
+          "en": "Fixed return paths across Daily Review completion, Browse Words, Unit Study Materials, and Skill Practice exercises, and applied mastery filters to grouped stages in the Library.",
+          "ar": "إصلاح مسارات العودة بعد إتمام المراجعة اليومية وتصفح الكلمات والمواد الدراسية للوحدة وتمارين المهارات، وتطبيق فلاتر الإتقان على المراحل المجمّعة في المكتبة."
+        },
+        {
+          "id": "wcag-aaa-contrast-motion-rtl",
+          "category": "improved",
+          "en": "Applied in-app Reduce Motion preferences to CSS animations, improved dark-mode and high-contrast token pairings, completed missing English/Arabic interface strings, and mirrored directional icons in RTL.",
+          "ar": "تطبيق إعداد تقليل الحركة داخل التطبيق على حركات CSS، وتحسين تباين الألوان في الوضع الداكن وعالي التباين، واستكمال نصوص الواجهة باللغتين الإنجليزية والعربية، وعكس الأيقونات الاتجاهية في العربية."
+        },
+        {
+          "id": "modals-settings-quizzes-perf",
+          "category": "improved",
+          "en": "Added modal focus stacking and scroll locking, daily goal editing in Settings, duplicate-word sentence ordering support, account sync state refresh, and lazy audio manifest preloading.",
+          "ar": "إضافة تكديس التركيز وقفل التمرير للنوافذ المنبثقة، وإمكانية تعديل الهدف اليومي في الإعدادات، ودعم ترتيب الكلمات المكررة في الجمل، وتحديث حالة المزامنة، والتحميل الكسول لبيانات الصوت."
+        },
+        {
+          "id": "quiz-timing-and-keyboard-control",
+          "category": "fixed",
+          "en": "Arrow keys now browse answer choices without submitting. Correct answers wait for Continue when Auto-advance is off, including study practice and pronunciation. Return destinations survive reloads, and all Settings categories are visible on opening.",
+          "ar": "تتيح مفاتيح الأسهم تصفح الخيارات دون إرسال الإجابة. تنتظر الإجابات الصحيحة الضغط على متابعة عند إيقاف الانتقال التلقائي، بما في ذلك التدريب الدراسي والنطق. تُحفظ وجهة العودة بعد إعادة التحميل وتظهر جميع فئات الإعدادات عند فتح الصفحة."
+        }
+      ]
+    },
     {
       "id": "0.1.121",
       "version": "0.1.121",

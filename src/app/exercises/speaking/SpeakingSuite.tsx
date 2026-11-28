@@ -16,7 +16,7 @@ export { ExSpeakingEchoPractice } from "./EchoPractice";
 export const ExSpeakingResults = memo(function ExSpeakingResults({ dispatch }: Props) {
   const { t } = useI18n();
   return (
-    <div className="min-h-dvh bg-secondary flex flex-col items-center justify-center p-6 text-center">
+    <div className="flex-1 min-h-0 overflow-y-auto bg-secondary flex flex-col items-center justify-center-safe p-6 text-center">
       <div className="size-24 rounded-3xl bg-wp-green-light border border-wp-green/30 flex items-center justify-center shadow-2xl mb-4">
         <Trophy className="size-12 text-wp-green" />
       </div>
@@ -27,8 +27,8 @@ export const ExSpeakingResults = memo(function ExSpeakingResults({ dispatch }: P
         {t("suites.speakingCompleteDesc")}
       </p>
       <PrimaryButton
-        label={t("action.returnToExplore")}
-        onClick={() => dispatch({ type: "GO", to: "explore" })}
+        label={t("suites.backToExercises")}
+        onClick={() => dispatch({ type: "GO", to: "practice" })}
       />
     </div>
   );

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactElement, ReactNode } from "react";
 import { ExitConfirmModal } from "../shared/ExitConfirmModal";
@@ -10,6 +10,7 @@ import { PlacementQuizModal } from "../onboarding/PlacementQuizModal";
 import { LearnerProvider } from "../context/LearnerContext";
 import { I18nProvider } from "../context/I18nContext";
 import type { VocabularyItem } from "../data/lessons";
+import { useModalA11y } from "../shared/useModalA11y";
 
 vi.mock("../../lib/supabase/client", () => ({
   supabase: { auth: { signInWithPassword: vi.fn(), signUp: vi.fn() } },
@@ -33,6 +34,49 @@ beforeEach(() => {
 });
 
 describe("ExitConfirmModal accessibility", () => {
+  it("restores an explicit trigger even when opening did not focus it", async () => {
+    const opener = mountAppRoot();
+    const returnFocusRef = { current: opener };
+    function Dialog() {
+      const ref = useModalA11y({ isOpen: true, returnFocusRef });
+      return (
+        <div role="dialog" aria-label="Help" ref={ref}>
+          <button type="button">Close help</button>
+        </div>
+      );
+    }
+    const { unmount } = render(<Dialog />);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Close help" })).toHaveFocus());
+    unmount();
+    expect(opener).toHaveFocus();
+  });
+  it("keeps focus, Escape, inert background and scroll locking scoped to the top dialog", async () => {
+    const user = userEvent.setup();
+    mountAppRoot();
+    document.documentElement.style.overflow = "auto";
+    const parentCancel = vi.fn();
+    const parent = render(<ExitConfirmModal isOpen onCancel={parentCancel} onConfirm={vi.fn()} />);
+    const parentDialog = await screen.findByRole("alertdialog");
+    const parentButton = within(parentDialog).getByRole("button", { name: /keep practicing/i });
+    await waitFor(() => expect(parentButton).toHaveFocus());
+    const childCancel = vi.fn();
+    const child = render(<ExitConfirmModal isOpen onCancel={childCancel} onConfirm={vi.fn()} />);
+    const childDialog = screen.getAllByRole("alertdialog")[1];
+    const childButton = within(childDialog).getByRole("button", { name: /keep practicing/i });
+    await waitFor(() => expect(childButton).toHaveFocus());
+    await user.tab({ shift: true });
+    expect(childDialog.contains(document.activeElement)).toBe(true);
+    await user.keyboard("{Escape}");
+    expect(childCancel).toHaveBeenCalledOnce();
+    expect(parentCancel).not.toHaveBeenCalled();
+    child.unmount();
+    expect(parentButton).toHaveFocus();
+    expect(document.getElementById("root")).toHaveAttribute("inert");
+    expect(document.documentElement.style.overflow).toBe("hidden");
+    parent.unmount();
+    expect(document.documentElement.style.overflow).toBe("auto");
+    document.documentElement.style.overflow = "";
+  });
   it("is a named modal dialog with a description", async () => {
     mountAppRoot();
     render(<ExitConfirmModal isOpen onCancel={vi.fn()} onConfirm={vi.fn()} />);

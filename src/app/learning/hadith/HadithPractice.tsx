@@ -149,10 +149,7 @@ export function HadithPractice({ exerciseSet, onScoreChange }: Props) {
                       <HadithImageClue
                         key={exercise.id}
                         imageRef={exercise.imageRef}
-                        clue={
-                          exercise.options.find((option) => option.id === exercise.answerId)
-                            ?.label ?? exercise.prompt
-                        }
+                        clue={exercise.prompt}
                         alt={t("hadith.practiceImageAlt")}
                       />
                     </figure>

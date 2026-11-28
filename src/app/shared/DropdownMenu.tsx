@@ -274,7 +274,11 @@ export function DropdownMenuContent({
   };
 
   const alignmentClass =
-    align === "start" ? "start-0" : align === "center" ? "start-1/2 -translate-x-1/2" : "end-0";
+    align === "start"
+      ? "start-0"
+      : align === "center"
+        ? "start-1/2 -translate-x-1/2 rtl:translate-x-1/2"
+        : "end-0";
 
   return (
     <AnimatePresence>

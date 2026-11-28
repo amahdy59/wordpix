@@ -268,8 +268,7 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
     requestAnimationFrame(() => headingRef.current?.focus());
   };
   // Pronunciation drills default to automatic progression, defeatable via Lesson Options or pause control.
-  const [drillAutoAdvance, setDrillAutoAdvance] = useState(true);
-  const isAutoAdvance = state.accessibility.autoAdvance || drillAutoAdvance;
+  const isAutoAdvance = state.accessibility.autoAdvance;
 
   const autoAdvance = useAutoAdvance({
     enabled: isAutoAdvance,
@@ -784,10 +783,7 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                       checked={isAutoAdvance}
                       onCheckedChange={() => {
                         clearPending();
-                        if (state.accessibility.autoAdvance) {
-                          setAccessibility({ autoAdvance: false });
-                        }
-                        setDrillAutoAdvance(!isAutoAdvance);
+                        setAccessibility({ autoAdvance: !isAutoAdvance });
                       }}
                     />
                     <DropdownMenuToggleItem
@@ -1053,11 +1049,9 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                             if (autoAdvance.isPending) {
                               clearPending();
                               setAccessibility({ autoAdvance: false });
-                              setDrillAutoAdvance(false);
                             } else {
                               const next = !isAutoAdvance;
                               setAccessibility({ autoAdvance: next });
-                              setDrillAutoAdvance(next);
                             }
                           }}
                           className={`min-h-11 px-2.5 sm:px-3 rounded-xl border font-semibold inline-flex items-center gap-1 sm:gap-1.5 shrink-0 text-sm transition-colors ${focusRing} ${

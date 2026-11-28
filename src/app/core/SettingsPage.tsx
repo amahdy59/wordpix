@@ -17,6 +17,7 @@ import {
   Layers,
 } from "lucide-react";
 import type { Action } from "../types";
+import { hashToRoute } from "../router/useHashRouter";
 import { useLearner } from "../context/LearnerContext";
 import { useTheme } from "../shared/ThemeToggle";
 import { useI18n, SUPPORTED_LANGS } from "../context/I18nContext";
@@ -247,7 +248,7 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
   } = accessibility;
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<SettingCategory>("appearance");
+  const [selectedCategory, setSelectedCategory] = useState<SettingCategory>("all");
   const [confirmReset, setConfirmReset] = useState(false);
 
   // Offline preloading states
@@ -366,11 +367,19 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
   );
 
   const handleClose = useCallback(() => {
-    if (typeof window !== "undefined" && window.history.length > 1) {
+    const historyState: unknown = window.history.state;
+    if (
+      historyState !== null &&
+      typeof historyState === "object" &&
+      "wordpixPreviousHash" in historyState &&
+      typeof historyState.wordpixPreviousHash === "string" &&
+      historyState.wordpixPreviousHash !== "#/settings" &&
+      hashToRoute(historyState.wordpixPreviousHash)
+    ) {
       window.history.back();
-    } else {
-      dispatch({ type: "GO", to: "profile" });
+      return;
     }
+    dispatch({ type: "GO", to: "profile" });
   }, [dispatch]);
 
   return (
@@ -400,7 +409,7 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t("settings.searchPlaceholder")}
-            className="w-full min-h-[48px] ps-11 pe-24 rounded-2xl bg-card border border-border text-foreground placeholder:text-muted-foreground/80 font-sans text-sm sm:text-base shadow-xs focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary transition-all"
+            className="w-full min-h-[48px] ps-11 pe-24 rounded-2xl bg-card border border-border text-foreground placeholder:text-muted-foreground font-sans text-sm sm:text-base shadow-xs focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary transition-all [&::-webkit-search-cancel-button]:appearance-none"
           />
           <div className="absolute inset-y-0 end-0 flex items-center pe-3 gap-1">
             {searchQuery ? (
@@ -456,7 +465,7 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
       </div>
 
       {/* Main Grid: Settings Sections + Interactive Live Preview */}
-      <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
+      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
         {/* Settings Column */}
         <div className="flex flex-col gap-6">
           {isVisible("characterShortcuts") && (
@@ -1018,6 +1027,45 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
                   </div>
                 )}
 
+                {isVisible("targetLevel") && (
+                  <>
+                    <hr className="border-border/60" />
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                      <div className="max-w-md">
+                        <span className="font-sans font-bold text-foreground text-sm sm:text-base">
+                          {t("onboarding.howLongHeading")}
+                        </span>
+                        <p className="font-sans text-xs sm:text-sm text-muted-foreground mt-0.5">
+                          {t("onboarding.dailyGoalFresh", {
+                            minutes: state.preferences.dailyGoalMinutes,
+                          })}
+                        </p>
+                      </div>
+                      <div
+                        className="flex items-center gap-1 bg-card border border-border p-1 rounded-xl flex-wrap"
+                        role="group"
+                        aria-label={t("onboarding.howLongHeading")}
+                      >
+                        {([5, 10, 20] as const).map((mins) => (
+                          <button
+                            key={mins}
+                            type="button"
+                            onClick={() => setPreferences({ dailyGoalMinutes: mins })}
+                            aria-pressed={state.preferences.dailyGoalMinutes === mins}
+                            className={`min-h-[44px] min-w-[44px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-sans font-bold transition-all focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer ${
+                              state.preferences.dailyGoalMinutes === mins
+                                ? "bg-primary text-primary-foreground shadow-xs"
+                                : "text-muted-foreground hover:text-foreground"
+                            }`}
+                          >
+                            {mins} {t("onboarding.min")}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                )}
+
                 {isVisible("targetLevel") && isVisible("speakingDrills") && (
                   <hr className="border-border/60" />
                 )}
@@ -1332,7 +1380,7 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
         </div>
 
         {/* Live Preview Sticky Sidebar Column */}
-        <aside aria-label={t("settings.livePreviewTitle")} className="2xl:sticky 2xl:top-6">
+        <aside aria-label={t("settings.livePreviewTitle")} className="xl:sticky xl:top-6">
           <Surface className="p-5 border border-border flex flex-col gap-4 shadow-sm">
             <div className="flex items-center justify-between">
               <span className="font-sans font-bold text-xs uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
@@ -1366,7 +1414,7 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
                     {t("settings.previewCardPhonetic")}
                   </span>
                 </div>
-                <p className="font-sans text-sm font-semibold text-primary">
+                <p dir="rtl" lang="ar" className="font-arabic text-sm font-semibold text-primary">
                   {t("settings.previewCardArabic")}
                 </p>
               </div>
@@ -1400,11 +1448,11 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
                 </span>
               )}
               {reduceMotion && (
-                <span className="px-2.5 py-1 rounded-lg bg-wp-blue/15 text-wp-blue border border-wp-blue/30">
+                <span className="px-2.5 py-1 rounded-lg bg-wp-blue/15 text-wp-blue-foreground border border-wp-blue/30">
                   {t("settings.reduceMotion")}
                 </span>
               )}
-              {!timedExercises && (
+              {timedExercises && (
                 <span className="px-2.5 py-1 rounded-lg bg-wp-amber/15 text-wp-amber-foreground border border-wp-amber/30">
                   {t("settings.timedExercises")}
                 </span>

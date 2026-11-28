@@ -65,6 +65,8 @@
     "continue": "متابعة",
     "letsBegin": "هيا نبدأ!",
     "back": "رجوع",
+    "previous": "السابق",
+    "cancel": "إلغاء",
     "close": "إغلاق",
     "next": "التالي",
     "submit": "إرسال",
@@ -99,6 +101,7 @@
     "step2Config": "الخطوة 3 من 3: ضبط أهداف التعلم",
     "step3Config": "الخطوة 3 من 3: ضبط أهداف التعلم",
     "yourGoal": "هدفك",
+    "backStep": "رجوع",
     "step1": "الخطوة 1 من 2",
     "step2": "الخطوة 2 من 3",
     "step3": "الخطوة 3 من 3",
@@ -873,6 +876,8 @@
     "stop": "إيقاف",
     "viewExamples": "عرض الأمثلة",
     "viewDetails": "عرض تفاصيل الكلمة",
+    "scenariosForUnit": "سيناريوهات واقعية",
+    "scenariosDesc": "استمع إلى حوارات أصيلة تستخدم مفردات هذه الوحدة في سياقها الطبيعي.",
     "status": "الحالة",
     "wordLearningStatus": "حالة تعلم {word}",
     "noMatchFilters": "لا توجد كلمات مطابقة لمعايير التصفية هذه.",
@@ -2488,6 +2493,7 @@
     "filterSummary": "الفلاتر · {filter}"
   },
   "pronunciationEnhancements": {
+    "playWord": "تشغيل نطق {word}",
     "coverageGoal": "لكل كلمة مستهدفة اختبار استماع وفرصة للتحدث: {count} هدفًا.",
     "sayInstruction": "انطق هذه الكلمة وقارن تسجيلك ثم تابع.",
     "skipSpeaking": "المتابعة دون تقييم للتحدث",

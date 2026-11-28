@@ -174,6 +174,9 @@ export function reducer(state: Screen, action: Action): Screen {
   if (action.type === "LESSON_PREVIOUS") {
     if (state.id !== "lesson") return state;
     if (state.step === 0) {
+      if (state.mode === "SMART_REVIEW" || state.mode === "SKILL_PRACTICE") {
+        return { id: "practice" };
+      }
       const unitId = state.unitId || resolveUnitForLesson(state.lessonId).id;
       return { id: "lesson-entry", unitId };
     }
@@ -234,6 +237,8 @@ export function describeScreen(
       return t("dashboard.review");
     case "profile":
       return t("nav.profile");
+    case "settings":
+      return t("settings.title");
     case "release-notes":
       return t("releaseNotes.pageTitle");
     case "lesson":
@@ -242,13 +247,16 @@ export function describeScreen(
         total: screen.totalSteps ?? lessonStageCount,
       });
     case "lesson-complete":
-      return "Session complete";
-    case "lesson-entry": {
+      return t("lesson.sessionComplete");
+    case "lesson-entry":
+    case "learning-materials": {
       const unit = COURSE_UNITS[screen.unitId ?? DEFAULT_UNIT_ID] ?? COURSE_UNITS[DEFAULT_UNIT_ID];
       return unit.name;
     }
+    case "learn-words":
+      return t("nav.learn");
     case "skill-hub":
-      return "Skill exercises";
+      return t("nav.practice");
     case "skill-exercise":
       return screen.exerciseId;
     case "pronunciation-curriculum":

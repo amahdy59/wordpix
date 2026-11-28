@@ -1,4 +1,6 @@
 import { memo, useState } from "react";
+import { createPortal } from "react-dom";
+import { useModalA11y } from "../shared/useModalA11y";
 import { useI18n } from "../../i18n";
 import { AudioButton } from "../shared/AudioButton";
 import { WordImage } from "../shared/WordImage";
@@ -57,6 +59,7 @@ export const VocabSidebar = memo(function VocabSidebar({
   const [selectedTopic, setSelectedTopic] = useState<string>("all");
   const { progress } = useProgress();
   const { speak } = useAudio();
+  const drawerRef = useModalA11y<HTMLElement>({ isOpen: mobileOpen, onDismiss: onMobileClose });
 
   const showTopicFilter = vocabulary.length >= TOPIC_FILTER_MIN_WORDS;
 
@@ -65,8 +68,10 @@ export const VocabSidebar = memo(function VocabSidebar({
       ? vocabulary
       : vocabulary.filter((v) => v.topic === selectedTopic);
 
-  return (
+  const panel = (
     <aside
+      ref={drawerRef}
+      tabIndex={mobileOpen ? -1 : undefined}
       className={`${mobileOpen ? "fixed inset-0 z-50 flex" : "hidden"} lg:static lg:flex flex-col min-h-0 max-h-dvh w-full lg:w-96 xl:w-[420px] bg-wp-card border-s border-border h-full overflow-hidden overscroll-none shrink-0`}
       aria-label={`${groupName} vocabulary list`}
       aria-modal={mobileOpen || undefined}
@@ -104,6 +109,7 @@ export const VocabSidebar = memo(function VocabSidebar({
         >
           <button
             type="button"
+            aria-pressed={selectedTopic === "all"}
             onClick={() => setSelectedTopic("all")}
             className={`px-3 min-h-[44px] rounded-lg text-sm font-sans font-semibold shrink-0 transition-all focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary ${
               selectedTopic === "all"
@@ -253,4 +259,5 @@ export const VocabSidebar = memo(function VocabSidebar({
       </div>
     </aside>
   );
+  return mobileOpen ? createPortal(panel, document.body) : panel;
 });

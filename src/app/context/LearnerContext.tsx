@@ -389,11 +389,16 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
     const flush = () => {
       void flushLearnerWrites();
     };
+    const handleStateReplaced = () => {
+      setLoadAttempt((c) => c + 1);
+    };
     window.addEventListener("pagehide", flush);
     document.addEventListener("visibilitychange", flush);
+    window.addEventListener("wordpix:learner-state-replaced", handleStateReplaced);
     return () => {
       window.removeEventListener("pagehide", flush);
       document.removeEventListener("visibilitychange", flush);
+      window.removeEventListener("wordpix:learner-state-replaced", handleStateReplaced);
       flush();
     };
   }, []);

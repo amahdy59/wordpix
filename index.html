@@ -1,14 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>WordPix - Learn English Through Pictures</title>
-    <meta name="description" content="Interactive English vocabulary learning app through picture exploration, audio pronunciation, and interactive exercises for adult learners." />
+    <meta
+      name="description"
+      content="Interactive English vocabulary learning app through picture exploration, audio pronunciation, and interactive exercises for adult learners."
+    />
     <meta name="robots" content="index, follow" />
 
-    <!-- Most vocabulary photos are hotlinked from Unsplash's CDN; the first
-         hero image on every screen otherwise pays a cold DNS+TLS handshake. -->
+    <!-- Warm DNS+TLS for Cloudflare R2 media assets before first hero image/audio request. -->
+    <link rel="preconnect" href="https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev" crossorigin />
+    <link rel="dns-prefetch" href="https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev" />
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
     <link rel="dns-prefetch" href="https://images.unsplash.com" />
 
@@ -16,10 +20,19 @@
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" href="./icon.svg" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#F1EDE4" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)" />
 
-    <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      #root {
+        height: 100%;
+      }
+    </style>
 
     <!--
       Applies the stored theme before first paint. Without this the class is
@@ -31,7 +44,8 @@
       (function () {
         try {
           var stored = localStorage.getItem("wordpix:theme");
-          var mode = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+          var mode =
+            stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
           var isDark =
             mode === "dark" ||
             (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);

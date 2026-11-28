@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { resolveUnitForLesson, getNextGroupChronological } from "../data/courseCatalog";
 import { getWords, loadUnitVocabulary } from "../data/vocabulary";
 import { preloadAudioClip } from "./useAudio";
-import { getCurriculumAudioKey } from "../learning/shared/curriculumAudioManifest";
 import { getWordImageSrc } from "./WordImage";
 
 // Track preloaded lesson IDs across the application lifecycle so we never redundantly preload.
@@ -57,6 +56,10 @@ export function usePredictiveLessonPreload(lessonId: string | undefined, step: n
 
         const words = getWords(nextGroup.wordIds, unit.id);
         if (words.length === 0) return;
+
+        const { getCurriculumAudioKey } =
+          await import("../learning/shared/curriculumAudioManifest");
+        if (isCancelled) return;
 
         // Mark as preloaded
         // Warm up hero & card images

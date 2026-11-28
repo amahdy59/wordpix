@@ -59,13 +59,19 @@ export const AppShell = memo(function AppShell({ activeTab, dispatch, children }
         return;
       }
       if (e.key === "?" || (e.shiftKey && e.key === "/")) {
+        if (
+          !showShortcutsModal &&
+          document.querySelector('[role="dialog"][aria-modal="true"], [role="alertdialog"]')
+        ) {
+          return;
+        }
         e.preventDefault();
         setShowShortcutsModal((prev) => !prev);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [shortcutsEnabled]);
+  }, [shortcutsEnabled, showShortcutsModal]);
 
   return (
     <div className="h-dvh max-h-dvh w-full max-w-full overflow-hidden bg-background flex flex-col lg:flex-row relative">

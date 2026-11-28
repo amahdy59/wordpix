@@ -130,6 +130,9 @@ test("pausing automatic continuation preserves question state before manual prog
   await page.getByRole("button", { name: "Start listening", exact: true }).click();
   await expect(page.getByText(progressText(1, 1), { exact: true })).toBeVisible();
   await page.getByLabel("Lesson options", { exact: true }).click();
+  const disabledAutoOption = page.getByRole("button", { name: "Automatic next question: off" });
+  await expect(disabledAutoOption).toHaveAttribute("aria-pressed", "false");
+  await disabledAutoOption.click();
   const autoOption = page.getByRole("button", { name: "Automatic next question: on" });
   await expect(autoOption).toHaveAttribute("aria-pressed", "true");
   await autoOption.click();
@@ -153,7 +156,6 @@ test("manual pronunciation feedback preserves focus and survives reload", async 
   await waitForStyles(page);
   await page.getByRole("button", { name: "Start listening", exact: true }).click();
   await page.getByLabel("Lesson options", { exact: true }).click();
-  await page.getByRole("button", { name: "Automatic next question: on" }).click();
   await expect(page.getByRole("button", { name: "Automatic next question: off" })).toHaveAttribute(
     "aria-pressed",
     "false"
@@ -241,7 +243,7 @@ test("pronunciation keeps the activity accessible in Arabic at enlarged text", a
   );
 });
 
-test("pronunciation automatic continuation is enabled by default and advances after feedback", async ({
+test("pronunciation automatic continuation requires opt-in and advances after feedback", async ({
   page,
 }, info) => {
   await installWebKitPlaybackFixture(page, info);
@@ -255,6 +257,9 @@ test("pronunciation automatic continuation is enabled by default and advances af
   await waitForStyles(page);
   await page.getByRole("button", { name: "Start listening", exact: true }).click();
   await page.getByLabel("Lesson options", { exact: true }).click();
+  const optIn = page.getByRole("button", { name: "Automatic next question: off" });
+  await expect(optIn).toHaveAttribute("aria-pressed", "false");
+  await optIn.click();
   await expect(page.getByRole("button", { name: "Automatic next question: on" })).toHaveAttribute(
     "aria-pressed",
     "true"

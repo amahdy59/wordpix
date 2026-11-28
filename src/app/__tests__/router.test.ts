@@ -20,6 +20,32 @@ function lessonAt(step: number): Screen {
 }
 
 describe("Hash round-tripping", () => {
+  it.each(["home", "library", "practice"] as const)(
+    "preserves %s return destinations after reload",
+    (returnTo) => {
+      const screens: Screen[] = [
+        { id: "lesson-entry", unitId: "bedroom", returnTo },
+        {
+          id: "learning-materials",
+          unitId: "bedroom",
+          area: "reference",
+          nodeId: "word-list",
+          returnTo,
+        },
+      ];
+      for (const screen of screens) {
+        expect(hashToScreen(screenToHash(screen).hash)?.screen).toEqual(screen);
+      }
+    }
+  );
+
+  it("ignores external return destinations", () => {
+    expect(hashToScreen("#/learn/bedroom?from=https://example.com")?.screen).toEqual({
+      id: "lesson-entry",
+      unitId: "bedroom",
+      returnTo: undefined,
+    });
+  });
   /**
    * The regression: screenToHash wrote `#/learn/bedroom/step-N` and
    * `#/learn/bedroom/complete`, but the route table had no entries for either.

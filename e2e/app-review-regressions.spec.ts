@@ -2,6 +2,34 @@ import { test, expect } from "@playwright/test";
 import { playbackFixture } from "./audioFixture";
 import { waitForStyles } from "./waitForStyles";
 
+test("a reloaded reference returns to its Library origin", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/wordpix/#/learn/numbers-counting/study?from=library");
+  await waitForStyles(page);
+  await page.reload();
+  await page.getByRole("button", { name: /Back to Numbers & Counting/i }).click();
+  await expect(page).toHaveURL(/#\/library$/);
+  expect(errors).toEqual([]);
+});
+
+test("arrow navigation in a scored quiz waits for explicit answer activation", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/wordpix/#/business/unit-02/recall");
+  await waitForStyles(page);
+  const options = page.getByRole("radio");
+  await options.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(options.nth(1)).toBeFocused();
+  await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
+  await expect(options.nth(1)).toBeEnabled();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("radio", { checked: true })).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
 test("cold Practice review presents its due non-Bedroom word without rewarding an empty session", async ({
   page,
 }) => {

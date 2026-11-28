@@ -97,16 +97,30 @@ export function ReadyCelebration({ dispatch }: Props) {
           </div>
         </div>
 
-        <footer className="w-full max-w-md mx-auto md:mx-0 pt-4 shrink-0 z-10">
+        <footer className="w-full max-w-md mx-auto md:mx-0 pt-4 shrink-0 z-10 flex flex-col gap-2.5">
           <button
             type="button"
-            onClick={() => dispatch({ type: "GO", to: "lesson-entry", unitId: flagshipWorld.id })}
+            onClick={() =>
+              dispatch({
+                type: "GO",
+                to: "lesson-entry",
+                unitId: flagshipWorld.id,
+                returnTo: "home",
+              })
+            }
             className="w-full bg-primary rounded-xl py-4 font-sans font-bold text-primary-foreground text-base min-h-[52px]
               focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary
               shadow-sm transition-all flex items-center justify-center gap-2"
           >
             <span>{t("onboarding.startLearningGroup")}</span>
             <ArrowRight className="size-5 rtl:rotate-180" aria-hidden />
+          </button>
+          <button
+            type="button"
+            onClick={() => dispatch({ type: "ONBOARD_BACK" })}
+            className="w-full rounded-xl border border-border bg-wp-card py-3 font-sans font-semibold text-foreground text-sm min-h-[44px] hover:bg-secondary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors"
+          >
+            {t("action.back")}
           </button>
         </footer>
 

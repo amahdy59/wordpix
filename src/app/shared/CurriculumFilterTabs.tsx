@@ -52,10 +52,16 @@ export function CurriculumFilterTabs<T extends string>({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(option.value)}
             onKeyDown={(event) => {
-              if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+              const isRtl =
+                typeof document !== "undefined" &&
+                (event.currentTarget.closest("[dir]")?.getAttribute("dir") ??
+                  document.documentElement.dir) === "rtl";
+              const forwardKey = isRtl ? "ArrowLeft" : "ArrowRight";
+              const backwardKey = isRtl ? "ArrowRight" : "ArrowLeft";
+              if (event.key === forwardKey || event.key === "ArrowDown") {
                 event.preventDefault();
                 move(index, 1);
-              } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+              } else if (event.key === backwardKey || event.key === "ArrowUp") {
                 event.preventDefault();
                 move(index, -1);
               } else if (event.key === "Home") {

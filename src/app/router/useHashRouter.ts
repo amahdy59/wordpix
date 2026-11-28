@@ -81,6 +81,14 @@ const STATIC_ROUTES: Record<string, { title: string; getScreen: () => Screen }> 
     title: "WordPix — Enterprise & Supported Organizations",
     getScreen: () => ({ id: "onboarding", step: "partners" }),
   },
+  "#/onboarding/language": {
+    title: "WordPix — Language & Level",
+    getScreen: () => ({ id: "onboarding", step: "language" }),
+  },
+  "#/onboarding/ready": {
+    title: "WordPix — Ready to Learn",
+    getScreen: () => ({ id: "onboarding", step: "ready" }),
+  },
 };
 
 /**
@@ -131,7 +139,11 @@ function businessUnitTitle(unitId: string): string {
 /** Keep retired pronunciation bookmarks useful by routing them into the
  * closest lesson in the consolidated eight-chapter curriculum. */
 export function screenToHash(screen: Screen): { hash: string; title: string } {
-  if (screen.id === "onboarding") return { hash: "#/onboarding", title: "WordPix — Onboarding" };
+  if (screen.id === "onboarding")
+    return {
+      hash: screen.step === "splash" ? "#/onboarding" : `#/onboarding/${screen.step}`,
+      title: "WordPix — Onboarding",
+    };
   if (screen.id === "home") return { hash: "#/home", title: "WordPix — Home" };
   if (screen.id === "learn" || screen.id === "explore")
     return { hash: "#/learn", title: "WordPix — Learning Path" };
@@ -145,7 +157,10 @@ export function screenToHash(screen: Screen): { hash: string; title: string } {
     return { hash: "#/release-notes", title: "WordPix — Release Notes" };
   if (screen.id === "lesson-entry") {
     const world = COURSE_UNITS[screen.unitId ?? DEFAULT_UNIT_ID] ?? COURSE_UNITS[DEFAULT_UNIT_ID];
-    return { hash: `#/learn/${world.id}`, title: `WordPix — ${world.name}` };
+    return {
+      hash: `#/learn/${world.id}${screen.returnTo ? `?from=${screen.returnTo}` : ""}`,
+      title: `WordPix — ${world.name}`,
+    };
   }
   if (screen.id === "learn-words") {
     const world = resolveUnitForLesson(screen.lessonId);
@@ -161,6 +176,7 @@ export function screenToHash(screen: Screen): { hash: string; title: string } {
       hash += `/${screen.area}`;
       if (screen.nodeId) hash += `/${screen.nodeId}`;
     }
+    if (screen.returnTo) hash += `?from=${screen.returnTo}`;
     return { hash, title: `WordPix — ${world.name} Study Materials` };
   }
   if (screen.id === "skill-hub") return { hash: "#/skills", title: "WordPix — Skill Exercises" };
@@ -227,7 +243,18 @@ export function screenToHash(screen: Screen): { hash: string; title: string } {
 }
 
 export function hashToRoute(hash: string): RouteIntent | null {
-  const normalized = hash.toLowerCase();
+  const [path, query] = hash.split("?");
+  const normalized = path.toLowerCase();
+  const from = new URLSearchParams(query).get("from");
+  const returnTo =
+    from === "home" ||
+    from === "explore" ||
+    from === "library" ||
+    from === "learn" ||
+    from === "profile" ||
+    from === "practice"
+      ? from
+      : undefined;
   const wordBrowser = normalized.match(LEARN_WORDS_PATTERN);
   if (wordBrowser) {
     const unit = COURSE_UNITS[wordBrowser[1]];
@@ -351,6 +378,7 @@ export function hashToRoute(hash: string): RouteIntent | null {
         unitId: world.id,
         area: studyMatch[2],
         nodeId: studyMatch[3],
+        returnTo: from === "lesson-entry" ? "lesson-entry" : returnTo,
       },
       title: `WordPix — ${world.name} Study Materials`,
     };
@@ -362,7 +390,7 @@ export function hashToRoute(hash: string): RouteIntent | null {
     if (!world) return null;
     return {
       kind: "screen",
-      screen: { id: "lesson-entry", unitId: world.id },
+      screen: { id: "lesson-entry", unitId: world.id, returnTo },
       title: `WordPix — ${world.name}`,
     };
   }
@@ -401,7 +429,12 @@ export function useHashRouter(currentScreen: Screen, onRoute: (intent: RouteInte
       if (!window.location.hash || window.location.hash === "#/") {
         window.history.replaceState(null, "", hash);
       } else {
-        window.history.pushState(null, "", hash);
+        const previousHash = window.location.hash;
+        window.history.pushState(
+          hashToRoute(previousHash) ? { wordpixPreviousHash: previousHash } : null,
+          "",
+          hash
+        );
       }
     }
     document.title = title;

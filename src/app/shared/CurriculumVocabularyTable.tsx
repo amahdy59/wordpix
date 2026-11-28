@@ -651,7 +651,7 @@ export function CurriculumVocabularyTable({
                 <div className="absolute bottom-4 start-6 end-6 flex items-end justify-between gap-3">
                   <div>
                     {activeModalItem.type && (
-                      <span className="inline-block rounded-md bg-secondary text-primary-foreground text-sm font-black px-2.5 py-0.5 mb-1.5 backdrop-blur-sm border border-primary/30">
+                      <span className="inline-block rounded-md bg-secondary text-secondary-foreground text-sm font-black px-2.5 py-0.5 mb-1.5 backdrop-blur-sm border border-primary/30">
                         {activeModalItem.type}
                       </span>
                     )}

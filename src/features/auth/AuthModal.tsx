@@ -83,10 +83,17 @@ export function AuthModal({ onClose }: AuthModalProps) {
   // modal is open, so rendering inside it would make this visible form
   // impossible to click or focus in browsers that implement inert.
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 animate-in fade-in duration-200">
+    <div
+      role="presentation"
+      onClick={(e) => {
+        if (e.target === e.currentTarget && !isLoading) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 motion-safe:animate-in motion-safe:fade-in duration-200"
+    >
       <div
         ref={containerRef}
-        className="bg-background rounded-t-[28px] sm:rounded-2xl p-6 w-full max-w-md shadow-2xl border-t sm:border border-border relative max-h-[92dvh] overflow-y-auto pb-[calc(env(safe-area-inset-bottom)+1.5rem)] sm:pb-6"
+        tabIndex={-1}
+        className="bg-background rounded-t-[28px] sm:rounded-2xl p-6 w-full max-w-md shadow-2xl border-t sm:border border-border relative max-h-[92dvh] overflow-y-auto pb-[calc(env(safe-area-inset-bottom)+1.5rem)] sm:pb-6 outline-none"
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-title"
@@ -139,6 +146,7 @@ export function AuthModal({ onClose }: AuthModalProps) {
             <input
               id="email"
               type="email"
+              autoComplete="email"
               required
               className="min-h-11 w-full px-4 py-2 rounded-xl border border-border bg-background text-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
               value={email}
@@ -153,6 +161,7 @@ export function AuthModal({ onClose }: AuthModalProps) {
             <input
               id="password"
               type="password"
+              autoComplete={isLogin ? "current-password" : "new-password"}
               required
               className="min-h-11 w-full px-4 py-2 rounded-xl border border-border bg-background text-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
               value={password}

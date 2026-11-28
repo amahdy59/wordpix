@@ -37,7 +37,7 @@ export const KeyboardShortcutsModal = memo(function KeyboardShortcutsModal({
         aria-modal="true"
         aria-labelledby="shortcuts-modal-title"
         tabIndex={-1}
-        className="bg-wp-card border-t sm:border border-border rounded-t-[28px] sm:rounded-3xl p-6 w-full max-w-md flex flex-col gap-5 shadow-2xl outline-none pb-[calc(env(safe-area-inset-bottom)+1.5rem)] sm:pb-6 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-200"
+        className="bg-wp-card border-t sm:border border-border rounded-t-[28px] sm:rounded-3xl p-6 w-full max-w-md max-h-[92dvh] overflow-y-auto flex flex-col gap-5 shadow-2xl outline-none pb-[calc(env(safe-area-inset-bottom)+1.5rem)] sm:pb-6 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-200"
       >
         <div
           className="sm:hidden w-10 h-1 bg-muted-foreground/30 rounded-full mx-auto -mt-2 mb-1 shrink-0"

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, type RefObject } from "react";
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
@@ -10,21 +10,35 @@ const FOCUSABLE_SELECTOR = [
 ].join(",");
 
 /**
- * Number of modals currently open. Tracked so a nested dialog closing does not
- * prematurely restore the background for the dialog still on screen.
+ * Stack of currently open modal instances. Tracked so nested dialogs only trap
+ * focus and handle Escape in the topmost dialog, and background inert/scroll
+ * lock is only released when the last dialog closes.
  */
-let openModalCount = 0;
+const modalStack: symbol[] = [];
+let previousRootOverflow = "";
 
 function setBackgroundInert(inert: boolean) {
   const root = document.getElementById("root");
-  if (!root) return;
-  if (inert) root.setAttribute("inert", "");
-  else root.removeAttribute("inert");
+  if (root) {
+    if (inert) root.setAttribute("inert", "");
+    else root.removeAttribute("inert");
+  }
+  if (typeof document !== "undefined") {
+    if (inert) {
+      previousRootOverflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = "hidden";
+    } else {
+      document.documentElement.style.overflow = previousRootOverflow;
+    }
+  }
 }
 
 function getFocusable(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
-    (el) => el.offsetParent !== null || el === document.activeElement
+    (el) =>
+      el.offsetParent !== null ||
+      el === document.activeElement ||
+      (typeof window !== "undefined" && window.getComputedStyle(el).position === "fixed")
   );
 }
 
@@ -32,6 +46,8 @@ interface Options {
   isOpen: boolean;
   /** Called on Escape. Omit for dialogs that must not be dismissible. */
   onDismiss?: () => void;
+  /** Explicit trigger for browsers where tapping a button does not focus it. */
+  returnFocusRef?: RefObject<HTMLElement | null>;
 }
 
 /**
@@ -41,10 +57,15 @@ interface Options {
  *
  * Returns a ref to attach to the dialog container.
  */
-export function useModalA11y({ isOpen, onDismiss }: Options) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
+export function useModalA11y<T extends HTMLElement = HTMLDivElement>({
+  isOpen,
+  onDismiss,
+  returnFocusRef,
+}: Options) {
+  const containerRef = useRef<T | null>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
   const dismissRef = useRef(onDismiss);
+  const instanceIdRef = useRef<symbol>(Symbol("modal"));
 
   // Keep the latest handler without re-running the effect (and thus re-stealing
   // focus) every time the parent re-renders with a new closure.
@@ -53,13 +74,17 @@ export function useModalA11y({ isOpen, onDismiss }: Options) {
   }, [onDismiss]);
 
   const handleKeyDown = useCallback((event: KeyboardEvent) => {
+    if (modalStack[modalStack.length - 1] !== instanceIdRef.current) return;
+
     if (event.key === "Escape") {
       event.stopPropagation();
+      event.stopImmediatePropagation();
       dismissRef.current?.();
       return;
     }
 
     if (event.key !== "Tab") return;
+    event.stopPropagation();
 
     const container = containerRef.current;
     if (!container) return;
@@ -87,15 +112,18 @@ export function useModalA11y({ isOpen, onDismiss }: Options) {
   useEffect(() => {
     if (!isOpen) return undefined;
 
-    restoreFocusRef.current = document.activeElement as HTMLElement | null;
+    const instanceId = instanceIdRef.current;
+    restoreFocusRef.current =
+      returnFocusRef?.current ?? (document.activeElement as HTMLElement | null);
 
-    openModalCount += 1;
-    setBackgroundInert(true);
+    const wasEmpty = modalStack.length === 0;
+    modalStack.push(instanceId);
+    if (wasEmpty) setBackgroundInert(true);
 
     // Focus after paint so the container has rendered its children.
     const frame = requestAnimationFrame(() => {
       const container = containerRef.current;
-      if (!container) return;
+      if (!container || modalStack[modalStack.length - 1] !== instanceId) return;
       const focusable = getFocusable(container);
       (focusable[0] ?? container).focus();
     });
@@ -106,16 +134,18 @@ export function useModalA11y({ isOpen, onDismiss }: Options) {
       cancelAnimationFrame(frame);
       document.removeEventListener("keydown", handleKeyDown, true);
 
-      openModalCount = Math.max(0, openModalCount - 1);
-      if (openModalCount === 0) setBackgroundInert(false);
+      const wasTop = modalStack[modalStack.length - 1] === instanceId;
+      const idx = modalStack.lastIndexOf(instanceId);
+      if (idx !== -1) modalStack.splice(idx, 1);
+      if (modalStack.length === 0) setBackgroundInert(false);
 
       // Restore focus to whatever opened the dialog, if it is still around.
       const toRestore = restoreFocusRef.current;
-      if (toRestore && document.contains(toRestore)) {
+      if (wasTop && toRestore && document.contains(toRestore)) {
         toRestore.focus();
       }
     };
-  }, [isOpen, handleKeyDown]);
+  }, [isOpen, handleKeyDown, returnFocusRef]);
 
   return containerRef;
 }

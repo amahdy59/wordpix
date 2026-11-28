@@ -273,38 +273,36 @@ export const ExerciseStory = memo(function ExerciseStory({
 
   const handleSelectQuizAnswer = useCallback(
     (questionId: string, optionIdx: number) => {
-      setQuizAnswers((prev) => {
-        // Prevent clicking again if already answered
-        if (prev[questionId] !== undefined) return prev;
-
-        const q = storyBundle.quiz.find((q) => q.id === questionId);
-        if (q) {
-          const questionIndex = storyBundle.quiz.findIndex((item) => item.id === questionId);
-          const assessedWord = words[Math.max(0, questionIndex) % Math.max(1, words.length)];
-          if (assessedWord) {
-            dispatch({
-              type: "LESSON_ATTEMPT",
-              wordId: assessedWord.id,
-              correct: q.correctIndex === optionIdx,
-              dimension: "independent-transfer",
-            });
-          }
-          if (q.correctIndex === optionIdx) {
-            playCorrectSound();
-          } else {
-            playIncorrectSound();
-          }
-          // Voice feedback to make application more interactive
-          speak(q.explanation);
+      if (quizAnswers[questionId] !== undefined) return;
+      const q = storyBundle.quiz.find((item) => item.id === questionId);
+      if (q) {
+        const questionIndex = storyBundle.quiz.findIndex((item) => item.id === questionId);
+        const assessedWord = words[Math.max(0, questionIndex) % Math.max(1, words.length)];
+        if (assessedWord) {
+          dispatch({
+            type: "LESSON_ATTEMPT",
+            wordId: assessedWord.id,
+            correct: q.correctIndex === optionIdx,
+            dimension: "independent-transfer",
+          });
         }
-
-        return {
-          ...prev,
-          [questionId]: optionIdx,
-        };
-      });
+        if (q.correctIndex === optionIdx) {
+          playCorrectSound();
+        } else {
+          playIncorrectSound();
+        }
+        speak(q.explanation);
+      }
+      setQuizAnswers((prev) =>
+        prev[questionId] !== undefined
+          ? prev
+          : {
+              ...prev,
+              [questionId]: optionIdx,
+            }
+      );
     },
-    [dispatch, storyBundle.quiz, speak, words]
+    [dispatch, quizAnswers, storyBundle.quiz, speak, words]
   );
 
   // Keyboard number hotkeys (1, 2, 3, 4) for active quiz question
@@ -348,7 +346,7 @@ export const ExerciseStory = memo(function ExerciseStory({
           className="flex items-center justify-center gap-2 w-full min-h-[56px] rounded-2xl bg-primary text-primary-foreground font-sans font-bold text-base shadow-wp-xs transition-opacity focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
         >
           <span>{t("story.nextVisualFlow")}</span>
-          <ArrowRight className="size-5" aria-hidden />
+          <ArrowRight className="size-5 rtl:rotate-180" aria-hidden />
         </button>
       )}
 
@@ -359,7 +357,7 @@ export const ExerciseStory = memo(function ExerciseStory({
             onClick={() => setActiveSection("passage")}
             className="flex items-center justify-center gap-1.5 px-4 min-h-[56px] rounded-2xl bg-secondary text-foreground border border-border font-sans font-bold text-sm hover:bg-secondary/80 transition-colors cursor-pointer"
           >
-            <ArrowLeft className="size-4" aria-hidden />
+            <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
             <span>{t("story.previous")}</span>
           </button>
           <button
@@ -373,7 +371,7 @@ export const ExerciseStory = memo(function ExerciseStory({
                 ? t("story.nextUsageScenes")
                 : t("story.nextDialogue")}
             </span>
-            <ArrowRight className="size-5" aria-hidden />
+            <ArrowRight className="size-5 rtl:rotate-180" aria-hidden />
           </button>
         </div>
       )}
@@ -385,7 +383,7 @@ export const ExerciseStory = memo(function ExerciseStory({
             onClick={() => setActiveSection("visual-flow")}
             className="flex items-center justify-center gap-1.5 px-4 min-h-[56px] rounded-2xl bg-secondary text-foreground border border-border font-sans font-bold text-sm hover:bg-secondary/80 transition-colors cursor-pointer"
           >
-            <ArrowLeft className="size-4" aria-hidden />
+            <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
             <span>{t("story.previous")}</span>
           </button>
           <button
@@ -395,7 +393,7 @@ export const ExerciseStory = memo(function ExerciseStory({
             className="flex-1 flex items-center justify-center gap-2 min-h-[56px] rounded-2xl bg-primary text-primary-foreground font-sans font-bold text-base shadow-wp-xs transition-opacity focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
           >
             <span>{t("story.nextStory")}</span>
-            <ArrowRight className="size-5" aria-hidden />
+            <ArrowRight className="size-5 rtl:rotate-180" aria-hidden />
           </button>
         </div>
       )}
@@ -407,7 +405,7 @@ export const ExerciseStory = memo(function ExerciseStory({
             onClick={() => setActiveSection("dialogue")}
             className="flex items-center justify-center gap-1.5 px-4 min-h-[56px] rounded-2xl bg-secondary text-foreground border border-border font-sans font-bold text-sm hover:bg-secondary/80 transition-colors cursor-pointer"
           >
-            <ArrowLeft className="size-4" aria-hidden />
+            <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
             <span>{t("story.previous")}</span>
           </button>
           <button
@@ -420,7 +418,7 @@ export const ExerciseStory = memo(function ExerciseStory({
             className="flex-1 flex items-center justify-center gap-2 min-h-[56px] rounded-2xl bg-primary text-primary-foreground font-sans font-bold text-base shadow-wp-xs transition-opacity focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
           >
             <span>{t("story.nextQuiz")}</span>
-            <ArrowRight className="size-5" aria-hidden />
+            <ArrowRight className="size-5 rtl:rotate-180" aria-hidden />
           </button>
         </div>
       )}
@@ -432,7 +430,7 @@ export const ExerciseStory = memo(function ExerciseStory({
             onClick={() => setActiveSection("story-tales")}
             className="flex items-center justify-center gap-1.5 px-4 min-h-[56px] rounded-2xl bg-secondary text-foreground border border-border font-sans font-bold text-sm hover:bg-secondary/80 transition-colors cursor-pointer"
           >
-            <ArrowLeft className="size-4" aria-hidden />
+            <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
             <span>{t("story.reviewStory")}</span>
           </button>
           <button
@@ -442,7 +440,7 @@ export const ExerciseStory = memo(function ExerciseStory({
             className="flex-1 flex items-center justify-center gap-2 min-h-[56px] rounded-2xl bg-primary text-primary-foreground font-sans font-bold text-base shadow-wp-xs transition-opacity focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
           >
             <span>{t("story.completeAndContinue")}</span>
-            <ArrowRight className="size-5" aria-hidden />
+            <ArrowRight className="size-5 rtl:rotate-180" aria-hidden />
           </button>
         </div>
       )}
@@ -592,7 +590,7 @@ export const ExerciseStory = memo(function ExerciseStory({
 
                 <div className="absolute bottom-3 start-4 end-4 flex items-end justify-between gap-3">
                   <div>
-                    <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-wp-amber-foreground flex items-center gap-1">
+                    <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-wp-amber flex items-center gap-1">
                       <Sparkles className="size-3" />
                       <span>{t("story.inContext", { group: group.name })}</span>
                     </span>
@@ -748,7 +746,7 @@ export const ExerciseStory = memo(function ExerciseStory({
                         </div>
 
                         <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/15 text-xs text-white/80">
-                          <span className="inline-flex items-center gap-1.5 font-medium text-wp-amber-foreground">
+                          <span className="inline-flex items-center gap-1.5 font-medium text-wp-amber">
                             <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
                             <span>{t("story.inspectDetails")}</span>
                           </span>
@@ -1087,7 +1085,7 @@ export const ExerciseStory = memo(function ExerciseStory({
                                           ? "bg-feedback-success-surface border-feedback-success text-feedback-success-foreground"
                                           : isSelected
                                             ? "bg-feedback-error-surface border-feedback-error text-feedback-error-foreground"
-                                            : "bg-wp-card border-border opacity-50 text-muted-foreground"
+                                            : "bg-muted border-border text-muted-foreground"
                                         : "bg-wp-card border-border text-foreground hover:bg-secondary cursor-pointer"
                                     }`}
                                   >
@@ -1117,7 +1115,7 @@ export const ExerciseStory = memo(function ExerciseStory({
                                   onClick={() => setActiveChunkIndex((i) => i - 1)}
                                   className="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
                                 >
-                                  <ArrowLeft className="size-3.5" aria-hidden />
+                                  <ArrowLeft className="size-3.5 rtl:rotate-180" aria-hidden />
                                   <span>{t("story.previous")}</span>
                                 </button>
                               ) : (
@@ -1136,7 +1134,7 @@ export const ExerciseStory = memo(function ExerciseStory({
                                       total: usageData.usage.scenes.length,
                                     })}
                                   </span>
-                                  <ArrowRight className="size-3.5" aria-hidden />
+                                  <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
                                 </button>
                               )}
                             </div>
@@ -1314,8 +1312,8 @@ export const ExerciseStory = memo(function ExerciseStory({
                         className={
                           "max-w-[85%] rounded-2xl px-4 py-3 text-sm font-sans leading-relaxed flex items-center gap-2.5 shadow-wp-xs " +
                           (line.speaker === "Alex"
-                            ? "bg-secondary text-foreground rounded-tl-sm border border-border"
-                            : "bg-primary text-primary-foreground rounded-tr-sm")
+                            ? "bg-secondary text-foreground rounded-ss-sm border border-border"
+                            : "bg-primary text-primary-foreground rounded-se-sm")
                         }
                       >
                         <p className="flex-1">{line.text}</p>
@@ -1327,7 +1325,7 @@ export const ExerciseStory = memo(function ExerciseStory({
                             "size-11 rounded-lg flex items-center justify-center shrink-0 transition-opacity cursor-pointer " +
                             (line.speaker === "Alex"
                               ? "bg-wp-card text-primary border border-border"
-                              : "bg-white/20 text-white")
+                              : "bg-primary-foreground/15 text-primary-foreground")
                           }
                         >
                           <Volume2 className="size-3.5" />
@@ -1537,8 +1535,8 @@ export const ExerciseStory = memo(function ExerciseStory({
                           ? "border-primary bg-primary text-primary-foreground shadow-sm"
                           : isAnswered
                             ? isCorrect
-                              ? "border-wp-emerald/40 bg-wp-emerald/10 text-wp-emerald"
-                              : "border-wp-rose/40 bg-wp-rose/10 text-wp-rose"
+                              ? "border-feedback-success-border bg-feedback-success-surface text-feedback-success-foreground"
+                              : "border-feedback-error-border bg-feedback-error-surface text-feedback-error-foreground"
                             : "border-border bg-secondary text-muted-foreground hover:text-foreground"
                       }`}
                     >
@@ -1596,13 +1594,12 @@ export const ExerciseStory = memo(function ExerciseStory({
                       if (isAnswered) {
                         if (optIdx === currentQ.correctIndex) {
                           btnStyle =
-                            "bg-wp-emerald/15 border-wp-emerald text-wp-emerald font-bold shadow-sm ring-1 ring-wp-emerald/30";
+                            "bg-feedback-success-surface border-feedback-success text-feedback-success-foreground font-bold shadow-sm ring-1 ring-feedback-success-border";
                         } else if (optIdx === selected) {
                           btnStyle =
-                            "bg-wp-rose/15 border-wp-rose text-wp-rose font-bold ring-1 ring-wp-rose/30";
+                            "bg-feedback-error-surface border-feedback-error text-feedback-error-foreground font-bold ring-1 ring-feedback-error-border";
                         } else {
-                          btnStyle =
-                            "bg-secondary/30 border-border/40 text-muted-foreground opacity-50";
+                          btnStyle = "bg-muted border-border text-muted-foreground";
                         }
                       }
 
@@ -1621,7 +1618,7 @@ export const ExerciseStory = memo(function ExerciseStory({
                             <span className="leading-snug break-words">{opt}</span>
                           </div>
                           {isAnswered && optIdx === currentQ.correctIndex && (
-                            <CheckCircle2 className="size-5 text-wp-emerald shrink-0" />
+                            <CheckCircle2 className="size-5 text-feedback-success shrink-0" />
                           )}
                           {isAnswered &&
                             optIdx === selected &&
@@ -1674,7 +1671,7 @@ export const ExerciseStory = memo(function ExerciseStory({
                       onClick={() => setActiveQuizIndex((prev) => Math.max(0, prev - 1))}
                       className="px-4 py-2 min-h-[44px] rounded-xl font-sans font-bold text-xs bg-secondary text-foreground border border-border hover:bg-secondary/80 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1.5"
                     >
-                      <ArrowLeft className="size-3.5" />
+                      <ArrowLeft className="size-3.5 rtl:rotate-180" aria-hidden />
                       <span>{t("story.prevQuestion")}</span>
                     </button>
 
@@ -1689,11 +1686,11 @@ export const ExerciseStory = memo(function ExerciseStory({
                         className="px-5 py-2 min-h-[44px] rounded-xl font-sans font-bold text-xs bg-primary text-primary-foreground transition-opacity cursor-pointer flex items-center gap-1.5"
                       >
                         <span>{t("story.nextQuestion")}</span>
-                        <ChevronRight className="size-4" />
+                        <ChevronRight className="size-4 rtl:rotate-180" aria-hidden />
                       </button>
                     ) : (
                       isQuizComplete && (
-                        <span className="text-xs font-sans font-bold text-wp-emerald flex items-center gap-1">
+                        <span className="text-xs font-sans font-bold text-feedback-success flex items-center gap-1">
                           <CheckCircle2 className="size-4" />
                           <span>{t("story.allQuestionsAnswered")}</span>
                         </span>
@@ -1709,7 +1706,7 @@ export const ExerciseStory = memo(function ExerciseStory({
               <div className="bg-wp-card border border-border rounded-3xl p-5 sm:p-6 shadow-wp-xs flex flex-col gap-4">
                 <div className="flex items-center justify-between flex-wrap gap-3">
                   <div className="flex items-center gap-3.5">
-                    <div className="size-12 rounded-2xl bg-wp-emerald/15 text-wp-emerald flex items-center justify-center">
+                    <div className="size-12 rounded-2xl bg-feedback-success-surface text-feedback-success-foreground flex items-center justify-center">
                       <Award className="size-6" />
                     </div>
                     <div>

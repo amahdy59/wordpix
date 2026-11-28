@@ -38,7 +38,7 @@ export function PracticeArea({
 }: Props) {
   const { t } = useI18n();
   const { state: learnerState } = useLearner();
-  const { numeralSystem, reduceMotion } = learnerState.accessibility;
+  const { numeralSystem, reduceMotion, autoAdvance } = learnerState.accessibility;
 
   const vocab = useMemo(() => loadedUnitVocabulary(materials.unitId), [materials.unitId]);
 
@@ -152,14 +152,14 @@ export function PracticeArea({
 
   // Auto-advance to next question upon correct answer
   useEffect(() => {
-    if (phase === "answered_correct") {
+    if (phase === "answered_correct" && autoAdvance) {
       const timer = setTimeout(() => {
         handleNext();
       }, 700);
       return () => clearTimeout(timer);
     }
     return undefined;
-  }, [phase, handleNext]);
+  }, [phase, handleNext, autoAdvance]);
 
   const handleContinueNextRound = useCallback(() => {
     const isLast = currentIndex + 1 >= items.length;

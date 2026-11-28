@@ -16,9 +16,9 @@ export interface FeedbackPanelProps {
 const toneStyles: Record<FeedbackTone, string> = {
   neutral: "border-border bg-wp-card",
   info: "border-primary/35 bg-secondary",
-  success: "border-wp-green/40 bg-wp-green/10",
-  warning: "border-wp-amber/45 bg-wp-amber/10",
-  error: "border-destructive/45 bg-destructive/10",
+  success: "border-feedback-success-border bg-feedback-success-surface",
+  warning: "border-feedback-warning-border bg-feedback-warning-surface",
+  error: "border-feedback-error-border bg-feedback-error-surface",
 };
 
 /** Stable in-flow feedback region for success, error, guidance, and recovery. */

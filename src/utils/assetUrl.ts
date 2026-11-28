@@ -2,6 +2,8 @@ import { FIGMA_IMAGE_REPLACEMENTS } from "../generated/figmaImageReplacements";
 import vocabularySelections from "../app/generated/reviewedVocabularyImageSelections.json";
 import localAssetOverrides from "../app/generated/localAssetOverrides.json";
 
+const LOCAL_ASSET_OVERRIDES = new Set(localAssetOverrides);
+
 /**
  * Resolves an app-relative asset path against Vite's configured base.
  *
@@ -75,9 +77,6 @@ export function resolveAssetUrl(path: string): string {
   ) {
     return `${PUBLIC_ASSET_BASE_URL}/${relative}`;
   }
-
-  // Unuploaded local asset replacements stay on the local origin until published to R2.
-  const LOCAL_ASSET_OVERRIDES = new Set(localAssetOverrides);
 
   // Media is uploaded to R2 under a stable prefix. Keep application assets
   // (for example /release-notes.json) on the Vite origin.

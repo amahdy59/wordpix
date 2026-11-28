@@ -9,6 +9,7 @@ import {
   resolveGroup,
   resolveUnitForLesson,
   getNextGroupChronological,
+  LEARNING_PATH_GROUPS,
 } from "../data/courseCatalog";
 import { getWords } from "../data/vocabulary";
 import { useProgress } from "../data/progress";
@@ -42,7 +43,9 @@ export const LessonCompleteResults = memo(function LessonCompleteResults({
   const { progress, recordSessionCompletion, recordUnitAssessmentCompletion } = useProgress();
   const { playLevelUp } = useSound();
   const { t } = useI18n();
-  const reduceMotion = useReducedMotion();
+  const osReduceMotion = useReducedMotion();
+  const { accessibility } = useAccessibility();
+  const reduceMotion = accessibility.reduceMotion || Boolean(osReduceMotion);
   const saveStatus = useLearnerSaveStatus();
 
   const group = resolveGroup(lessonId, wordQueue);
@@ -140,9 +143,13 @@ export const LessonCompleteResults = memo(function LessonCompleteResults({
   const groupWords = reviewItems
     ? reviewItems.flatMap((item) => getWords([item.wordId], item.unitId))
     : getWords(wordQueue, unitId ?? resolveUnitForLesson(lessonId).id);
-  const nextGroup = getNextGroupChronological(lessonId);
+  const currentGroupIndex = LEARNING_PATH_GROUPS.findIndex((g) => g.id === lessonId);
+  const hasNextCurriculumGroup =
+    mode !== "SMART_REVIEW" &&
+    currentGroupIndex >= 0 &&
+    currentGroupIndex < LEARNING_PATH_GROUPS.length - 1;
+  const nextGroup = hasNextCurriculumGroup ? getNextGroupChronological(lessonId) : null;
 
-  const { accessibility } = useAccessibility();
   const num = (v: number) => formatNumber(v, accessibility.numeralSystem);
 
   const badgeLabel = isAssessment
@@ -172,7 +179,7 @@ export const LessonCompleteResults = memo(function LessonCompleteResults({
   const starsAriaLabel = t("lesson.starsLabel", { count: num(stars.filter(Boolean).length) });
 
   return (
-    <div className="bg-secondary min-h-dvh flex flex-col lg:flex-row lg:overflow-hidden relative">
+    <div className="bg-secondary flex-1 min-h-0 overflow-y-auto flex flex-col lg:flex-row relative">
       {/* ── Desktop Left: Celebration visual ────────────────────────────────── */}
       <div className="hidden lg:flex lg:flex-col lg:items-center lg:justify-center lg:w-1/2 bg-wp-panel relative overflow-hidden px-12">
         <div className="absolute -top-24 -end-24 size-72 rounded-full bg-secondary blur-3xl pointer-events-none" />
@@ -222,7 +229,7 @@ export const LessonCompleteResults = memo(function LessonCompleteResults({
       </div>
 
       {/* ── Right / Mobile: Stats + Group Words ───────────────────────────── */}
-      <div className="flex-1 flex flex-col justify-between min-h-dvh lg:min-h-0">
+      <div className="flex-1 flex flex-col justify-between min-h-0">
         <div className="flex-1 flex flex-col items-center justify-center w-full max-w-md mx-auto px-6 gap-6 py-8 overflow-y-auto">
           {/* Mobile header */}
           <div className="lg:hidden flex flex-col items-center gap-3 text-center">
@@ -441,6 +448,17 @@ export const LessonCompleteResults = memo(function LessonCompleteResults({
                     unitId,
                   })
                 }
+              />
+            </>
+          ) : mode === "SMART_REVIEW" ? (
+            <>
+              <PrimaryButton
+                label={t("action.continue")}
+                onClick={() => dispatch({ type: "GO", to: "practice" })}
+              />
+              <SecondaryButton
+                label={t("router.backToHome")}
+                onClick={() => dispatch({ type: "GO", to: "home" })}
               />
             </>
           ) : (

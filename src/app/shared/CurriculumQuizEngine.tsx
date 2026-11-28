@@ -391,10 +391,9 @@ export function CurriculumQuizEngine({
   const { t } = useI18n();
   const isDesktop = useIsDesktop();
 
-  // Mobile: single-question navigation index
+  // Both layouts retain the same question when crossing the breakpoint.
   const [mobileIndex, setMobileIndex] = useState(0);
-  // Desktop: current page (0-based)
-  const [desktopPage, setDesktopPage] = useState(0);
+  const desktopPage = Math.floor(mobileIndex / desktopPageSize);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [completed, setCompleted] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -421,7 +420,6 @@ export function CurriculumQuizEngine({
     const index = questions.findIndex((q) => answers[q.id] === undefined);
     if (index >= 0) {
       setMobileIndex(index);
-      setDesktopPage(Math.floor(index / desktopPageSize));
     }
   };
 
@@ -484,20 +482,19 @@ export function CurriculumQuizEngine({
     if (isLastDesktopPage) {
       finishQuiz(answers);
     } else {
-      setDesktopPage((p) => p + 1);
+      setMobileIndex((desktopPage + 1) * desktopPageSize);
     }
   };
 
   const handleDesktopPrevPage = () => {
     if (desktopPage > 0) {
-      setDesktopPage((p) => p - 1);
+      setMobileIndex((desktopPage - 1) * desktopPageSize);
     }
   };
 
   const handleReset = () => {
     setAnswers({});
     setMobileIndex(0);
-    setDesktopPage(0);
     setCompleted(false);
   };
 
@@ -509,7 +506,7 @@ export function CurriculumQuizEngine({
       0
     );
     const total = questions.length;
-    const pct = Math.round((correct / total) * 100);
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
     const activeChallenge = canDoScenario ?? (unitId ? getCanDoScenarioForUnit(unitId) : undefined);
 
     return (
@@ -623,8 +620,6 @@ export function CurriculumQuizEngine({
             <button
               type="button"
               onClick={() => {
-                const page = Math.floor(i / desktopPageSize);
-                setDesktopPage(page);
                 setMobileIndex(i);
               }}
               aria-label={t("quiz.questionPillLabel", { number: i + 1 }) || `Question ${i + 1}`}

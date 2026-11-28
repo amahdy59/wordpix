@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useCallback, useEffect } from "react";
+import { lazy, Suspense, useMemo, useCallback, useEffect, memo } from "react";
 import { emitLearningEvent } from "../analytics/learningAnalytics";
 import { motion } from "framer-motion";
 import type { Screen, Action, TabId } from "../types";
@@ -387,6 +387,56 @@ function LessonRoute({
     return chunkWords.length > 0 ? chunkWords : activeGroupWords;
   }, [currentPlanStep, activeGroupWords]);
 
+  const sessionContextValue = useMemo(
+    () => ({
+      sessionId: state.sessionId,
+      unitId:
+        state.reviewItems?.find((item) => item.wordId === (state.activeItemId ?? stepWords[0]?.id))
+          ?.unitId ??
+        state.unitId ??
+        resolveUnitForLesson(state.lessonId).id,
+      attempts: state.attempts,
+      activeItemId: state.activeItemId,
+      onActiveItem: (wordId: string) => dispatch({ type: "LESSON_SET_ITEM", wordId }),
+      scaffolding: getLessonScaffolding(
+        learnerState.preferences.englishLevel,
+        stepWords.map((word) => word.id),
+        state.reviewItems
+          ? reviewWordMemory(learnerState.wordMemory, state.reviewItems)
+          : unitWordMemory(
+              learnerState.wordMemory,
+              state.unitId ?? resolveUnitForLesson(state.lessonId).id
+            )
+      ),
+      current: state.step + 1,
+      total: interleavedPlan.length,
+      nextExercise: interleavedPlan[state.step + 1]?.exercise ?? "complete",
+      onExit: () =>
+        state.mode === "SMART_REVIEW" || state.mode === "SKILL_PRACTICE"
+          ? dispatch({ type: "GO", to: "practice" })
+          : dispatch({
+              type: "GO",
+              to: "lesson-entry",
+              unitId: state.unitId ?? resolveUnitForLesson(state.lessonId).id,
+            }),
+    }),
+    [
+      state.sessionId,
+      state.reviewItems,
+      state.activeItemId,
+      state.unitId,
+      state.lessonId,
+      state.attempts,
+      state.step,
+      state.mode,
+      stepWords,
+      dispatch,
+      learnerState.preferences.englishLevel,
+      learnerState.wordMemory,
+      interleavedPlan,
+    ]
+  );
+
   if (activeGroupWords.length === 0) {
     return <LessonRouteError dispatch={dispatch} />;
   }
@@ -431,42 +481,9 @@ function LessonRoute({
     }
     return null;
   };
+
   return (
-    <LessonSessionContext.Provider
-      value={{
-        sessionId: state.sessionId,
-        unitId:
-          state.reviewItems?.find(
-            (item) => item.wordId === (state.activeItemId ?? stepWords[0]?.id)
-          )?.unitId ??
-          state.unitId ??
-          resolveUnitForLesson(state.lessonId).id,
-        attempts: state.attempts,
-        activeItemId: state.activeItemId,
-        onActiveItem: (wordId) => dispatch({ type: "LESSON_SET_ITEM", wordId }),
-        scaffolding: getLessonScaffolding(
-          learnerState.preferences.englishLevel,
-          stepWords.map((word) => word.id),
-          state.reviewItems
-            ? reviewWordMemory(learnerState.wordMemory, state.reviewItems)
-            : unitWordMemory(
-                learnerState.wordMemory,
-                state.unitId ?? resolveUnitForLesson(state.lessonId).id
-              )
-        ),
-        current: state.step + 1,
-        total: interleavedPlan.length,
-        nextExercise: interleavedPlan[state.step + 1]?.exercise ?? "complete",
-        onExit: () =>
-          state.mode === "SMART_REVIEW" || state.mode === "SKILL_PRACTICE"
-            ? dispatch({ type: "GO", to: "practice" })
-            : dispatch({
-                type: "GO",
-                to: "lesson-entry",
-                unitId: state.unitId ?? resolveUnitForLesson(state.lessonId).id,
-              }),
-      }}
-    >
+    <LessonSessionContext.Provider value={sessionContextValue}>
       {renderExercise()}
     </LessonSessionContext.Provider>
   );
@@ -477,7 +494,7 @@ export interface RouterViewProps {
   dispatch: React.Dispatch<Action>;
 }
 
-export function RouterView({ state, dispatch }: RouterViewProps) {
+export const RouterView = memo(function RouterView({ state, dispatch }: RouterViewProps) {
   // The learner state that used to be read here moved into `LessonRoute`,
   // which is the only branch that wanted it. Reading it at this level meant
   // every XP or streak write re-rendered the whole route tree.
@@ -584,7 +601,11 @@ export function RouterView({ state, dispatch }: RouterViewProps) {
         ? `${state.id}-${state.unitId}-${state.stage ?? "resume"}`
         : state.id === "business-lesson"
           ? `${state.id}-${state.unitId}-${state.stage ?? "resume"}`
-          : state.id + ("step" in state ? `-${state.step}` : "");
+          : state.id === "skill-exercise"
+            ? `${state.id}-${state.exerciseId}`
+            : state.id === "lesson-entry" || state.id === "learning-materials"
+              ? `${state.id}-${state.unitId ?? DEFAULT_UNIT_ID}`
+              : state.id + ("step" in state ? `-${state.step}` : "");
   // Route transitions render immediately with a short enter motion only: the
   // previous AnimatePresence mode="wait" held every navigation for a full exit
   // animation first, which read as latency on every tab switch.
@@ -594,7 +615,11 @@ export function RouterView({ state, dispatch }: RouterViewProps) {
       initial={{ y: 10 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.2, ease: "easeInOut" }}
-      className="flex-1 flex flex-col w-full min-h-full"
+      className={
+        TABBED_IDS.has(state.id) || state.id === "onboarding"
+          ? "flex-1 flex flex-col w-full min-h-full"
+          : "flex-1 flex flex-col w-full h-full min-h-0 overflow-hidden"
+      }
     >
       <PersistenceStatus />
       <Suspense fallback={<LoadingFallback />}>
@@ -677,4 +702,4 @@ export function RouterView({ state, dispatch }: RouterViewProps) {
       )}
     </>
   );
-}
+});

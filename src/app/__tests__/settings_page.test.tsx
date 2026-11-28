@@ -17,11 +17,23 @@ function renderSettingsPage(dispatch = vi.fn()) {
 
 beforeEach(() => {
   localStorage.clear();
+  window.history.replaceState(null, "");
   document.documentElement.className = "";
   document.documentElement.style.fontSize = "";
 });
 
 describe("SettingsPage Component", () => {
+  it("returns through history only when the app recorded a valid internal origin", async () => {
+    const user = userEvent.setup();
+    const back = vi.spyOn(window.history, "back").mockImplementation(() => {});
+    window.history.replaceState({ wordpixPreviousHash: "#/practice" }, "");
+    const dispatch = vi.fn();
+    renderSettingsPage(dispatch);
+    await user.click(screen.getByRole("button", { name: /close settings/i }));
+    expect(back).toHaveBeenCalledOnce();
+    expect(dispatch).not.toHaveBeenCalled();
+    back.mockRestore();
+  });
   it("renders page header, search bar, and live appearance preview", () => {
     renderSettingsPage();
 
@@ -38,7 +50,7 @@ describe("SettingsPage Component", () => {
 
     // Initially high contrast and audio controls are visible
     expect(screen.getByText(/higher contrast/i)).toBeInTheDocument();
-    expect(screen.queryByText(/pronunciation speech rate/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/pronunciation speech rate/i)).toBeInTheDocument();
 
     // Search for "contrast"
     await user.type(searchInput, "contrast");
@@ -50,7 +62,7 @@ describe("SettingsPage Component", () => {
     const clearButton = screen.getByLabelText(/clear search/i);
     await user.click(clearButton);
 
-    expect(screen.queryByText(/pronunciation speech rate/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/pronunciation speech rate/i)).toBeInTheDocument();
   });
 
   it("filters setting items by category pills", async () => {

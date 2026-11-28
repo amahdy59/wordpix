@@ -39,6 +39,11 @@ const highContrastTokens = parseTokens(themeCss, "@media (prefers-contrast: more
 // The dark block only overrides a subset; unlisted tokens inherit from :root.
 const darkResolved = { ...lightTokens, ...darkTokens };
 const highContrastResolved = { ...lightTokens, ...highContrastTokens };
+const inAppHighContrast = { ...lightTokens, ...parseTokens(themeCss, ".high-contrast {") };
+const inAppDarkHighContrast = {
+  ...darkResolved,
+  ...parseTokens(themeCss, ".dark.high-contrast {"),
+};
 
 /**
  * Text colour pairings the UI actually renders, as
@@ -99,6 +104,8 @@ describe.each([
   ["light", lightTokens],
   ["dark", darkResolved],
   ["high contrast", highContrastResolved],
+  ["in-app light high contrast", inAppHighContrast],
+  ["in-app dark high contrast", inAppDarkHighContrast],
 ])("Colour contrast in %s mode (WCAG 2.2 AAA, 7:1)", (_mode, tokens) => {
   it.each(TEXT_PAIRS)("%s meets 7:1", (_label, fgToken, bgToken) => {
     const fg = tokens[fgToken];

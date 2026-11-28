@@ -81,7 +81,7 @@ export const SidebarNav = memo(function SidebarNav({
             onClick={onOpenShortcuts}
             title={t("shortcuts.title")}
             aria-label={t("shortcuts.title")}
-            className="h-11 w-full px-4 rounded-xl border border-transparent flex items-center justify-start text-muted-foreground hover:text-foreground hover:bg-muted transition-all focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer group"
+            className="min-h-11 py-2 w-full px-4 rounded-xl border border-transparent flex items-center justify-start text-muted-foreground hover:text-foreground hover:bg-muted transition-all focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer group"
           >
             <Keyboard className="size-5 shrink-0" aria-hidden="true" />
             <span className="font-sans font-semibold text-base ms-3 group-hover:text-foreground transition-colors">
@@ -98,7 +98,7 @@ export const SidebarNav = memo(function SidebarNav({
           onClick={() => dispatch({ type: "GO", to: "settings" })}
           title={t("settings.title")}
           aria-label={t("settings.title")}
-          className="h-11 w-full px-4 rounded-xl border border-transparent flex items-center justify-start text-muted-foreground hover:text-foreground hover:bg-muted transition-all focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer group"
+          className="min-h-11 py-2 w-full px-4 rounded-xl border border-transparent flex items-center justify-start text-muted-foreground hover:text-foreground hover:bg-muted transition-all focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer group"
         >
           <Sliders className="size-5 shrink-0" aria-hidden="true" />
           <span className="font-sans font-semibold text-base ms-3 group-hover:text-foreground transition-colors">

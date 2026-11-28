@@ -1,6 +1,7 @@
+import { usePrefersReducedMotion } from "../shared/usePrefersReducedMotion";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { Action } from "../types";
 import { resolveGroup, type VocabularyItem } from "../data/courseCatalog";
 import { ExerciseShell } from "../shared/ExerciseShell";
@@ -36,7 +37,7 @@ export const ExerciseContextFill = memo(function ExerciseContextFill({
   dispatch,
 }: Props) {
   const { t } = useI18n();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
   const shortcutsActive = useKeyboardShortcutsActive();
@@ -96,8 +97,7 @@ export const ExerciseContextFill = memo(function ExerciseContextFill({
         },
         () => {
           autoAdvance.schedule(
-            spoken.enabled ? 200 : correct ? ADVANCE_DELAY_MS.correct : ADVANCE_DELAY_MS.incorrect,
-            correct
+            spoken.enabled ? 200 : correct ? ADVANCE_DELAY_MS.correct : ADVANCE_DELAY_MS.incorrect
           );
         }
       );
@@ -285,7 +285,7 @@ export const ExerciseContextFill = memo(function ExerciseContextFill({
           ) : undefined
         }
         action={
-          feedback === "incorrect" && !accessibility.autoAdvance ? (
+          feedback !== null && !accessibility.autoAdvance ? (
             <Button
               size="lg"
               hotkey="↵ Enter"

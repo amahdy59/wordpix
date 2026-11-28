@@ -87,10 +87,7 @@ export const ExerciseContextGapFill = memo(function ExerciseContextGapFill({
         correct,
         dimension: "contextual-comprehension",
       });
-      autoAdvance.schedule(
-        correct ? ADVANCE_DELAY_MS.correct : ADVANCE_DELAY_MS.incorrect,
-        correct
-      );
+      autoAdvance.schedule(correct ? ADVANCE_DELAY_MS.correct : ADVANCE_DELAY_MS.incorrect);
     },
     [autoAdvance, currentTargetWord.id, dispatch, feedback, playClick, playCorrect, playIncorrect]
   );
@@ -311,7 +308,7 @@ export const ExerciseContextGapFill = memo(function ExerciseContextGapFill({
           ) : undefined
         }
         action={
-          feedback === "incorrect" && !accessibility.autoAdvance ? (
+          feedback !== null && !accessibility.autoAdvance ? (
             <Button
               size="lg"
               hotkey="↵ Enter"

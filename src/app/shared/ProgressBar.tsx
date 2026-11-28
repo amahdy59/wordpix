@@ -17,7 +17,7 @@ export interface ProgressBarProps {
 }
 
 const variantFillStyles: Record<ProgressBarVariant, string> = {
-  default: "bg-gradient-to-r from-primary to-wp-teal",
+  default: "bg-gradient-to-r rtl:bg-gradient-to-l from-primary to-wp-teal",
   brand: "bg-primary",
   success: "bg-wp-green",
   teal: "bg-wp-teal",

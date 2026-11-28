@@ -27,7 +27,7 @@ export function formatNumber(value: number | string, system: NumeralSystem): str
  */
 export function useApplyAccessibilityPreferences() {
   const { state } = useLearner();
-  const { textSize, highContrast } = state.accessibility;
+  const { textSize, highContrast, reduceMotion } = state.accessibility;
   const { theme, expression } = state.preferences;
 
   useEffect(() => {
@@ -44,6 +44,10 @@ export function useApplyAccessibilityPreferences() {
   useEffect(() => {
     document.documentElement.classList.toggle("high-contrast", highContrast);
   }, [highContrast]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("reduce-motion", reduceMotion);
+  }, [reduceMotion]);
 
   useEffect(() => {
     document.documentElement.dataset.learnerMode = expression;

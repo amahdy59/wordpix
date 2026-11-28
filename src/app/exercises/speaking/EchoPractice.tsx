@@ -64,8 +64,8 @@ export const ExSpeakingEchoPractice = memo(function ExSpeakingEchoPractice({ dis
       <LessonHeader
         title={t("echoPractice.title")}
         current={1}
-        total={8}
-        onBack={() => dispatch({ type: "GO", to: "explore" })}
+        total={1}
+        onBack={() => dispatch({ type: "GO", to: "practice" })}
         onClose={() => dispatch({ type: "GO", to: "home" })}
       />
       <div className="wp-question-scroll wp-layout-gutter">
@@ -234,7 +234,7 @@ export const ExSpeakingEchoPractice = memo(function ExSpeakingEchoPractice({ dis
 
           <PrimaryButton
             label={t("echoPractice.nextWord")}
-            onClick={() => dispatch({ type: "GO", to: "explore" })}
+            onClick={() => dispatch({ type: "GO", to: "practice" })}
           />
         </div>
       </div>

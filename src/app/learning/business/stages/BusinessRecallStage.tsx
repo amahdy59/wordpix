@@ -4,6 +4,7 @@ import { useI18n } from "../../../../i18n";
 import type { BusinessUnit } from "../businessTypes";
 import { recallChoices } from "../businessRecallChoices";
 import { ChoiceOptionGroup } from "../../../shared/ChoiceOptionGroup";
+import { useAccessibility } from "../../../shared/useAccessibilityPreferences";
 
 interface Props {
   unit: BusinessUnit;
@@ -25,6 +26,7 @@ export function BusinessRecallStage({
   onRecordSrsConfidence,
 }: Props) {
   const { t } = useI18n();
+  const { accessibility } = useAccessibility();
   const prompts = unit.recall?.prompts ?? [];
   const [activeIdx, setActiveIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>(savedAnswers);
@@ -48,7 +50,7 @@ export function BusinessRecallStage({
     return () => {
       if (autoTimer.current) clearTimeout(autoTimer.current);
     };
-  }, []);
+  }, [accessibility.autoAdvance]);
 
   const move = (index: number) => {
     if (autoTimer.current) clearTimeout(autoTimer.current);
@@ -66,7 +68,7 @@ export function BusinessRecallStage({
     if (prompts.every((prompt) => next[prompt.id] !== undefined)) onComplete?.();
 
     const isCorrect = value === correctAnswer;
-    if (isCorrect) {
+    if (isCorrect && accessibility.autoAdvance) {
       if (autoTimer.current) clearTimeout(autoTimer.current);
       autoTimer.current = setTimeout(() => {
         if (activeIdx < prompts.length - 1) {

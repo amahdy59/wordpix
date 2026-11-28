@@ -21,7 +21,7 @@ interface Props {
 export const ExWritingResults = memo(function ExWritingResults({ dispatch }: Props) {
   const { t } = useI18n();
   return (
-    <div className="min-h-dvh bg-secondary flex flex-col items-center justify-center p-6 text-center">
+    <div className="flex-1 min-h-0 overflow-y-auto bg-secondary flex flex-col items-center justify-center-safe p-6 text-center">
       <div className="size-24 rounded-3xl bg-secondary border border-primary/30 flex items-center justify-center shadow-2xl mb-4">
         <PenTool className="size-12 text-primary" />
       </div>
@@ -32,8 +32,8 @@ export const ExWritingResults = memo(function ExWritingResults({ dispatch }: Pro
         {t("suites.writingCompleteDesc")}
       </p>
       <PrimaryButton
-        label={t("action.returnToExplore")}
-        onClick={() => dispatch({ type: "GO", to: "explore" })}
+        label={t("suites.backToExercises")}
+        onClick={() => dispatch({ type: "GO", to: "practice" })}
       />
     </div>
   );
@@ -73,7 +73,7 @@ export const ExWritingTimedSprint = memo(function ExWritingTimedSprint({ dispatc
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (finished || !current) return;
+    if (finished || !current || !entry.trim()) return;
 
     const isRight = entry.trim().toLowerCase() === current.label.toLowerCase();
     if (isRight) {
@@ -91,12 +91,12 @@ export const ExWritingTimedSprint = memo(function ExWritingTimedSprint({ dispatc
 
   if (finished) {
     return (
-      <div className="min-h-dvh bg-background flex flex-col">
+      <div className="flex-1 min-h-0 overflow-y-auto bg-background flex flex-col">
         <LessonHeader
           title={t("suites.timedWritingSprint")}
-          current={9}
-          total={9}
-          onBack={() => dispatch({ type: "GO", to: "explore" })}
+          current={words.length}
+          total={words.length}
+          onBack={() => dispatch({ type: "GO", to: "practice" })}
           onClose={() => dispatch({ type: "GO", to: "home" })}
         />
         <div className="flex-1 max-w-2xl mx-auto w-full p-5 flex flex-col gap-5">
@@ -123,7 +123,7 @@ export const ExWritingTimedSprint = memo(function ExWritingTimedSprint({ dispatc
           </div>
           <PrimaryButton
             label={t("suites.backToExercises")}
-            onClick={() => dispatch({ type: "GO", to: "explore" })}
+            onClick={() => dispatch({ type: "GO", to: "practice" })}
           />
         </div>
       </div>
@@ -134,9 +134,9 @@ export const ExWritingTimedSprint = memo(function ExWritingTimedSprint({ dispatc
     <div className="wp-question-screen bg-background">
       <LessonHeader
         title={t("suites.timedWritingSprint")}
-        current={9}
-        total={9}
-        onBack={() => dispatch({ type: "GO", to: "explore" })}
+        current={index + 1}
+        total={words.length}
+        onBack={() => dispatch({ type: "GO", to: "practice" })}
         onClose={() => dispatch({ type: "GO", to: "home" })}
       />
       <div className="wp-question-scroll wp-layout-gutter flex flex-col">
@@ -153,7 +153,10 @@ export const ExWritingTimedSprint = memo(function ExWritingTimedSprint({ dispatc
           </div>
 
           <div className="wp-question-layout wp-question-with-media">
-            <div className="wp-question-media wp-question-media--fitted relative rounded-2xl overflow-hidden border border-border bg-muted">
+            <div
+              data-exercise-zone="media"
+              className="wp-question-media wp-question-media--fitted relative rounded-2xl overflow-hidden border border-border bg-muted"
+            >
               <WordImage
                 word={current}
                 altMode="assessment"
@@ -162,7 +165,7 @@ export const ExWritingTimedSprint = memo(function ExWritingTimedSprint({ dispatc
               />
             </div>
 
-            <form onSubmit={submit} className="flex flex-col gap-3">
+            <form data-exercise-zone="activity" onSubmit={submit} className="flex flex-col gap-3">
               <label
                 htmlFor="sprint-entry"
                 data-question-prompt

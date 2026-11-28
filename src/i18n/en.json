@@ -65,6 +65,8 @@
     "continue": "Continue",
     "letsBegin": "Let's Begin!",
     "back": "Back",
+    "previous": "Previous",
+    "cancel": "Cancel",
     "close": "Close",
     "next": "Next",
     "submit": "Submit",
@@ -99,6 +101,7 @@
     "step2Config": "Step 3 of 3: Learning Goal Configuration",
     "step3Config": "Step 3 of 3: Learning Goal Configuration",
     "yourGoal": "Your Goal",
+    "backStep": "Back",
     "step1": "Step 1 of 2",
     "step2": "Step 2 of 3",
     "step3": "Step 3 of 3",
@@ -873,6 +876,8 @@
     "stop": "Stop",
     "viewExamples": "View examples",
     "viewDetails": "View word details",
+    "scenariosForUnit": "Real-World Scenarios",
+    "scenariosDesc": "Listen to authentic dialogues using this unit's vocabulary in natural context.",
     "status": "Status",
     "wordLearningStatus": "{word} learning status",
     "noMatchFilters": "No words match these filters.",
@@ -2488,6 +2493,7 @@
     "filterSummary": "Filters · {filter}"
   },
   "pronunciationEnhancements": {
+    "playWord": "Play pronunciation for {word}",
     "coverageGoal": "Every target has a listening check and a speaking opportunity: {count} targets.",
     "sayInstruction": "Say this word, compare your recording, then continue.",
     "skipSpeaking": "Continue without a speaking check",

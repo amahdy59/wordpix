@@ -69,7 +69,7 @@ export const ExListeningDictationSprint = memo(function ExListeningDictationSpri
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (result) return;
+    if (result || !typed.trim()) return;
     const isRight = typed.trim().toLowerCase() === target.label.toLowerCase();
     setResult(isRight ? "correct" : "incorrect");
     if (isRight) playCorrect();
@@ -83,9 +83,9 @@ export const ExListeningDictationSprint = memo(function ExListeningDictationSpri
     <div className="wp-question-screen bg-background">
       <LessonHeader
         title={t("suites.dictationSprint")}
-        current={3}
-        total={9}
-        onBack={() => dispatch({ type: "GO", to: "explore" })}
+        current={1}
+        total={1}
+        onBack={() => dispatch({ type: "GO", to: "practice" })}
         onClose={() => dispatch({ type: "GO", to: "home" })}
       />
       <div className="wp-question-scroll wp-layout-gutter">
@@ -125,6 +125,8 @@ export const ExListeningDictationSprint = memo(function ExListeningDictationSpri
               onChange={(e) => setTyped(e.target.value)}
               disabled={result !== null}
               autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
               lang="en"
               dir="ltr"
               placeholder={t("listening.missingWordPlaceholder")}
@@ -149,7 +151,7 @@ export const ExListeningDictationSprint = memo(function ExListeningDictationSpri
             {result ? (
               <PrimaryButton
                 label={t("suites.backToExercises")}
-                onClick={() => dispatch({ type: "GO", to: "explore" })}
+                onClick={() => dispatch({ type: "GO", to: "practice" })}
               />
             ) : (
               <PrimaryButton label={t("suites.submitDictation")} type="submit" />
@@ -170,7 +172,7 @@ export const ExListeningResults = memo(function ExListeningResults({ dispatch }:
   ).length;
 
   return (
-    <div className="min-h-dvh bg-secondary flex flex-col items-center justify-center p-6 text-center">
+    <div className="flex-1 min-h-0 overflow-y-auto bg-secondary flex flex-col items-center justify-center-safe p-6 text-center">
       <div className="size-24 rounded-3xl bg-wp-amber/20 border border-wp-amber/30 flex items-center justify-center shadow-2xl mb-4">
         <Trophy className="size-12 text-wp-amber-foreground" />
       </div>
@@ -195,8 +197,8 @@ export const ExListeningResults = memo(function ExListeningResults({ dispatch }:
         </div>
       </div>
       <PrimaryButton
-        label={t("action.returnToExplore")}
-        onClick={() => dispatch({ type: "GO", to: "explore" })}
+        label={t("suites.backToExercises")}
+        onClick={() => dispatch({ type: "GO", to: "practice" })}
       />
     </div>
   );

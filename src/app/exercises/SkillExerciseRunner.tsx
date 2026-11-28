@@ -182,7 +182,7 @@ export const SkillExerciseRunner = memo(function SkillExerciseRunner({
     const answered = results.length;
 
     return (
-      <div className="min-h-dvh bg-background flex flex-col">
+      <div className="flex-1 min-h-0 overflow-y-auto bg-background flex flex-col">
         <LessonHeader
           title={definition.title}
           current={definition.step}
@@ -196,7 +196,7 @@ export const SkillExerciseRunner = memo(function SkillExerciseRunner({
             current: definition.step,
             total: definition.totalSteps,
           })}
-          onBack={() => dispatch({ type: "GO", to: "skill-hub" })}
+          onBack={() => dispatch({ type: "GO", to: "practice" })}
           onClose={() => dispatch({ type: "GO", to: "home" })}
         />
         <div className="flex-1 max-w-2xl mx-auto w-full p-5 flex flex-col gap-5 justify-center">
@@ -223,7 +223,7 @@ export const SkillExerciseRunner = memo(function SkillExerciseRunner({
           </div>
           <PrimaryButton
             label={t("skillRunner.backToHub")}
-            onClick={() => dispatch({ type: "GO", to: "skill-hub" })}
+            onClick={() => dispatch({ type: "GO", to: "practice" })}
           />
         </div>
       </div>
@@ -253,7 +253,7 @@ export const SkillExerciseRunner = memo(function SkillExerciseRunner({
           current: index + 1,
           total: definition.tasks.length,
         })}
-        onBack={() => dispatch({ type: "GO", to: "skill-hub" })}
+        onBack={() => dispatch({ type: "GO", to: "practice" })}
         onClose={() => dispatch({ type: "GO", to: "home" })}
       />
 
@@ -499,6 +499,8 @@ function TaskBody({
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
+          lang="en"
+          dir="ltr"
           className="w-full min-h-[52px] bg-wp-card border-2 border-border rounded-2xl px-4 font-sans text-foreground text-base focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
         />
       </div>
@@ -506,9 +508,18 @@ function TaskBody({
   }
 
   if (task.kind === "order") {
-    const remaining = tokenPool.filter(
-      (t, i) => !arrangement.includes(`${t}#${i}`) && !arrangement.includes(t)
-    );
+    const usedCounts = new Map<string, number>();
+    for (const token of arrangement) {
+      usedCounts.set(token, (usedCounts.get(token) ?? 0) + 1);
+    }
+    const remaining = tokenPool.filter((token) => {
+      const used = usedCounts.get(token) ?? 0;
+      if (used > 0) {
+        usedCounts.set(token, used - 1);
+        return false;
+      }
+      return true;
+    });
     return (
       <div className="flex flex-col gap-3">
         <div

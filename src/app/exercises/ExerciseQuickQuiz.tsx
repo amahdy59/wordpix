@@ -1,3 +1,4 @@
+import { usePrefersReducedMotion } from "../shared/usePrefersReducedMotion";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import type { Action } from "../types";
 import { resolveGroup, type VocabularyItem } from "../data/courseCatalog";
@@ -14,7 +15,7 @@ import { useAccessibility } from "../shared/useAccessibilityPreferences";
 import { useDrillQueue } from "./useDrillQueue";
 import { usePrefetchImage } from "../shared/usePrefetchImage";
 import { HelpCircle, Keyboard, ArrowRight } from "lucide-react";
-import { useReducedMotion } from "framer-motion";
+
 import { useI18n } from "../context/I18nContext";
 import { ImmersiveImageChoiceGrid } from "../shared/ImmersiveImageChoiceGrid";
 import { ImageChoiceCard } from "../shared/ImageChoiceCard";
@@ -34,7 +35,7 @@ export const ExerciseQuickQuiz = memo(function ExerciseQuickQuiz({
   dispatch,
 }: Props) {
   const { t } = useI18n();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
   const shortcutsActive = useKeyboardShortcutsActive();
@@ -89,8 +90,7 @@ export const ExerciseQuickQuiz = memo(function ExerciseQuickQuiz({
         () => {
           // Extra 200ms pause after voice finishes so it doesn't snap instantly
           autoAdvance.schedule(
-            spoken.enabled ? 200 : correct ? ADVANCE_DELAY_MS.correct : ADVANCE_DELAY_MS.incorrect,
-            correct
+            spoken.enabled ? 200 : correct ? ADVANCE_DELAY_MS.correct : ADVANCE_DELAY_MS.incorrect
           );
         }
       );
@@ -195,7 +195,7 @@ export const ExerciseQuickQuiz = memo(function ExerciseQuickQuiz({
                 /{currentTargetWord.phonetic}/
               </span>
             </div>
-            {feedback === "incorrect" && !accessibility.autoAdvance && (
+            {feedback !== null && !accessibility.autoAdvance && (
               <div className="shrink-0">
                 <Button
                   onClick={handleContinue}

@@ -1,5 +1,6 @@
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Sparkles, DownloadCloud, X } from "lucide-react";
 import { useI18n } from "../context/I18nContext";
 import { PrimaryButton } from "./PrimaryButton";
@@ -12,7 +13,7 @@ interface UpdateEventDetail {
 
 export function UpdatePrompt({ defer = false }: { defer?: boolean }) {
   const { t } = useI18n();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const [updateData, setUpdateData] = useState<UpdateEventDetail | null>(null);
   const [isUpdating, setIsUpdating] = useState(false);
 

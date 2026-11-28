@@ -1,7 +1,8 @@
+import { usePrefersReducedMotion } from "../shared/usePrefersReducedMotion";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { SentenceBlank } from "../shared/SentenceBlank";
 import { ArrowRight, BookOpen, CheckCircle2, PenTool, Undo2, XCircle } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { Action } from "../types";
 import { resolveGroup, type VocabularyItem } from "../data/courseCatalog";
 import { ExerciseShell } from "../shared/ExerciseShell";
@@ -34,7 +35,7 @@ export const ExerciseSentenceBuilder = memo(function ExerciseSentenceBuilder({
   dispatch,
 }: Props) {
   const { t } = useI18n();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
   const { accessibility } = useAccessibility();
   const { playCorrect, playIncorrect, playClick } = useSound();
@@ -101,10 +102,7 @@ export const ExerciseSentenceBuilder = memo(function ExerciseSentenceBuilder({
         correct,
         dimension: "controlled-production",
       });
-      autoAdvance.schedule(
-        correct ? ADVANCE_DELAY_MS.correct : ADVANCE_DELAY_MS.incorrect,
-        correct
-      );
+      autoAdvance.schedule(correct ? ADVANCE_DELAY_MS.correct : ADVANCE_DELAY_MS.incorrect);
     },
     [answer, playCorrect, playIncorrect, dispatch, currentTargetWord.id, autoAdvance]
   );
@@ -387,7 +385,7 @@ export const ExerciseSentenceBuilder = memo(function ExerciseSentenceBuilder({
             >
               {t("exercise.skipToReading")}
             </Button>
-            {feedback === "incorrect" && !accessibility.autoAdvance && (
+            {feedback !== null && !accessibility.autoAdvance && (
               <Button
                 size="lg"
                 hotkey="↵ Enter"

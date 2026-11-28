@@ -35,8 +35,10 @@ describe("question shortcut scope", () => {
     expect(change).not.toHaveBeenCalled();
     screen.getByRole("radio", { name: "One" }).focus();
     await userEvent.setup().keyboard("{ArrowRight}");
-    expect(change).toHaveBeenCalledWith("two");
+    expect(change).not.toHaveBeenCalled();
     expect(screen.getByRole("radio", { name: "Two" })).toHaveFocus();
+    await userEvent.setup().keyboard("{Enter}");
+    expect(change).toHaveBeenCalledExactlyOnceWith("two");
   });
 
   it("answers only the focused question when multiple questions are available", () => {

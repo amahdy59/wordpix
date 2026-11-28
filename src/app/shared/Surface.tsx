@@ -26,8 +26,8 @@ const radiusStyles: Record<SurfaceRadius, string> = {
   md: "rounded-xl",
   lg: "rounded-2xl",
   xl: "rounded-3xl",
-  "2xl": "rounded-[28px]",
-  "3xl": "rounded-[32px]",
+  "2xl": "rounded-3xl",
+  "3xl": "rounded-3xl",
   pill: "rounded-full",
 };
 
