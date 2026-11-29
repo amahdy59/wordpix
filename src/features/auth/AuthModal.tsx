@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { createPortal } from "react-dom";
+import { z } from "zod";
 import { supabase } from "../../lib/supabase/client";
 import { migrateGuestToAccount } from "../../lib/persistence/sync";
 import { User, X } from "lucide-react";
@@ -18,7 +19,10 @@ type AuthState =
   | { status: "success"; message: string }
   | { status: "error"; message: string };
 
-type AuthMode = "login" | "signup";
+type AuthMode = "login" | "signup" | "reset";
+
+const emailSchema = z.string().trim().email();
+const passwordSchema = z.string().min(8);
 
 export function AuthModal({ onClose }: AuthModalProps) {
   const { t } = useI18n();
@@ -31,53 +35,103 @@ export function AuthModal({ onClose }: AuthModalProps) {
   const [state, setState] = useState<AuthState>({ status: "idle" });
 
   const isLogin = mode === "login";
+  const isReset = mode === "reset";
   const isLoading = state.status === "submitting";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isLoading) return;
+
+    const trimmedEmail = email.trim();
+    if (!syncUserId) {
+      if (!emailSchema.safeParse(trimmedEmail).success) {
+        setState({ status: "error", message: t("auth.invalidEmail") });
+        return;
+      }
+      if (!isReset && !passwordSchema.safeParse(password).success) {
+        setState({ status: "error", message: t("auth.passwordTooShort") });
+        return;
+      }
+    }
+
     setState({ status: "submitting" });
 
     try {
+      if (isReset) {
+        const { error } = await supabase.auth.resetPasswordForEmail(trimmedEmail);
+        if (error) throw error;
+        setState({
+          status: "success",
+          message: t("auth.resetEmailSuccess"),
+        });
+        return;
+      }
+
       let authUserId = syncUserId;
 
       if (authUserId) {
         // Authentication already succeeded; retry only the migration.
       } else if (isLogin) {
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: trimmedEmail,
+          password,
+        });
         if (error) throw error;
         authUserId = data.user?.id;
       } else {
-        const { data, error } = await supabase.auth.signUp({ email, password });
+        const { data, error } = await supabase.auth.signUp({
+          email: trimmedEmail,
+          password,
+        });
         if (error) throw error;
         if (!data.session) {
           setState({
             status: "success",
-            message:
-              "Check your email to confirm your account, then sign in. Your progress remains on this device.",
+            message: t("auth.confirmEmailSuccess"),
           });
           return;
         }
         authUserId = data.user?.id;
       }
 
-      if (!authUserId) throw new Error("Sign-in did not return an account. Please try again.");
+      if (!authUserId) throw new Error(t("auth.noAccountReturned"));
       setSyncUserId(authUserId);
       await migrateGuestToAccount(authUserId);
-      setState({ status: "success", message: "Signed in and progress synced." });
+      setState({ status: "success", message: t("auth.signedInSynced") });
 
-      // For MVP, reload to re-initialize contexts and pull fresh data if needed,
-      // or at least to reflect the logged in state cleanly without complex re-renders.
+      // Reload to re-initialize contexts and reflect the logged in state cleanly.
       window.location.reload();
       onClose();
     } catch (err) {
       if (err instanceof Error) {
         setState({ status: "error", message: err.message });
       } else {
-        setState({ status: "error", message: "An unknown error occurred." });
+        setState({ status: "error", message: t("auth.unknownError") });
       }
     }
   };
+
+  const title = isReset
+    ? t("auth.resetPasswordTitle")
+    : isLogin
+      ? t("auth.welcomeBack")
+      : t("auth.createAccountTitle");
+
+  const subtitle = isReset
+    ? t("auth.resetPasswordSubtitle")
+    : isLogin
+      ? t("auth.signInSubtitle")
+      : t("auth.signUpSubtitle");
+
+  const submitLabel = isLoading
+    ? t("auth.loading")
+    : syncUserId
+      ? t("auth.retrySync")
+      : isReset
+        ? t("auth.sendResetLink")
+        : isLogin
+          ? t("auth.signIn")
+          : t("auth.createAccount");
 
   // Keep the dialog outside #root: useModalA11y marks #root inert while a
   // modal is open, so rendering inside it would make this visible form
@@ -104,7 +158,7 @@ export function AuthModal({ onClose }: AuthModalProps) {
         />
         <IconButton
           icon={<X className="size-5" aria-hidden />}
-          aria-label="Close authentication modal"
+          aria-label={t("auth.closeModal")}
           variant="outline"
           size="sm"
           onClick={onClose}
@@ -115,13 +169,9 @@ export function AuthModal({ onClose }: AuthModalProps) {
             <User className="size-8" />
           </div>
           <h2 id="auth-title" className="text-xl font-bold text-foreground">
-            {isLogin ? "Welcome Back" : "Create an Account"}
+            {title}
           </h2>
-          <p className="text-sm text-muted-foreground text-center">
-            {isLogin
-              ? "Sign in to sync your progress across devices."
-              : "Sign up to save your offline progress permanently."}
-          </p>
+          <p className="text-sm text-muted-foreground text-center">{subtitle}</p>
         </div>
 
         {state.status === "error" && (
@@ -138,7 +188,7 @@ export function AuthModal({ onClose }: AuthModalProps) {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div>
             <label className="block text-sm font-medium mb-1 text-foreground" htmlFor="email">
               {t("auth.email")}
@@ -154,45 +204,71 @@ export function AuthModal({ onClose }: AuthModalProps) {
               disabled={isLoading || !!syncUserId}
             />
           </div>
-          <div>
-            <label className="block text-sm font-medium mb-1 text-foreground" htmlFor="password">
-              {t("auth.password")}
-            </label>
-            <input
-              id="password"
-              type="password"
-              autoComplete={isLogin ? "current-password" : "new-password"}
-              required
-              className="min-h-11 w-full px-4 py-2 rounded-xl border border-border bg-background text-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              disabled={isLoading || !!syncUserId}
-            />
-          </div>
+          {!isReset && (
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <label className="block text-sm font-medium text-foreground" htmlFor="password">
+                  {t("auth.password")}
+                </label>
+                {isLogin && (
+                  <button
+                    type="button"
+                    className="text-xs text-primary font-medium hover:underline min-h-[44px] px-1 inline-flex items-center"
+                    onClick={() => {
+                      setMode("reset");
+                      setState({ status: "idle" });
+                    }}
+                    disabled={isLoading || !!syncUserId}
+                  >
+                    {t("auth.forgotPassword")}
+                  </button>
+                )}
+              </div>
+              <input
+                id="password"
+                type="password"
+                autoComplete={isLogin ? "current-password" : "new-password"}
+                required
+                minLength={8}
+                className="min-h-11 w-full px-4 py-2 rounded-xl border border-border bg-background text-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={isLoading || !!syncUserId}
+              />
+            </div>
+          )}
 
           <Button type="submit" loading={isLoading} disabled={isLoading} fullWidth size="md">
-            {isLoading
-              ? "Loading..."
-              : syncUserId
-                ? "Retry sync"
-                : isLogin
-                  ? "Sign In"
-                  : "Create Account"}
+            {submitLabel}
           </Button>
         </form>
 
         <div className="mt-6 flex flex-col gap-3">
-          <button
-            type="button"
-            className="text-sm text-primary font-medium hover:underline min-h-[44px]"
-            onClick={() => {
-              setMode(isLogin ? "signup" : "login");
-              setState({ status: "idle" });
-            }}
-            disabled={isLoading || !!syncUserId}
-          >
-            {isLogin ? "Don't have an account? Sign up" : "Already have an account? Sign in"}
-          </button>
+          {isReset ? (
+            <button
+              type="button"
+              className="text-sm text-primary font-medium hover:underline min-h-[44px]"
+              onClick={() => {
+                setMode("login");
+                setState({ status: "idle" });
+              }}
+              disabled={isLoading || !!syncUserId}
+            >
+              {t("auth.backToSignIn")}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="text-sm text-primary font-medium hover:underline min-h-[44px]"
+              onClick={() => {
+                setMode(isLogin ? "signup" : "login");
+                setState({ status: "idle" });
+              }}
+              disabled={isLoading || !!syncUserId}
+            >
+              {isLogin ? t("auth.switchToSignup") : t("auth.switchToLogin")}
+            </button>
+          )}
 
           <button
             type="button"
@@ -200,7 +276,7 @@ export function AuthModal({ onClose }: AuthModalProps) {
             onClick={onClose}
             disabled={isLoading}
           >
-            {syncUserId ? "Close (sync pending)" : "Continue as Guest"}
+            {syncUserId ? t("auth.closeSyncPending") : t("auth.continueGuest")}
           </button>
         </div>
       </div>

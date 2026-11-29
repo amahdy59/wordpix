@@ -21,11 +21,11 @@ import { WordImage } from "../shared/WordImage";
 import { calculateDaysBetween, getLocalDateString } from "../../features/gamification/streak";
 import { getReviewSchedule } from "./reviewSchedule";
 import { useReviewDate } from "../shared/useReviewDate";
-import { reviewSessionAction } from "./startReview";
+import { DEFAULT_REVIEW_SESSION_SIZE, reviewSessionAction } from "./startReview";
 import { wordMemoryKey } from "../learning/wordIdentity";
 
 /** Words per review session. */
-const REVIEW_SESSION_SIZE = 5;
+const REVIEW_SESSION_SIZE = DEFAULT_REVIEW_SESSION_SIZE;
 
 interface Props {
   dispatch: React.Dispatch<Action>;

@@ -1,12 +1,47 @@
 {
-  "version": "0.1.122",
+  "version": "0.1.123",
   "notes": [
-    "Improved lesson return paths, quiz keyboard controls, Auto-advance preferences, reduced motion, modal focus, Library search, and Settings."
+    "Added password recovery, bilingual authentication validation, cross-curriculum Home continuation, unified review batching, delta word-memory sync, and subsetted variable fonts."
   ],
   "notesAr": [
-    "تحسين مسارات العودة من الدروس والتحكم بالاختبارات عبر لوحة المفاتيح وإعدادات الانتقال التلقائي وتقليل الحركة والتركيز في النوافذ المنبثقة والبحث في المكتبة والإعدادات."
+    "إضافة استعادة كلمة المرور والتحقق ثنائي اللغة من نموذج الدخول، وبطاقة متابعة المسارات المتخصصة في الرئيسية، وتوحيد حجم دفعات المراجعة، ومزامنة فروق ذاكرة الكلمات، وتقليص ملفات الخطوط."
   ],
   "releases": [
+    {
+      "id": "0.1.123",
+      "version": "0.1.123",
+      "date": "2026-11-29",
+      "title": {
+        "en": "Authentication recovery, multi-device sync, Home continuation, and font/audio optimization",
+        "ar": "استعادة الحساب ومزامنة الأجهزة ومتابعة المسارات وتحسين الخطوط والصوت"
+      },
+      "changes": [
+        {
+          "id": "auth-recovery-and-bilingual-validation",
+          "category": "added",
+          "en": "Localized the authentication dialog in English and Arabic, added email/password validation before submission, and added a password-reset flow.",
+          "ar": "تعريب نافذة تسجيل الدخول بالكامل مع التحقق من صحة البريد الإلكتروني وكلمة المرور قبل الإرسال وإضافة مسار استعادة كلمة المرور."
+        },
+        {
+          "id": "multi-device-sync-and-delta-uploads",
+          "category": "improved",
+          "en": "Returning signed-in accounts now pull and merge remote profile stats, word memory, and session history alongside specialist tracks, and completed sessions upload only modified word-memory entries.",
+          "ar": "سحب ودمج إحصاءات الحساب وذاكرة الكلمات وسجل الجلسات عن بُعد مع المسارات المتخصصة للحسابات المسجلة، ورفع الكلمات المعدّلة فقط عند إتمام الجلسات."
+        },
+        {
+          "id": "home-continuation-and-review-batches",
+          "category": "improved",
+          "en": "Added a Home continuation card for active specialist courses (Pronunciation, Hadith, Conversation, Business) and unified default Daily Review batch sizes across Home, Practice, and Schedule.",
+          "ar": "إضافة بطاقة متابعة في الصفحة الرئيسية للمسارات المتخصصة النشطة (النطق والحديث والمحادثة والأعمال) وتوحيد الحجم الافتراضي لدفعات المراجعة اليومية."
+        },
+        {
+          "id": "audio-cache-and-font-subsets",
+          "category": "improved",
+          "en": "Avoided redundant cache-reloading audio fetches after streamed playback and trimmed self-hosted variable font imports to Latin, Latin-Ext, and Arabic subsets.",
+          "ar": "تجنب إعادة تحميل المقاطع الصوتية المكررة بعد التشغيل وتقليص ملفات الخطوط المستضافة ذاتياً إلى مجموعات الحروف اللاتينية والعربية فقط."
+        }
+      ]
+    },
     {
       "id": "0.1.122",
       "version": "0.1.122",

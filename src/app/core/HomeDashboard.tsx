@@ -1,4 +1,4 @@
-import { memo, useMemo } from "react";
+import { memo, useCallback, useMemo } from "react";
 import { ArrowRight, RotateCcw, CheckCircle2, Library, BookOpen } from "lucide-react";
 import { motion } from "framer-motion";
 import type { Action } from "../types";
@@ -21,7 +21,7 @@ import { staggerContainer, staggerItem } from "../shared/animations";
 
 import { getReviewSchedule } from "../review/reviewSchedule";
 import { useReviewDate } from "../shared/useReviewDate";
-import { reviewSessionAction } from "../review/startReview";
+import { DEFAULT_REVIEW_SESSION_SIZE, reviewSessionAction } from "../review/startReview";
 import { getWordMemory } from "../learning/wordIdentity";
 
 interface Props {
@@ -40,7 +40,10 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
 
   const { t } = useI18n();
   const { accessibility } = useAccessibility();
-  const num = (v: number) => formatNumber(v, accessibility.numeralSystem);
+  const num = useCallback(
+    (v: number) => formatNumber(v, accessibility.numeralSystem),
+    [accessibility.numeralSystem]
+  );
   const greeting = t(getGreetingKey(new Date().getHours()));
 
   const activeUnit =
@@ -96,6 +99,96 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
   const dailyWordTarget = Math.max(3, Math.round(progress.dailyGoalMinutes / 0.75));
   const dailyTargetPct = Math.min(100, Math.round((todayReviewedCount / dailyWordTarget) * 100));
   const isDailyTargetMet = todayReviewedCount >= dailyWordTarget;
+
+  const activeSpecialistTrack = useMemo(() => {
+    type Candidate = {
+      route:
+        | "pronunciation-curriculum"
+        | "hadith-curriculum"
+        | "conversation-curriculum"
+        | "business-curriculum";
+      title: string;
+      progressText: string;
+      actionLabel: string;
+      progressPercent: number;
+      latestUpdatedAt: number;
+    };
+    const candidates: Candidate[] = [];
+    const inspectTrack = (
+      records: Record<string, { status?: string; updatedAt?: string }> | undefined,
+      total: number,
+      route: Candidate["route"],
+      title: string,
+      progressText: (completed: number) => string,
+      actionLabel: string
+    ) => {
+      if (!records) return;
+      const entries = Object.values(records);
+      if (entries.length === 0) return;
+      let latestUpdatedAt = 0;
+      let completed = 0;
+      for (const entry of entries) {
+        if (entry.status === "mastered") completed += 1;
+        const parsed = entry.updatedAt ? Date.parse(entry.updatedAt) : 0;
+        if (Number.isFinite(parsed) && parsed > latestUpdatedAt) latestUpdatedAt = parsed;
+      }
+      candidates.push({
+        route,
+        title,
+        progressText: progressText(completed),
+        actionLabel,
+        progressPercent: Math.round((completed / total) * 100),
+        latestUpdatedAt,
+      });
+    };
+
+    if (accessibility.includePronunciation !== false) {
+      inspectTrack(
+        learnerState.pronunciationProgress,
+        68,
+        "pronunciation-curriculum",
+        t("pronunciation.curriculumTitle"),
+        (completed) => t("help.completed", { completed: num(completed), total: num(68) }),
+        t("pronunciation.viewCurriculum")
+      );
+    }
+    inspectTrack(
+      learnerState.hadithProgress,
+      42,
+      "hadith-curriculum",
+      t("hadith.curriculumTitle"),
+      (completed) => t("help.completed", { completed: num(completed), total: num(42) }),
+      t("hadith.viewCurriculum")
+    );
+    inspectTrack(
+      learnerState.conversationProgress,
+      40,
+      "conversation-curriculum",
+      t("conversation.title"),
+      (completed) =>
+        t("conversation.completedUnits", { completed: num(completed), total: num(40) }),
+      t("conversation.exploreUnits")
+    );
+    inspectTrack(
+      learnerState.businessProgress,
+      40,
+      "business-curriculum",
+      t("business.title"),
+      (completed) => t("business.completedUnits", { completed: num(completed), total: num(40) }),
+      t("business.exploreUnits")
+    );
+
+    candidates.sort((a, b) => b.latestUpdatedAt - a.latestUpdatedAt);
+    return candidates[0] ?? null;
+  }, [
+    accessibility.includePronunciation,
+    learnerState.businessProgress,
+    learnerState.conversationProgress,
+    learnerState.hadithProgress,
+    learnerState.pronunciationProgress,
+    num,
+    t,
+  ]);
 
   return (
     <PageContainer size="content">
@@ -214,6 +307,31 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
               </Card>
             </Section>
           </motion.div>
+
+          {activeSpecialistTrack && (
+            <motion.div variants={staggerItem}>
+              <Card>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <h2 className="font-sans font-bold text-foreground text-lg">
+                      {activeSpecialistTrack.title}
+                    </h2>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {activeSpecialistTrack.progressText}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => dispatch({ type: "GO", to: activeSpecialistTrack.route })}
+                    className="min-h-[44px] px-4 py-2 rounded-xl border border-primary/20 bg-secondary hover:bg-secondary/80 text-primary font-sans font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0 cursor-pointer"
+                  >
+                    <span>{activeSpecialistTrack.actionLabel}</span>
+                    <ArrowRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden />
+                  </button>
+                </div>
+              </Card>
+            </motion.div>
+          )}
         </div>
 
         {/* RIGHT COLUMN: Review Queue & Spaced Repetition */}
@@ -247,14 +365,14 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                     whileTap={{ scale: 0.98 }}
                     type="button"
                     onClick={() => {
-                      const action = reviewSessionAction(dueWords, 15);
+                      const action = reviewSessionAction(dueWords, DEFAULT_REVIEW_SESSION_SIZE);
                       if (action) dispatch(action);
                     }}
                     className="w-full bg-secondary hover:bg-secondary/80 text-primary border border-primary/20 hover:border-primary/40 rounded-xl py-3 font-sans font-bold text-base min-h-[44px] transition-colors flex items-center justify-center gap-2 mt-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer shadow-wp-xs"
                   >
                     <span>
                       {t("dashboard.reviewNowWords", {
-                        count: num(Math.min(15, dueWords.length)),
+                        count: num(Math.min(DEFAULT_REVIEW_SESSION_SIZE, dueWords.length)),
                       })}
                     </span>
                     <ArrowRight className="size-4 rtl:rotate-180" />

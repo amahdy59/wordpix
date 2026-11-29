@@ -31,9 +31,7 @@ interface Props {
 }
 
 import { getReviewSchedule } from "../review/reviewSchedule";
-import { reviewSessionAction } from "../review/startReview";
-
-const DEFAULT_REVIEW_SESSION_SIZE = 10;
+import { DEFAULT_REVIEW_SESSION_SIZE, reviewSessionAction } from "../review/startReview";
 
 /**
  * Practice Tab: Consolidates Spaced-Repetition Daily Review and Multimodal Skill Drills.

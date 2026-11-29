@@ -9,6 +9,11 @@ import {
   type SyncOperation,
 } from "./db";
 import { supabase } from "../supabase/client";
+import type { LearnerStateSchema, SessionRecord } from "../../app/context/LearnerContext";
+import {
+  normalizeWordLearningState,
+  type WordLearningState,
+} from "../../features/gamification/sm2";
 import {
   SyncPayloadValidationError,
   validateMigrationResponse,
@@ -380,24 +385,29 @@ export async function migrateGuestToAccount(userId: string) {
     if (restoreError) throw restoreError;
     const remote = specialistSnapshotSchema.parse(data);
     const current = await db.get("learner_state", LEARNER_STATE_KEY);
-    if (current)
+    if (current) {
+      const mergedCore = await pullRemoteCoreProgress(userId, current);
       await db.put(
         "learner_state",
         {
-          ...current,
+          ...mergedCore,
           pronunciationProgress: mergeSpecialistMap(
             remote.pronunciationProgress,
-            current.pronunciationProgress
+            mergedCore.pronunciationProgress
           ),
-          hadithProgress: mergeSpecialistMap(remote.hadithProgress, current.hadithProgress),
+          hadithProgress: mergeSpecialistMap(remote.hadithProgress, mergedCore.hadithProgress),
           conversationProgress: mergeSpecialistMap(
             remote.conversationProgress,
-            current.conversationProgress
+            mergedCore.conversationProgress
           ),
-          businessProgress: mergeSpecialistMap(remote.businessProgress, current.businessProgress),
+          businessProgress: mergeSpecialistMap(
+            remote.businessProgress,
+            mergedCore.businessProgress
+          ),
         },
         LEARNER_STATE_KEY
       );
+    }
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("wordpix:learner-state-replaced"));
     }
@@ -497,4 +507,124 @@ export async function migrateGuestToAccount(userId: string) {
   if (typeof window !== "undefined") {
     window.dispatchEvent(new Event("wordpix:learner-state-replaced"));
   }
+}
+
+async function pullRemoteCoreProgress(
+  userId: string,
+  current: LearnerStateSchema
+): Promise<LearnerStateSchema> {
+  const profilesTable = supabase.from("profiles") as unknown as {
+    select?: (columns: string) => {
+      eq: (col: string, val: string) => Promise<{ data: unknown; error: unknown }>;
+    };
+  };
+  if (typeof profilesTable.select !== "function") return current;
+
+  const wordMemoryTable = supabase.from("word_memory") as unknown as {
+    select: (columns: string) => {
+      eq: (col: string, val: string) => Promise<{ data: unknown; error: unknown }>;
+    };
+  };
+  const sessionHistoryTable = supabase.from("session_history") as unknown as {
+    select: (columns: string) => {
+      eq: (col: string, val: string) => Promise<{ data: unknown; error: unknown }>;
+    };
+  };
+
+  const [profileRes, wordsRes, sessionsRes] = await Promise.all([
+    profilesTable
+      .select("xp, streak, days_active, sessions_completed, last_studied_date")
+      .eq("id", userId)
+      .catch(() => ({ data: null, error: null })),
+    wordMemoryTable
+      .select("word_id, state")
+      .eq("user_id", userId)
+      .catch(() => ({ data: null, error: null })),
+    sessionHistoryTable
+      .select("session_id, completed_at, score, total_words, xp_breakdown")
+      .eq("user_id", userId)
+      .catch(() => ({ data: null, error: null })),
+  ]);
+
+  const profileRow = Array.isArray(profileRes.data)
+    ? (profileRes.data[0] as Record<string, unknown> | undefined)
+    : (profileRes.data as Record<string, unknown> | null | undefined);
+
+  const mergedWordMemory: Record<string, WordLearningState> = { ...current.wordMemory };
+  if (Array.isArray(wordsRes.data)) {
+    for (const row of wordsRes.data as Array<{ word_id?: unknown; state?: unknown }>) {
+      if (typeof row?.word_id !== "string" || !row.state || typeof row.state !== "object") continue;
+      const remoteState = normalizeWordLearningState(
+        row.word_id,
+        row.state as Partial<WordLearningState>
+      );
+      const localState = mergedWordMemory[row.word_id];
+      const remoteTime = remoteState.lastSeenAt ? Date.parse(remoteState.lastSeenAt) : 0;
+      const localTime = localState?.lastSeenAt ? Date.parse(localState.lastSeenAt) : 0;
+      if (!localState || remoteTime > localTime) {
+        mergedWordMemory[row.word_id] = remoteState;
+      }
+    }
+  }
+
+  const historyMap = new Map<string, SessionRecord>(
+    current.sessionHistory.map((record) => [record.sessionId, record])
+  );
+  if (Array.isArray(sessionsRes.data)) {
+    for (const row of sessionsRes.data as Array<Record<string, unknown>>) {
+      if (
+        typeof row?.session_id === "string" &&
+        typeof row?.completed_at === "string" &&
+        typeof row?.score === "number" &&
+        typeof row?.total_words === "number" &&
+        row?.xp_breakdown &&
+        typeof row.xp_breakdown === "object"
+      ) {
+        historyMap.set(row.session_id, {
+          sessionId: row.session_id,
+          completedAt: row.completed_at,
+          score: row.score,
+          totalWords: row.total_words,
+          xp: row.xp_breakdown as SessionRecord["xp"],
+        });
+      }
+    }
+  }
+  const mergedHistory = [...historyMap.values()]
+    .sort((a, b) => b.completedAt.localeCompare(a.completedAt))
+    .slice(0, 50);
+  const completedSessionIds = [
+    ...new Set([...current.learnerProgress.completedSessionIds, ...historyMap.keys()]),
+  ];
+
+  const remoteXp = typeof profileRow?.xp === "number" ? profileRow.xp : 0;
+  const remoteStreak = typeof profileRow?.streak === "number" ? profileRow.streak : 0;
+  const remoteDaysActive = typeof profileRow?.days_active === "number" ? profileRow.days_active : 0;
+  const remoteSessionsCompleted =
+    typeof profileRow?.sessions_completed === "number" ? profileRow.sessions_completed : 0;
+  const remoteLastStudied =
+    typeof profileRow?.last_studied_date === "string" ? profileRow.last_studied_date : null;
+
+  return {
+    ...current,
+    wordMemory: mergedWordMemory,
+    sessionHistory: mergedHistory,
+    learnerProgress: {
+      ...current.learnerProgress,
+      xp: Math.max(current.learnerProgress.xp, remoteXp),
+      streak: Math.max(current.learnerProgress.streak, remoteStreak),
+      daysActive: Math.max(current.learnerProgress.daysActive, remoteDaysActive),
+      sessionsCompleted: Math.max(
+        current.learnerProgress.sessionsCompleted,
+        remoteSessionsCompleted,
+        completedSessionIds.length
+      ),
+      completedSessionIds,
+      lastStudiedDate:
+        [current.learnerProgress.lastStudiedDate, remoteLastStudied]
+          .filter(Boolean)
+          .sort()
+          .at(-1) ?? null,
+    },
+  };
 }

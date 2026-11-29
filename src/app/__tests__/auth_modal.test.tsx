@@ -6,7 +6,13 @@ import { supabase } from "../../lib/supabase/client";
 import { migrateGuestToAccount } from "../../lib/persistence/sync";
 
 vi.mock("../../lib/supabase/client", () => ({
-  supabase: { auth: { signInWithPassword: vi.fn(), signUp: vi.fn() } },
+  supabase: {
+    auth: {
+      signInWithPassword: vi.fn(),
+      signUp: vi.fn(),
+      resetPasswordForEmail: vi.fn(),
+    },
+  },
 }));
 vi.mock("../../lib/persistence/sync", () => ({ migrateGuestToAccount: vi.fn() }));
 
@@ -97,5 +103,42 @@ describe("email authentication", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("Check your email");
     expect(migrateGuestToAccount).not.toHaveBeenCalled();
     expect(close).not.toHaveBeenCalled();
+  });
+
+  it("validates email and password schema before submitting", async () => {
+    const close = vi.fn();
+    render(<AuthModal onClose={close} />);
+    const user = userEvent.setup();
+    await user.type(screen.getByLabelText("Email address"), "not-an-email");
+    await user.type(screen.getByLabelText("Password"), "short");
+    await user.click(screen.getByRole("button", { name: "Sign In" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Enter a valid email address.");
+    expect(supabase.auth.signInWithPassword).not.toHaveBeenCalled();
+
+    await user.clear(screen.getByLabelText("Email address"));
+    await user.type(screen.getByLabelText("Email address"), "learner@example.com");
+    await user.click(screen.getByRole("button", { name: "Sign In" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Password must be at least 8 characters."
+    );
+    expect(supabase.auth.signInWithPassword).not.toHaveBeenCalled();
+  });
+
+  it("supports password reset requests via resetPasswordForEmail", async () => {
+    vi.mocked(supabase.auth.resetPasswordForEmail).mockResolvedValue({
+      data: {},
+      error: null,
+    } as Awaited<ReturnType<typeof supabase.auth.resetPasswordForEmail>>);
+    const close = vi.fn();
+    render(<AuthModal onClose={close} />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "Forgot password?" }));
+    expect(screen.getByRole("heading", { name: "Reset Password" })).toBeInTheDocument();
+    await user.type(screen.getByLabelText("Email address"), "learner@example.com");
+    await user.click(screen.getByRole("button", { name: "Send Reset Link" }));
+    expect(supabase.auth.resetPasswordForEmail).toHaveBeenCalledWith("learner@example.com");
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Check your email for a password reset link."
+    );
   });
 });

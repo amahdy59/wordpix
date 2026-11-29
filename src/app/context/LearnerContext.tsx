@@ -538,6 +538,7 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
         });
 
         const updatedMemory = { ...prev.wordMemory };
+        const deltaMemory: Record<string, WordLearningState> = {};
 
         wordQueue.forEach((wordId) => {
           const perf = wordAttempts[wordId];
@@ -549,11 +550,13 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
           };
 
           if (!perf || perf.total === 0) {
-            updatedMemory[key] = {
+            const nextWordState = {
               ...existingState,
               exposures: existingState.exposures + 1,
               lastSeenAt: new Date().toISOString(),
             };
+            updatedMemory[key] = nextWordState;
+            deltaMemory[key] = nextWordState;
           } else {
             const accuracy = perf.correct / perf.total;
             const quality = accuracy >= 0.9 ? 5 : accuracy >= 0.7 ? 4 : accuracy >= 0.5 ? 3 : 1;
@@ -567,10 +570,12 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
                 evidence.total
               );
             });
-            updatedMemory[key] = {
+            const nextWordState = {
               ...nextState,
               mastery: getBalancedMasteryCategory(nextState),
             };
+            updatedMemory[key] = nextWordState;
+            deltaMemory[key] = nextWordState;
           }
         });
 
@@ -603,7 +608,7 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
           totalWords: newSessionRecord.totalWords,
           xp: newSessionRecord.xp,
           learnerProgress: nextLearnerProgress,
-          wordMemory: updatedMemory,
+          wordMemory: deltaMemory,
         };
 
         return {
@@ -626,6 +631,7 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
       if (!passed) return;
       updateStateAndPersist((prev) => {
         const updatedMemory = { ...prev.wordMemory };
+        const deltaMemory: Record<string, WordLearningState> = {};
         const now = new Date();
         const reviewDate = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000).toISOString();
 
@@ -639,7 +645,7 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
             ...(unitId ? { unitId } : {}),
           };
           if (existingState.mastery === "strong") return;
-          updatedMemory[key] = {
+          const nextWordState: WordLearningState = {
             ...existingState,
             exposures: existingState.exposures + 1,
             correctRecalls: existingState.correctRecalls + 1,
@@ -650,6 +656,8 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
             mastery: "familiar",
             intervalDays: Math.max(3, existingState.intervalDays),
           };
+          updatedMemory[key] = nextWordState;
+          deltaMemory[key] = nextWordState;
         });
 
         const bonusXp = 25;
@@ -665,7 +673,7 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
             wordMemory: updatedMemory,
           },
           mutationType: "assessment_completed",
-          mutationPayload: { wordMemory: updatedMemory, xp: nextXp },
+          mutationPayload: { wordMemory: deltaMemory, xp: nextXp },
         };
       });
     },

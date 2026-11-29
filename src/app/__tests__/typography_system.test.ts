@@ -10,9 +10,16 @@ describe("Typography System Integrity", () => {
   const globalsCss = readStyle("globals.css");
   const fontsCss = readStyle("fonts.css");
 
-  it("self-hosts variable fonts via fontsource in fonts.css", () => {
-    expect(fontsCss).toContain('@import "@fontsource-variable/inter"');
-    expect(fontsCss).toContain('@import "@fontsource-variable/noto-sans-arabic"');
+  it("self-hosts subsetted variable fonts via fontsource in fonts.css", () => {
+    expect(fontsCss).toContain("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");
+    expect(fontsCss).toContain(
+      "@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2"
+    );
+    expect(fontsCss).toContain(
+      "@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2"
+    );
+    expect(fontsCss).not.toContain("inter-cyrillic");
+    expect(fontsCss).not.toContain("noto-sans-arabic-symbols");
     expect(fontsCss).not.toContain("fonts.googleapis.com");
   });
 

@@ -590,10 +590,17 @@ export function useAudio({
        */
       const cacheInBackground = (url: string, cacheKey: string): void => {
         if (audioCache.has(cacheKey)) return;
-        // The media request may have cached a response without CORS headers.
-        // Re-fetch with Origin so IndexedDB receives readable audio bytes.
-        void fetch(url, { cache: "reload" })
-          .then((res) => (res.ok ? res.blob() : null))
+        void getCachedAudio(cacheKey)
+          .catch(() => null)
+          .then((existing) => {
+            if (existing && existing.size > 0) {
+              cacheAudioUrl(cacheKey, URL.createObjectURL(existing));
+              return null;
+            }
+            // Reuse browser/HTTP cache entries when CORS headers are present instead of forcing a network reload.
+            return fetch(url);
+          })
+          .then((res) => (res && res.ok ? res.blob() : null))
           .then((blob) => {
             if (!blob || blob.size === 0) return;
             saveCachedAudio(cacheKey, blob);

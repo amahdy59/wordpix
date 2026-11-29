@@ -8,12 +8,18 @@ import {
 import { INITIAL_LEARNER_STATE } from "../context/LearnerContext";
 import { createInitialWordState } from "../../features/gamification/sm2";
 
-const mocks = vi.hoisted(() => ({ session: vi.fn(), write: vi.fn(), rpc: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  session: vi.fn(),
+  write: vi.fn(),
+  rpc: vi.fn(),
+  select: vi.fn(),
+}));
 vi.mock("../../lib/supabase/client", () => ({
   supabase: {
     auth: { getSession: mocks.session },
     rpc: mocks.rpc,
-    from: () => ({
+    from: (table: string) => ({
+      select: () => ({ eq: () => mocks.select(table) }),
       update: () => ({ eq: mocks.write }),
       upsert: mocks.write,
       delete: () => ({ eq: mocks.write }),
@@ -24,6 +30,7 @@ vi.mock("../../lib/supabase/client", () => ({
 beforeEach(async () => {
   vi.resetAllMocks();
   mocks.session.mockResolvedValue({ data: { session: { user: { id: "alice" } } }, error: null });
+  mocks.select.mockResolvedValue({ data: null, error: null });
   mocks.write.mockImplementation(async () => {
     // A real task boundary would close an IDB transaction held across this request.
     await new Promise((resolve) => setTimeout(resolve, 1));
@@ -281,5 +288,62 @@ describe("guest migration", () => {
 
     expect((await db.get("learner_state", LEARNER_STATE_KEY))?.learnerProgress.xp).toBe(45);
     expect((await db.get("sync_metadata", "account"))?.migration).toBeDefined();
+  });
+
+  it("pulls and merges remote core progress and newer word memory for an already-linked account", async () => {
+    const db = (await getDB())!;
+    const local = structuredClone(INITIAL_LEARNER_STATE);
+    local.learnerProgress.xp = 40;
+    local.wordMemory = {
+      apple: {
+        ...createInitialWordState("apple"),
+        exposures: 1,
+        lastSeenAt: "2026-10-01T10:00:00.000Z",
+      },
+    };
+    await db.put("learner_state", local, LEARNER_STATE_KEY);
+    await db.put("sync_metadata", { ownerId: "alice" }, "account");
+
+    mocks.rpc.mockResolvedValue({ error: null, data: {} });
+    mocks.select.mockImplementation(async (table: string) => {
+      if (table === "profiles") {
+        return {
+          data: [
+            {
+              xp: 95,
+              streak: 4,
+              days_active: 5,
+              sessions_completed: 3,
+              last_studied_date: "2026-10-15",
+            },
+          ],
+          error: null,
+        };
+      }
+      if (table === "word_memory") {
+        return {
+          data: [
+            {
+              word_id: "apple",
+              state: {
+                ...createInitialWordState("apple"),
+                exposures: 5,
+                mastery: "familiar",
+                lastSeenAt: "2026-10-15T12:00:00.000Z",
+              },
+            },
+          ],
+          error: null,
+        };
+      }
+      return { data: [], error: null };
+    });
+
+    await migrateGuestToAccount("alice");
+    const updated = await db.get("learner_state", LEARNER_STATE_KEY);
+    expect(updated?.learnerProgress.xp).toBe(95);
+    expect(updated?.learnerProgress.streak).toBe(4);
+    expect(updated?.wordMemory.apple?.exposures).toBe(5);
+    expect(updated?.wordMemory.apple?.mastery).toBe("familiar");
   });
 });
