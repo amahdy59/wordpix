@@ -217,10 +217,10 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
-        className="grid w-full grid-cols-1 gap-4 mt-2 sm:gap-5 xl:grid-cols-12"
+        className="grid w-full grid-cols-1 gap-4 mt-2 sm:gap-5 xl:grid-cols-1"
       >
         {/* LEFT COLUMN: Main Learning Loop */}
-        <div className="flex flex-col gap-4 xl:col-span-7">
+        <div className="flex flex-col gap-4 ">
           {/* SECTION 1: TODAY'S LESSON */}
           <motion.div variants={staggerItem}>
             <Section id="section-today" title={t("dashboard.today")}>
@@ -228,7 +228,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-sans font-semibold text-sm text-primary bg-secondary border border-primary/20 px-3 py-1 rounded-full">
                     {t("dashboard.unitEstimate", {
-                      unit: activeUnit.name,
+                      unit: "",
                       min: num(estimatedMinutes),
                     })}
                   </span>
@@ -238,7 +238,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                           current: num(lessonWordsSeen),
                           total: num(activeLesson.wordIds.length),
                         })
-                      : t("learn.recommended")}
+                      : null}
                   </span>
                 </div>
 
@@ -335,7 +335,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
         </div>
 
         {/* RIGHT COLUMN: Review Queue & Spaced Repetition */}
-        <div className="flex flex-col gap-4 xl:col-span-5">
+        <div className="flex flex-col gap-4 ">
           {/* SECTION 2: REVIEW */}
           <motion.div variants={staggerItem}>
             <Section id="section-review" title={t("dashboard.review")}>
@@ -410,9 +410,6 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                     <Badge variant="muted" size="sm">
                       <span>{t("dashboard.reviewReadyTitle")}</span>
                     </Badge>
-                    <p className="mt-1 font-sans text-sm leading-relaxed text-muted-foreground">
-                      {t("dashboard.reviewReadyDesc")}
-                    </p>
                   </div>
                 </div>
               )}
@@ -424,9 +421,6 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
         aria-label={t("reviewUpdate.dailyPlan", { minutes: num(progress.dailyGoalMinutes) })}
         className="w-full"
       >
-        <p className="mb-2 text-sm leading-relaxed text-muted-foreground">
-          {t("reviewUpdate.dailyPlan", { minutes: num(progress.dailyGoalMinutes) })}
-        </p>
         <ProgressBar
           progressPercent={dailyTargetPct}
           label={t("dashboard.dailyTarget")}

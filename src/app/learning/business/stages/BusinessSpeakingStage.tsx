@@ -87,17 +87,19 @@ export function BusinessSpeakingStage({
           </div>
 
           <ol className="flex flex-col gap-3">
-            {unit.speakingTask.steps.map((step, idx) => (
-              <li
-                key={idx}
-                className="flex items-start gap-3 rounded-xl bg-muted/30 border border-border/80 p-3.5 text-base sm:text-base font-medium text-foreground"
-              >
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-secondary font-black text-sm text-primary">
-                  {idx + 1}
-                </span>
-                <span className="pt-0.5 leading-relaxed">{step}</span>
-              </li>
-            ))}
+            {unit.speakingTask.steps
+              .filter((step) => step !== "THE FIVE STEPS TO PRACTICE")
+              .map((step, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-3 py-2 text-base sm:text-base font-medium text-foreground"
+                >
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-secondary font-black text-sm text-primary">
+                    {idx + 1}
+                  </span>
+                  <span className="pt-0.5 leading-relaxed">{step}</span>
+                </li>
+              ))}
           </ol>
         </section>
       )}

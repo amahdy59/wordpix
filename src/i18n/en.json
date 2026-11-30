@@ -58,7 +58,8 @@
     "settings": "Settings",
     "mobileHeader": "Mobile navigation",
     "brandHome": "WordPix Home",
-    "sidebarLabel": "Sidebar navigation"
+    "sidebarLabel": "Sidebar navigation",
+    "accountShort": "Profile"
   },
   "action": {
     "getStarted": "Get Started",
@@ -201,7 +202,7 @@
     "startWithWorld": "Start with {world} ({count} words)",
     "startWithFoundations": "Start with the guided foundations path, then explore picture topics",
     "welcomeWordPix": "Welcome to WordPix",
-    "masterFaster": "Master Vocabulary Faster",
+    "masterFaster": "Learn English through pictures",
     "connectWords": "Learn words through pictures. Practise listening, speaking, spelling, and sentence building.",
     "sceneAlt": "{world} scene as shown in a WordPix lesson",
     "wordsReady": "{count} {world} Words Ready",
@@ -225,7 +226,11 @@
     "heroPhotoAlt": "Two people looking at a laptop",
     "heroPhotoCaption": "English for everyday life",
     "guestSavingNote": "Your progress is saved locally to this device. No account is required to start.",
-    "selectLanguage": "Language"
+    "selectLanguage": "Language",
+    "playExample": "Play pronunciation of book",
+    "exampleAudioError": "Audio unavailable. Try again.",
+    "exampleWord": "Book",
+    "exampleTranslation": "كتاب"
   },
   "dashboard": {
     "greetingMorning": "Good morning",
@@ -249,7 +254,7 @@
     "dailyTarget": "Daily Vocabulary Target",
     "targetMet": "Target Met!",
     "wordsProgress": "{current} / {total} words",
-    "unitEstimate": "{unit} · ~{min} min",
+    "unitEstimate": "~{min} min",
     "wordsOfTotal": "{current} of {total} words",
     "studyGuide": "Unit reference",
     "studyGuideAria": "Unit reference: {unit}",
@@ -266,8 +271,8 @@
     "offlineNeedsConnection": "Media needs a connection",
     "offlineUnavailable": "Not available offline",
     "dailyTargetAria": "Daily word target: {current} of {total} words",
-    "todayContinue": "Continue: {title}",
-    "todayStart": "Start: {title}",
+    "todayContinue": "Continue lesson",
+    "todayStart": "Start lesson",
     "reviewNowWords": "Review {count} Words Now",
     "overdueBadge": "{count} overdue",
     "specializedTracks": "Specialized Tracks",
@@ -562,7 +567,10 @@
     "dueForReviewDesc": "Scheduled to strengthen recall",
     "activeStreakDesc": "Consecutive study days",
     "signedInStatus": "Signed in · Check sync status for pending changes",
-    "guestStorageStatus": "Stored on this device · Sign in to back up and sync"
+    "guestStorageStatus": "Stored on this device · Sign in to back up and sync",
+    "editGoal": "Learning goal",
+    "editDailyGoal": "Daily goal",
+    "goalMinutes": "{minutes} minutes"
   },
   "wordDetails": {
     "meaning": "Meaning",
@@ -954,7 +962,8 @@
     "videoPrefix": "Context:",
     "playScenario": "Play scenario: {title}",
     "pauseScenario": "Pause scenario: {title}",
-    "englishCaptions": "English captions"
+    "englishCaptions": "English captions",
+    "optionalScenario": "Hear these words in a conversation"
   },
   "lesson": {
     "sessionBreakdown": "Session Results Breakdown",

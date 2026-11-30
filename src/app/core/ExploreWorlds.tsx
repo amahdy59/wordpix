@@ -964,7 +964,6 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
               .map(({ stage, units, stats }) => {
                 const isExpanded =
                   masteryFilter !== "all" ? true : (expandedModules[stage.id] ?? false);
-                const sampleUnits = units.slice(0, 3);
 
                 return (
                   <section
@@ -999,23 +998,6 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
                         </h2>
 
                         {/* Visual unit thumbnails preview */}
-                        {!isExpanded && sampleUnits.length > 0 && (
-                          <div className="mt-1 flex items-center gap-1.5 flex-wrap">
-                            {sampleUnits.map((u) => (
-                              <span
-                                key={u.id}
-                                className="inline-flex items-center gap-1 rounded-md bg-secondary/80 px-2 py-0.5 text-[11px] font-semibold text-primary border border-primary/10 truncate max-w-[140px]"
-                              >
-                                {u.name}
-                              </span>
-                            ))}
-                            {units.length > 3 && (
-                              <span className="text-[11px] font-medium text-muted-foreground">
-                                {t("explore.moreUnitsCount", { count: units.length - 3 })}
-                              </span>
-                            )}
-                          </div>
-                        )}
                       </div>
 
                       <div className="flex items-center gap-3 shrink-0">

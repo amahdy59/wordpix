@@ -6,8 +6,6 @@ import {
   CloudDownload,
   Wifi,
   Sparkles,
-  Sun,
-  Moon,
   Search,
   X,
   Languages,
@@ -227,7 +225,7 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
   const { t, interfaceLang, setInterfaceLang } = useI18n();
   const shortcutsEnabled = useDevicePreference("character-shortcuts");
   const { state, setPreferences, resetToZero } = useLearner();
-  const { theme, resolvedTheme, toggleTheme } = useTheme();
+  const { theme, resolvedTheme, setTheme } = useTheme();
   const { accessibility, setAccessibility } = useAccessibility();
   const { speak, isError: previewAudioFailed, isSupported: previewAudioSupported } = useAudio();
 
@@ -468,12 +466,6 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
       <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
         {/* Settings Column */}
         <div className="flex flex-col gap-6">
-          {isVisible("characterShortcuts") && (
-            <DevicePreferenceControls kind="character-shortcuts" />
-          )}
-          {isVisible("diagnosticsConsent") && (
-            <DevicePreferenceControls kind="diagnostics-consent" />
-          )}
           {/* Empty State when no search matches */}
           {filteredSettingIds.length === 0 && (
             <Surface className="p-8 text-center flex flex-col items-center justify-center gap-3">
@@ -500,6 +492,14 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
             </Surface>
           )}
 
+          <div className="order-last flex flex-col gap-6">
+            {isVisible("characterShortcuts") && (
+              <DevicePreferenceControls kind="character-shortcuts" />
+            )}
+            {isVisible("diagnosticsConsent") && (
+              <DevicePreferenceControls kind="diagnostics-consent" />
+            )}
+          </div>
           {/* SECTION 1: APPEARANCE & ACCESSIBLE THEMES */}
           {(isVisible("themeMode") ||
             isVisible("highContrast") ||
@@ -526,19 +526,23 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
                         {t("settings.themeModeHint")}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={toggleTheme}
-                      aria-label={`${t("settings.themeLabel")}: ${t(`settings.theme.${theme}`)}. ${t("settings.themeActivate")}`}
-                      className="px-4 py-2.5 min-h-[44px] rounded-xl bg-card border border-border hover:border-primary font-sans font-bold text-xs sm:text-sm text-foreground flex items-center gap-2 shadow-xs transition-all shrink-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
+                    <div
+                      role="group"
+                      aria-label={t("settings.themeMode")}
+                      className="flex flex-wrap gap-2"
                     >
-                      {resolvedTheme === "dark" ? (
-                        <Sun className="size-4 text-wp-amber-foreground" aria-hidden="true" />
-                      ) : (
-                        <Moon className="size-4 text-wp-blue-foreground" aria-hidden="true" />
-                      )}
-                      <span>{t(`settings.theme.${theme}`)}</span>
-                    </button>
+                      {(["light", "dark", "system"] as const).map((mode) => (
+                        <button
+                          key={mode}
+                          type="button"
+                          aria-pressed={theme === mode}
+                          onClick={() => setTheme(mode)}
+                          className={`min-h-11 min-w-11 rounded-xl border px-3 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${theme === mode ? "border-primary bg-secondary text-primary" : "border-border bg-card text-foreground"}`}
+                        >
+                          {t(`settings.theme.${mode}`)}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 )}
 

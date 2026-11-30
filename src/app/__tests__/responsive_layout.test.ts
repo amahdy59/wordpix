@@ -172,10 +172,10 @@ describe("Information architecture avoids nested shells", () => {
 describe("HomeDashboard 2-Column Responsive Desktop Grid", () => {
   const source = stripComments(read("core/HomeDashboard.tsx"));
 
-  it("keeps the dashboard single-column beside the 1024px sidebar and splits at xl", () => {
-    expect(source).toMatch(/grid[^\n]*grid-cols-1[^\n]*xl:grid-cols-12/);
-    expect(source).toMatch(/xl:col-span-7/);
-    expect(source).toMatch(/xl:col-span-5/);
+  it("keeps the recommended lesson and reviews in one reading column", () => {
+    expect(source).toMatch(/grid[^\n]*grid-cols-1/);
+    expect(source).not.toContain("xl:col-span-7");
+    expect(source).not.toContain("xl:col-span-5");
   });
 
   it("stacks identity and connection status on narrow phones", () => {

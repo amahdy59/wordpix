@@ -1,12 +1,63 @@
 {
-  "version": "0.1.124",
+  "version": "0.1.127",
   "notes": [
-    "Added 5,971 optional English recordings by Nadine across Tier 3 vocabulary and sentences (28,064 published clips total)."
+    "Added 540 optional English recordings by Nadine for Tier 3 vocabulary and sentences (30,667 published clips total)."
   ],
   "notesAr": [
-    "إضافة ٥٩٧١ تسجيلاً إنجليزياً اختيارياً بصوت نادين عبر مفردات وجمل المستوى الثالث (بإجمالي ٢٨٠٦٤ تسجيلاً منشوراً)."
+    "إضافة ٥٤٠ تسجيلاً إنجليزياً اختيارياً بصوت نادين لمفردات وجمل المستوى الثالث (بإجمالي ٣٠٦٦٧ تسجيلاً منشوراً)."
   ],
   "releases": [
+    {
+      "id": "0.1.127",
+      "version": "0.1.127",
+      "date": "2026-11-30",
+      "title": {
+        "en": "Expanded Nadine vocabulary and sentence audio",
+        "ar": "توسيع تسجيلات المفردات والجمل بصوت نادين"
+      },
+      "changes": [
+        {
+          "id": "nadine-tier3-next-checkpoint",
+          "category": "added",
+          "en": "Added 540 optional English recordings by Nadine for Tier 3 vocabulary and sentences (30,667 published clips total). Existing recordings and primary audio are preserved.",
+          "ar": "إضافة ٥٤٠ تسجيلاً إنجليزياً اختيارياً بصوت نادين لمفردات وجمل المستوى الثالث (بإجمالي ٣٠٦٦٧ تسجيلاً منشوراً). مع الحفاظ على التسجيلات السابقة والصوت الأساسي."
+        }
+      ]
+    },
+    {
+      "id": "0.1.126",
+      "version": "0.1.126",
+      "date": "2026-11-30",
+      "title": {
+        "en": "Clearer learning screens",
+        "ar": "شاشات تعلّم أوضح"
+      },
+      "changes": [
+        {
+          "id": "clearer-learning-ui",
+          "category": "improved",
+          "en": "Simplified navigation, lesson screens, and everyday settings, with better narrow-screen Arabic layouts.",
+          "ar": "تبسيط التنقل وشاشات الدروس والإعدادات اليومية، وتحسين العرض العربي على الشاشات الضيقة."
+        }
+      ]
+    },
+    {
+      "id": "0.1.125",
+      "version": "0.1.125",
+      "date": "2026-11-30",
+      "title": {
+        "en": "More Nadine vocabulary and sentence recordings",
+        "ar": "المزيد من تسجيلات المفردات والجمل بصوت نادين"
+      },
+      "changes": [
+        {
+          "id": "nadine-tier3-resumed-checkpoint",
+          "category": "added",
+          "en": "Added 26 optional English recordings by Nadine for Tier 3 vocabulary and sentences (30,127 published clips total). Existing recordings and primary audio are preserved.",
+          "ar": "إضافة ٢٦ تسجيلاً إنجليزياً اختيارياً بصوت نادين لمفردات وجمل المستوى الثالث (بإجمالي ٣٠١٢٧ تسجيلاً منشوراً). مع الحفاظ على التسجيلات السابقة والصوت الأساسي."
+        }
+      ]
+    },
     {
       "id": "0.1.124",
       "version": "0.1.124",

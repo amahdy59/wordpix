@@ -31,6 +31,7 @@ export const BottomTabBar = memo(function BottomTabBar({ activeTab }: Props) {
         {TABS.map(({ id, labelKey, icon: Icon }) => {
           const isActive = id === activeTab;
           const label = t(labelKey);
+          const compactLabel = id === "profile" ? t("nav.accountShort") : label;
           return (
             <a
               key={id}
@@ -54,11 +55,11 @@ export const BottomTabBar = memo(function BottomTabBar({ activeTab }: Props) {
                 <Icon className="size-5" aria-hidden />
               </div>
               <span
-                className={`font-sans text-xs leading-tight text-center break-words max-w-full px-0.5 ${
+                className={`font-sans text-xs leading-tight text-center [overflow-wrap:normal] max-w-full px-0.5 ${
                   isActive ? "font-bold text-primary" : "font-semibold text-muted-foreground"
                 }`}
               >
-                {label}
+                {compactLabel}
               </span>
             </a>
           );

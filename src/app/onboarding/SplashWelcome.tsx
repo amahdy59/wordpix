@@ -1,11 +1,10 @@
+import { useAudio } from "../shared/useAudio";
 import type { Action } from "../types";
 import { StatusBar } from "../shared/StatusBar";
 import { HomeIndicator } from "../shared/HomeIndicator";
 import { useProgress } from "../data/progress";
-import { Sparkles, ArrowRight, BookOpen, Layers, CheckCircle2, Globe } from "lucide-react";
+import { Sparkles, ArrowRight, BookOpen, Volume2, CheckCircle2, Globe } from "lucide-react";
 import { useI18n } from "../context/I18nContext";
-
-const imgHero = "./scene-images/splash-hero.jpg";
 
 interface Props {
   dispatch: React.Dispatch<Action>;
@@ -14,6 +13,7 @@ interface Props {
 export function SplashWelcome({ dispatch }: Props) {
   const { t, interfaceLang, setInterfaceLang } = useI18n();
   const { setPreferences } = useProgress();
+  const audio = useAudio();
   const advance = () => dispatch({ type: "ONBOARD_NEXT" });
 
   // Bypasses the level/goal picker for a learner who just wants in. Sets the
@@ -41,7 +41,6 @@ export function SplashWelcome({ dispatch }: Props) {
         className="hidden md:flex md:w-1/2 bg-wp-panel text-wp-text-on-panel relative overflow-hidden flex-col justify-between p-8 xl:p-12"
       >
         <div className="absolute inset-0 opacity-40">
-          <img alt={t("onboarding.previewAlt")} className="object-cover size-full" src={imgHero} />
           <div className="absolute inset-0 bg-gradient-to-t from-wp-panel via-wp-panel/70 to-transparent" />
         </div>
 
@@ -197,19 +196,26 @@ export function SplashWelcome({ dispatch }: Props) {
           </div>
 
           {/* Mobile Hero Illustration (Hidden on Desktop) */}
-          <div className="md:hidden w-full h-48 relative rounded-2xl overflow-hidden border border-border shadow-wp-md bg-muted">
-            <img
-              alt={t("onboarding.heroPhotoAlt")}
-              className="absolute inset-0 object-cover size-full"
-              src={imgHero}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-            <div className="absolute bottom-3 start-4 flex items-center gap-2 text-white">
-              <Layers className="size-4" />
-              <span className="font-sans font-bold text-xs">
-                {t("onboarding.heroPhotoCaption")}
-              </span>
+          <div className="md:hidden rounded-2xl border border-border bg-card p-5 flex items-center gap-4">
+            <BookOpen className="size-12 text-primary shrink-0" aria-hidden />
+            <div className="flex-1">
+              <p lang="en" dir="ltr" className="text-xl font-bold">
+                {t("onboarding.exampleWord")}
+              </p>
+              <p lang="ar" dir="rtl" className="text-muted-foreground">
+                {t("onboarding.exampleTranslation")}
+              </p>
             </div>
+            <button
+              type="button"
+              onClick={() => (audio.isPlaying ? audio.stop() : audio.speak("book"))}
+              aria-label={t("onboarding.playExample")}
+              aria-pressed={audio.isPlaying}
+              className="size-12 shrink-0 rounded-xl bg-secondary text-primary flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <Volume2 className="size-5" aria-hidden />
+            </button>
+            {audio.isError && <p role="status">{t("onboarding.exampleAudioError")}</p>}
           </div>
         </div>
 

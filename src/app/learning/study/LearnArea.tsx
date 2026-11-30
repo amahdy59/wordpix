@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, BookOpen, LoaderCircle, Search, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, LoaderCircle, Search, Volume2, VolumeX } from "lucide-react";
 import { useAudioRecoveryMessage } from "../../shared/AudioRecoveryStatus";
 import type { StudyNode, UnitStudyProgress, StudyWordStatus } from "./types";
 import type { UnitLearningMaterials } from "../types";
@@ -101,12 +101,7 @@ export function LearnArea({
     <div className="wp-container-content wp-layout-gutter flex flex-col gap-5 py-4 md:py-6">
       <header className="flex flex-col sm:flex-row sm:items-end gap-3 justify-between">
         <div>
-          <p className="text-sm font-bold uppercase tracking-wider text-primary flex items-center gap-2">
-            <BookOpen className="size-4" aria-hidden />
-            {t("study.learnWholeSet")}
-          </p>
           <h1 className="text-2xl font-black text-foreground mt-1">{node.title}</h1>
-          <p className="text-base text-muted-foreground mt-1">{t("study.learnWholeSetDesc")}</p>
         </div>
         <p className="shrink-0 text-base font-semibold text-foreground">
           {t("study.progressCount", { studied: studiedCount, total: words.length })}
@@ -114,7 +109,10 @@ export function LearnArea({
       </header>
 
       {lessonScenario && (
-        <section aria-label="Lesson Video Context" className="space-y-2">
+        <details className="space-y-2 rounded-xl border border-border p-3">
+          <summary className="min-h-11 cursor-pointer py-2 font-semibold focus-visible:outline-2 focus-visible:outline-primary">
+            {t("study.optionalScenario")}
+          </summary>
           <UnitScenarioPlayer
             scenarios={[lessonScenario]}
             sectionTitle={node.title}
@@ -127,7 +125,7 @@ export function LearnArea({
               if (found) setInspectedWord(found);
             }}
           />
-        </section>
+        </details>
       )}
       <section
         aria-label={t("study.filterVocabulary")}

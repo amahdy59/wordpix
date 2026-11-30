@@ -261,14 +261,70 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
               )}
             </motion.div>
 
-            <p className="text-sm text-muted-foreground">
-              {t("ux.levelCoverage", { level: progress.englishLevel })}
-            </p>
+            <div className="flex flex-col gap-3">
+              <label className="flex flex-col gap-1 text-sm font-semibold">
+                <span id="profile-learning-goal">{t("profile.editGoal")}</span>
+                <select
+                  aria-labelledby="profile-learning-goal"
+                  value={progress.goal}
+                  onChange={(event) => {
+                    const goal = event.target.value;
+                    if (
+                      goal === "everyday" ||
+                      goal === "travel" ||
+                      goal === "work" ||
+                      goal === "school" ||
+                      goal === "conversation"
+                    ) {
+                      setPreferences({ goal });
+                    }
+                  }}
+                  className="min-h-11 rounded-xl border border-border bg-card px-3 text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  {[
+                    ...new Set([
+                      "everyday",
+                      "travel",
+                      "work",
+                      "school",
+                      "conversation",
+                      progress.goal,
+                    ]),
+                  ].map((goal) => (
+                    <option key={goal} value={goal}>
+                      {t(`profile.goals.${goal}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1 text-sm font-semibold">
+                <span id="profile-daily-goal">{t("profile.editDailyGoal")}</span>
+                <select
+                  aria-labelledby="profile-daily-goal"
+                  value={progress.dailyGoalMinutes}
+                  onChange={(event) =>
+                    setPreferences({ dailyGoalMinutes: Number(event.target.value) })
+                  }
+                  className="min-h-11 rounded-xl border border-border bg-card px-3 text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  {Array.from(new Set([5, 10, 15, 20, 30, progress.dailyGoalMinutes]))
+                    .sort((a, b) => a - b)
+                    .map((minutes) => (
+                      <option key={minutes} value={minutes}>
+                        {t("profile.goalMinutes", { minutes })}
+                      </option>
+                    ))}
+                </select>
+              </label>
+            </div>
             {/* Target CEFR Level Quick-Switcher */}
             <motion.div
               variants={staggerItem}
               className="flex flex-col gap-1.5 border-t border-border pt-3 md:border-t-0 md:pt-0 xl:border-t xl:pt-3"
             >
+              <p className="text-sm text-muted-foreground">
+                {t("ux.levelCoverage", { level: progress.englishLevel })}
+              </p>
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 {t("settings.targetLevel")}
               </span>

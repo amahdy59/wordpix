@@ -3,11 +3,9 @@ import type { Action, SkillCategory } from "../types";
 import {
   EXERCISES,
   availableCategories,
-  countAvailableExercises,
   isExerciseAvailableForLevel,
 } from "./skillExerciseCatalog";
 import {
-  Sparkles,
   ArrowRight,
   Flame,
   CheckCircle2,
@@ -116,7 +114,6 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
     isExerciseAvailableForLevel(exercise, learnerLevel)
   );
   const categoryExercises = availableExercises.filter((e) => e.category === activeCategory);
-  const availableCount = countAvailableExercises(includeSpeaking, includeListening, learnerLevel);
 
   return (
     <PageContainer size="wide" className="gap-4 sm:gap-5">
@@ -343,17 +340,6 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
           variant="plain"
           headingLevel="h2"
           titleId="skill-drills-heading"
-          eyebrow={
-            <span className="flex items-center gap-1.5 text-sm font-bold text-primary">
-              <Sparkles className="size-4 text-wp-amber-foreground" aria-hidden="true" />
-              <span>
-                {t("skillHub.multimodalExercises", {
-                  count: formatNumber(availableCount, numeralSystem),
-                  level: learnerLevel,
-                })}
-              </span>
-            </span>
-          }
           title={t("skillHub.title")}
         />
 
@@ -391,7 +377,6 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
           })}
         </div>
 
-        <p className="text-sm text-muted-foreground">{t("ux.practicePace")}</p>
         {/* Exercises Grid */}
         <div className="flex flex-col divide-y divide-border">
           {categoryExercises.map((ex) => (
@@ -432,7 +417,6 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
                 </div>
 
                 <div className="flex shrink-0 items-center gap-1.5 text-sm font-sans font-bold text-primary">
-                  <span>{t("skillHub.startExercise")}</span>
                   <ArrowRight
                     className="size-4 motion-safe:group-hover:translate-x-1 rtl:motion-safe:group-hover:-translate-x-1 rtl:rotate-180 motion-safe:transition-transform"
                     aria-hidden="true"

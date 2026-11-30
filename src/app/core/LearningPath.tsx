@@ -4,7 +4,6 @@ import {
   BookOpen,
   ChevronDown,
   Library,
-  Route,
   Sparkles,
   Headphones,
   MessagesSquare,
@@ -154,12 +153,6 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
     <PageContainer size="wide">
       <PageHeader
         variant="hero"
-        eyebrow={
-          <span className="flex items-center gap-2 text-sm font-bold text-primary">
-            <Route className="size-4" aria-hidden />
-            <span>{t("learn.pathBadge")}</span>
-          </span>
-        }
         title={t("learn.title")}
         actions={
           <Button
@@ -288,21 +281,13 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
       {showPictureWorldPath && (
         <div id="picture-world-path" className="contents">
           <div className="space-y-4 py-2">
-            <p className="text-sm font-bold uppercase tracking-wide text-primary">
-              {t("learn.routeLabel")}
-            </p>
-            <h2 className="mt-1 text-xl font-bold text-foreground">{t("learn.routeHeading")}</h2>
-
-            <p className="text-base font-semibold text-foreground">
-              {t("reviewUpdate.nextMilestone", { unit: recommendedUnit.name })}
-            </p>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {t("reviewUpdate.phaseExplanation")}
-            </p>
             <details className="mt-2 max-w-xl">
               <summary className="min-h-11 cursor-pointer rounded-lg py-2 text-sm text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                 {t("reviewUpdate.catalogProgress")}
               </summary>
+              <p className="my-2 text-sm text-muted-foreground">
+                {t("reviewUpdate.phaseExplanation")}
+              </p>
               <ProgressBar
                 progressPercent={pathPercent}
                 label={t("learn.routeMastery")}

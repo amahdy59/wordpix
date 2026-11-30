@@ -50,7 +50,7 @@ describe("HomeDashboard Gamification & Daily Goals", () => {
     expect(screen.queryByRole("button", { name: /What's New/i })).not.toBeInTheDocument();
     expect(screen.getByText("Daily Vocabulary Target")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Unit reference:/i })).toBeInTheDocument();
-    expect(screen.getByText("Recommended next")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start lesson" })).toBeInTheDocument();
     expect(screen.getByText("Reviews follow your first lesson")).toBeInTheDocument();
     expect(screen.queryByText(/Excellent memory retention/i)).not.toBeInTheDocument();
   });

@@ -117,7 +117,7 @@ describe("Practice Tab & Review Consolidation", () => {
     expect(screen.getByRole("radio", { name: /Writing/i })).toBeInTheDocument();
 
     // Can start a skill exercise
-    const startExerciseButtons = screen.getAllByRole("button", { name: /Start Exercise/i });
+    const startExerciseButtons = screen.getAllByRole("button", { name: /Word Match/i });
     expect(startExerciseButtons.length).toBeGreaterThan(0);
 
     fireEvent.click(startExerciseButtons[0]);

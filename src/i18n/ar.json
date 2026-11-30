@@ -58,7 +58,8 @@
     "settings": "الإعدادات",
     "mobileHeader": "التنقل على الهاتف",
     "brandHome": "الصفحة الرئيسية في WordPix",
-    "sidebarLabel": "التنقّل الجانبي"
+    "sidebarLabel": "التنقّل الجانبي",
+    "accountShort": "حسابي"
   },
   "action": {
     "getStarted": "ابدأ الآن",
@@ -201,7 +202,7 @@
     "startWithWorld": "ابدأ مع {world} ({count} كلمة)",
     "startWithFoundations": "ابدأ بالمسار التأسيسي الموجّه، ثم استكشف موضوعات الصور",
     "welcomeWordPix": "مرحباً بك في WordPix",
-    "masterFaster": "أتقن المفردات بسرعة وسلاسة",
+    "masterFaster": "تعلّم الإنجليزية بالصور",
     "connectWords": "تعلّم الكلمات من خلال الصور. تدرّب على الاستماع والتحدث والإملاء وبناء الجمل.",
     "sceneAlt": "مشهد {world} كما يظهر في دروس WordPix",
     "wordsReady": "{count} كلمات جاهزة في {world}",
@@ -225,7 +226,11 @@
     "heroPhotoAlt": "شخصان ينظران إلى حاسوب محمول",
     "heroPhotoCaption": "الإنجليزية للحياة اليومية",
     "guestSavingNote": "يتم حفظ تقدمك محليًا على هذا الجهاز. لا يلزم إنشاء حساب للبدء.",
-    "selectLanguage": "اللغة"
+    "selectLanguage": "اللغة",
+    "playExample": "استمع إلى نطق كلمة book",
+    "exampleAudioError": "الصوت غير متاح. حاول مجدداً.",
+    "exampleWord": "Book",
+    "exampleTranslation": "كتاب"
   },
   "dashboard": {
     "greetingMorning": "صباح الخير",
@@ -249,7 +254,7 @@
     "dailyTarget": "هدف المفردات اليومي",
     "targetMet": "تم تحقيق الهدف!",
     "wordsProgress": "{current} / {total} كلمة",
-    "unitEstimate": "{unit} · ~{min} دقيقة",
+    "unitEstimate": "حوالي {min} دقائق",
     "wordsOfTotal": "{current} من {total} كلمة",
     "studyGuide": "مرجع الوحدة",
     "studyGuideAria": "مرجع الوحدة: {unit}",
@@ -266,8 +271,8 @@
     "offlineNeedsConnection": "تحتاج الوسائط إلى اتصال",
     "offlineUnavailable": "غير متاح دون اتصال",
     "dailyTargetAria": "هدف الكلمات اليومي: {current} من {total} كلمة",
-    "todayContinue": "تابع: {title}",
-    "todayStart": "ابدأ: {title}",
+    "todayContinue": "تابع الدرس",
+    "todayStart": "ابدأ الدرس",
     "reviewNowWords": "مراجعة {count} كلمة الآن",
     "overdueBadge": "{count} متأخرة",
     "specializedTracks": "المسارات المتخصصة",
@@ -562,7 +567,10 @@
     "dueForReviewDesc": "مجدولة لتقوية الاسترجاع",
     "activeStreakDesc": "أيام دراسة متتالية",
     "signedInStatus": "تم تسجيل الدخول · راجع حالة المزامنة لمعرفة التغييرات المعلّقة",
-    "guestStorageStatus": "محفوظ على هذا الجهاز · سجّل الدخول للنسخ الاحتياطي والمزامنة"
+    "guestStorageStatus": "محفوظ على هذا الجهاز · سجّل الدخول للنسخ الاحتياطي والمزامنة",
+    "editGoal": "هدف التعلّم",
+    "editDailyGoal": "الهدف اليومي",
+    "goalMinutes": "{minutes} دقائق"
   },
   "wordDetails": {
     "meaning": "المعنى",
@@ -954,7 +962,8 @@
     "videoPrefix": "سياق:",
     "playScenario": "تشغيل المشهد: {title}",
     "pauseScenario": "إيقاف المشهد مؤقتاً: {title}",
-    "englishCaptions": "ترجمة نصية باللغة الإنجليزية"
+    "englishCaptions": "ترجمة نصية باللغة الإنجليزية",
+    "optionalScenario": "استمع إلى هذه الكلمات في محادثة"
   },
   "lesson": {
     "sessionBreakdown": "تفصيل نتائج الجلسة",
