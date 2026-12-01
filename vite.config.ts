@@ -13,6 +13,7 @@ function readOnlyPublicShell(): PluginOption {
     apply: "build",
     buildStart() {
       if (process.env.WORDPIX_READ_ONLY_MEDIA !== "1") return;
+      if (process.env.WORDPIX_PRESERVE_BUILD_FILES === "1") return;
       const assets = path.resolve(__dirname, "dist/assets");
       if (!fs.existsSync(assets)) return;
       // A read-only-media build retains copied public media, but stale app

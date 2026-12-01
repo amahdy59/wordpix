@@ -1,12 +1,29 @@
 {
-  "version": "0.1.127",
+  "version": "0.1.128",
   "notes": [
-    "Added 540 optional English recordings by Nadine for Tier 3 vocabulary and sentences (30,667 published clips total)."
+    "Added 11,474 optional Nadine recordings for English vocabulary and sentences, bringing available recordings to 42,141."
   ],
   "notesAr": [
-    "إضافة ٥٤٠ تسجيلاً إنجليزياً اختيارياً بصوت نادين لمفردات وجمل المستوى الثالث (بإجمالي ٣٠٦٦٧ تسجيلاً منشوراً)."
+    "إضافة ١١٤٧٤ تسجيلاً اختيارياً بصوت نادين للمفردات والجمل الإنجليزية، ليصل إجمالي التسجيلات المتاحة إلى ٤٢١٤١."
   ],
   "releases": [
+    {
+      "id": "0.1.128",
+      "version": "0.1.128",
+      "date": "2026-12-01",
+      "title": {
+        "en": "Nadine audio library reaches 42,141 recordings",
+        "ar": "مكتبة نادين الصوتية تصل إلى ٤٢١٤١ تسجيلاً"
+      },
+      "changes": [
+        {
+          "id": "nadine-tier3-december-publication",
+          "category": "added",
+          "en": "Added 11,474 optional Nadine recordings for English vocabulary and sentences, bringing available recordings to 42,141. All previous recordings and primary audio selections are preserved.",
+          "ar": "إضافة ١١٤٧٤ تسجيلاً اختيارياً بصوت نادين للمفردات والجمل الإنجليزية، ليصل إجمالي التسجيلات المتاحة إلى ٤٢١٤١. مع الحفاظ على جميع التسجيلات السابقة وخيارات الصوت الأساسي."
+        }
+      ]
+    },
     {
       "id": "0.1.127",
       "version": "0.1.127",
