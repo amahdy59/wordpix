@@ -17,7 +17,11 @@ vi.mock("../shared/pronunciationOverrides", () => ({
   hasPronunciationOverride: () => false,
 }));
 vi.mock("../shared/additionalRecording", () => ({ additionalRecordingKey: async () => null }));
-vi.mock("../shared/edgeRecording", () => ({ edgeRecordingKey: async () => null }));
+vi.mock("../shared/heygenRecording", () => ({ heygenRecordingKey: async () => null }));
+vi.mock("../shared/edgeRecording", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../shared/edgeRecording")>();
+  return { ...actual, edgeRecordingKey: async () => null };
+});
 vi.mock("../../lib/persistence/db", () => ({
   getCachedAudio: async () => null,
   saveCachedAudio: vi.fn(),

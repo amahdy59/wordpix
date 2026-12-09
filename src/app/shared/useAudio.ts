@@ -362,7 +362,7 @@ export function useAudio({
         return false;
       };
 
-      /** Exact references win unless Nadine secondary voice is active; primary always remains fallback. */
+      /** Reviewed additional recordings win, then HeyGen replaces Edge when available. */
       const playPregenerated = async (): Promise<boolean> => {
         const explicitKey = objectKey && isRecordingObjectKey(objectKey) ? objectKey : null;
         const explicitUrl = explicitKey ? assetUrl(explicitKey) : null;
@@ -408,18 +408,18 @@ export function useAudio({
                 return (await isEdgeRecordingAvailable(key)) ? key : null;
               })
               .catch(() => null),
-            preferNadine
+            recordingLanguage(targetLang) === "en"
               ? heygenRecordingKey(text, targetLang).catch(() => null)
               : Promise.resolve(null),
           ]);
           if (!isCurrent()) return true;
-          if (preferNadine && heygen) {
-            const heygenUrl = assetUrl(heygen);
-            if (heygenUrl) urls.push(heygenUrl);
-          }
           if (additional) {
             const url = assetUrl(additional);
             if (url) urls.push(url);
+          }
+          if (heygen) {
+            const heygenUrl = assetUrl(heygen);
+            if (heygenUrl) urls.push(heygenUrl);
           }
           if (edge) {
             const url = assetUrl(edge);

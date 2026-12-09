@@ -23,7 +23,10 @@ vi.mock("../shared/pronunciationOverrides", () => ({
   hasPronunciationOverride: () => false,
 }));
 vi.mock("../shared/additionalRecording", () => ({ additionalRecordingKey: lookup.additional }));
-vi.mock("../shared/edgeRecording", () => ({ edgeRecordingKey: lookup.edge }));
+vi.mock("../shared/edgeRecording", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../shared/edgeRecording")>();
+  return { ...actual, edgeRecordingKey: lookup.edge };
+});
 vi.mock("../shared/edgeRecordingAvailability", () => ({
   isEdgeRecordingAvailable: lookup.available,
 }));

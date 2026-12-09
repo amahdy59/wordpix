@@ -4,10 +4,8 @@ import { installWebKitPlaybackFixture, playbackFixture } from "./audioFixture";
 
 test.use({ serviceWorkers: "block" });
 
-const hash = createHash("sha256")
-  .update("edge-v1|en-US-JennyNeural|rate=+0%|pitch=+0Hz|volume=+0%\nHello! Welcome to WordPix.")
-  .digest("hex");
-const recordingKey = `audio/edge-v1/en-US-JennyNeural/${hash}.mp3`;
+const hash = createHash("sha256").update("Hello! Welcome to WordPix.").digest("hex");
+const recordingKey = `audio/heygen-v1/nadine/${hash}.mp3`;
 
 test("a verified recording plays, caches, and survives reload without invoking device speech", async ({
   page,

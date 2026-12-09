@@ -18,7 +18,11 @@ vi.mock("../shared/pronunciationOverrides", () => ({
   hasPronunciationOverride: () => false,
 }));
 vi.mock("../shared/additionalRecording", () => ({ additionalRecordingKey: async () => null }));
-vi.mock("../shared/edgeRecording", () => ({ edgeRecordingKey: async () => null }));
+vi.mock("../shared/heygenRecording", () => ({ heygenRecordingKey: async () => null }));
+vi.mock("../shared/edgeRecording", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../shared/edgeRecording")>();
+  return { ...actual, edgeRecordingKey: async () => null };
+});
 vi.mock("../../lib/persistence/db", () => ({
   getCachedAudio: async () => new Blob(["valid cached recording"], { type: "audio/mpeg" }),
   saveCachedAudio: vi.fn(),
@@ -143,9 +147,11 @@ it("bounds stalled cached playback and ignores late events from the failed reque
   const { result, unmount } = renderHook(() => useAudio({ onError, onEnded }));
   await act(async () => {
     result.current.speak("A stalled cached recording.");
-    for (let turn = 0; turn < 20; turn++) await Promise.resolve();
+    for (let turn = 0; turn < 100 && RecordedAudio.instances.length === 0; turn++)
+      await Promise.resolve();
   });
   const media = RecordedAudio.instances.at(-1)!;
+  expect(media).toBeDefined();
   expect(result.current.status).toBe("loading");
   await act(async () => {
     await vi.advanceTimersByTimeAsync(15000);

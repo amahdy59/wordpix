@@ -1,12 +1,29 @@
 {
-  "version": "0.1.128",
+  "version": "0.1.129",
   "notes": [
-    "Added 11,474 optional Nadine recordings for English vocabulary and sentences, bringing available recordings to 42,141."
+    "English playback now uses an available Nadine recording after reviewed audio, with existing recordings as fallbacks."
   ],
   "notesAr": [
-    "إضافة ١١٤٧٤ تسجيلاً اختيارياً بصوت نادين للمفردات والجمل الإنجليزية، ليصل إجمالي التسجيلات المتاحة إلى ٤٢١٤١."
+    "يستخدم تشغيل النص الإنجليزي تسجيل نادين المتاح بعد التسجيلات المراجعة، مع إبقاء التسجيلات الحالية كبدائل."
   ],
   "releases": [
+    {
+      "id": "0.1.129",
+      "version": "0.1.129",
+      "date": "2026-12-09",
+      "title": {
+        "en": "Clearer English audio playback",
+        "ar": "تحسين تشغيل الصوت الإنجليزي"
+      },
+      "changes": [
+        {
+          "id": "prefer-available-nadine-english-audio",
+          "category": "improved",
+          "en": "English text uses an available Nadine recording after a reviewed recording. Existing recordings remain available when the preferred take is missing or cannot play.",
+          "ar": "يستخدم النص الإنجليزي تسجيل نادين المتاح بعد التسجيل المراجع. وتبقى التسجيلات الحالية متاحة عند غياب التسجيل المفضل أو تعذر تشغيله."
+        }
+      ]
+    },
     {
       "id": "0.1.128",
       "version": "0.1.128",

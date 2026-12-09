@@ -1,6 +1,6 @@
 import { normalizeRecordingText, recordingLanguage } from "./edgeRecording";
 
-/** Secondary HeyGen (Nadine) recordings stored on R2. Never overrides primary audio. */
+/** HeyGen (Nadine) recordings stored on R2 for matching English transcripts. */
 export const HEYGEN_RECORDING_PREFIX = "audio/heygen-v1/nadine";
 
 export const VOICE_OPTIONS = [

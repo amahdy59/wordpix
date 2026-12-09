@@ -138,14 +138,14 @@ describe("secondary HeyGen (Nadine) voice routing", () => {
     expect(DEFAULT_ACCESSIBILITY.preferredVoice).toBe("primary");
   });
 
-  it("keeps primary edge recording ahead of Nadine when preferredVoice is primary", async () => {
+  it("uses HeyGen ahead of Edge when preferredVoice is primary", async () => {
     const nadineKey = `audio/heygen-v1/nadine/${"c".repeat(64)}.mp3`;
     mocks.heygen.mockResolvedValue(nadineKey);
     const { result, unmount } = renderHook(() => useAudio());
     act(() => result.current.speak("Good morning."));
     await waitFor(() => expect(result.current.status).toBe("playing"));
-    expect(StubAudio.instances.at(-1)?.src).toContain("/audio/edge-v1/en-US-JennyNeural/");
-    expect(mocks.heygen).not.toHaveBeenCalled();
+    expect(StubAudio.instances.at(-1)?.src).toBe(`https://assets.example/${nadineKey}`);
+    expect(mocks.heygen).toHaveBeenCalled();
     unmount();
   });
 
