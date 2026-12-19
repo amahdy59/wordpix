@@ -207,8 +207,8 @@ describe("SettingsModal drives persisted state", () => {
       "0.5x",
       "0.75x",
       "1x",
-      "Standard (Default)",
-      "Nadine (Secondary)",
+      "Automatic (recommended)",
+      "Prefer Nadine for English",
     ].forEach((label) => {
       expect(screen.getByRole("button", { name: label })).toHaveAttribute("aria-pressed");
     });
@@ -217,14 +217,14 @@ describe("SettingsModal drives persisted state", () => {
   it("persists preferredVoice toggle across remount", async () => {
     const user = userEvent.setup();
     const { unmount } = renderSettings();
-    const nadineBtn = screen.getByRole("button", { name: "Nadine (Secondary)" });
+    const nadineBtn = screen.getByRole("button", { name: "Prefer Nadine for English" });
     expect(nadineBtn).toHaveAttribute("aria-pressed", "false");
     await user.click(nadineBtn);
     expect(nadineBtn).toHaveAttribute("aria-pressed", "true");
     unmount();
 
     renderSettings();
-    expect(screen.getByRole("button", { name: "Nadine (Secondary)" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "Prefer Nadine for English" })).toHaveAttribute(
       "aria-pressed",
       "true"
     );

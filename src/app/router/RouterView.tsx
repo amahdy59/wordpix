@@ -34,7 +34,7 @@ const LearningPath = lazy(() =>
   import("../core/LearningPath").then((m) => ({ default: m.LearningPath }))
 );
 const LibraryScreen = lazy(() =>
-  import("../core/ExploreWorlds").then((m) => ({ default: m.LibraryScreen }))
+  import("../core/LibraryScreen").then((m) => ({ default: m.LibraryScreen }))
 );
 const ProfileStats = lazy(() =>
   import("../core/ProfileStats").then((m) => ({ default: m.ProfileStats }))

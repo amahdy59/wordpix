@@ -1,3 +1,4 @@
+import { recordingSource, type RecordingSource } from "../analytics/recordingSource";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { emitLearningEvent } from "../analytics/learningAnalytics";
 import { useLearner } from "../context/LearnerContext";
@@ -144,6 +145,7 @@ export function useAudio({
     typeof window === "undefined" || typeof window.Audio !== "function" ? "unsupported" : "idle"
   );
   const stallTimerRef = useRef<number | null>(null);
+  const recordingSourceRef = useRef<RecordingSource>("unknown");
   const currentAudioRef = useRef<HTMLAudioElement | null>(null);
   const isMountedRef = useRef(true);
   /**
@@ -248,7 +250,10 @@ export function useAudio({
         if (isCurrent()) {
           setStatus(next);
           if (next === "error" || next === "unsupported") {
-            emitLearningEvent({ name: "media_failed", properties: { category: "audio" } });
+            emitLearningEvent({
+              name: "media_failed",
+              properties: { category: "audio", recordingSource: recordingSourceRef.current },
+            });
             errorRef.current?.();
           }
         }
@@ -338,6 +343,7 @@ export function useAudio({
       const playCandidateUrls = async (candidateUrls: Iterable<string>): Promise<boolean> => {
         for (const url of candidateUrls) {
           if (!isCurrent()) return true;
+          recordingSourceRef.current = recordingSource(url);
           const cacheKey = `cdn:${url}`;
           const memory = audioCache.get(cacheKey);
           if (memory) {
@@ -656,7 +662,10 @@ export function useAudio({
       void audio.play().catch(() => {
         if (isMountedRef.current && activeAudioOwner === ownerIdRef.current) {
           setStatus("error");
-          emitLearningEvent({ name: "media_failed", properties: { category: "audio" } });
+          emitLearningEvent({
+            name: "media_failed",
+            properties: { category: "audio", recordingSource: recordingSourceRef.current },
+          });
           errorRef.current?.();
         }
       });

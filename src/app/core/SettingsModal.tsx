@@ -1,3 +1,4 @@
+import { useVocabularyPreload } from "../shared/useVocabularyPreload";
 import { memo, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -20,14 +21,11 @@ import { useI18n, SUPPORTED_LANGS } from "../context/I18nContext";
 import { useAccessibility } from "../shared/useAccessibilityPreferences";
 import { useAudio } from "../shared/useAudio";
 import { AudioRecoveryStatus } from "../shared/AudioRecoveryStatus";
-import { VOICE_OPTIONS } from "../shared/heygenRecording";
+import { VoicePreferenceButtons } from "../shared/VoicePreferenceButtons";
 import { useModalA11y } from "../shared/useModalA11y";
 import { Button } from "../shared/Button";
 import { IconButton } from "../shared/IconButton";
 import { COURSE_UNITS } from "../data/courseCatalog";
-import { loadUnitVocabulary } from "../data/vocabulary";
-import { loadLessonStory } from "../data/lessonStoryLoader";
-import { loadLexicon } from "../data/lexiconLoader";
 
 /** Speech rates offered in Settings, slowest first. */
 const SPEECH_RATES = [0.5, 0.75, 1] as const;
@@ -63,50 +61,13 @@ export const SettingsModal = memo(function SettingsModal({ isOpen, onClose }: Pr
     preferredVoice,
   } = accessibility;
   const [confirmReset, setConfirmReset] = useState(false);
-  const [isPreloading, setIsPreloading] = useState(false);
-  const [preloadProgress, setPreloadProgress] = useState(0);
-  const [preloadDone, setPreloadDone] = useState(false);
-  const [preloadError, setPreloadError] = useState(false);
+  const { isPreloading, preloadProgress, preloadDone, preloadError, handlePreloadAll } =
+    useVocabularyPreload();
 
   // Trap Tab inside, close on Escape, mark the background inert, and restore
   // focus on close — the same contract every other modal keeps. The hook is
   // called before the early return below so hook order stays stable.
   const containerRef = useModalA11y({ isOpen, onDismiss: onClose });
-
-  const handlePreloadAll = async () => {
-    if (isPreloading) return;
-    setIsPreloading(true);
-    setPreloadDone(false);
-    setPreloadError(false);
-    setPreloadProgress(0);
-
-    const unitIds = Object.keys(COURSE_UNITS);
-    const batchSize = 10;
-    let completed = 0;
-
-    try {
-      for (let i = 0; i < unitIds.length; i += batchSize) {
-        const batch = unitIds.slice(i, i + batchSize);
-        await Promise.all(
-          batch.map(async (id) => {
-            await Promise.all([
-              loadUnitVocabulary(id),
-              loadLexicon(COURSE_UNITS[id].wordIds),
-              ...COURSE_UNITS[id].groups.map((group) => loadLessonStory(group.id)),
-            ]);
-          })
-        );
-        completed += batch.length;
-        setPreloadProgress(Math.round((completed / unitIds.length) * 100));
-      }
-
-      setPreloadDone(true);
-    } catch {
-      setPreloadError(true);
-    } finally {
-      setIsPreloading(false);
-    }
-  };
 
   if (!isOpen) return null;
 
@@ -420,27 +381,10 @@ export const SettingsModal = memo(function SettingsModal({ isOpen, onClose }: Pr
                     {t("settings.preferredVoiceHint")}
                   </p>
                 </div>
-                <div
-                  className="flex flex-wrap items-center gap-1 bg-wp-card border border-border p-1 rounded-xl"
-                  role="group"
-                  aria-label={t("settings.preferredVoice")}
-                >
-                  {VOICE_OPTIONS.map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setAccessibility({ preferredVoice: opt.id })}
-                      aria-pressed={preferredVoice === opt.id}
-                      className={`min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-lg text-xs font-sans font-bold transition-all focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer ${
-                        preferredVoice === opt.id
-                          ? "bg-primary text-primary-foreground shadow-xs"
-                          : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      {t(opt.labelKey)}
-                    </button>
-                  ))}
-                </div>
+                <VoicePreferenceButtons
+                  value={preferredVoice}
+                  onChange={(value) => setAccessibility({ preferredVoice: value })}
+                />
               </div>
 
               <hr className="border-border/60" />

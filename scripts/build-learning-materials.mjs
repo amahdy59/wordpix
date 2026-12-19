@@ -429,7 +429,8 @@ function renderRegistry(unitIds) {
     )
     .join("\n");
 
-  return `import type { UnitLearningMaterials } from "./types";
+  return `import { loadScenariosForUnit } from "../data/scenarios/scenarioService";
+import type { UnitLearningMaterials } from "./types";
 
 /**
  * Learning materials are loaded per unit, on demand.
@@ -468,7 +469,10 @@ export async function loadLearningMaterials(
   const loader = LOADERS[unitId];
   if (!loader) return null;
 
-  const materials = await loader();
+  const [materials] = await Promise.all([
+    loader(),
+    loadScenariosForUnit(unitId).catch(() => undefined),
+  ]);
   cache.set(unitId, materials);
   return materials;
 }

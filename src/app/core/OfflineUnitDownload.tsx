@@ -1,3 +1,4 @@
+import { loadScenariosForUnit } from "../data/scenarios/scenarioService";
 import { useEffect, useRef, useState } from "react";
 import { COURSE_UNITS, LEARNING_PATH_UNIT_IDS } from "../data/courseCatalog";
 import { loadUnitVocabulary } from "../data/vocabulary";
@@ -7,6 +8,8 @@ import { useI18n } from "../context/I18nContext";
 import { getOfflineReadiness } from "../../pwa";
 import { OfflineImagePack } from "./OfflineImagePack";
 import { IMAGE_PACKS_CHANGED } from "../media/offlineImagePacks";
+
+import { inspectOfflineText, pinOfflineText } from "../media/offlineTextPacks";
 
 import estimates from "../generated/offlineTextEstimates.json";
 
@@ -54,6 +57,17 @@ export function OfflineUnitDownload() {
       window.removeEventListener(IMAGE_PACKS_CHANGED, refresh);
     };
   }, [unitId, state.status]);
+  useEffect(() => {
+    const run = generation.current;
+    let active = true;
+    void inspectOfflineText(unitId).then((ready) => {
+      if (active && generation.current === run && ready)
+        setState({ status: "ready", progress: 100 });
+    });
+    return () => {
+      active = false;
+    };
+  }, [unitId]);
   const download = async () => {
     const run = ++generation.current;
     setState({ status: "loading", progress: 0 });
@@ -63,6 +77,7 @@ export function OfflineUnitDownload() {
       const unit = COURSE_UNITS[unitId];
       const tasks = [
         () => loadUnitVocabulary(unitId),
+        () => loadScenariosForUnit(unitId),
         // Previously the combined scene manifests came with ExerciseStory.
         // Explicitly warm the selected table before collecting pinned modules.
         () =>
@@ -89,7 +104,7 @@ export function OfflineUnitDownload() {
       }
       // Pin already requested app modules using their unchanged URLs. No media
       // is fetched, rewritten or presented as included in this text download.
-      const cache = await caches.open("wordpix-downloads-v1");
+
       const requestedUrls = performance.getEntriesByType("resource").map((entry) => entry.name);
       const storedUrls = (
         await Promise.all(
@@ -112,13 +127,8 @@ export function OfflineUnitDownload() {
           })
         ),
       ];
-      for (const url of urls) {
-        if (generation.current !== run) return;
-        const response = (await caches.match(url)) ?? (await fetch(url));
-        if (!response.ok) throw new Error("Text download incomplete");
-        await cache.put(url, response.clone());
-      }
-      if (generation.current === run) setState({ status: "ready", progress: 100 });
+      const complete = await pinOfflineText(unitId, urls, () => generation.current === run);
+      if (complete && generation.current === run) setState({ status: "ready", progress: 100 });
     } catch {
       if (generation.current === run) setState({ status: "error", progress: 0 });
     }

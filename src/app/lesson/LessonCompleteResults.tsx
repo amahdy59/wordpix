@@ -72,44 +72,15 @@ export const LessonCompleteResults = memo(function LessonCompleteResults({
       (!isAssessment && !isPreLessonAssessment && !hasFullCoverage)
     )
       return;
-    if (isAssessment) {
-      if (assessmentPassed)
-        recordUnitAssessmentCompletion(
-          true,
-          wordQueue,
-          unitId ?? resolveUnitForLesson(lessonId).id
-        );
-      recordSessionCompletion(
-        sessionId,
-        attempts,
-        wordQueue,
-        unitId ?? resolveUnitForLesson(lessonId).id,
-        reviewItems
-      );
-    } else if (isPreLessonAssessment) {
-      if (assessmentPassed) {
-        recordUnitAssessmentCompletion(
-          true,
-          wordQueue,
-          unitId ?? resolveUnitForLesson(lessonId).id
-        );
-      }
-      recordSessionCompletion(
-        sessionId,
-        attempts,
-        wordQueue,
-        unitId ?? resolveUnitForLesson(lessonId).id,
-        reviewItems
-      );
-    } else {
-      recordSessionCompletion(
-        sessionId,
-        attempts,
-        wordQueue,
-        unitId ?? resolveUnitForLesson(lessonId).id,
-        reviewItems
-      );
-    }
+    if ((isAssessment || isPreLessonAssessment) && assessmentPassed)
+      recordUnitAssessmentCompletion(true, wordQueue, unitId ?? resolveUnitForLesson(lessonId).id);
+    recordSessionCompletion(
+      sessionId,
+      attempts,
+      wordQueue,
+      unitId ?? resolveUnitForLesson(lessonId).id,
+      reviewItems
+    );
 
     if ((isAssessment || isPreLessonAssessment) && !assessmentPassed) {
       // Did not pass the assessment
@@ -143,6 +114,12 @@ export const LessonCompleteResults = memo(function LessonCompleteResults({
   const groupWords = reviewItems
     ? reviewItems.flatMap((item) => getWords([item.wordId], item.unitId))
     : getWords(wordQueue, unitId ?? resolveUnitForLesson(lessonId).id);
+  const latestAnswerByWord = new Map<string, boolean>();
+  for (const attempt of attempts) latestAnswerByWord.set(attempt.wordId, attempt.correct);
+  const answeredCorrectly = groupWords.filter(
+    (word) => latestAnswerByWord.get(word.id) === true
+  ).length;
+  const toRevisit = groupWords.length - answeredCorrectly;
   const currentGroupIndex = LEARNING_PATH_GROUPS.findIndex((g) => g.id === lessonId);
   const hasNextCurriculumGroup =
     mode !== "SMART_REVIEW" &&
@@ -407,6 +384,10 @@ export const LessonCompleteResults = memo(function LessonCompleteResults({
               <Layers className="size-4 text-primary" />
               <span>{t("lesson.wordsInSession")}</span>
             </div>
+            <p className="font-sans text-sm text-muted-foreground">
+              {t("lesson.answeredCorrectlyCount", { count: num(answeredCorrectly) })} ·{" "}
+              {t("lesson.toRevisitCount", { count: num(toRevisit) })}
+            </p>
             <div className="flex flex-col gap-1.5 w-full">
               {groupWords.map((w) => (
                 <div
@@ -414,10 +395,17 @@ export const LessonCompleteResults = memo(function LessonCompleteResults({
                   className="bg-wp-card border border-border rounded-xl px-3.5 py-2.5 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="size-4 text-wp-green" />
+                    <CheckCircle2
+                      className={`size-4 ${latestAnswerByWord.get(w.id) === true ? "text-wp-green" : "text-muted-foreground"}`}
+                      aria-hidden
+                    />
                     <span className="font-sans font-bold text-foreground text-sm">{w?.label}</span>
                   </div>
-                  <span className="font-sans text-xs text-muted-foreground">/{w?.phonetic}/</span>
+                  <span className="font-sans text-xs text-muted-foreground text-end">
+                    {latestAnswerByWord.get(w.id) === true
+                      ? t("lesson.answeredCorrectly")
+                      : t("lesson.toRevisit")}
+                  </span>
                 </div>
               ))}
             </div>

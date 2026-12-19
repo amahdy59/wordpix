@@ -25,8 +25,13 @@ for (const saved of [
 }
 
 for (const locale of [
-  { lang: "en", retry: "Retry", back: "Back to learning path", heading: "Learn" },
-  { lang: "ar", retry: "إعادة المحاولة", back: "العودة إلى مسار التعلّم", heading: "تعلّم" },
+  { lang: "en", retry: "Retry", back: "Back to learning path", heading: "Your learning journey" },
+  {
+    lang: "ar",
+    retry: "إعادة المحاولة",
+    back: "العودة إلى مسار التعلّم",
+    heading: "رحلتك في تعلّم الإنجليزية",
+  },
 ]) {
   test(`failed lesson download offers keyboard recovery in ${locale.lang}`, async ({ page }) => {
     const errors: string[] = [];

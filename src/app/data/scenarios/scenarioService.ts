@@ -1,8 +1,4 @@
-import shard001To050 from "./curriculumScenarios.units-001-050.json";
-import shard051To100 from "./curriculumScenarios.units-051-100.json";
-import shard101To150 from "./curriculumScenarios.units-101-150.json";
-import shard151To200 from "./curriculumScenarios.units-151-200.json";
-
+import { CURRICULUM_SEQUENCE } from "../curriculumSequence";
 export interface ScenarioLine {
   speaker: string;
   text: string;
@@ -22,21 +18,35 @@ export interface ScenarioLesson {
   lines: ScenarioLine[];
 }
 
-const allScenarios: ScenarioLesson[] = [
-  ...shard001To050,
-  ...shard051To100,
-  ...shard101To150,
-  ...shard151To200,
-] as ScenarioLesson[];
-
+const loaders = [
+  () => import("./curriculumScenarios.units-001-050.json"),
+  () => import("./curriculumScenarios.units-051-100.json"),
+  () => import("./curriculumScenarios.units-101-150.json"),
+  () => import("./curriculumScenarios.units-151-200.json"),
+];
+const pending = new Map<number, Promise<void>>();
 const scenariosByUnit = new Map<string, ScenarioLesson[]>();
 const scenariosByLesson = new Map<string, ScenarioLesson>();
 
-for (const item of allScenarios) {
-  const existing = scenariosByUnit.get(item.unitId) || [];
-  existing.push(item);
-  scenariosByUnit.set(item.unitId, existing);
-  scenariosByLesson.set(item.lessonId, item);
+/** Load the existing bounded shard needed by one unit, preserving every authored key. */
+export async function loadScenariosForUnit(unitId: string): Promise<void> {
+  const index = (CURRICULUM_SEQUENCE as readonly string[]).indexOf(unitId);
+  if (index < 0) return;
+  const shard = Math.floor(index / 50);
+  let task = pending.get(shard);
+  if (!task) {
+    task = loaders[shard]().then((module) => {
+      for (const item of module.default as ScenarioLesson[]) {
+        const existing = scenariosByUnit.get(item.unitId) ?? [];
+        if (!scenariosByLesson.has(item.lessonId)) existing.push(item);
+        scenariosByUnit.set(item.unitId, existing);
+        scenariosByLesson.set(item.lessonId, item);
+      }
+    });
+    pending.set(shard, task);
+    void task.catch(() => pending.delete(shard));
+  }
+  await task;
 }
 
 /**

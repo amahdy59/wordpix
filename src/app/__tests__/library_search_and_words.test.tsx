@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi, beforeEach } from "vitest";
 import { I18nProvider } from "../context/I18nContext";
-import { LibraryScreen } from "../core/ExploreWorlds";
+import { LibraryScreen } from "../core/LibraryScreen";
 
 vi.mock("../data/progress", () => ({
   useProgress: () => ({

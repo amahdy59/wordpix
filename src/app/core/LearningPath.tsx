@@ -8,6 +8,7 @@ import {
   Headphones,
   MessagesSquare,
   Briefcase,
+  Flag,
 } from "lucide-react";
 import type { Action } from "../types";
 import { COURSE_UNITS, LEARNING_PATH_UNIT_IDS, type CourseUnit } from "../data/courseCatalog";
@@ -18,8 +19,8 @@ import { getWordMemory } from "../learning/wordIdentity";
 import { useProgress } from "../data/progress";
 import { useLearner } from "../context/LearnerContext";
 import { useI18n } from "../context/I18nContext";
-import { CurriculumTopicCard, ProgressBar, PageContainer, PageHeader, Button } from "../shared";
-import { resolveAssetUrl } from "../../utils/assetUrl";
+import { ProgressBar, PageContainer, PageHeader, Button } from "../shared";
+import { LearningPathStep } from "../shared/LearningPathStep";
 
 interface Props {
   dispatch: React.Dispatch<Action>;
@@ -82,6 +83,7 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
     )
   );
   const [expandedPhase, setExpandedPhase] = useState(currentPhaseIndex);
+  const [showAllUnits, setShowAllUnits] = useState(false);
   const [showPictureWorldPath, setShowPictureWorldPath] = useState(true);
 
   const pronunciationMastered = useMemo(
@@ -153,7 +155,7 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
     <PageContainer size="wide">
       <PageHeader
         variant="hero"
-        title={t("learn.title")}
+        title={t("roadmap.title")}
         actions={
           <Button
             variant="outline"
@@ -167,12 +169,34 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
         }
       />
 
+      <section className="space-y-3 rounded-3xl border border-border bg-card p-4 sm:p-5">
+        <p className="font-semibold text-primary">
+          {t("roadmap.goal", { level: learnerState.preferences.englishLevel })}
+        </p>
+        <p className="text-foreground">{t("roadmap.intro")}</p>
+        <p className="text-sm text-muted-foreground">{t("roadmap.placementExplanation")}</p>
+        <ProgressBar
+          progressPercent={pathPercent}
+          label={t("learn.routeMastery")}
+          ariaLabel={t("learn.routeMastery")}
+          labelRight={t("roadmap.overview", {
+            complete: pathUnits.filter((item) => item.percent === 100).length,
+            total: pathUnits.length,
+          })}
+        />
+        <details>
+          <summary className="min-h-11 cursor-pointer rounded-lg py-3 font-semibold text-primary focus-visible:outline-2 focus-visible:outline-primary">
+            {t("reviewUpdate.catalogProgress")}
+          </summary>
+          <p className="pb-3 text-muted-foreground">{t("roadmap.explanation")}</p>
+        </details>
+      </section>
       {/* Sticky CEFR Level Switcher */}
       <nav
         aria-label={t("learn.cefrLevels", { defaultValue: "CEFR Levels" })}
         className="wp-sticky-controls sticky top-0 z-20 -mx-[var(--wp-layout-gutter-inline)] px-[var(--wp-layout-gutter-inline)] py-2.5 bg-background/90 backdrop-blur-md border-b border-border transition-colors"
       >
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
           {CEFR_STAGES.map((stage, idx) => {
             const isActive = showPictureWorldPath && expandedPhase === idx;
             return (
@@ -182,6 +206,7 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
                 onClick={() => {
                   setShowPictureWorldPath(true);
                   setExpandedPhase(idx);
+                  setShowAllUnits(false);
                   setTimeout(() => {
                     const el = document.getElementById(`path-phase-${idx}`);
                     el?.scrollIntoView({
@@ -217,10 +242,19 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
             <Sparkles className="size-4" aria-hidden />
             <span>{t("learn.recommendedWorld")}</span>
           </div>
-          <h2 id="recommended-heading" className="text-xl font-bold text-foreground sm:text-2xl">
+          <h2
+            lang="en"
+            dir="ltr"
+            id="recommended-heading"
+            className="text-xl font-bold text-foreground sm:text-2xl"
+          >
             {recommendedUnit.name}
           </h2>
-          <p className="mt-1 text-sm sm:text-base text-muted-foreground font-medium">
+          <p
+            lang="en"
+            dir="ltr"
+            className="mt-1 text-sm sm:text-base text-muted-foreground font-medium"
+          >
             {getUnitCurriculumDesign(recommendedUnit).outcome}
           </p>
         </div>
@@ -280,30 +314,13 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
 
       {showPictureWorldPath && (
         <div id="picture-world-path" className="contents">
-          <div className="space-y-4 py-2">
-            <details className="mt-2 max-w-xl">
-              <summary className="min-h-11 cursor-pointer rounded-lg py-2 text-sm text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                {t("reviewUpdate.catalogProgress")}
-              </summary>
-              <p className="my-2 text-sm text-muted-foreground">
-                {t("reviewUpdate.phaseExplanation")}
-              </p>
-              <ProgressBar
-                progressPercent={pathPercent}
-                label={t("learn.routeMastery")}
-                labelRight={`${masteredWords}/${totalWords}`}
-                ariaLabel={t("learn.routeMasteryAria", {
-                  mastered: masteredWords,
-                  total: totalWords,
-                })}
-              />
-            </details>
-          </div>
-
           <div className="flex flex-col gap-4">
             {CEFR_STAGES.map((stage, phaseIndex) => {
               const units = pathUnits.slice(stage.start, stage.end);
               const isExpanded = expandedPhase === phaseIndex;
+              const currentIndex = units.findIndex((item) => item.unit.id === recommendedUnit.id);
+              const windowStart = showAllUnits ? 0 : Math.max(0, currentIndex - 1);
+              const shownUnits = showAllUnits ? units : units.slice(windowStart, windowStart + 5);
               const completedCount = units.filter((item) => item.percent === 100).length;
               return (
                 <section
@@ -313,7 +330,10 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
                 >
                   <button
                     type="button"
-                    onClick={() => setExpandedPhase(isExpanded ? -1 : phaseIndex)}
+                    onClick={() => {
+                      setExpandedPhase(isExpanded ? -1 : phaseIndex);
+                      setShowAllUnits(false);
+                    }}
                     aria-expanded={isExpanded}
                     aria-controls={`path-phase-content-${phaseIndex}`}
                     className="flex min-h-[52px] w-full items-center justify-between gap-4 rounded-xl px-2 text-start hover:bg-secondary/60 transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -343,59 +363,66 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
                   {isExpanded && (
                     <ol
                       id={`path-phase-content-${phaseIndex}`}
-                      className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+                      className="relative mx-auto mt-5 flex max-w-3xl flex-col"
                     >
-                      {units.map(({ unit, familiar, mastered, due, percent }, index) => {
-                        const step = stage.start + index + 1;
-                        const design = getUnitCurriculumDesign(unit);
+                      {shownUnits.map(({ unit, familiar, mastered, due }, index) => {
+                        const step = stage.start + windowStart + index + 1;
+
                         const isCurrent = unit.id === recommendedUnit.id;
-                        const isComplete = percent === 100;
 
                         return (
-                          <li key={unit.id}>
-                            <CurriculumTopicCard
-                              numberBadge={step}
-                              levelBadge={
-                                design.reviewStatus === "authored"
-                                  ? design.cefr
-                                  : t("study.suggestedLevel", { level: design.cefr })
-                              }
-                              isMastered={isComplete}
-                              isCurrent={isCurrent}
-                              title={unit.name}
-                              imageSrc={
-                                unit.heroImage ? resolveAssetUrl(unit.heroImage) : undefined
-                              }
-                              fallbackIcon={<BookOpen className="size-8" aria-hidden />}
-                              priority={index < 3}
-                              tooltipText={design.outcome}
-                              statusText={
-                                familiar > 0 || mastered > 0 || isCurrent
-                                  ? t("learn.wordProgress", {
-                                      familiar,
-                                      mastered,
-                                      due,
-                                      total: unit.wordIds.length,
-                                    })
-                                  : t("explore.wordsBadge", { count: unit.wordIds.length })
-                              }
-                              statusClassName={
-                                familiar > 0 || mastered > 0 || isCurrent
-                                  ? "text-primary"
-                                  : "text-muted-foreground font-semibold"
-                              }
-                              onClick={() =>
-                                dispatch({
-                                  type: "GO",
-                                  to: "lesson-entry",
-                                  unitId: unit.id,
-                                  returnTo: "learn",
-                                })
-                              }
-                            />
-                          </li>
+                          <LearningPathStep
+                            key={unit.id}
+                            unit={unit}
+                            step={step}
+                            familiar={familiar}
+                            mastered={mastered}
+                            due={due}
+                            isCurrent={isCurrent}
+                            priority={index < 2}
+                            dispatch={dispatch}
+                          />
                         );
                       })}
+                      {units.length > 5 && (
+                        <li className="pb-5 ps-16 sm:ps-20">
+                          <button
+                            type="button"
+                            className="min-h-11 w-full rounded-xl border border-border bg-card px-4 py-3 text-start font-semibold text-primary hover:bg-secondary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary"
+                            onClick={() => setShowAllUnits((value) => !value)}
+                          >
+                            {t(showAllUnits ? "roadmap.showNext" : "roadmap.showAll", {
+                              count: units.length,
+                            })}
+                          </button>
+                          <p className="mt-2 text-sm text-muted-foreground">
+                            {t("roadmap.visibleRange", {
+                              start: windowStart + 1,
+                              end: windowStart + shownUnits.length,
+                              total: units.length,
+                            })}
+                          </p>
+                        </li>
+                      )}
+                      <li className="relative ps-16 sm:ps-20">
+                        <Flag aria-hidden className="absolute start-3 top-5 size-6 text-primary" />
+                        <div className="rounded-2xl border-2 border-dashed border-primary bg-secondary p-4">
+                          <p className="text-sm font-semibold text-primary">
+                            {t(
+                              completedCount === units.length
+                                ? "roadmap.stageComplete"
+                                : "roadmap.nextMilestone"
+                            )}
+                          </p>
+                          <h3 className="mt-1 text-lg font-bold text-foreground">
+                            {t("roadmap.milestone")}
+                          </h3>
+                          <p className="mt-2 text-foreground">{t("roadmap.milestoneDesc")}</p>
+                          <p className="mt-2 font-semibold text-primary">
+                            {t("roadmap.stage", { complete: completedCount, total: units.length })}
+                          </p>
+                        </div>
+                      </li>
                     </ol>
                   )}
                 </section>

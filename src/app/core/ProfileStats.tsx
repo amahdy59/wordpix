@@ -1,3 +1,4 @@
+import { RecentLearningSummary } from "./RecentLearningSummary";
 import { memo, useMemo, useState } from "react";
 import { HelpDisclosure } from "../shared/HelpDisclosure";
 import {
@@ -178,6 +179,7 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
           })}
         />
 
+        <RecentLearningSummary />
         <div className="grid gap-5 xl:grid-cols-[minmax(18rem,0.72fr)_minmax(0,1.28fr)] xl:items-stretch">
           {/* Profile identity and account actions */}
           <Surface

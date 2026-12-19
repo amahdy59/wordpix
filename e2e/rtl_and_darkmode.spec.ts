@@ -30,6 +30,7 @@ test.describe("Multi-Viewport RTL & Dark Mode Matrix", () => {
     );
     await expect(page.getByRole("button", { name: /A1 Foundations/i })).toBeVisible();
     await page.getByRole("button", { name: /A1 Foundations/i }).click();
+    await page.getByRole("button", { name: /Explore all.*units in this stage/i }).click();
     await expect(page.getByRole("button", { name: /The Farm/i }).first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2)).toBe(
       true

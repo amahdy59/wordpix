@@ -1,3 +1,5 @@
+import { SavedAudioStatus } from "./SavedAudioStatus";
+import { useVocabularyPreload } from "../shared/useVocabularyPreload";
 import { memo, useState, useMemo, useRef, useEffect, useCallback } from "react";
 import {
   Eye,
@@ -22,15 +24,12 @@ import { useI18n, SUPPORTED_LANGS } from "../context/I18nContext";
 import { useAccessibility, formatNumber } from "../shared/useAccessibilityPreferences";
 import { useAudio } from "../shared/useAudio";
 import { AudioRecoveryStatus } from "../shared/AudioRecoveryStatus";
-import { VOICE_OPTIONS } from "../shared/heygenRecording";
+import { VoicePreferenceButtons } from "../shared/VoicePreferenceButtons";
 import { Button } from "../shared/Button";
 import { PageContainer } from "../shared/PageContainer";
 import { PageHeader } from "../shared/PageHeader";
 import { Surface } from "../shared/Surface";
 import { COURSE_UNITS } from "../data/courseCatalog";
-import { loadUnitVocabulary } from "../data/vocabulary";
-import { loadLessonStory } from "../data/lessonStoryLoader";
-import { loadLexicon } from "../data/lexiconLoader";
 
 import { OfflineUnitDownload } from "./OfflineUnitDownload";
 import { DevicePreferenceControls } from "./DevicePreferenceControls";
@@ -250,10 +249,8 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
   const [confirmReset, setConfirmReset] = useState(false);
 
   // Offline preloading states
-  const [isPreloading, setIsPreloading] = useState(false);
-  const [preloadProgress, setPreloadProgress] = useState(0);
-  const [preloadDone, setPreloadDone] = useState(false);
-  const [preloadError, setPreloadError] = useState(false);
+  const { isPreloading, preloadProgress, preloadDone, preloadError, handlePreloadAll } =
+    useVocabularyPreload();
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -285,40 +282,6 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [shortcutsEnabled]);
-
-  const handlePreloadAll = async () => {
-    if (isPreloading) return;
-    setIsPreloading(true);
-    setPreloadDone(false);
-    setPreloadError(false);
-    setPreloadProgress(0);
-
-    const unitIds = Object.keys(COURSE_UNITS);
-    const batchSize = 10;
-    let completed = 0;
-
-    try {
-      for (let i = 0; i < unitIds.length; i += batchSize) {
-        const batch = unitIds.slice(i, i + batchSize);
-        await Promise.all(
-          batch.map(async (id) => {
-            await Promise.all([
-              loadUnitVocabulary(id),
-              loadLexicon(COURSE_UNITS[id].wordIds),
-              ...COURSE_UNITS[id].groups.map((group) => loadLessonStory(group.id)),
-            ]);
-          })
-        );
-        completed += batch.length;
-        setPreloadProgress(Math.round((completed / unitIds.length) * 100));
-      }
-      setPreloadDone(true);
-    } catch {
-      setPreloadError(true);
-    } finally {
-      setIsPreloading(false);
-    }
-  };
 
   // Filter settings by search query and category
   const filteredSettingIds = useMemo(() => {
@@ -407,7 +370,7 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t("settings.searchPlaceholder")}
-            className="w-full min-h-[48px] ps-11 pe-24 rounded-2xl bg-card border border-border text-foreground placeholder:text-muted-foreground font-sans text-sm sm:text-base shadow-xs focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary transition-all [&::-webkit-search-cancel-button]:appearance-none"
+            className="w-full min-h-[48px] ps-11 pe-12 rounded-2xl bg-card border border-border text-foreground placeholder:text-muted-foreground font-sans text-sm sm:text-base shadow-xs focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary transition-all [&::-webkit-search-cancel-button]:appearance-none"
           />
           <div className="absolute inset-y-0 end-0 flex items-center pe-3 gap-1">
             {searchQuery ? (
@@ -822,27 +785,10 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
                         {t("settings.preferredVoiceHint")}
                       </p>
                     </div>
-                    <div
-                      className="flex flex-wrap items-center gap-1 bg-card border border-border p-1 rounded-xl"
-                      role="group"
-                      aria-label={t("settings.preferredVoice")}
-                    >
-                      {VOICE_OPTIONS.map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setAccessibility({ preferredVoice: opt.id })}
-                          aria-pressed={preferredVoice === opt.id}
-                          className={`min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-lg text-xs sm:text-sm font-sans font-bold transition-all focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer ${
-                            preferredVoice === opt.id
-                              ? "bg-primary text-primary-foreground shadow-wp-xs"
-                              : "text-muted-foreground hover:text-foreground hover:bg-muted/80"
-                          }`}
-                        >
-                          {t(opt.labelKey)}
-                        </button>
-                      ))}
-                    </div>
+                    <VoicePreferenceButtons
+                      value={preferredVoice}
+                      onChange={(value) => setAccessibility({ preferredVoice: value })}
+                    />
                   </div>
                 )}
 
@@ -1248,6 +1194,7 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
           )}
 
           {isVisible("offlinePreload") && <OfflineUnitDownload />}
+          {isVisible("offlinePreload") && <SavedAudioStatus />}
           {isVisible("imageReports") && <ImageReportHistory />}
           {/* SECTION 5: OFFLINE PRELOAD */}
           {isVisible("offlinePreload") && (
