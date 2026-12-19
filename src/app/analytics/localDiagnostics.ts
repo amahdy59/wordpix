@@ -34,6 +34,7 @@ const properties = z.object({
   correct: z.number().int().nonnegative().optional(),
   total: z.number().int().nonnegative().optional(),
   category: z.enum(["audio", "image"]).optional(),
+  recordingSource: z.enum(["reviewed", "heygen", "edge", "legacy", "local", "unknown"]).optional(),
   milliseconds: z.number().finite().nonnegative().optional(),
   metric: z.enum(["LCP", "INP", "CLS"]).optional(),
   value: z.number().finite().nonnegative().optional(),

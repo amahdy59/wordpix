@@ -185,7 +185,7 @@ describe("HomeDashboard 2-Column Responsive Desktop Grid", () => {
 });
 
 describe("ExploreWorlds 3-Column Responsive Grid", () => {
-  const source = stripComments(read("core/ExploreWorlds.tsx"));
+  const source = stripComments(read("core/LibraryScreen.tsx"));
 
   it("supports an image grid for browsing and compact rows for filtered references", () => {
     expect(source).toMatch(/xl:grid-cols-3/);
@@ -211,7 +211,7 @@ describe("Learning path progressive disclosure", () => {
 });
 
 describe("Library filters reflow without mobile clipping", () => {
-  const source = stripComments(read("core/ExploreWorlds.tsx"));
+  const source = stripComments(read("core/LibraryScreen.tsx"));
 
   it("wraps both filter groups instead of requiring horizontal gestures", () => {
     const filterRegion = source.slice(

@@ -1,6 +1,7 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeAll } from "vitest";
 import { act, render, screen, fireEvent, waitFor } from "@testing-library/react";
 import {
+  loadScenariosForUnit,
   getScenariosForUnit,
   getScenarioForLesson,
   type ScenarioLesson,
@@ -20,6 +21,7 @@ vi.mock("../shared/useAudio", () => ({
 }));
 
 describe("scenarioService", () => {
+  beforeAll(() => loadScenariosForUnit("numbers-counting"));
   it("retrieves scenarios for unit numbers-counting", () => {
     const scenarios = getScenariosForUnit("numbers-counting");
     expect(scenarios.length).toBeGreaterThan(0);

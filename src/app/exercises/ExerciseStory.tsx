@@ -3,7 +3,7 @@ import { getSuppliedSceneMedia } from "../content/suppliedMedia";
 import { isReviewedImageHeld } from "../content/reviewedImageHolds";
 import type { Action } from "../types";
 import type { VocabularyItem } from "../data/lessons";
-import { resolveGroup, getNextGroupChronological } from "../data/courseCatalog";
+import { resolveGroup } from "../data/courseCatalog";
 import { ExerciseShell } from "../shared/ExerciseShell";
 import { playCorrectSound, playIncorrectSound } from "../shared/useSound";
 import { useAudio } from "../shared/useAudio";
@@ -34,9 +34,7 @@ import { getOrGenerateStoryBundle } from "../data/storyTalesDictionary";
 import { resolveAssetUrl } from "../../utils/assetUrl";
 import { useI18n } from "../context/I18nContext";
 import { ClozeText } from "../shared/SentenceBlank";
-import { loadLessonUsage } from "../data/usageRegistry";
-import type { LessonUsageData } from "../data/usageTypes";
-import { loadLessonStory } from "../data/lessonStoryLoader";
+
 import { rotateOptions } from "../data/lessonContext";
 import { LessonTransferPractice } from "./LessonTransferPractice";
 import { QuestionImage } from "../shared/QuestionImage";
@@ -53,7 +51,10 @@ interface Props {
   dispatch: React.Dispatch<Action>;
 }
 
-export type ContextSection = "passage" | "visual-flow" | "dialogue" | "story-tales" | "story-quiz";
+import { useStoryContent } from "./useStoryContent";
+import { useStorySession } from "./useStorySession";
+import { useDevicePreference } from "../shared/devicePreferences";
+export type { ContextSection } from "./useStorySession";
 
 export const ExerciseStory = memo(function ExerciseStory({
   step,
@@ -63,7 +64,16 @@ export const ExerciseStory = memo(function ExerciseStory({
 }: Props) {
   const { t } = useI18n();
   const group = resolveGroup(lessonId);
-  const [usageData, setUsageData] = useState<LessonUsageData | null>(null);
+  const { usageData, currentPassage, setStoryAttempt } = useStoryContent(lessonId);
+  const {
+    activeSection,
+    setActiveSection,
+    quizAnswers,
+    setQuizAnswers,
+    activeQuizIndex,
+    setActiveQuizIndex,
+  } = useStorySession(lessonId);
+  const shortcutsEnabled = useDevicePreference("character-shortcuts");
   const [showOptionalPhrases, setShowOptionalPhrases] = useState(false);
   const [activeChunkIndex, setActiveChunkIndex] = useStageCheckpoint(
     "story-chunk",
@@ -76,14 +86,7 @@ export const ExerciseStory = memo(function ExerciseStory({
     z.record(z.coerce.number(), z.string())
   );
   const [failedSceneImages, setFailedSceneImages] = useState<Record<string, boolean>>({});
-  const [storyAttempt, setStoryAttempt] = useState(0);
-  const [passage, setPassage] = useState<
-    | { lessonId: string; attempt: number; status: "ready"; text?: string }
-    | { lessonId: string; attempt: number; status: "error" }
-    | null
-  >(null);
-
-  const lessonScenario = useMemo(() => getScenarioForLesson(lessonId), [lessonId]);
+  const lessonScenario = getScenarioForLesson(lessonId);
 
   const phraseGroups = useMemo(() => {
     const phrases = usageData?.usage.phrases ?? [];
@@ -102,49 +105,14 @@ export const ExerciseStory = memo(function ExerciseStory({
     setShowOptionalPhrases(false);
   }, [lessonId]);
 
-  useEffect(() => {
-    let cancelled = false;
-    void loadLessonStory(lessonId).then(
-      (text) => {
-        if (!cancelled) setPassage({ lessonId, attempt: storyAttempt, status: "ready", text });
-        // A neighbouring lesson is speculative; its failure must not block this passage.
-        const next = getNextGroupChronological(lessonId);
-        if (!cancelled && next.id !== lessonId)
-          void loadLessonStory(next.id).catch(() => undefined);
-      },
-      () => {
-        if (!cancelled) setPassage({ lessonId, attempt: storyAttempt, status: "error" });
-      }
-    );
-    return () => {
-      cancelled = true;
-    };
-  }, [lessonId, storyAttempt]);
-
-  useEffect(() => {
-    let cancelled = false;
-    loadLessonUsage(lessonId).then((data) => {
-      if (!cancelled && data) {
-        setUsageData(data);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [lessonId]);
-
-  const currentPassage =
-    passage?.lessonId === lessonId && passage.attempt === storyAttempt ? passage : null;
   const storyText =
     usageData?.reading?.text ||
     (currentPassage?.status === "ready" ? currentPassage.text : undefined) ||
     "No reading material available for this lesson yet. Stay tuned!";
-  const [activeSection, setActiveSection] = useState<ContextSection>("passage");
+
   const [activeWordId, setActiveWordId] = useState<string | null>(null);
   const [inspectedWord, setInspectedWord] = useState<VocabularyItem | null>(null);
   const [expandedTranslations, setExpandedTranslations] = useState<Record<number, boolean>>({});
-  const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
-  const [activeQuizIndex, setActiveQuizIndex] = useState(0);
 
   const { speak, stop, isPlaying } = useAudio();
   const { speakFeedback } = useSpokenFeedback();
@@ -155,7 +123,12 @@ export const ExerciseStory = memo(function ExerciseStory({
   useEffect(() => {
     nextBtnRef.current?.focus();
     if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
     }
   }, [activeSection]);
 
@@ -302,19 +275,29 @@ export const ExerciseStory = memo(function ExerciseStory({
             }
       );
     },
-    [dispatch, quizAnswers, storyBundle.quiz, speak, words]
+    [dispatch, quizAnswers, setQuizAnswers, storyBundle.quiz, speak, words]
   );
 
   // Keyboard number hotkeys (1, 2, 3, 4) for active quiz question
   useEffect(() => {
-    if (activeSection !== "story-quiz") return;
+    if (!shortcutsEnabled || activeSection !== "story-quiz") return;
     const activeQ = storyBundle.quiz[activeQuizIndex];
     if (!activeQ) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       // Ignore when typing inside inputs
       const target = e.target as HTMLElement | null;
-      if (target?.tagName === "INPUT" || target?.tagName === "TEXTAREA") return;
+      if (
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        e.repeat ||
+        target?.isContentEditable ||
+        target?.tagName === "INPUT" ||
+        target?.tagName === "TEXTAREA" ||
+        target?.tagName === "SELECT"
+      )
+        return;
 
       const num = parseInt(e.key, 10);
       if (num >= 1 && num <= activeQ.options.length) {
@@ -325,7 +308,7 @@ export const ExerciseStory = memo(function ExerciseStory({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeSection, activeQuizIndex, storyBundle.quiz, handleSelectQuizAnswer]);
+  }, [shortcutsEnabled, activeSection, activeQuizIndex, storyBundle.quiz, handleSelectQuizAnswer]);
 
   const score = useMemo(() => {
     return storyBundle.quiz.reduce((acc, q) => {

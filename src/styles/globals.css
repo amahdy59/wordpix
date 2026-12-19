@@ -977,6 +977,14 @@ body {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
+.wp-bottom-tabs-enlarged {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (min-width: 40rem) {
+  .wp-bottom-tabs-enlarged {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
 
 /* ─── Forced colors (Windows High Contrast) ────────────────────────────────
    Map focus, selection, and status surfaces to system colors so the UI stays

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { I18nProvider } from "../context/I18nContext";
-import { LibraryScreen } from "../core/ExploreWorlds";
+import { LibraryScreen } from "../core/LibraryScreen";
 import { COURSE_UNITS } from "../data/courseCatalog";
 
 vi.mock("../data/progress", () => ({

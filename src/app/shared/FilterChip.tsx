@@ -43,7 +43,7 @@ export const FilterChip = forwardRef<HTMLButtonElement, FilterChipProps>(functio
   const sizeClasses =
     size === "sm"
       ? "min-h-[44px] px-3.5 py-1.5 text-xs rounded-xl gap-1.5"
-      : "min-h-[44px] h-11 px-4 py-2 text-sm rounded-xl gap-2";
+      : "min-h-[44px] px-3 py-2 text-sm rounded-xl gap-2";
 
   return (
     <button
@@ -104,7 +104,7 @@ export const FilterChip = forwardRef<HTMLButtonElement, FilterChipProps>(functio
       )}
       <span
         style={{ color: selected ? "var(--primary-foreground)" : "var(--foreground)" }}
-        className={`min-w-0 break-words leading-tight ${selected ? "text-primary-foreground font-bold" : "text-foreground font-semibold"}`}
+        className={`min-w-0 whitespace-normal leading-relaxed ${selected ? "text-primary-foreground font-bold" : "text-foreground font-semibold"}`}
       >
         {label}
       </span>

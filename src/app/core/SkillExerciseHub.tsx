@@ -347,7 +347,7 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
         <div
           role="radiogroup"
           aria-label={t("skillHub.categoriesAria")}
-          className="grid grid-cols-2 gap-2 p-1 sm:flex sm:flex-wrap"
+          className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-3 p-1"
         >
           {categories.map(({ id, labelBase, icon: Icon }) => {
             const count = availableExercises.filter((e) => e.category === id).length;
@@ -394,7 +394,7 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
                       </h3>
                     </div>
                   </div>
-                  <p className="font-sans text-sm text-muted-foreground mt-1 line-clamp-1">
+                  <p className="font-sans text-sm text-muted-foreground mt-1">
                     {t(`skillHub.exercises.${ex.id}.description`)}
                   </p>
 

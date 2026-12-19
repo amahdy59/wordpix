@@ -1,12 +1,76 @@
 {
-  "version": "0.1.129",
+  "version": "0.1.131",
   "notes": [
-    "English playback now uses an available Nadine recording after reviewed audio, with existing recordings as fallbacks."
+    "Offline text readiness is verified after reopening. Check saved audio, resume story practice, and see which words need another try."
   ],
   "notesAr": [
-    "يستخدم تشغيل النص الإنجليزي تسجيل نادين المتاح بعد التسجيلات المراجعة، مع إبقاء التسجيلات الحالية كبدائل."
+    "يتم التحقّق من جاهزية النصوص دون اتصال بعد إعادة الفتح. تحقّق من الصوت المحفوظ واستأنف تدريب القصص واعرف الكلمات التي تحتاج إلى محاولة أخرى."
   ],
   "releases": [
+    {
+      "id": "0.1.131",
+      "version": "0.1.131",
+      "date": "2026-12-19",
+      "title": {
+        "en": "Reliable downloads and learning continuity",
+        "ar": "تنزيلات موثوقة وتعلّم متواصل"
+      },
+      "changes": [
+        {
+          "id": "verified-download-readiness",
+          "category": "improved",
+          "en": "Offline text readiness is verified after reopening. Check saved audio and resume story practice with clearer learning milestones.",
+          "ar": "يتم التحقّق من جاهزية النصوص دون اتصال بعد إعادة الفتح. تحقّق من الصوت المحفوظ واستأنف تدريب القصص مع محطات تعلّم أوضح."
+        },
+        {
+          "id": "focused-next-steps",
+          "category": "improved",
+          "en": "The journey focuses on your next five units, with access to the full stage and a clearer distinction between your goal and unit difficulty.",
+          "ar": "تركّز الرحلة على وحداتك الخمس التالية، مع إمكانية الوصول إلى المرحلة كاملة وتوضيح الفرق بين هدفك وصعوبة الوحدة."
+        },
+        {
+          "id": "weekly-learning-summary",
+          "category": "added",
+          "en": "Profile separates recent saved practice from current vocabulary mastery, using your retained session history.",
+          "ar": "يفصل الملف الشخصي بين التدريب المحفوظ حديثًا وإتقان المفردات الحالي، بالاعتماد على سجل جلساتك المحفوظ."
+        },
+        {
+          "id": "bounded-scenario-loading",
+          "category": "improved",
+          "en": "Study downloads the scenario collection needed by your unit instead of loading every scenario collection.",
+          "ar": "تنزّل شاشة الدراسة مجموعة المشاهد اللازمة لوحدتك بدلًا من تحميل كل مجموعات المشاهد."
+        },
+        {
+          "id": "lesson-result-next-try",
+          "category": "improved",
+          "en": "Lesson results now identify the words you answered correctly and those to try again, based on your latest answer in that session.",
+          "ar": "تحدّد نتائج الدرس الكلمات التي أجبت عنها بشكل صحيح والكلمات التي تحتاج إلى محاولة أخرى، وفقًا لآخر إجابة في الجلسة."
+        }
+      ]
+    },
+    {
+      "id": "0.1.130",
+      "version": "0.1.130",
+      "date": "2026-12-18",
+      "title": {
+        "en": "A clearer learning journey",
+        "ar": "رحلة تعلّم أوضح"
+      },
+      "changes": [
+        {
+          "id": "connected-learning-journey",
+          "category": "improved",
+          "en": "Follow your learning journey with connected units, clear mastery milestones and larger-text mobile controls.",
+          "ar": "تابع رحلتك عبر وحدات مترابطة ومحطات إتقان واضحة وأزرار مناسبة للنص الكبير على الهاتف."
+        },
+        {
+          "id": "mobile-controls-and-search",
+          "category": "fixed",
+          "en": "Practice controls grow with your text size. Search fields give your words more room, and English lesson outcomes read in the correct direction.",
+          "ar": "تتكيف أزرار التدريب مع حجم النص. وتوفر حقول البحث مساحة أكبر، وتُعرض أهداف الدروس الإنجليزية باتجاهها الصحيح."
+        }
+      ]
+    },
     {
       "id": "0.1.129",
       "version": "0.1.129",

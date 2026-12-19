@@ -366,3 +366,24 @@ export async function saveCachedAudio(key: string, blob: Blob): Promise<void> {
     console.warn("Failed to save audio to IndexedDB cache", e);
   }
 }
+/** Counts nonempty persisted clips without inferring readiness from playback. */
+export async function inspectSavedAudio(): Promise<{ count: number; bytes: number } | null> {
+  try {
+    const db = await getDB();
+    if (!db) return null;
+    let count = 0;
+    let bytes = 0;
+    let cursor = await db.transaction("audio_cache").store.openCursor();
+    while (cursor) {
+      const size = audioCacheBytes(cursor.value);
+      if (size > 0) {
+        count += 1;
+        bytes += size;
+      }
+      cursor = await cursor.continue();
+    }
+    return { count, bytes };
+  } catch {
+    return null;
+  }
+}

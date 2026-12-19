@@ -666,9 +666,9 @@
     "speechRate": "Pronunciation Speech Rate",
     "speechRateHint": "Control audio playback speed for learning clarity.",
     "preferredVoice": "English Voice Style",
-    "preferredVoiceHint": "Keep the standard voice as default, or choose Nadine (secondary option) where available without replacing default audio.",
-    "voicePrimary": "Standard (Default)",
-    "voiceNadine": "Nadine (Secondary)",
+    "preferredVoiceHint": "Automatic chooses reviewed recordings, then available Nadine recordings. Prefer Nadine also prioritizes her voice for English clips with a supplied recording. Other recordings remain available as fallbacks.",
+    "voicePrimary": "Automatic (recommended)",
+    "voiceNadine": "Prefer Nadine for English",
     "elevenLabsTitle": "WordPix HD Audio",
     "testLightSwitch": "Test “Light switch”",
     "testLightSwitchLabel": "Test the pronunciation of Light switch",
@@ -973,6 +973,10 @@
     "wordsPracticed": "Words Practiced",
     "sm2Scheduled": "SM-2 Scheduled",
     "wordsInSession": "Words in Session",
+    "answeredCorrectly": "Answered correctly",
+    "toRevisit": "Try again",
+    "answeredCorrectlyCount": "Answered correctly: {count}",
+    "toRevisitCount": "To revisit: {count}",
     "chooseVocabGroup": "Choose a vocabulary group",
     "levelBeginner": "Beginner",
     "immersionBadge": "WordPix Immersion",
@@ -2697,7 +2701,7 @@
     "prepared": "prepared in this browser",
     "notConfirmed": "not confirmed",
     "offlineImages": "Cached vocabulary images: {cached} of {total}; not included in this text download.",
-    "offlineAudio": "Audio: not included; availability depends on previously played recordings.",
+    "offlineAudio": "Audio: excluded from this download. Use “Check saved audio” below to inspect recordings stored by this browser.",
     "notSure": "I'm not sure — continue"
   },
   "reliability": {
@@ -2745,5 +2749,45 @@
     "pack_removing": "Removing this unit’s saved images…",
     "packStorageError": "There is not enough usable storage, or storage could not be written. Free space and retry.",
     "wordReferenceHint": "Vocabulary reference. Read the sentence for the full situation."
+  },
+  "roadmap": {
+    "title": "Your learning journey",
+    "intro": "Build useful English, one unit at a time.",
+    "mastered": "Mastered",
+    "current": "Your next step",
+    "started": "In progress",
+    "available": "Explore anytime",
+    "stage": "{complete} of {total} units mastered",
+    "step": "Unit {step}",
+    "explanation": "A unit is mastered when all its words are strong. Practice and spaced reviews build that memory. You can explore any unit without losing your place.",
+    "goal": "Your goal · {level}",
+    "difficulty": "Unit difficulty · {level}",
+    "review": "{count} words ready for review",
+    "nextMilestone": "Next milestone",
+    "milestone": "Master this stage",
+    "milestoneDesc": "Build strong memory for every word in this stage.",
+    "stageComplete": "Stage mastered",
+    "overview": "{complete} of {total} units mastered across your journey",
+    "placementExplanation": "Your goal is the level you want to reach. Path stages build foundations in order; each unit also shows its own difficulty.",
+    "showAll": "Explore all {count} units in this stage",
+    "showNext": "Return to my next steps",
+    "visibleRange": "Showing units {start}–{end} of {total} in this stage"
+  },
+  "savedAudio": {
+    "title": "Saved audio on this device",
+    "explanation": "A successful listen does not guarantee an offline download. Check the recordings currently saved by this browser. They may be removed if browser storage is cleared or fills up.",
+    "check": "Check saved audio",
+    "idle": "Recordings have not been checked yet.",
+    "checking": "Checking saved recordings…",
+    "error": "Saved recordings could not be checked. Try again.",
+    "ready": "{count} saved recordings · {amount} MB. Only saved clips are available without a connection."
+  },
+  "recentLearning": {
+    "title": "Your last seven days",
+    "activeDays": "Days with saved practice",
+    "sessions": "Saved practice sessions",
+    "strong": "Strong words now · all time",
+    "explanation": "Recent activity uses the last 50 saved sessions. Practice sessions and vocabulary mastery measure different things. Strong words show your current memory, not words newly mastered this week.",
+    "empty": "Your next completed practice session will appear here."
   }
 }

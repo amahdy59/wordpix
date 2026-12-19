@@ -225,8 +225,8 @@ describe("Preferred Voice UI controls", () => {
         <SettingsModal isOpen onClose={vi.fn()} />
       </Wrapper>
     );
-    const primaryBtn = screen.getByRole("button", { name: "Standard (Default)" });
-    const nadineBtn = screen.getByRole("button", { name: "Nadine (Secondary)" });
+    const primaryBtn = screen.getByRole("button", { name: "Automatic (recommended)" });
+    const nadineBtn = screen.getByRole("button", { name: "Prefer Nadine for English" });
     expect(primaryBtn).toHaveAttribute("aria-pressed", "true");
     expect(nadineBtn).toHaveAttribute("aria-pressed", "false");
     await user.click(nadineBtn);
@@ -239,7 +239,7 @@ describe("Preferred Voice UI controls", () => {
       </Wrapper>
     );
     await user.click(screen.getByRole("button", { name: /audio & speech/i }));
-    const pageNadineBtn = screen.getByRole("button", { name: "Nadine (Secondary)" });
+    const pageNadineBtn = screen.getByRole("button", { name: "Prefer Nadine for English" });
     await user.click(pageNadineBtn);
     expect(mocks.setAccessibility).toHaveBeenCalledWith({ preferredVoice: "nadine" });
   });

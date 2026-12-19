@@ -32,9 +32,7 @@ export const MobileHeader = memo(function MobileHeader({ dispatch, isScrolled = 
       */}
       <header
         className={`lg:hidden sticky top-0 z-40 shrink-0 w-full flex items-center justify-between gap-2 px-4 py-1 min-h-[calc(3.5rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] backdrop-blur-xl border-b motion-safe:transition-all motion-safe:duration-200 ${
-          isScrolled
-            ? "bg-background/95 border-border shadow-wp-xs"
-            : "bg-background/80 border-border/40"
+          isScrolled ? "bg-background border-border shadow-wp-xs" : "bg-background border-border/40"
         }`}
         aria-label={t("nav.mobileHeader")}
       >
@@ -46,18 +44,18 @@ export const MobileHeader = memo(function MobileHeader({ dispatch, isScrolled = 
           aria-label={t("nav.brandHome")}
           // 44px tall because it is a real control — it navigates home — and
           // the 32px logo row was below the minimum touch target everywhere.
-          className="flex items-center gap-2 min-h-[44px] pe-2 group focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary rounded-lg"
+          className="flex items-center gap-2 min-w-0 min-h-[44px] pe-2 group focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary rounded-lg"
         >
-          <div className="size-8 rounded-xl bg-primary flex items-center justify-center shadow-wp-xs motion-safe:transition-transform motion-safe:group-hover:scale-105 duration-200">
+          <div className="size-8 shrink-0 rounded-xl bg-primary flex items-center justify-center shadow-wp-xs motion-safe:transition-transform motion-safe:group-hover:scale-105 duration-200">
             <BookOpen className="size-4 text-primary-foreground" aria-hidden />
           </div>
-          <span className="font-sans font-bold text-foreground tracking-tight text-lg">
+          <span className="font-sans font-bold text-foreground tracking-tight text-base [overflow-wrap:anywhere]">
             {`WordPix`}
           </span>
         </button>
 
         {/* Utilities */}
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
             onClick={() => dispatch({ type: "GO", to: "settings" })}

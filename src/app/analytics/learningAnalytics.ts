@@ -1,3 +1,4 @@
+import type { RecordingSource } from "./recordingSource";
 export type LearningEvent =
   | {
       name: "placement_completed";
@@ -15,7 +16,10 @@ export type LearningEvent =
       properties: { mode: string; stage: number; durationBucket?: "short" | "medium" | "long" };
     }
   | { name: "delayed_recall"; properties: { correct: number; total: number } }
-  | { name: "media_failed"; properties: { category: "audio" | "image" } }
+  | {
+      name: "media_failed";
+      properties: { category: "audio" | "image"; recordingSource?: RecordingSource };
+    }
   | { name: "route_timing" | "search_timing"; properties: { milliseconds: number } }
   | {
       name: "web_vital";

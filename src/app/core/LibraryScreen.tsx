@@ -530,7 +530,7 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
               }}
               placeholder={t("explore.searchPlaceholder")}
               aria-label={t("explore.searchLabel")}
-              className="w-full bg-transparent text-foreground placeholder:text-muted-foreground py-3 pe-24 text-base focus:outline-none min-h-[48px] [&::-webkit-search-cancel-button]:appearance-none"
+              className="w-full bg-transparent text-foreground placeholder:text-muted-foreground py-3 pe-12 text-base focus:outline-none min-h-[48px] [&::-webkit-search-cancel-button]:appearance-none"
             />
             {/* Action buttons / Shortcut Badge */}
             <div className="absolute inset-y-0 end-0 flex items-center pe-2.5 gap-1.5">

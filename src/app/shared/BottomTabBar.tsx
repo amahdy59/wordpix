@@ -4,6 +4,7 @@ import type { TabId, Action } from "../types";
 
 import { useI18n } from "../context/I18nContext";
 import { triggerHaptic } from "../../utils/haptics";
+import { useLearner } from "../context/LearnerContext";
 
 interface Props {
   activeTab: TabId;
@@ -21,13 +22,16 @@ export const TABS: { id: TabId; labelKey: string; icon: React.ElementType }[] = 
 
 export const BottomTabBar = memo(function BottomTabBar({ activeTab }: Props) {
   const { t } = useI18n();
+  const { state } = useLearner();
 
   return (
     <nav
       aria-label={t("nav.label")}
       className="bg-background/95 backdrop-blur-xl border-t border-border shadow-wp-xs pb-[env(safe-area-inset-bottom)] lg:hidden select-none"
     >
-      <div className="wp-bottom-tabs items-stretch gap-0.5 px-1 py-1">
+      <div
+        className={`wp-bottom-tabs ${state.accessibility.textSize !== "standard" ? "wp-bottom-tabs-enlarged" : ""} items-stretch gap-0.5 px-1 py-1`}
+      >
         {TABS.map(({ id, labelKey, icon: Icon }) => {
           const isActive = id === activeTab;
           const label = t(labelKey);
@@ -55,7 +59,7 @@ export const BottomTabBar = memo(function BottomTabBar({ activeTab }: Props) {
                 <Icon className="size-5" aria-hidden />
               </div>
               <span
-                className={`font-sans text-xs leading-tight text-center [overflow-wrap:normal] max-w-full px-0.5 ${
+                className={`font-sans text-xs leading-tight text-center [overflow-wrap:anywhere] max-w-full px-0.5 ${
                   isActive ? "font-bold text-primary" : "font-semibold text-muted-foreground"
                 }`}
               >

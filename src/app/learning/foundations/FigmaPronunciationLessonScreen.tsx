@@ -39,12 +39,12 @@ import {
   getFigmaPronunciationActivityData,
   getPronunciationQuestion,
   getStressBeatPattern,
-  pronunciationImagePath,
   type FigmaPronunciationImage,
 } from "./figmaPronunciationCatalog";
 import { hasReportedPronunciationAudioIssue } from "./pronunciationAudioQuality";
 import { getPronunciationAudioClip } from "./pronunciationAudioManifest";
-import { resolveAssetUrl } from "../../../utils/assetUrl";
+import { PronunciationWordImage } from "./PronunciationWordImage";
+import { emptySession, populateUnassessedSpeaking } from "./pronunciationSessionState";
 import {
   pronunciationEvidenceKey,
   pronunciationTargetId,
@@ -64,60 +64,6 @@ const STAGES = ["preview", "listen", "meaning", "use", "transfer"] as const;
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary";
-const emptySession = (): PronunciationSession => ({
-  version: 2,
-  targetEvidence: {},
-  trial: 0,
-  attempts: 0,
-  answer: null,
-  unlockedStage: 0,
-  outcomes: {},
-});
-
-function populateUnassessedSpeaking(
-  current: Record<string, PronunciationTargetEvidence> | undefined,
-  targets: readonly FigmaPronunciationImage[]
-): Record<string, PronunciationTargetEvidence> {
-  const updated = { ...current };
-  const now = Date.now();
-  const nextReview = new Date(now + 86400000).toISOString();
-  const updatedIso = new Date(now).toISOString();
-  for (const item of targets) {
-    const tId = pronunciationTargetId(item.label);
-    if (!updated[tId]?.speaking) {
-      updated[tId] = {
-        ...updated[tId],
-        speaking: "unassessed",
-        updatedAt: updatedIso,
-        nextReviewAt: nextReview,
-      };
-    }
-  }
-  return updated;
-}
-
-function WordImage({ item, className }: { item: FigmaPronunciationImage; className: string }) {
-  const [failed, setFailed] = useState(false);
-  return failed ? (
-    <span
-      className={`${className} flex items-center justify-center bg-muted text-foreground`}
-      lang="en"
-      dir="ltr"
-    >
-      {item.label}
-    </span>
-  ) : (
-    <img
-      src={resolveAssetUrl(pronunciationImagePath(item.imageRef))}
-      alt=""
-      aria-hidden
-      loading="lazy"
-      onError={() => setFailed(true)}
-      className={className}
-    />
-  );
-}
-
 export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props) {
   const shortcutsEnabled = useDevicePreference("character-shortcuts");
   const { t } = useI18n();
@@ -1166,7 +1112,7 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                           className={`group flex flex-col h-full min-h-0 w-full overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-border bg-card transition-all hover:border-primary hover:shadow-wp-sm justify-between ${focusRing}`}
                         >
                           <div className="wp-pronunciation-choice-media relative w-full flex-1 min-h-0 overflow-hidden bg-muted flex items-center justify-center">
-                            <WordImage
+                            <PronunciationWordImage
                               item={item}
                               className="size-full object-cover object-center transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                             />
@@ -1216,7 +1162,7 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                       <div className="flex flex-col items-center gap-4 rounded-3xl border border-border bg-card p-6 sm:p-8 text-center shadow-wp-xs">
                         {target && target.imageRef && (
                           <div className="w-full max-w-md sm:max-w-xl overflow-hidden rounded-2xl border border-border/80 bg-muted/20 shadow-wp-xs">
-                            <WordImage
+                            <PronunciationWordImage
                               item={target}
                               className="aspect-[16/10] sm:aspect-[16/9] w-full object-cover object-center"
                             />
@@ -1315,7 +1261,7 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                         >
                           {Boolean(item.imageRef) && (
                             <div className="wp-pronunciation-choice-media relative w-full flex-1 min-h-0 overflow-hidden bg-muted flex items-center justify-center">
-                              <WordImage
+                              <PronunciationWordImage
                                 item={item}
                                 className="size-full object-cover object-center transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                               />

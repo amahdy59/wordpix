@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { I18nProvider } from "../context/I18nContext";
-import { LibraryScreen } from "../core/ExploreWorlds";
+import { LibraryScreen } from "../core/LibraryScreen";
 import { loadVocabularySearch } from "../data/vocabularySearch";
 
 vi.mock("../data/progress", () => ({

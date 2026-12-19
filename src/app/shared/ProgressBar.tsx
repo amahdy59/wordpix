@@ -54,7 +54,7 @@ export const ProgressBar = memo(function ProgressBar({
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
       {showLabels && (
-        <div className="flex justify-between items-center text-xs font-sans font-semibold">
+        <div className="flex flex-wrap gap-x-3 gap-y-1 justify-between items-center text-xs font-sans font-semibold">
           <span className="text-muted-foreground">{label}</span>
           {labelRight && <span className="text-primary font-bold">{labelRight}</span>}
         </div>
