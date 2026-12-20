@@ -24,7 +24,7 @@ test.describe("Multi-Viewport RTL & Dark Mode Matrix", () => {
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await waitForStyles(page);
-    await expect(page.getByRole("button", { name: /Vocabulary path/i })).toHaveAttribute(
+    await expect(page.getByRole("button", { name: /Pre-A1 Starter/i })).toHaveAttribute(
       "aria-expanded",
       "true"
     );

@@ -7,6 +7,7 @@ import { CONVERSATION_UNITS } from "./conversationCatalog";
 import { CONVERSATION_STAGE_IDS, type CefrLevel, type ConversationUnit } from "./conversationTypes";
 import { resolveAssetUrl } from "../../../utils/assetUrl";
 import { Button, CurriculumHeroHeader, CurriculumTopicCard, EmptyState } from "../../shared";
+import { BrowsingArtwork } from "../../shared/BrowsingArtwork";
 
 interface Props {
   dispatch: Dispatch<Action>;
@@ -115,29 +116,39 @@ export function ConversationCurriculumScreen({ dispatch }: Props) {
               value: `${masteredCount} / ${CONVERSATION_UNITS.length}`,
             },
           ]}
+          featureLabel={
+            continueUnit
+              ? t("conversation.unitNumber", { number: continueUnit.unitNumber })
+              : undefined
+          }
+          featureTitle={continueUnit?.title}
+          visual={
+            continueUnit && (
+              <BrowsingArtwork
+                unitId={continueUnit.id}
+                imageSrc={
+                  continueUnit.heroImage ? resolveAssetUrl(continueUnit.heroImage) : undefined
+                }
+                className="size-full rounded-none"
+                eager
+              />
+            )
+          }
           action={
             continueUnit && (
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="font-semibold text-foreground">
-                  {t("conversation.unitTitle", {
-                    number: continueUnit.unitNumber,
-                    title: continueUnit.title,
-                  })}
-                </p>
-                <Button
-                  onClick={() =>
-                    dispatch({
-                      type: "OPEN_CONVERSATION_LESSON",
-                      unitId: continueUnit.id,
-                      stage:
-                        CONVERSATION_STAGE_IDS[progressState[continueUnit.id]?.currentStage ?? 0],
-                    })
-                  }
-                  iconLeft={<ArrowRight className="size-4 rtl:rotate-180" aria-hidden />}
-                >
-                  {isFirstTime ? t("conversation.startLesson") : t("conversation.resumeLesson")}
-                </Button>
-              </div>
+              <Button
+                onClick={() =>
+                  dispatch({
+                    type: "OPEN_CONVERSATION_LESSON",
+                    unitId: continueUnit.id,
+                    stage:
+                      CONVERSATION_STAGE_IDS[progressState[continueUnit.id]?.currentStage ?? 0],
+                  })
+                }
+                iconLeft={<ArrowRight className="size-4 rtl:rotate-180" aria-hidden />}
+              >
+                {isFirstTime ? t("conversation.startLesson") : t("conversation.resumeLesson")}
+              </Button>
             )
           }
         />

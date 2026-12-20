@@ -60,9 +60,6 @@ export function SplashWelcome({ dispatch }: Props) {
             <Sparkles className="size-3.5 text-wp-amber-foreground" />
             <span>{t("onboarding.visualEngine")}</span>
           </div>
-          <h2 className="font-sans font-black text-3xl xl:text-4xl text-white leading-tight">
-            {t("onboarding.learnPictures")}
-          </h2>
           <div className="flex flex-col gap-2.5 mt-2">
             {[
               t("onboarding.featureScene"),

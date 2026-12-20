@@ -19,6 +19,8 @@ function setup(mastered: number, current = false, familiar = 0) {
           due={0}
           isCurrent={current}
           priority={false}
+          artworkMode="photos"
+          viewMode="map"
           dispatch={dispatch}
         />
       </ol>

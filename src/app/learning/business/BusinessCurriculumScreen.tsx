@@ -21,6 +21,7 @@ import {
 } from "./businessTypes";
 import { resolveAssetUrl } from "../../../utils/assetUrl";
 import { Button, CurriculumHeroHeader, CurriculumTopicCard } from "../../shared";
+import { BrowsingArtwork } from "../../shared/BrowsingArtwork";
 
 interface Props {
   dispatch: Dispatch<Action>;
@@ -146,21 +147,29 @@ export function BusinessCurriculumScreen({ dispatch }: Props) {
               value: `${masteredCount} / ${BUSINESS_UNITS.length}`,
             },
           ]}
+          featureLabel={t("business.unitNumber", { number: continueUnit.unitNumber })}
+          featureTitle={continueUnit.title}
+          visual={
+            <BrowsingArtwork
+              unitId={continueUnit.id}
+              imageSrc={
+                continueUnit.heroImageSrc ? resolveAssetUrl(continueUnit.heroImageSrc) : undefined
+              }
+              className="size-full rounded-none"
+              eager
+            />
+          }
           action={
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-semibold text-foreground">
-                {t("business.unitColonTitle", {
-                  number: continueUnit.unitNumber,
-                  title: continueUnit.title,
-                })}
-              </p>
-              <Button
-                onClick={() => dispatch({ type: "OPEN_BUSINESS_LESSON", unitId: continueUnit.id })}
-                iconLeft={<ArrowRight className="size-4 rtl:rotate-180" aria-hidden />}
-              >
-                {t("business.continueCta")}
-              </Button>
-            </div>
+            <Button
+              onClick={() => dispatch({ type: "OPEN_BUSINESS_LESSON", unitId: continueUnit.id })}
+              iconLeft={<ArrowRight className="size-4 rtl:rotate-180" aria-hidden />}
+            >
+              {progressState[continueUnit.id]?.status === "in-progress"
+                ? t("business.continueCta")
+                : progressState[continueUnit.id]?.status === "mastered"
+                  ? t("business.reviewUnitCta")
+                  : t("business.startUnitCta")}
+            </Button>
           }
         />
 

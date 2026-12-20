@@ -4,12 +4,15 @@ import userEvent from "@testing-library/user-event";
 import { LearnerProvider } from "../context/LearnerContext";
 import { I18nProvider } from "../context/I18nContext";
 import { SettingsPage } from "../core/SettingsPage";
+import { AppShell } from "../shared/AppShell";
 
 function renderSettingsPage(dispatch = vi.fn()) {
   return render(
     <LearnerProvider>
       <I18nProvider>
-        <SettingsPage dispatch={dispatch} />
+        <AppShell activeTab="profile" dispatch={dispatch} pageTitle="Settings & Accessibility">
+          <SettingsPage dispatch={dispatch} />
+        </AppShell>
       </I18nProvider>
     </LearnerProvider>
   );
@@ -97,6 +100,19 @@ describe("SettingsPage Component", () => {
 
     await user.click(largeBtn);
     expect(largeBtn).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("changes browsing artwork without writing learner progress", async () => {
+    const user = userEvent.setup();
+    renderSettingsPage();
+
+    const icons = screen.getByRole("radio", { name: "Icons" });
+    expect(screen.getByRole("radio", { name: "Photos" })).toBeChecked();
+    await user.click(icons);
+
+    expect(icons).toBeChecked();
+    expect(localStorage.getItem("wordpix:browsing-artwork")).toBe("icons");
+    expect(localStorage.getItem("wordpix:learner-state:v4")).toBeNull();
   });
 
   it("switches numeral system between Western and Arabic-Indic", async () => {

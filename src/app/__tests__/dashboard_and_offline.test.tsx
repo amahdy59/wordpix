@@ -48,11 +48,55 @@ describe("HomeDashboard Gamification & Daily Goals", () => {
     renderWithProviders(<HomeDashboard dispatch={dispatch} />);
 
     expect(screen.queryByRole("button", { name: /What's New/i })).not.toBeInTheDocument();
-    expect(screen.getByText("Daily Vocabulary Target")).toBeInTheDocument();
+    expect(screen.getByText("Suggested daily word target")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Unit reference:/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Start lesson" })).toBeInTheDocument();
+    expect(screen.getByText("5 words · About 4 min")).toBeInTheDocument();
     expect(screen.getByText("Reviews follow your first lesson")).toBeInTheDocument();
     expect(screen.queryByText(/Excellent memory retention/i)).not.toBeInTheDocument();
+  });
+
+  it("describes the saved session when the next unit has a resumable lesson", () => {
+    const key = "wordpix:lesson-resume:numbers-counting";
+    localStorage.setItem(
+      key,
+      JSON.stringify({
+        id: "lesson",
+        mode: "NEW_LESSON",
+        sessionId: "home-resume",
+        unitId: "numbers-counting",
+        lessonId: "numbers-counting-1",
+        wordQueue: ["one", "two"],
+        step: 1,
+        totalSteps: 10,
+        attempts: [],
+        startedAt: new Date().toISOString(),
+      })
+    );
+    try {
+      renderWithProviders(<HomeDashboard dispatch={vi.fn()} />);
+      expect(screen.getByRole("button", { name: "Continue lesson" })).toBeInTheDocument();
+      expect(screen.getByText("Two words · About two min")).toBeInTheDocument();
+    } finally {
+      localStorage.removeItem(key);
+    }
+  });
+
+  it("opens a specialist course from the Home course cards", async () => {
+    const dispatch = vi.fn();
+    renderWithProviders(<HomeDashboard dispatch={dispatch} />);
+
+    expect(screen.getByRole("heading", { name: "Your courses" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Conversation & Debate" }));
+    expect(dispatch).toHaveBeenCalledWith({ type: "GO", to: "conversation-curriculum" });
+  });
+
+  it("opens the learning map directly from Home", async () => {
+    const dispatch = vi.fn();
+    renderWithProviders(<HomeDashboard dispatch={dispatch} />);
+
+    await userEvent.click(screen.getByRole("button", { name: "View learning map" }));
+    expect(dispatch).toHaveBeenCalledWith({ type: "GO", to: "learn" });
   });
 
   it("lets learners reveal the complete general English route", async () => {
@@ -67,10 +111,14 @@ describe("HomeDashboard Gamification & Daily Goals", () => {
     ).not.toBeInTheDocument();
     expect(screen.getByText("General English words mastered")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /Vocabulary path/i }));
-    await user.click(screen.getByRole("button", { name: /Vocabulary path/i }));
+    await user.click(screen.getByText("View progress across the full vocabulary catalog"));
     expect(screen.getByText("General English words mastered")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /C1 Mastery/i })).toBeInTheDocument();
+    const c1Pill = screen.getByRole("button", { name: "C1" });
+    await user.click(c1Pill);
+    expect(screen.getByText("C1 Mastery")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /Explore all 21 units in this stage/i })
+    ).toBeInTheDocument();
   });
 
   it("leads with the guided unit before optional specialist courses", () => {
@@ -84,7 +132,9 @@ describe("HomeDashboard Gamification & Daily Goals", () => {
       (recommendedHeading as HTMLElement).compareDocumentPosition(specialistHeading) &
         Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();
-    expect(screen.getByRole("button", { name: /Browse vocabulary library/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Map" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "List" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Open unit" })).toBeInTheDocument();
   });
 });
 

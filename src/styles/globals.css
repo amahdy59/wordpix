@@ -977,6 +977,11 @@ body {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
+@media (max-width: 359px) {
+  .wp-bottom-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 .wp-bottom-tabs-enlarged {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }

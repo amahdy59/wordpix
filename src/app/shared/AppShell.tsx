@@ -3,6 +3,7 @@ import type { TabId, Action } from "../types";
 import { SidebarNav } from "./SidebarNav";
 import { BottomTabBar } from "./BottomTabBar";
 import { MobileHeader } from "./MobileHeader";
+import { PageIdentity } from "./PageIdentity";
 import { NetworkStatusBanner } from "./NetworkStatusBanner";
 import { KeyboardShortcutsModal } from "./KeyboardShortcutsModal";
 
@@ -12,6 +13,7 @@ interface Props {
   activeTab: TabId;
   dispatch: React.Dispatch<Action>;
   children: React.ReactNode;
+  pageTitle?: string;
 }
 
 /**
@@ -20,7 +22,12 @@ interface Props {
  * Mobile/tablet (<1024px): Sticky header and safe-area-aware bottom navigation.
  * Desktop (1024px+): Fully labelled sidebar; no intermediate clipped icon rail.
  */
-export const AppShell = memo(function AppShell({ activeTab, dispatch, children }: Props) {
+export const AppShell = memo(function AppShell({
+  activeTab,
+  dispatch,
+  children,
+  pageTitle,
+}: Props) {
   const shortcutsEnabled = useDevicePreference("character-shortcuts");
   const [showShortcutsModal, setShowShortcutsModal] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -90,11 +97,16 @@ export const AppShell = memo(function AppShell({ activeTab, dispatch, children }
       {/* Main Content Column */}
       <div className="flex-1 flex flex-col min-w-0 h-dvh overflow-hidden relative">
         {/* Mobile Header - hidden on lg+ */}
-        <MobileHeader dispatch={dispatch} isScrolled={isScrolled} />
+        {pageTitle ? (
+          <PageIdentity title={pageTitle} dispatch={dispatch} />
+        ) : (
+          <MobileHeader dispatch={dispatch} isScrolled={isScrolled} />
+        )}
 
         {/* Scrollable content area */}
         <main
           id="main-content"
+          aria-labelledby={pageTitle ? "app-page-title" : undefined}
           onScroll={handleScroll}
           className="flex-1 overflow-y-auto overscroll-y-contain pb-[var(--wp-bottom-nav-height,96px)] scroll-pb-[var(--wp-bottom-nav-height,96px)] lg:pb-8 lg:scroll-pb-6 pt-4 sm:pt-6 lg:pt-8 -webkit-overflow-scrolling-touch"
           tabIndex={-1}

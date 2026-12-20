@@ -13,6 +13,9 @@ interface Props {
   description?: string;
   metrics?: readonly Metric[];
   action: ReactNode;
+  visual?: ReactNode;
+  featureLabel?: string;
+  featureTitle?: string;
   children?: ReactNode;
 }
 
@@ -24,6 +27,9 @@ export function CurriculumHeroHeader({
   description,
   metrics = [],
   action,
+  visual,
+  featureLabel,
+  featureTitle,
   children,
 }: Props) {
   const { t } = useI18n();
@@ -55,8 +61,32 @@ export function CurriculumHeroHeader({
             </dl>
           )}
         </div>
-        {action && <div className="shrink-0">{action}</div>}
+        {!visual && action && <div className="shrink-0">{action}</div>}
       </div>
+      {visual && action && (
+        <div className="flex items-center gap-3 rounded-2xl border border-primary/25 bg-secondary p-3 shadow-wp-xs sm:gap-4 sm:p-4">
+          <div className="size-20 shrink-0 overflow-hidden rounded-xl sm:size-24">{visual}</div>
+          <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            {(featureLabel || featureTitle) && (
+              <div className="min-w-0 space-y-1">
+                {featureLabel && (
+                  <p className="text-sm font-semibold text-muted-foreground">{featureLabel}</p>
+                )}
+                {featureTitle && (
+                  <p
+                    className="break-words text-base font-bold leading-snug text-foreground sm:text-lg"
+                    lang="en"
+                    dir="ltr"
+                  >
+                    {featureTitle}
+                  </p>
+                )}
+              </div>
+            )}
+            <div className="sm:shrink-0">{action}</div>
+          </div>
+        </div>
+      )}
       {(description || children) && (
         <div className="flex flex-wrap items-center gap-3">
           {description && (

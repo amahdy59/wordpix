@@ -188,9 +188,9 @@ export const ReviewMasteryReview = memo(function ReviewMasteryReview({ dispatch 
             <BookOpen className="size-4" aria-hidden />
             {t("masteryReview.badge")}
           </p>
-          <h1 className="font-black text-foreground text-2xl md:text-3xl leading-tight">
+          <h2 className="font-black text-foreground text-2xl md:text-3xl leading-tight">
             {t("masteryReview.title")}
-          </h1>
+          </h2>
           <p className="text-muted-foreground text-sm mt-2">{t("masteryReview.subtitle")}</p>
         </div>
         <p className="flex items-center gap-2 text-sm font-bold text-foreground shrink-0">

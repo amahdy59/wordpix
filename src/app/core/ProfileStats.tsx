@@ -28,7 +28,7 @@ import { AuthModal } from "../../features/auth/AuthModal";
 import { staggerContainer, staggerItem } from "../shared/animations";
 import { LearnerAvatar } from "../shared/LearnerAvatar";
 import { useI18n } from "../context/I18nContext";
-import { Button, EmptyState, PageContainer, PageHeader, Surface, ProgressBar } from "../shared";
+import { Button, PageContainer, Surface, ProgressBar } from "../shared";
 import { summarizeSkillMastery, type MasteryDimension } from "../../features/gamification/sm2";
 
 import { getReviewSchedule } from "../review/reviewSchedule";
@@ -170,16 +170,13 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
       >
         {showAuthModal && <AuthModal onClose={() => setShowAuthModal(false)} />}
 
-        <PageHeader
-          variant="plain"
-          title={t("profile.title")}
-          subtitle={t("profile.levelGoal", {
+        <p className="text-sm font-medium text-muted-foreground sm:text-base">
+          {t("profile.levelGoal", {
             level: progress.englishLevel,
             goal: t(`profile.goals.${progress.goal}`),
           })}
-        />
+        </p>
 
-        <RecentLearningSummary />
         <div className="grid gap-5 xl:grid-cols-[minmax(18rem,0.72fr)_minmax(0,1.28fr)] xl:items-stretch">
           {/* Profile identity and account actions */}
           <Surface
@@ -187,34 +184,34 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
             variant="card"
             radius="xl"
             padding="md"
-            className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between xl:flex-col xl:items-stretch"
+            className="flex flex-col gap-3"
           >
-            <motion.div variants={staggerItem} className="flex flex-row items-center gap-4">
+            <motion.div
+              variants={staggerItem}
+              className="flex min-w-0 flex-wrap items-center gap-4"
+            >
               <div className="relative size-12 md:size-16 shrink-0 rounded-full overflow-hidden border-[3px] border-primary shadow-wp-xs">
                 <LearnerAvatar />
               </div>
 
-              <div className="flex flex-col items-start gap-1">
-                <div className="flex flex-wrap items-center gap-2 mt-1">
+              <div className="min-w-0 flex flex-1 flex-col items-stretch gap-1">
+                <p className="font-bold text-foreground">{t("profile.learnerLabel")}</p>
+                {progress.streak > 0 && (
                   <span className="bg-secondary text-primary font-sans font-semibold text-sm px-3 py-1 rounded-full border border-primary/20 flex items-center gap-1.5">
                     <Flame className="size-3.5 text-wp-amber-foreground" />
-                    {progress.streak > 0
-                      ? t("profile.streakActive", { streak: progress.streak })
-                      : t("profile.streakReady")}
+                    {t("profile.streakActive", { streak: progress.streak })}
                   </span>
-                  {progress.streak > 0 && progress.streakFreezeAvailable > 0 && (
-                    <span className="bg-secondary text-foreground font-sans font-medium text-xs px-2.5 py-1 rounded-full border border-border flex items-center gap-1.5">
-                      <ShieldCheck className="size-3.5 text-wp-green" />
-                      {t("profile.streakShieldActive")}
-                    </span>
-                  )}
-                </div>
-                <p className="text-sm text-muted-foreground font-medium mt-1">
+                )}
+                {progress.streak > 0 && progress.streakFreezeAvailable > 0 && (
+                  <span className="bg-secondary text-foreground font-sans font-medium text-xs px-2.5 py-1 rounded-full border border-border flex items-center gap-1.5">
+                    <ShieldCheck className="size-3.5 text-wp-green" />
+                    {t("profile.streakShieldActive")}
+                  </span>
+                )}
+                <p className="text-sm text-muted-foreground font-medium">
                   {user
                     ? t("profile.signedInStatus", { defaultValue: "Signed in · Cloud sync active" })
-                    : t("profile.guestStorageStatus", {
-                        defaultValue: "Stored on this device · Sign in to back up and sync",
-                      })}
+                    : t("profile.savedOnDevice")}
                 </p>
               </div>
             </motion.div>
@@ -239,9 +236,7 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
                 onClick={() => dispatch({ type: "GO", to: "settings" })}
                 aria-label={t("settings.title")}
                 iconLeft={<Sliders className="size-4" aria-hidden />}
-              >
-                <span>{t("settings.title")}</span>
-              </Button>
+              ></Button>
               {user ? (
                 <Button
                   variant="secondary"
@@ -254,6 +249,7 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
                 </Button>
               ) : (
                 <Button
+                  variant="outline"
                   size="sm"
                   onClick={() => setShowAuthModal(true)}
                   iconLeft={<UserIcon className="size-4" aria-hidden />}
@@ -263,99 +259,108 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
               )}
             </motion.div>
 
-            <div className="flex flex-col gap-3">
-              <label className="flex flex-col gap-1 text-sm font-semibold">
-                <span id="profile-learning-goal">{t("profile.editGoal")}</span>
-                <select
-                  aria-labelledby="profile-learning-goal"
-                  value={progress.goal}
-                  onChange={(event) => {
-                    const goal = event.target.value;
-                    if (
-                      goal === "everyday" ||
-                      goal === "travel" ||
-                      goal === "work" ||
-                      goal === "school" ||
-                      goal === "conversation"
-                    ) {
-                      setPreferences({ goal });
-                    }
-                  }}
-                  className="min-h-11 rounded-xl border border-border bg-card px-3 text-foreground focus-visible:outline-2 focus-visible:outline-primary"
-                >
-                  {[
-                    ...new Set([
-                      "everyday",
-                      "travel",
-                      "work",
-                      "school",
-                      "conversation",
-                      progress.goal,
-                    ]),
-                  ].map((goal) => (
-                    <option key={goal} value={goal}>
-                      {t(`profile.goals.${goal}`)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="flex flex-col gap-1 text-sm font-semibold">
-                <span id="profile-daily-goal">{t("profile.editDailyGoal")}</span>
-                <select
-                  aria-labelledby="profile-daily-goal"
-                  value={progress.dailyGoalMinutes}
-                  onChange={(event) =>
-                    setPreferences({ dailyGoalMinutes: Number(event.target.value) })
-                  }
-                  className="min-h-11 rounded-xl border border-border bg-card px-3 text-foreground focus-visible:outline-2 focus-visible:outline-primary"
-                >
-                  {Array.from(new Set([5, 10, 15, 20, 30, progress.dailyGoalMinutes]))
-                    .sort((a, b) => a - b)
-                    .map((minutes) => (
-                      <option key={minutes} value={minutes}>
-                        {t("profile.goalMinutes", { minutes })}
+            <details className="rounded-xl border border-border bg-card px-3">
+              <summary className="flex min-h-11 cursor-pointer flex-wrap items-center justify-between gap-1 py-2 text-sm font-semibold text-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span>{t("profile.editGoal")}</span>
+                <span className="text-foreground">
+                  {t(`profile.goals.${progress.goal}`)} ·{" "}
+                  {t("profile.goalMinutes", { minutes: progress.dailyGoalMinutes })}
+                </span>
+              </summary>
+              <div className="flex flex-col gap-3 border-t border-border py-3">
+                <label className="flex flex-col gap-1 text-sm font-semibold">
+                  <span id="profile-learning-goal">{t("profile.editGoal")}</span>
+                  <select
+                    aria-labelledby="profile-learning-goal"
+                    value={progress.goal}
+                    onChange={(event) => {
+                      const goal = event.target.value;
+                      if (
+                        goal === "everyday" ||
+                        goal === "travel" ||
+                        goal === "work" ||
+                        goal === "school" ||
+                        goal === "conversation"
+                      ) {
+                        setPreferences({ goal });
+                      }
+                    }}
+                    className="min-h-11 rounded-xl border border-border bg-card px-3 text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+                  >
+                    {[
+                      ...new Set([
+                        "everyday",
+                        "travel",
+                        "work",
+                        "school",
+                        "conversation",
+                        progress.goal,
+                      ]),
+                    ].map((goal) => (
+                      <option key={goal} value={goal}>
+                        {t(`profile.goals.${goal}`)}
                       </option>
                     ))}
-                </select>
-              </label>
-            </div>
-            {/* Target CEFR Level Quick-Switcher */}
-            <motion.div
-              variants={staggerItem}
-              className="flex flex-col gap-1.5 border-t border-border pt-3 md:border-t-0 md:pt-0 xl:border-t xl:pt-3"
-            >
-              <p className="text-sm text-muted-foreground">
-                {t("ux.levelCoverage", { level: progress.englishLevel })}
-              </p>
-              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                {t("settings.targetLevel")}
-              </span>
-              <div
-                role="radiogroup"
-                aria-label={t("settings.targetLevel")}
-                className="flex flex-wrap items-center gap-1 rounded-xl border border-border bg-muted/40 p-1"
-              >
-                {(["A1", "A2", "B1", "B2", "C1", "C2"] as const).map((lvl) => {
-                  const selected = progress.englishLevel === lvl;
-                  return (
-                    <button
-                      key={lvl}
-                      type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      onClick={() => setPreferences({ englishLevel: lvl })}
-                      className={`min-h-[44px] min-w-[44px] flex-1 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer ${
-                        selected
-                          ? "bg-primary text-primary-foreground shadow-wp-xs"
-                          : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-                      }`}
-                    >
-                      {lvl}
-                    </button>
-                  );
-                })}
+                  </select>
+                </label>
+                <label className="flex flex-col gap-1 text-sm font-semibold">
+                  <span id="profile-daily-goal">{t("profile.editDailyGoal")}</span>
+                  <select
+                    aria-labelledby="profile-daily-goal"
+                    value={progress.dailyGoalMinutes}
+                    onChange={(event) =>
+                      setPreferences({ dailyGoalMinutes: Number(event.target.value) })
+                    }
+                    className="min-h-11 rounded-xl border border-border bg-card px-3 text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+                  >
+                    {Array.from(new Set([5, 10, 15, 20, 30, progress.dailyGoalMinutes]))
+                      .sort((a, b) => a - b)
+                      .map((minutes) => (
+                        <option key={minutes} value={minutes}>
+                          {t("profile.goalMinutes", { minutes })}
+                        </option>
+                      ))}
+                  </select>
+                </label>
               </div>
-            </motion.div>
+              {/* Target CEFR Level Quick-Switcher */}
+              <motion.div
+                variants={staggerItem}
+                className="flex flex-col gap-1.5 border-t border-border pt-3 md:border-t-0 md:pt-0 xl:border-t xl:pt-3"
+              >
+                <p className="text-sm text-muted-foreground">
+                  {t("ux.levelCoverage", { level: progress.englishLevel })}
+                </p>
+                <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  {t("settings.targetLevel")}
+                </span>
+                <div
+                  role="radiogroup"
+                  aria-label={t("settings.targetLevel")}
+                  className="flex flex-wrap items-center gap-1 rounded-xl border border-border bg-muted/40 p-1"
+                >
+                  {(["A1", "A2", "B1", "B2", "C1", "C2"] as const).map((lvl) => {
+                    const selected = progress.englishLevel === lvl;
+                    return (
+                      <button
+                        key={lvl}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        onClick={() => setPreferences({ englishLevel: lvl })}
+                        className={`min-h-[44px] min-w-[44px] flex-1 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer ${
+                          selected
+                            ? "bg-primary text-primary-foreground shadow-wp-xs"
+                            : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                        }`}
+                      >
+                        {lvl}
+                      </button>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            </details>
           </Surface>
 
           <LegacyProgressNotice />
@@ -368,19 +373,32 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
             <h2 className="mb-3 font-sans text-lg font-bold text-foreground">
               {t("profile.retentionMeasures")}
             </h2>
+            {memoryValues.length > 0 && (
+              <Button
+                className="mb-3 self-start"
+                onClick={() => dispatch({ type: "GO", to: dueCount > 0 ? "practice" : "learn" })}
+              >
+                {dueCount > 0 ? t("profile.reviewDueWords") : t("profile.continueLearning")}
+              </Button>
+            )}
             {memoryValues.length === 0 ? (
-              <EmptyState
-                titleAs="p"
-                title={t("profile.statsEmptyTitle")}
-                description={t("profile.statsEmptyHint")}
-                icon={<Brain className="size-6" aria-hidden />}
-                className="min-h-48 flex-1"
-                action={
-                  <Button onClick={() => dispatch({ type: "GO", to: "learn" })}>
-                    {t("nav.learn")}
-                  </Button>
-                }
-              />
+              <Surface
+                variant="card"
+                radius="lg"
+                padding="md"
+                className="flex flex-col gap-3 sm:flex-row sm:items-center"
+              >
+                <Brain className="size-8 shrink-0 text-primary" aria-hidden />
+                <div className="min-w-0 flex-1">
+                  <p className="font-bold text-foreground">{t("profile.statsEmptyTitle")}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {t("profile.statsEmptyHint")}
+                  </p>
+                </div>
+                <Button onClick={() => dispatch({ type: "GO", to: "learn" })}>
+                  {t("nav.learn")}
+                </Button>
+              </Surface>
             ) : (
               <>
                 <dl className="grid grid-cols-2 gap-4 border-y border-border py-4 sm:grid-cols-3">
@@ -400,7 +418,9 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
                   <div className="flex items-center justify-between text-xs font-bold">
                     <span className="text-foreground">{t("lesson.retentionBalance")}</span>
                     <span className="text-primary font-black">
-                      {t("lesson.wordsTracked", { count: memoryValues.length })}
+                      {t(memoryValues.length === 1 ? "lesson.wordTracked" : "lesson.wordsTracked", {
+                        count: memoryValues.length,
+                      })}
                     </span>
                   </div>
                   <div
@@ -469,6 +489,8 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
           </motion.section>
         </div>
 
+        <RecentLearningSummary />
+
         <details
           open={skillSummaries.some((summary) => summary.attempts > 0)}
           className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-wp-xs"
@@ -504,12 +526,12 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
                     padding="none"
                     className="grid min-w-0 gap-3 py-4 sm:grid-cols-[minmax(10rem,0.7fr)_minmax(0,1.3fr)] sm:items-center"
                   >
-                    <div className="flex items-start gap-3">
+                    <div className="flex min-w-0 items-start gap-3">
                       <span className="flex size-11 shrink-0 items-center justify-center text-primary">
                         <Icon className="size-5" aria-hidden />
                       </span>
                       <div className="min-w-0">
-                        <h3 className="font-sans text-base font-bold text-foreground">
+                        <h3 className="font-sans text-base font-bold text-foreground break-words">
                           {meta.label}
                         </h3>
                       </div>
@@ -538,7 +560,7 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
                         />
                       </div>
                     ) : (
-                      <p className="font-sans text-sm font-semibold text-muted-foreground">
+                      <p className="min-w-0 break-words font-sans text-sm font-semibold text-muted-foreground">
                         {t("profile.skillNotPracticed")}
                       </p>
                     )}

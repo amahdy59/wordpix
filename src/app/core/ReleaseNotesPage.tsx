@@ -18,7 +18,7 @@ export function ReleaseNotesPage({ dispatch }: { dispatch: React.Dispatch<Action
         </button>
         <header className="space-y-3">
           <History className="size-8 text-primary" aria-hidden />
-          <h1 className="text-3xl font-bold text-foreground">{t("releaseNotes.pageTitle")}</h1>
+          <h2 className="text-3xl font-bold text-foreground">{t("releaseNotes.pageTitle")}</h2>
           <p className="max-w-prose text-base leading-relaxed text-muted-foreground">
             {t("releaseNotes.pageDescription")}
           </p>

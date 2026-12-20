@@ -8,7 +8,7 @@ import {
 } from "../data/courseCatalog";
 import { CANONICAL_STAGE_COUNT, MAX_LESSON_STAGE_COUNT } from "../lesson/lessonSequence";
 
-export const ONBOARD_STEPS: OnboardStep[] = ["splash", "partners", "language", "ready"];
+export const ONBOARD_STEPS: OnboardStep[] = ["splash", "language"];
 export const TABBED_IDS: ReadonlySet<string> = new Set([
   "home",
   "learn",
@@ -27,6 +27,8 @@ export function reducer(state: Screen, action: Action): Screen {
   if (action.type === "RESUME_LESSON") return readLessonResume(action.unitId) ?? state;
   if (action.type === "ONBOARD_NEXT") {
     if (state.id !== "onboarding") return state;
+    if (state.step === "partners") return { id: "onboarding", step: "language" };
+    if (state.step === "ready") return { id: "home" };
     const i = ONBOARD_STEPS.indexOf(state.step);
     return i < ONBOARD_STEPS.length - 1
       ? { id: "onboarding", step: ONBOARD_STEPS[i + 1] }
@@ -34,6 +36,8 @@ export function reducer(state: Screen, action: Action): Screen {
   }
   if (action.type === "ONBOARD_BACK") {
     if (state.id !== "onboarding") return state;
+    if (state.step === "partners") return { id: "onboarding", step: "splash" };
+    if (state.step === "ready") return { id: "onboarding", step: "language" };
     const i = ONBOARD_STEPS.indexOf(state.step);
     return i > 0 ? { id: "onboarding", step: ONBOARD_STEPS[i - 1] } : state;
   }

@@ -1,12 +1,65 @@
 {
-  "version": "0.1.131",
+  "version": "0.1.132",
   "notes": [
-    "Offline text readiness is verified after reopening. Check saved audio, resume story practice, and see which words need another try."
+    "Start learning sooner, find your next lesson and learning map from Home, and choose photos or icons for browsing."
   ],
   "notesAr": [
-    "يتم التحقّق من جاهزية النصوص دون اتصال بعد إعادة الفتح. تحقّق من الصوت المحفوظ واستأنف تدريب القصص واعرف الكلمات التي تحتاج إلى محاولة أخرى."
+    "ابدأ التعلّم بخطوات أقل، واعثر على درسك التالي وخريطة التعلّم من الرئيسية، واختر الصور أو الأيقونات أثناء التصفح."
   ],
   "releases": [
+    {
+      "id": "0.1.132",
+      "version": "0.1.132",
+      "date": "2026-12-20",
+      "title": {
+        "en": "Clearer screens and a faster start",
+        "ar": "شاشات أوضح وبداية أسرع"
+      },
+      "changes": [
+        {
+          "id": "shorter-start",
+          "category": "improved",
+          "en": "Choose your level and goal, then open the suggested starting unit without extra introduction screens.",
+          "ar": "اختر مستواك وهدفك، ثم افتح الوحدة المقترحة للبدء دون شاشات تمهيدية إضافية."
+        },
+        {
+          "id": "home-next-actions",
+          "category": "improved",
+          "en": "Home brings together your next lesson, reviews, learning map, daily target, and course shortcuts, with the next session's word count and time estimate.",
+          "ar": "تجمع الرئيسية درسك التالي والمراجعات وخريطة التعلّم والهدف اليومي واختصارات الدورات، مع عدد كلمات الجلسة التالية ووقتها التقديري."
+        },
+        {
+          "id": "clear-goals-and-progress",
+          "category": "improved",
+          "en": "Level and goal choices take less space, manual level changes override placement correctly, and Profile offers a next learning action with clearer progress information.",
+          "ar": "أصبحت خيارات المستوى والهدف أكثر اختصارًا، ويُطبّق تغيير المستوى يدويًا بعد تحديد المستوى بشكل صحيح، ويعرض الملف الشخصي خطوة تعلّم تالية ومعلومات أوضح عن تقدمك."
+        },
+        {
+          "id": "visible-session-results",
+          "category": "fixed",
+          "en": "Completed lessons now open with their result title visible on phones, and the save confirmation stays readable.",
+          "ar": "تظهر نتيجة الدرس المكتمل من أعلى الشاشة على الهاتف، وتبقى رسالة حفظ التقدم واضحة."
+        },
+        {
+          "id": "large-text-reflow",
+          "category": "fixed",
+          "en": "Phone navigation, Practice, and Profile remain readable when text is enlarged.",
+          "ar": "تبقى علامات التنقل والتدريب والملف الشخصي واضحة عند تكبير النص على الهاتف."
+        },
+        {
+          "id": "browsing-artwork-choice",
+          "category": "added",
+          "en": "Choose photos or icons for browsing artwork without changing lesson content or progress.",
+          "ar": "اختر الصور أو الأيقونات أثناء التصفح دون تغيير محتوى الدروس أو تقدمك."
+        },
+        {
+          "id": "focused-learning-openings",
+          "category": "improved",
+          "en": "Learn, course, and unit openings show a clearer next action, with map and list views for the vocabulary path.",
+          "ar": "تعرض شاشات التعلّم والدورات والوحدات الخطوة التالية بوضوح، مع عرض الخريطة والقائمة لمسار المفردات."
+        }
+      ]
+    },
     {
       "id": "0.1.131",
       "version": "0.1.131",

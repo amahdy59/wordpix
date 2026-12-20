@@ -207,7 +207,7 @@ export const LessonCompleteResults = memo(function LessonCompleteResults({
 
       {/* ── Right / Mobile: Stats + Group Words ───────────────────────────── */}
       <div className="flex-1 flex flex-col justify-between min-h-0">
-        <div className="flex-1 flex flex-col items-center justify-center w-full max-w-md mx-auto px-6 gap-6 py-8 overflow-y-auto">
+        <div className="flex-1 flex flex-col items-center justify-start w-full max-w-md mx-auto px-6 gap-6 py-8 overflow-y-auto">
           {/* Mobile header */}
           <div className="lg:hidden flex flex-col items-center gap-3 text-center">
             <motion.div
@@ -268,14 +268,14 @@ export const LessonCompleteResults = memo(function LessonCompleteResults({
                 <CheckCircle2 className="size-4 text-wp-green" aria-hidden />
               </div>
               <div className="text-start min-w-0">
-                <p className="font-sans text-xs font-bold text-foreground truncate">
+                <p className="font-sans text-xs font-bold text-foreground">
                   {t(
                     saveStatus === "saved"
                       ? "lesson.progressSavedTitle"
                       : `reliability.${saveStatus}`
                   )}
                 </p>
-                <p className="font-sans text-[11px] text-muted-foreground truncate">
+                <p className="font-sans text-[11px] text-muted-foreground leading-snug">
                   {t(
                     saveStatus === "saved"
                       ? "lesson.progressSavedDevice"

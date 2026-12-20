@@ -21,10 +21,14 @@ import { Badge } from "../shared/Badge";
 import { CurriculumTopicCard } from "../shared/CurriculumTopicCard";
 import { ProgressBar } from "../shared/ProgressBar";
 import { FilterChip } from "../shared/FilterChip";
-import { PageHeader } from "../shared/PageHeader";
 import { PageContainer } from "../shared/PageContainer";
 import { staggerContainer, staggerItem } from "../shared/animations";
 import { useI18n } from "../context/I18nContext";
+import { BrowsingArtwork } from "../shared/BrowsingArtwork";
+import {
+  useBrowsingArtworkMode,
+  type BrowsingArtworkMode,
+} from "../shared/browsingArtworkPreference";
 import { resolveAssetUrl } from "../../utils/assetUrl";
 import { getUnitCurriculumDesign } from "../learning/curriculumModel";
 import { loadUnitVocabulary } from "../data/vocabulary";
@@ -61,6 +65,15 @@ const POPULAR_TOPICS = [
   { id: "restaurant", query: "food", labelKey: "explore.topicDining", icon: "🍽️" },
   { id: "bedroom", query: "home", labelKey: "explore.topicHome", icon: "🏡" },
   { id: "science-lab", query: "science", labelKey: "explore.topicScience", icon: "🌿" },
+] as const;
+
+const FEATURED_REFERENCE_UNIT_IDS = [
+  "numbers-counting",
+  "colors",
+  "fruits",
+  "living-room",
+  "airport",
+  "office",
 ] as const;
 
 function normalizeSearchText(text: string): string {
@@ -131,6 +144,7 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
   const { progress } = useProgress();
   const { t } = useI18n();
   const shortcutsEnabled = useDevicePreference("character-shortcuts");
+  const artworkMode = useBrowsingArtworkMode();
 
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedStageId, setSelectedStageId] = useState<string>("all");
@@ -483,10 +497,9 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
         animate="visible"
         className="flex w-full flex-col gap-4 sm:gap-6"
       >
-        {/* Page Header with Catalog Summary */}
+        {/* Compact catalog context */}
         <motion.div variants={staggerItem} className="flex flex-col gap-1">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <PageHeader variant="plain" title={t("nav.library")} />
             {overallStats.masteredWords > 0 && (
               <div className="flex items-center gap-2 rounded-full border border-primary/20 bg-secondary/80 px-3 py-1 text-xs font-semibold text-primary">
                 <Sparkles className="size-3.5" aria-hidden="true" />
@@ -934,6 +947,7 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
                       stats={unitStatsMap.get(unit.id)}
                       dispatch={dispatch}
                       t={t}
+                      artworkMode={artworkMode}
                     />
                   ))}
                 </div>
@@ -943,6 +957,33 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
         ) : (
           /* Default Browsing Mode: Grouped Stages with Visual Previews */
           <div className="flex flex-col gap-5 sm:gap-6">
+            {!hasActiveFilters && (
+              <section aria-labelledby="library-browse-topics" className="flex flex-col gap-3">
+                <h2 id="library-browse-topics" className="text-xl font-bold text-foreground">
+                  {t("explore.browseTopics")}
+                </h2>
+                <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+                  {FEATURED_REFERENCE_UNIT_IDS.map((unitId) => {
+                    const unit = COURSE_UNITS[unitId];
+                    return (
+                      <CurriculumTopicCard
+                        key={unit.id}
+                        title={unit.name}
+                        browsingArtwork={
+                          <BrowsingArtwork
+                            unitId={unit.id}
+                            imageSrc={unit.heroImage ? resolveAssetUrl(unit.heroImage) : undefined}
+                            mode={artworkMode}
+                            className="size-full rounded-none"
+                          />
+                        }
+                        onClick={() => handleGoToUnit(unit.id)}
+                      />
+                    );
+                  })}
+                </div>
+              </section>
+            )}
             {stageGroups
               .filter(({ stage }) => selectedStageId === "all" || selectedStageId === stage.id)
               .map((group) => {
@@ -1052,6 +1093,7 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
                               stats={unitStatsMap.get(unit.id)}
                               dispatch={dispatch}
                               t={t}
+                              artworkMode={artworkMode}
                             />
                           ))}
                         </motion.div>
@@ -1088,6 +1130,7 @@ interface UnitCardProps {
   };
   dispatch: React.Dispatch<Action>;
   t: (key: string, options?: Record<string, string | number>) => string;
+  artworkMode: BrowsingArtworkMode;
 }
 
 const UnitCard = memo(function UnitCard({
@@ -1095,6 +1138,7 @@ const UnitCard = memo(function UnitCard({
   stats,
   dispatch,
   t,
+  artworkMode,
   compact = false,
 }: UnitCardProps) {
   const curriculum = getUnitCurriculumDesign(unit);
@@ -1109,8 +1153,14 @@ const UnitCard = memo(function UnitCard({
       levelBadge={curriculum.cefr}
       isMastered={isComplete}
       title={unit.name}
-      imageSrc={unit.heroImage ? resolveAssetUrl(unit.heroImage) : undefined}
-      imageAlt={`${unit.name} visual learning scene`}
+      browsingArtwork={
+        <BrowsingArtwork
+          unitId={unit.id}
+          imageSrc={unit.heroImage ? resolveAssetUrl(unit.heroImage) : undefined}
+          mode={artworkMode}
+          className="size-full rounded-none"
+        />
+      }
       tooltipText={curriculum.outcome}
       statusIcon={<Play className="size-3.5 shrink-0" aria-hidden="true" />}
       statusText={t("explore.wordsBadge", { count: totalWords })}

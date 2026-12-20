@@ -9,6 +9,7 @@ import { CurriculumFilterTabs } from "../../shared/CurriculumFilterTabs";
 import { CurriculumHeroHeader } from "../../shared/CurriculumHeroHeader";
 import { resolveAssetUrl } from "../../../utils/assetUrl";
 import { Button, CurriculumTopicCard, EmptyState } from "../../shared";
+import { BrowsingArtwork } from "../../shared/BrowsingArtwork";
 
 interface Props {
   dispatch: React.Dispatch<Action>;
@@ -92,6 +93,17 @@ export function HadithCurriculumScreen({ dispatch }: Props) {
             { label: t("hadith.masteredLessons"), value: completed },
             { label: t("hadith.dueForReview"), value: due },
           ]}
+          featureTitle={nextLesson.title}
+          visual={
+            <BrowsingArtwork
+              unitId="hadith"
+              imageSrc={resolveAssetUrl(
+                `hadith/v1/images/${getHadithLessonThumbnail(nextLesson).imageRef}.png`
+              )}
+              className="size-full rounded-none"
+              eager
+            />
+          }
           action={
             <Button
               size="lg"
@@ -100,7 +112,14 @@ export function HadithCurriculumScreen({ dispatch }: Props) {
               className="sm:w-auto"
               iconLeft={<BookOpen className="size-5" aria-hidden />}
             >
-              {t("hadith.continueCurriculum", { number: nextLesson.number })}
+              {t(
+                state.hadithProgress[nextLesson.id]?.status === "mastered"
+                  ? "hadith.reviewCurriculum"
+                  : state.hadithProgress[nextLesson.id]
+                    ? "hadith.continueCurriculum"
+                    : "hadith.startCurriculum",
+                { number: nextLesson.number }
+              )}
             </Button>
           }
         >

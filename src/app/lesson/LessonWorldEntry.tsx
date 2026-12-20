@@ -22,6 +22,8 @@ import { useI18n } from "../../i18n";
 import { useLearner } from "../context/LearnerContext";
 import { unitWordMemory } from "../learning/wordIdentity";
 import { getUnitCurriculumDesign } from "../learning/curriculumModel";
+import { BrowsingArtwork } from "../shared/BrowsingArtwork";
+import { resolveAssetUrl } from "../../utils/assetUrl";
 import {
   getLessonStepLabels,
   getStoryStepIndex,
@@ -187,19 +189,27 @@ export const LessonWorldEntry = memo(function LessonWorldEntry({
         <div className="wp-container-content wp-layout-gutter py-4 lg:py-8 pb-[max(6rem,env(safe-area-inset-bottom))]">
           <div className="mb-6 flex flex-col gap-4">
             <div className="rounded-3xl border border-primary/30 bg-secondary p-5 sm:p-6 shadow-wp-xs">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm font-bold text-muted-foreground">
-                  {t("lesson.groupsStarted", {
-                    started: startedGroups,
-                    total: world.groups.length,
-                  })}
-                </span>
+              <div className="flex items-center gap-4">
+                <BrowsingArtwork
+                  unitId={world.id}
+                  imageSrc={world.heroImage ? resolveAssetUrl(world.heroImage) : undefined}
+                  className="size-24 sm:size-32"
+                  eager
+                />
+                <div className="min-w-0">
+                  <span className="text-sm font-bold text-muted-foreground">
+                    {t("lesson.groupsStarted", {
+                      started: startedGroups,
+                      total: world.groups.length,
+                    })}
+                  </span>
+                  <p className="mt-1 text-lg sm:text-2xl font-bold text-foreground leading-snug">
+                    {curriculum.outcome}
+                  </p>
+                </div>
               </div>
-              <p className="mt-2 text-xl sm:text-2xl font-bold text-foreground leading-snug">
-                {curriculum.outcome}
-              </p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-3">
+              <div className="mt-4 grid grid-cols-2 gap-2">
                 {recommendedGroup && (
                   <button
                     type="button"
@@ -208,7 +218,7 @@ export const LessonWorldEntry = memo(function LessonWorldEntry({
                         ? dispatch({ type: "RESUME_LESSON", unitId: world.id })
                         : handleStartGroup(recommendedGroup.id)
                     }
-                    className="min-h-12 rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="col-span-2 min-h-12 rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     {resume
                       ? t("ux.resume")
@@ -233,7 +243,9 @@ export const LessonWorldEntry = memo(function LessonWorldEntry({
                   >
                     <BookOpen className="size-4 shrink-0" aria-hidden="true" />
                     <span>
-                      {isHadithUnit ? t("hadith.startGuidedLesson") : t("lesson.studyMaterialsBtn")}
+                      {isHadithUnit
+                        ? t("hadith.startGuidedLesson")
+                        : t("lesson.studyReferenceShort")}
                     </span>
                     <ArrowRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
                   </button>

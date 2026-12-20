@@ -20,6 +20,8 @@ export interface CurriculumTopicCardProps {
   title: string;
   /** Image URL for the hero cover */
   imageSrc?: string;
+  /** Shared, mode-aware decorative artwork for browsing-only surfaces. */
+  browsingArtwork?: ReactNode;
   /** Alt text if image is informative; defaults to empty decorative string since card title labels the button */
   imageAlt?: string;
   /** Fallback icon when image is absent or fails to load */
@@ -62,6 +64,7 @@ export const CurriculumTopicCard = memo(function CurriculumTopicCard({
   eyebrow,
   title,
   imageSrc,
+  browsingArtwork,
   imageAlt = "",
   fallbackIcon,
   priority = false,
@@ -101,7 +104,9 @@ export const CurriculumTopicCard = memo(function CurriculumTopicCard({
         <div
           className={`relative shrink-0 overflow-hidden bg-muted/40 ${layout === "row" ? "aspect-square w-20 rounded-xl sm:w-24" : "aspect-[16/9] w-full border-b border-border/50"}`}
         >
-          {showImage ? (
+          {browsingArtwork ? (
+            browsingArtwork
+          ) : showImage ? (
             // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
             <img
               src={imageSrc}

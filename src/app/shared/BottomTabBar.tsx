@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { Home, Route, Library, Dumbbell, UserCircle } from "lucide-react";
 import type { TabId, Action } from "../types";
 
@@ -23,6 +23,35 @@ export const TABS: { id: TabId; labelKey: string; icon: React.ElementType }[] = 
 export const BottomTabBar = memo(function BottomTabBar({ activeTab }: Props) {
   const { t } = useI18n();
   const { state } = useLearner();
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [labelsNeedRoom, setLabelsNeedRoom] = useState(false);
+
+  useEffect(() => {
+    const tabs = tabsRef.current;
+    if (!tabs) return;
+    const update = () => {
+      const labels = tabs.querySelectorAll<HTMLElement>("[data-tab-label]");
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      if (!context) return;
+      const cellWidth = (tabs.clientWidth - 20) / 5;
+      const needsRoom = Array.from(labels).some((label) => {
+        const style = getComputedStyle(label);
+        context.font = style.font;
+        return context.measureText(label.textContent ?? "").width > cellWidth;
+      });
+      setLabelsNeedRoom(needsRoom);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(tabs);
+    void document.fonts?.ready.then(update);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [t]);
 
   return (
     <nav
@@ -30,7 +59,8 @@ export const BottomTabBar = memo(function BottomTabBar({ activeTab }: Props) {
       className="bg-background/95 backdrop-blur-xl border-t border-border shadow-wp-xs pb-[env(safe-area-inset-bottom)] lg:hidden select-none"
     >
       <div
-        className={`wp-bottom-tabs ${state.accessibility.textSize !== "standard" ? "wp-bottom-tabs-enlarged" : ""} items-stretch gap-0.5 px-1 py-1`}
+        ref={tabsRef}
+        className={`wp-bottom-tabs ${labelsNeedRoom || state.accessibility.textSize !== "standard" ? "wp-bottom-tabs-enlarged" : ""} items-stretch gap-0.5 px-1 py-1`}
       >
         {TABS.map(({ id, labelKey, icon: Icon }) => {
           const isActive = id === activeTab;
@@ -59,7 +89,8 @@ export const BottomTabBar = memo(function BottomTabBar({ activeTab }: Props) {
                 <Icon className="size-5" aria-hidden />
               </div>
               <span
-                className={`font-sans text-xs leading-tight text-center [overflow-wrap:anywhere] max-w-full px-0.5 ${
+                data-tab-label
+                className={`font-sans text-xs leading-tight text-center break-words max-w-full px-0.5 ${
                   isActive ? "font-bold text-primary" : "font-semibold text-muted-foreground"
                 }`}
               >
