@@ -16,6 +16,10 @@ try {
   const { loadUnitVocabulary } = await load("app/data/vocabulary.ts");
   const { loadLessonUsage } = await load("app/data/usageRegistry.ts");
   const { getRichSentence } = await load("app/exercises/exerciseContent.ts");
+  const { getAuthoredSentence } = await load(
+    "app/exercises/content/authoredLessonContent.ts"
+  );
+  const { loadUnitSentenceMedia } = await load("app/content/sentenceMediaStore.ts");
   const { resolveSentenceMedia } = await load("app/content/sentenceMedia.ts");
   const { getSuppliedSceneMedia } = await load("app/content/suppliedMedia.ts");
   const { isReviewedImageHeld } = await load("app/content/reviewedImageHolds.ts");
@@ -29,6 +33,7 @@ try {
     });
   for (const [unitId, unit] of Object.entries(COURSE_UNITS)) {
     const words = new Map((await loadUnitVocabulary(unitId)).map((word) => [word.id, word]));
+    await loadUnitSentenceMedia(unitId);
     for (const group of unit.groups) {
       const usage = await loadLessonUsage(group.id);
       for (const wordId of group.wordIds) {
@@ -36,7 +41,7 @@ try {
         if (!word) throw new Error(`Missing vocabulary: ${unitId}/${wordId}`);
         add({ kind: "vocabulary", unitId, lessonId: group.id, wordId, text: word.label }, word.img);
         const sentences = new Set([
-          getRichSentence(word, usage).full,
+          getAuthoredSentence(wordId)?.full ?? getRichSentence(word, usage).full,
           getRichSentence(word, usage, 1).full,
         ]);
         for (const text of sentences)

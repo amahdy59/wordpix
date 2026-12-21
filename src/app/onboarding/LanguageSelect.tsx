@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Action } from "../types";
 import { StatusBar } from "../shared/StatusBar";
 import { HomeIndicator } from "../shared/HomeIndicator";
@@ -67,23 +67,42 @@ const GOAL_OPTIONS: Array<{ id: LearnerGoal; labelKey: string }> = [
   { id: "conversation", labelKey: "onboarding.goalConversation" },
 ];
 
+// Keep the draft while the learner moves between the two onboarding steps.
+let onboardingDraft: {
+  level: EnglishLevel;
+  goalMinutes: number;
+  goal: LearnerGoal;
+  placement: PlacementRecommendation | null;
+} = { level: "A1", goalMinutes: 10, goal: "everyday", placement: null };
+
 export function LanguageSelect({ dispatch }: Props) {
   const { t } = useI18n();
-  const [level, setLevel] = useState<EnglishLevel>("A1");
-  const [goalMinutes, setGoalMinutes] = useState<number>(10);
-  const [selectedGoal, setSelectedGoal] = useState<LearnerGoal>("everyday");
+  const [level, setLevel] = useState<EnglishLevel>(() => onboardingDraft.level);
+  const [goalMinutes, setGoalMinutes] = useState<number>(() => onboardingDraft.goalMinutes);
+  const [selectedGoal, setSelectedGoal] = useState<LearnerGoal>(() => onboardingDraft.goal);
   const [isPlacementOpen, setIsPlacementOpen] = useState(false);
-  const [placement, setPlacement] = useState<PlacementRecommendation | null>(null);
+  const [placement, setPlacement] = useState<PlacementRecommendation | null>(
+    () => onboardingDraft.placement
+  );
   const { setPreferences } = useProgress();
+
+  useEffect(() => {
+    onboardingDraft = { level, goalMinutes, goal: selectedGoal, placement };
+  }, [level, goalMinutes, selectedGoal, placement]);
 
   const handleStart = () => {
     setPreferences({
       englishLevel: level,
-      startingUnitId: getStartingUnitForLevel(level),
+      startingUnitId: placement?.startingUnitId ?? getStartingUnitForLevel(level),
       dailyGoalMinutes: goalMinutes,
       goal: selectedGoal,
     });
-    dispatch({ type: "ONBOARD_NEXT" });
+    dispatch({
+      type: "GO",
+      to: "lesson-entry",
+      unitId: placement?.startingUnitId ?? getStartingUnitForLevel(level),
+      returnTo: "home",
+    });
   };
 
   const handlePlacementComplete = (recommendation: PlacementRecommendation) => {
@@ -99,7 +118,7 @@ export function LanguageSelect({ dispatch }: Props) {
   };
 
   return (
-    <div className="bg-background flex flex-col md:flex-row min-h-dvh md:min-h-[560px] relative overflow-hidden">
+    <div className="bg-background flex flex-col md:flex-row min-h-dvh md:h-dvh md:min-h-[560px] relative overflow-hidden">
       <StatusBar />
       <PlacementQuizModal
         isOpen={isPlacementOpen}
@@ -146,7 +165,7 @@ export function LanguageSelect({ dispatch }: Props) {
       </div>
 
       {/* ── Right Column / Mobile Layout ────────────────────────────────────── */}
-      <div className="flex-1 flex flex-col justify-between p-6 md:p-8 xl:p-12 min-h-dvh md:min-h-0 overflow-y-auto">
+      <div className="flex-1 flex flex-col justify-between p-6 pb-28 md:h-full md:p-8 xl:p-12 min-h-dvh md:min-h-0 overflow-y-auto">
         <header className="w-full flex items-center justify-between z-10 shrink-0 mb-4">
           <span className="font-sans font-black text-foreground text-lg tracking-tight">
             {t("onboarding.yourGoal")}
@@ -157,7 +176,7 @@ export function LanguageSelect({ dispatch }: Props) {
         </header>
 
         {/* Main Content */}
-        <div className="flex-1 flex flex-col items-start w-full max-w-md mx-auto md:mx-0 gap-6 z-10">
+        <div className="flex-1 flex flex-col items-start w-full max-w-md mx-auto md:mx-0 gap-4 z-10">
           <div>
             <h1 className="font-sans font-black text-foreground text-2xl md:text-3xl leading-tight">
               {t("onboarding.chooseLevel")}
@@ -171,49 +190,59 @@ export function LanguageSelect({ dispatch }: Props) {
           <div
             role="radiogroup"
             aria-label={t("onboarding.selectProficiency")}
-            className="w-full flex flex-col gap-2.5"
+            className="w-full flex flex-col gap-2"
           >
             {LEVELS.map((item) => {
               const isSelected = level === item.tag;
               return (
-                <button
+                <label
                   key={item.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={isSelected}
-                  onClick={() => setLevel(item.tag)}
-                  className={`w-full text-start p-4 rounded-2xl border transition-all flex items-center justify-between min-h-[60px] ${
+                  className={`relative w-full cursor-pointer text-start p-2.5 rounded-xl border motion-safe:transition-colors flex items-center justify-between gap-2 min-h-14 ${
                     isSelected
                       ? "bg-secondary border-primary border-[2px] shadow-wp-xs"
                       : "bg-wp-card border-border hover:border-primary/40"
-                  } focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary`}
+                  } has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary`}
                 >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`size-10 rounded-xl flex items-center justify-center font-sans font-black text-xs shrink-0 ${
+                  <input
+                    className="sr-only"
+                    type="radio"
+                    name="starting-level"
+                    value={item.tag}
+                    checked={isSelected}
+                    onChange={() => {
+                      setLevel(item.tag);
+                      setPlacement(null);
+                    }}
+                  />
+                  <span className="flex items-center gap-3">
+                    <span
+                      className={`size-8 rounded-lg flex items-center justify-center font-sans font-black text-xs shrink-0 ${
                         isSelected
                           ? "bg-primary text-primary-foreground"
                           : "bg-muted text-muted-foreground border border-border"
                       }`}
                     >
                       {item.tag}
-                    </div>
-                    <div>
-                      <p className="font-sans font-bold text-foreground text-base leading-tight">
+                    </span>
+                    <span>
+                      <span className="block font-sans font-bold text-foreground text-sm leading-tight">
                         {t(item.titleKey)}
-                      </p>
-                      <p className="font-sans text-muted-foreground text-xs mt-0.5">
+                      </span>
+                      <span className="block font-sans text-muted-foreground text-xs mt-0.5">
                         {t(item.subtitleKey)}
-                      </p>
-                    </div>
-                  </div>
+                      </span>
+                    </span>
+                  </span>
 
                   {isSelected && (
-                    <div className="size-6 rounded-full bg-primary flex items-center justify-center shrink-0">
-                      <Check className="size-3.5 text-primary-foreground" />
-                    </div>
+                    <span
+                      className="size-5 rounded-full bg-primary flex items-center justify-center shrink-0"
+                      aria-hidden
+                    >
+                      <Check className="size-3 text-primary-foreground" />
+                    </span>
                   )}
-                </button>
+                </label>
               );
             })}
 
@@ -299,34 +328,32 @@ export function LanguageSelect({ dispatch }: Props) {
             <h2 id="goal-group-heading" className="font-sans font-bold text-foreground text-sm">
               {t("onboarding.whyLearningHeading")}
             </h2>
-            <div className="grid grid-cols-2 gap-2">
-              {GOAL_OPTIONS.map((g) => (
-                <button
-                  key={g.id}
-                  type="button"
-                  onClick={() => setSelectedGoal(g.id)}
-                  aria-pressed={selectedGoal === g.id}
-                  className={`py-2.5 px-3 rounded-xl border text-xs font-sans font-semibold motion-safe:transition-colors min-h-[44px] text-center focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                    selectedGoal === g.id
-                      ? "bg-secondary border-primary border-[2px] text-primary font-bold shadow-xs"
-                      : "bg-wp-card border-border text-muted-foreground hover:border-primary/40"
-                  }`}
-                >
-                  {t(g.labelKey)}
-                </button>
+            <select
+              aria-labelledby="goal-group-heading"
+              value={selectedGoal}
+              onChange={(event) => {
+                const option = GOAL_OPTIONS.find((goal) => goal.id === event.target.value);
+                if (option) setSelectedGoal(option.id);
+              }}
+              className="min-h-12 w-full rounded-xl border border-border bg-card px-3 text-sm font-semibold text-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {GOAL_OPTIONS.map((goal) => (
+                <option key={goal.id} value={goal.id}>
+                  {t(goal.labelKey)}
+                </option>
               ))}
-            </div>
+            </select>
           </div>
         </div>
 
         {/* Footer CTA */}
-        <footer className="w-full max-w-md mx-auto md:mx-0 pt-4 shrink-0 z-10">
-          <div className="flex flex-col sm:flex-row items-center gap-2.5">
+        <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-background/95 px-6 py-3 shadow-wp-lg backdrop-blur-md md:sticky md:bottom-1 md:w-full md:max-w-md md:mx-0 md:border-0 md:bg-background md:px-0 md:pt-4 md:pb-0 md:shadow-none md:backdrop-blur-none">
+          <div className="mx-auto flex max-w-md flex-row items-center gap-2.5 md:mx-0">
             <button
               type="button"
               onClick={() => dispatch({ type: "ONBOARD_BACK" })}
               aria-label={t("onboarding.backStep")}
-              className="w-full sm:w-auto px-5 py-4 bg-card border border-border text-foreground rounded-xl font-sans font-bold text-sm min-h-[52px]
+              className="shrink-0 px-4 py-4 bg-card border border-border text-foreground rounded-xl font-sans font-bold text-sm min-h-[52px]
                 hover:border-primary/40 hover:bg-muted transition-colors flex items-center justify-center gap-2
                 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
@@ -337,7 +364,7 @@ export function LanguageSelect({ dispatch }: Props) {
             <button
               type="button"
               onClick={handleStart}
-              className="w-full flex-1 bg-primary rounded-xl py-4 font-sans font-bold text-primary-foreground text-base min-h-[52px]
+              className="min-w-0 flex-1 bg-primary rounded-xl px-3 py-4 font-sans font-bold text-primary-foreground text-base min-h-[52px]
                 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary
                 shadow-sm transition-all flex items-center justify-center gap-2"
             >

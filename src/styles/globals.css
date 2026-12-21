@@ -647,9 +647,8 @@
 
   @container (max-width: 22em) {
     .wp-course-nav summary {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.125rem;
+      flex-wrap: nowrap;
+      gap: 0.5rem;
     }
   }
 
@@ -972,10 +971,15 @@ body {
   overscroll-behavior-y: none;
 }
 
-/* Keep all five destinations available at narrow widths and enlarged text sizes. */
+/* Keep all five destinations legible at narrow widths and enlarged text sizes. */
 .wp-bottom-tabs {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (max-width: 359px) {
+  .wp-bottom-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .wp-bottom-tabs-enlarged {
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -74,7 +74,7 @@ export const SettingsModal = memo(function SettingsModal({ isOpen, onClose }: Pr
   // Portalled to <body> so the #root inert background marking applies to the
   // whole app behind the dialog, matching the other modals.
   return createPortal(
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
       <div
         ref={containerRef}
         role="dialog"

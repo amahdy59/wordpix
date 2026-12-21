@@ -11,9 +11,10 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 interface DropdownMenuContextValue {
+  disclosure: boolean;
   isOpen: boolean;
   setIsOpen: (open: boolean) => void;
   close: () => void;
@@ -38,19 +39,20 @@ export interface DropdownMenuProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   defaultOpen?: boolean;
+  disclosure?: boolean;
   className?: string;
 }
 
 /**
  * Accessible Dropdown Menu Root
- * Conforms to WCAG 2.2 AAA with keyboard navigation, click-outside dismissal,
- * Escape handling, and focus management.
+ * Supports command menus and disclosures that contain ordinary controls.
  */
 export function DropdownMenu({
   children,
   open: controlledOpen,
   onOpenChange,
   defaultOpen = false,
+  disclosure = false,
   className = "",
 }: DropdownMenuProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
@@ -113,6 +115,7 @@ export function DropdownMenu({
   return (
     <DropdownMenuContext.Provider
       value={{
+        disclosure,
         isOpen,
         setIsOpen,
         close,
@@ -122,7 +125,20 @@ export function DropdownMenu({
         menuRef,
       }}
     >
-      <div ref={containerRef} className={`relative inline-block ${className}`}>
+      {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions -- This wrapper observes focus leaving its focusable children. */}
+      <div
+        ref={containerRef}
+        onBlur={(event) => {
+          if (
+            disclosure &&
+            isOpen &&
+            event.relatedTarget &&
+            !event.currentTarget.contains(event.relatedTarget)
+          )
+            close();
+        }}
+        className={`relative inline-block ${className}`}
+      >
         {children}
       </div>
     </DropdownMenuContext.Provider>
@@ -146,10 +162,11 @@ export function DropdownMenuTrigger({
   className = "",
   disabled = false,
 }: DropdownMenuTriggerProps) {
-  const { isOpen, setIsOpen, triggerId, menuId, triggerRef, menuRef } = useDropdownMenuContext();
+  const { disclosure, isOpen, setIsOpen, triggerId, menuId, triggerRef, menuRef } =
+    useDropdownMenuContext();
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (disabled) return;
+    if (disabled || disclosure) return;
 
     if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
       event.preventDefault();
@@ -180,7 +197,7 @@ export function DropdownMenuTrigger({
       ref={triggerRef}
       id={triggerId}
       type="button"
-      aria-haspopup="menu"
+      aria-haspopup={disclosure ? undefined : "menu"}
       aria-expanded={isOpen}
       aria-controls={isOpen ? menuId : undefined}
       aria-label={ariaLabel}
@@ -190,7 +207,7 @@ export function DropdownMenuTrigger({
       onKeyDown={handleKeyDown}
       className={
         className ||
-        "inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-wp-card px-3 py-2 text-sm font-bold text-foreground shadow-wp-xs transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+        "inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-wp-card px-3 py-2 text-sm font-bold text-foreground shadow-wp-xs motion-safe:transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
       }
     >
       {icon}
@@ -212,7 +229,9 @@ export function DropdownMenuContent({
   className = "",
   sideOffset = 8,
 }: DropdownMenuContentProps) {
-  const { isOpen, close, menuId, triggerId, menuRef, triggerRef } = useDropdownMenuContext();
+  const { disclosure, isOpen, close, menuId, triggerId, menuRef, triggerRef } =
+    useDropdownMenuContext();
+  const reduceMotion = useReducedMotion();
   const [opensAbove, setOpensAbove] = useState(false);
 
   // Position detection to avoid viewport clipping
@@ -242,7 +261,7 @@ export function DropdownMenuContent({
 
   // Arrow key navigation inside menu
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (!menuRef.current) return;
+    if (disclosure || !menuRef.current) return;
 
     const items = Array.from(
       menuRef.current.querySelectorAll<HTMLButtonElement>(
@@ -286,19 +305,20 @@ export function DropdownMenuContent({
         <motion.div
           ref={menuRef}
           id={menuId}
-          role="menu"
+          role={disclosure ? "region" : "menu"}
+          data-dropdown-panel=""
           aria-labelledby={triggerId}
-          tabIndex={-1}
+          tabIndex={disclosure ? 0 : -1}
           onKeyDown={handleKeyDown}
-          initial={{ opacity: 0, scale: 0.96, y: opensAbove ? 4 : -4 }}
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: opensAbove ? 4 : -4 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.96, y: opensAbove ? 4 : -4 }}
-          transition={{ duration: 0.12 }}
+          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: opensAbove ? 4 : -4 }}
+          transition={{ duration: reduceMotion ? 0 : 0.12 }}
           style={{
             marginTop: opensAbove ? undefined : `${sideOffset}px`,
             marginBottom: opensAbove ? `${sideOffset}px` : undefined,
           }}
-          className={`absolute z-50 max-h-[min(32rem,calc(100dvh-4rem))] overflow-y-auto overscroll-contain rounded-2xl border border-border bg-wp-card p-1.5 shadow-wp-lg sm:shadow-wp-xl focus:outline-none ${alignmentClass} ${
+          className={`absolute z-50 max-h-[min(32rem,calc(100dvh-4rem))] overflow-y-auto overscroll-contain rounded-2xl border border-border bg-wp-card p-1.5 shadow-wp-lg sm:shadow-wp-xl focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-primary ${alignmentClass} ${
             opensAbove ? "bottom-full" : "top-full"
           } ${className}`}
         >
@@ -332,31 +352,33 @@ export function DropdownMenuItem({
   disabled = false,
   onClick,
   closeOnClick = true,
-  role = "button",
+  role,
   className = "",
   ariaLabel,
 }: DropdownMenuItemProps) {
-  const { close } = useDropdownMenuContext();
+  const { close, disclosure, triggerRef } = useDropdownMenuContext();
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     if (disabled) return;
     onClick?.(event);
     if (closeOnClick) {
+      if (disclosure) triggerRef.current?.focus();
       close();
     }
   };
 
+  const itemRole = role ?? (disclosure ? "button" : "menuitem");
   const isDestructive = variant === "destructive";
 
   return (
     <button
       type="button"
-      role={role}
+      role={itemRole}
       disabled={disabled}
       aria-disabled={disabled}
       aria-label={ariaLabel}
       onClick={handleClick}
-      className={`group flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-start text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-offset-1 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`group flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-start text-sm font-semibold motion-safe:transition-colors focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-offset-1 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 ${
         isDestructive
           ? "text-wp-rose hover:bg-wp-rose-light/40 hover:text-wp-rose focus:bg-wp-rose-light/40"
           : "text-foreground hover:bg-muted hover:text-foreground focus:bg-muted"
@@ -365,7 +387,7 @@ export function DropdownMenuItem({
       <div className="flex min-w-0 items-center gap-3">
         {icon && (
           <span
-            className={`shrink-0 transition-colors ${
+            className={`shrink-0 motion-safe:transition-colors ${
               isDestructive
                 ? "text-wp-rose group-hover:text-wp-rose"
                 : "text-muted-foreground group-hover:text-foreground"
@@ -415,8 +437,10 @@ export function DropdownMenuToggleItem({
   disabled = false,
   className = "",
   ariaLabel,
-  role = "button",
+  role,
 }: DropdownMenuToggleItemProps) {
+  const { disclosure } = useDropdownMenuContext();
+  const itemRole = role ?? (disclosure ? "button" : "menuitemcheckbox");
   const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if (disabled) return;
@@ -426,19 +450,19 @@ export function DropdownMenuToggleItem({
   return (
     <button
       type="button"
-      role={role}
-      aria-pressed={role === "button" ? checked : undefined}
-      aria-checked={role === "menuitemcheckbox" ? checked : undefined}
+      role={itemRole}
+      aria-pressed={itemRole === "button" ? checked : undefined}
+      aria-checked={itemRole === "menuitemcheckbox" ? checked : undefined}
       aria-label={ariaLabel}
       disabled={disabled}
       aria-disabled={disabled}
       onClick={handleClick}
-      className={`group flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-start transition-colors hover:bg-muted focus:bg-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-offset-1 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
+      className={`group flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-start motion-safe:transition-colors hover:bg-muted focus:bg-muted focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-offset-1 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
     >
       <div className="flex min-w-0 items-center gap-3">
         {icon && (
           <span
-            className="shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
+            className="shrink-0 text-muted-foreground motion-safe:transition-colors group-hover:text-foreground"
             aria-hidden="true"
           >
             {icon}
@@ -460,7 +484,7 @@ export function DropdownMenuToggleItem({
         )}
         {/* Modern Toggle Switch Control */}
         <span
-          className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out ${
+          className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full motion-safe:transition-colors duration-200 ease-in-out ${
             checked ? "bg-primary" : "bg-muted-foreground/30"
           }`}
           aria-hidden="true"

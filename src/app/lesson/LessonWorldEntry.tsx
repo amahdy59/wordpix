@@ -22,6 +22,8 @@ import { useI18n } from "../../i18n";
 import { useLearner } from "../context/LearnerContext";
 import { unitWordMemory } from "../learning/wordIdentity";
 import { getUnitCurriculumDesign } from "../learning/curriculumModel";
+import { BrowsingArtwork } from "../shared/BrowsingArtwork";
+import { resolveAssetUrl } from "../../utils/assetUrl";
 import {
   getLessonStepLabels,
   getStoryStepIndex,
@@ -157,13 +159,13 @@ export const LessonWorldEntry = memo(function LessonWorldEntry({
 
   return (
     <div className="h-dvh bg-background flex flex-col overflow-hidden">
-      <header className="shrink-0 flex items-center justify-between gap-3 p-4 lg:px-8 border-b border-border bg-wp-card">
-        <div className="flex items-center gap-3 min-w-0">
+      <header className="shrink-0 flex flex-wrap items-center justify-between gap-3 p-4 lg:px-8 border-b border-border bg-wp-card">
+        <div className="flex max-w-full items-center gap-3 min-w-0">
           <button
             type="button"
             aria-label={t("action.back")}
             onClick={() => dispatch({ type: "GO", to: returnTo })}
-            className="min-h-11 min-w-11 px-3 inline-flex items-center justify-center gap-2 rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="min-h-11 min-w-11 shrink-0 px-3 inline-flex items-center justify-center gap-2 rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <ArrowRight className="size-5 rotate-180 rtl:rotate-0" aria-hidden />
             <span className="hidden sm:inline">{t("action.back")}</span>
@@ -186,20 +188,28 @@ export const LessonWorldEntry = memo(function LessonWorldEntry({
       <section aria-label={t("lesson.selectWordGroup")} className="flex-1 overflow-y-auto min-h-0">
         <div className="wp-container-content wp-layout-gutter py-4 lg:py-8 pb-[max(6rem,env(safe-area-inset-bottom))]">
           <div className="mb-6 flex flex-col gap-4">
-            <div className="rounded-3xl border border-primary/30 bg-secondary p-5 sm:p-6 shadow-wp-xs">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm font-bold text-muted-foreground">
-                  {t("lesson.groupsStarted", {
-                    started: startedGroups,
-                    total: world.groups.length,
-                  })}
-                </span>
+            <div className="@container rounded-3xl border border-primary/30 bg-secondary p-5 sm:p-6 shadow-wp-xs">
+              <div className="flex flex-col items-stretch gap-3 @min-[28rem]:flex-row @min-[28rem]:items-center">
+                <BrowsingArtwork
+                  unitId={world.id}
+                  imageSrc={world.heroImage ? resolveAssetUrl(world.heroImage) : undefined}
+                  className="h-28 w-full border border-border @min-[28rem]:h-36 @min-[28rem]:w-44"
+                  eager
+                />
+                <div className="min-w-0">
+                  <span className="text-sm font-bold text-muted-foreground">
+                    {t("lesson.groupsStarted", {
+                      started: startedGroups,
+                      total: world.groups.length,
+                    })}
+                  </span>
+                  <p className="mt-1 text-lg sm:text-2xl font-bold text-foreground leading-snug">
+                    {curriculum.outcome}
+                  </p>
+                </div>
               </div>
-              <p className="mt-2 text-xl sm:text-2xl font-bold text-foreground leading-snug">
-                {curriculum.outcome}
-              </p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-3">
+              <div className="mt-4 grid grid-cols-1 gap-2 @min-[17rem]:grid-cols-2">
                 {recommendedGroup && (
                   <button
                     type="button"
@@ -208,7 +218,7 @@ export const LessonWorldEntry = memo(function LessonWorldEntry({
                         ? dispatch({ type: "RESUME_LESSON", unitId: world.id })
                         : handleStartGroup(recommendedGroup.id)
                     }
-                    className="min-h-12 rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="col-span-full min-h-12 rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     {resume
                       ? t("ux.resume")
@@ -233,7 +243,9 @@ export const LessonWorldEntry = memo(function LessonWorldEntry({
                   >
                     <BookOpen className="size-4 shrink-0" aria-hidden="true" />
                     <span>
-                      {isHadithUnit ? t("hadith.startGuidedLesson") : t("lesson.studyMaterialsBtn")}
+                      {isHadithUnit
+                        ? t("hadith.startGuidedLesson")
+                        : t("lesson.studyReferenceShort")}
                     </span>
                     <ArrowRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
                   </button>
@@ -480,7 +492,7 @@ export const LessonWorldEntry = memo(function LessonWorldEntry({
                             <p className="font-sans font-bold text-sm text-foreground tracking-normal">
                               {t("lesson.lessonOptions")}
                             </p>
-                            <p className="font-sans text-sm text-muted-foreground truncate">
+                            <p className="font-sans text-sm text-muted-foreground break-words">
                               {g.name}
                             </p>
                           </div>
@@ -631,7 +643,7 @@ export const LessonWorldEntry = memo(function LessonWorldEntry({
                                   >
                                     <span className="text-base">{item.icon}</span>
                                     <div className="flex-1 min-w-0">
-                                      <p className="font-sans font-medium text-sm truncate">
+                                      <p className="font-sans font-medium text-sm break-words">
                                         {item.step + 1}. {t(`ux.exercises.${item.exercise}`)}
                                       </p>
                                     </div>

@@ -89,7 +89,7 @@ export function useExerciseHotkeys({
       const overlayOpen =
         typeof document !== "undefined" &&
         document.querySelector(
-          '[role="dialog"][aria-modal="true"], [role="alertdialog"], [role="menu"]'
+          '[role="dialog"][aria-modal="true"], [role="alertdialog"], [role="menu"], [data-dropdown-panel]'
         ) !== null;
       if (overlayOpen) return;
 

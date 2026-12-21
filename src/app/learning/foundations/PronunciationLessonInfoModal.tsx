@@ -74,7 +74,14 @@ export function PronunciationLessonInfoModal({
         </div>
 
         {/* Modal Scrollable Content */}
-        <div className="flex-1 space-y-5 overflow-y-auto p-5 sm:p-6 overscroll-contain">
+        <div
+          role="region"
+          aria-labelledby="pronunciation-modal-title"
+          // Keyboard users need a tab stop inside this scrollable region.
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+          tabIndex={0}
+          className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain p-5 focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-primary sm:p-6"
+        >
           {/* Pedagogical Objective (Preserved in full!) */}
           <div>
             <h3 className="text-sm font-black uppercase tracking-wider text-muted-foreground">

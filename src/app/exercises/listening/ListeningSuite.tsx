@@ -150,11 +150,12 @@ export const ExListeningDictationSprint = memo(function ExListeningDictationSpri
 
             {result ? (
               <PrimaryButton
+                variant="brand"
                 label={t("suites.backToExercises")}
                 onClick={() => dispatch({ type: "GO", to: "practice" })}
               />
             ) : (
-              <PrimaryButton label={t("suites.submitDictation")} type="submit" />
+              <PrimaryButton variant="brand" label={t("suites.submitDictation")} type="submit" />
             )}
           </form>
         </div>
@@ -197,6 +198,7 @@ export const ExListeningResults = memo(function ExListeningResults({ dispatch }:
         </div>
       </div>
       <PrimaryButton
+        variant="brand"
         label={t("suites.backToExercises")}
         onClick={() => dispatch({ type: "GO", to: "practice" })}
       />

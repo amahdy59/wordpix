@@ -6,9 +6,11 @@ export interface FilterChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   onToggle?: () => void;
   onClick?: () => void;
   count?: number;
+  countLabel?: string;
   icon?: ReactNode;
   size?: "sm" | "md";
   selectionMode?: "toggle" | "single";
+  appearance?: "chip" | "tile";
 }
 
 /**
@@ -23,9 +25,11 @@ export const FilterChip = forwardRef<HTMLButtonElement, FilterChipProps>(functio
     onToggle,
     onClick,
     count,
+    countLabel,
     icon,
     size = "md",
     selectionMode = "toggle",
+    appearance = "chip",
     disabled = false,
     type = "button",
     className = "",
@@ -44,6 +48,11 @@ export const FilterChip = forwardRef<HTMLButtonElement, FilterChipProps>(functio
     size === "sm"
       ? "min-h-[44px] px-3.5 py-1.5 text-xs rounded-xl gap-1.5"
       : "min-h-[44px] px-3 py-2 text-sm rounded-xl gap-2";
+  const labelClasses = selected
+    ? appearance === "tile"
+      ? "text-primary font-bold"
+      : "text-primary-foreground font-bold"
+    : "text-foreground font-semibold";
 
   return (
     <button
@@ -91,7 +100,9 @@ export const FilterChip = forwardRef<HTMLButtonElement, FilterChipProps>(functio
         ${sizeClasses}
         ${
           selected
-            ? "bg-primary text-primary-foreground border-primary font-bold shadow-wp-xs"
+            ? appearance === "tile"
+              ? "border-primary bg-secondary text-primary font-bold shadow-wp-xs"
+              : "bg-primary text-primary-foreground border-primary font-bold shadow-wp-xs"
             : "bg-wp-card border-border hover:border-primary/40 hover:bg-muted/40 text-foreground font-semibold"
         }
         ${className}`}
@@ -102,22 +113,19 @@ export const FilterChip = forwardRef<HTMLButtonElement, FilterChipProps>(functio
           {icon}
         </span>
       )}
-      <span
-        style={{ color: selected ? "var(--primary-foreground)" : "var(--foreground)" }}
-        className={`min-w-0 whitespace-normal leading-relaxed ${selected ? "text-primary-foreground font-bold" : "text-foreground font-semibold"}`}
-      >
-        {label}
-      </span>
+      <span className={`min-w-0 whitespace-normal leading-relaxed ${labelClasses}`}>{label}</span>
       {count !== undefined && (
         <span
-          className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-extrabold leading-none ${
+          className={`shrink-0 rounded-full px-1.5 py-0.5 ${appearance === "tile" ? "text-xs font-semibold leading-snug" : "text-[10px] font-extrabold leading-none"} ${
             selected
-              ? "border border-primary-foreground/60 text-primary-foreground"
+              ? appearance === "tile"
+                ? "border border-primary/40 text-primary"
+                : "border border-primary-foreground/60 text-primary-foreground"
               : "bg-muted text-muted-foreground"
           }`}
           aria-hidden="true"
         >
-          {count}
+          {countLabel ?? count}
         </span>
       )}
     </button>

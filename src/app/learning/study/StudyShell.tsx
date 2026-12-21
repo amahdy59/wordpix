@@ -275,10 +275,10 @@ export function StudyShell({
     <div className="flex flex-col h-full bg-background text-foreground overflow-hidden">
       {/* 1. Global Sticky Header across Home & Activities */}
       <header
-        className="wp-study-header shrink-0 grid grid-cols-[minmax(0,1fr)] items-center gap-2 border-b border-border bg-card px-4 py-2 lg:grid-cols-[minmax(0,1fr)_auto]"
+        className="wp-study-header shrink-0 flex flex-wrap items-center gap-1 border-b border-border bg-card px-2 py-1 sm:px-4 lg:gap-2 lg:py-2"
         {...(isMobileDrawerOpen ? { inert: "" } : {})}
       >
-        <div className="flex min-w-0 flex-1 items-center gap-2">
+        <div className="flex min-w-0 flex-[1_1_8rem] items-center gap-1 sm:gap-2">
           <button
             type="button"
             onClick={() =>
@@ -302,32 +302,39 @@ export function StudyShell({
               {unit.name}
             </p>
             {currentArea !== "home" && (
-              <p className="text-sm text-muted-foreground">{areaMeta[currentArea].label}</p>
+              <p className="hidden text-sm text-muted-foreground sm:block">
+                {areaMeta[currentArea].label}
+              </p>
             )}
           </div>
         </div>
-        <div className="grid min-w-0 grid-cols-2 gap-2 lg:flex lg:flex-wrap lg:items-center">
+        <div className="flex min-w-0 shrink-0 items-center gap-1 lg:flex-wrap">
           <button
             type="button"
             onClick={toggleImmersionMode}
             aria-pressed={immersionMode}
+            title={t(immersionMode ? "listenRepeat.immersion" : "listenRepeat.bilingual")}
             aria-label={`${t("ux.languageSupport")}: ${t(immersionMode ? "listenRepeat.immersion" : "listenRepeat.bilingual")}`}
             className="min-h-11 min-w-11 rounded-xl border border-border px-2 py-2 text-sm font-semibold text-foreground hover:bg-secondary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <Languages className="inline size-4 me-2" aria-hidden />
-            {t(immersionMode ? "listenRepeat.immersion" : "listenRepeat.bilingual")}
+            <Languages className="inline size-5 sm:me-2 sm:size-4" aria-hidden />
+            <span className="hidden sm:inline">
+              {t(immersionMode ? "listenRepeat.immersion" : "listenRepeat.bilingual")}
+            </span>
           </button>
           <button
             type="button"
             ref={contentsBtnRef}
             onClick={() => setIsMobileDrawerOpen(true)}
             aria-haspopup="dialog"
+            aria-label={t("study.unitActivities")}
+            title={t("study.unitActivities")}
             aria-expanded={isMobileDrawerOpen}
             aria-controls="study-activities"
             className="lg:hidden min-h-11 min-w-11 rounded-xl border border-primary/30 bg-secondary px-2 py-2 text-sm font-semibold text-primary hover:bg-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <Menu className="inline size-4 me-2" aria-hidden />
-            {t("study.unitActivities")}
+            <Menu className="inline size-5 sm:me-2 sm:size-4" aria-hidden />
+            <span className="hidden sm:inline">{t("study.unitActivities")}</span>
           </button>
         </div>
       </header>

@@ -53,7 +53,7 @@ test("offline changes survive reload and remain queued for later sync", async ({
 
   await page.goto("/wordpix/#/home", { waitUntil: "domcontentloaded" });
   await waitForStyles(page);
-  await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Home" })).toBeVisible();
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
@@ -82,7 +82,7 @@ test("offline changes survive reload and remain queued for later sync", async ({
   await page.evaluate(() => window.dispatchEvent(new Event("offline")));
   await expect(page.getByRole("status").filter({ hasText: "You're offline" })).toBeVisible();
   await reloadOffline(page);
-  await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible({
+  await expect(page.getByRole("heading", { level: 1, name: "Home" })).toBeVisible({
     timeout: 30_000,
   });
   // Chromium's network emulation blocks requests but does not update

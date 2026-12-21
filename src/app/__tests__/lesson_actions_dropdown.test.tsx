@@ -119,7 +119,7 @@ describe("Lesson Actions Dropdown & Navigation", () => {
       </I18nProvider>
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /study materials & reference/i }));
+    fireEvent.click(screen.getByRole("button", { name: /study reference/i }));
 
     expect(dispatch).toHaveBeenCalledWith({
       type: "GO",

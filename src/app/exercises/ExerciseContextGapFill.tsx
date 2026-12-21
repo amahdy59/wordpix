@@ -189,6 +189,7 @@ export const ExerciseContextGapFill = memo(function ExerciseContextGapFill({
         media={
           <SentenceQuestionSupport
             key={currentTargetWord.id}
+            lessonId={lessonId}
             sentence={fullSentence}
             prompt={clozeSentence}
             word={currentTargetWord}

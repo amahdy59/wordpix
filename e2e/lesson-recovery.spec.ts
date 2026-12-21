@@ -19,7 +19,7 @@ for (const saved of [
     }, saved);
     await page.goto("/wordpix/");
     await expect(page).toHaveURL(/#\/home$/);
-    await expect(page.getByRole("heading", { level: 1, name: /Learner/ })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Home" })).toBeVisible();
     expect(errors).toEqual([]);
   });
 }

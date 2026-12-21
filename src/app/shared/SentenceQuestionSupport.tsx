@@ -12,6 +12,7 @@ import { useLessonSession } from "./LessonSessionContext";
 import { MediaFrame } from "./MediaFrame";
 import { ImageReportButton } from "./ImageReportButton";
 import { isReviewedImageHeld } from "../content/reviewedImageHolds";
+import { hasReviewedQuestionVisual } from "../content/reviewedQuestionVisuals";
 
 export function ScenePlaceholder({ clue, className = "" }: { clue?: string; className?: string }) {
   const { t } = useI18n();
@@ -194,6 +195,7 @@ export function SentenceMeaningSupport({
 export function SentenceQuestionSupport({
   word,
   sentence,
+  lessonId,
   prompt,
   media,
   answered,
@@ -204,6 +206,7 @@ export function SentenceQuestionSupport({
 }: {
   word: VocabularyItem;
   sentence: string;
+  lessonId?: string;
   prompt: string;
   media?: PilotSentenceMedia;
   answered: boolean;
@@ -222,6 +225,7 @@ export function SentenceQuestionSupport({
 
   const fallbackMedia: PilotSentenceMedia | undefined =
     media?.fallbackToVocabulary !== false &&
+    !hasReviewedQuestionVisual(word.id, sentence, lessonId) &&
     word.img &&
     !failedImages.has(word.img) &&
     !isReviewedImageHeld("sentence", word.id, sentence, word.img)

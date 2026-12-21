@@ -67,7 +67,7 @@ export function HadithReadListenStage({
     <section
       id="hadith-read-listen-section"
       aria-labelledby="stage-readlisten-heading"
-      className="wp-container-content min-w-0 space-y-6 rounded-2xl border border-border bg-card p-4 sm:p-8"
+      className="@container wp-container-content min-w-0 space-y-5 rounded-2xl border border-border bg-card p-4 sm:p-6"
     >
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h2
@@ -77,7 +77,11 @@ export function HadithReadListenStage({
         >
           {t("hadith.completeText")}
         </h2>
-        <div role="group" aria-label={t("hadith.readingLayout")} className="flex flex-wrap gap-1">
+        <div
+          role="group"
+          aria-label={t("hadith.readingLayout")}
+          className="hidden flex-wrap gap-1 @min-[42rem]:flex"
+        >
           <button
             type="button"
             aria-pressed={!parallelReading}
@@ -101,14 +105,11 @@ export function HadithReadListenStage({
       <div
         className={
           parallelReading
-            ? "grid min-w-0 gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16 items-start"
+            ? "grid min-w-0 gap-6 @min-[42rem]:grid-cols-2 @min-[42rem]:gap-8 items-start"
             : "space-y-8 sm:space-y-10 divide-y divide-border/60 [&>article:last-child]:pt-8"
         }
       >
-        <article
-          aria-labelledby="hadith-arabic-heading"
-          className="min-w-0 space-y-5 lg:pe-6 xl:pe-8"
-        >
+        <article aria-labelledby="hadith-arabic-heading" className="min-w-0 space-y-4">
           <h3 id="hadith-arabic-heading" className="text-base font-semibold text-foreground">
             {t("hadith.arabic")}
           </h3>
@@ -123,7 +124,7 @@ export function HadithReadListenStage({
             label={t("hadith.listenArabic")}
           />
           <p
-            className="wp-prose whitespace-pre-line font-arabic text-2xl sm:text-3xl leading-[2.2] sm:leading-[2.4] text-foreground"
+            className="wp-prose whitespace-pre-line font-arabic text-2xl sm:text-3xl leading-[2.05] sm:leading-[2.2] text-foreground"
             lang="ar"
             dir="rtl"
           >
@@ -132,7 +133,7 @@ export function HadithReadListenStage({
         </article>
         <article
           aria-labelledby="hadith-english-heading"
-          className="min-w-0 space-y-5 lg:ps-6 xl:ps-8 lg:border-s lg:border-border/60 rtl:lg:border-s-0 rtl:lg:border-e rtl:lg:border-border/60"
+          className={`min-w-0 space-y-4 ${parallelReading ? "border-t border-border pt-5 @min-[42rem]:border-t-0 @min-[42rem]:border-s @min-[42rem]:ps-6 @min-[42rem]:pt-0" : ""}`}
         >
           <h3 id="hadith-english-heading" className="text-base font-semibold text-foreground">
             {t("hadith.englishTranslation")}

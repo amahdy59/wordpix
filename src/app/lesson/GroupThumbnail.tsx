@@ -2,6 +2,8 @@ import { useState } from "react";
 import type { Lesson, VocabularyItem } from "../data/lessons";
 import { resolveAssetUrl } from "../../utils/assetUrl";
 import { WordImage } from "../shared/WordImage";
+import { BrowsingArtwork } from "../shared/BrowsingArtwork";
+import { useBrowsingArtworkMode } from "../shared/browsingArtworkPreference";
 
 export function GroupThumbnail({
   word,
@@ -14,9 +16,13 @@ export function GroupThumbnail({
   unitId: string;
   eager: boolean;
 }) {
+  const artworkMode = useBrowsingArtworkMode();
   const [failed, setFailed] = useState(false);
   const focal = group.thumbnailFocalPoint ?? { x: 50, y: 50 };
   const position = `${Math.max(0, Math.min(100, focal.x))}% ${Math.max(0, Math.min(100, focal.y))}%`;
+  if (artworkMode === "icons") {
+    return <BrowsingArtwork unitId={unitId} mode="icons" className="size-full rounded-none" />;
+  }
   if (failed || !word.img.startsWith("/word-images/")) {
     return (
       <WordImage

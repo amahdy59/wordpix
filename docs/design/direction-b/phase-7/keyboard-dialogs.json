@@ -1,0 +1,24 @@
+[
+  {
+    "route": "profile",
+    "trigger": "/sign in to sync progress/i",
+    "openedFocus": {
+      "tag": "BUTTON",
+      "inside": true
+    },
+    "closed": true,
+    "restored": true,
+    "violations": []
+  },
+  {
+    "route": "onboarding",
+    "trigger": "/suggest a starting point/i",
+    "openedFocus": {
+      "tag": "BUTTON",
+      "inside": true
+    },
+    "closed": true,
+    "restored": true,
+    "violations": []
+  }
+]

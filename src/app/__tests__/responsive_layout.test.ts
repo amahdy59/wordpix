@@ -178,8 +178,10 @@ describe("HomeDashboard 2-Column Responsive Desktop Grid", () => {
     expect(source).not.toContain("xl:col-span-5");
   });
 
-  it("stacks identity and connection status on narrow phones", () => {
-    expect(source).toMatch(/flex flex-col items-stretch gap-3 sm:flex-row/);
+  it("keeps the first lesson action compact without a repeated greeting header", () => {
+    expect(source).toContain('id="section-today"');
+    expect(source).toContain('t("dashboard.todayStart"');
+    expect(source).not.toContain("LearnerAvatar");
     expect(source).not.toContain("dashboard.offlineSaving");
   });
 });

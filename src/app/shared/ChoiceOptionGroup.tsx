@@ -54,7 +54,7 @@ export function ChoiceOptionGroup<T extends string>({
     const handler = (e: KeyboardEvent) => {
       if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || isTextInput(e.target)) return;
       const overlay = document.querySelector(
-        '[role="dialog"][aria-modal="true"], [role="alertdialog"], [role="menu"]'
+        '[role="dialog"][aria-modal="true"], [role="alertdialog"], [role="menu"], [data-dropdown-panel]'
       );
       if (overlay && !overlay.contains(rootRef.current)) return;
       // Multi-question pages must never submit the same shortcut to every

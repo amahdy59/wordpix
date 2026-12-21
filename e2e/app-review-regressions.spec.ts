@@ -73,7 +73,7 @@ test("cold Practice review presents its due non-Bedroom word without rewarding a
   });
   await page.goto("/wordpix/#/practice");
   await waitForStyles(page);
-  await page.getByRole("button", { name: /Smart Review \(1 word/ }).click();
+  await page.getByRole("button", { name: /Review 1 word/i }).click();
   await expect(page.getByRole("main")).toContainText(/One/);
   await expect(
     page.getByRole("heading", { name: /completed|complete!|session complete/i })
@@ -107,7 +107,7 @@ test("malformed saved navigation recovers to Home without an uncaught error", as
     )
   );
   await page.goto("/wordpix/");
-  await expect(page.getByRole("heading", { level: 1, name: /Learner/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Home" })).toBeVisible();
   await expect(page).toHaveURL(/#\/home$/);
   expect(errors).toEqual([]);
 });

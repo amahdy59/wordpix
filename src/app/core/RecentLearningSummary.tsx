@@ -11,6 +11,7 @@ export function RecentLearningSummary() {
   const strong = Object.values(progress.wordMemory).filter(
     (word) => word.mastery === "strong"
   ).length;
+  if (summary.sessions === 0) return null;
   return (
     <section
       aria-labelledby="recent-learning-heading"

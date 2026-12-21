@@ -1,0 +1,7 @@
+# Bilingual lesson review
+
+The [route audit](audit.json) opened 22 representative lesson and stage routes in three modes: 390 px English, 320 px Arabic with 150% app text, and 390 px Arabic dark mode. All 66 openings completed without document overflow, clipped visible nowrap text, or findings in the selected automated axe rules. This sampled one vocabulary unit, the first Pronunciation and Hadith lessons, Conversation unit 1, and Business unit 2. It does not prove every content item or exercise outcome across the full curricula.
+
+Markup inspection found authored English content inheriting Arabic language and direction in the Hadith preparation, Conversation challenge and lesson heading, and Business speaking task and unit heading. The English passages now have explicit English language and left-to-right direction. The Business unit heading separates its localized unit label from the authored English title. The [after check](after-check.json) and [Hadith](after-ar-320-hadith_lesson-1.png), [Conversation](after-ar-320-conversation_unit-01_challenge.png), and [Business](after-ar-320-business_unit-02_speaking.png) captures verify three updated headings in Arabic at 320 px. The original 66-view audit includes the 150% app-text mode before these markup changes.
+
+Remaining bilingual acceptance includes spoken pronunciation and screen-reader language switching on real devices, full learner interactions in both languages, and review of unsampled lessons and authored content. Automated scans cannot establish WCAG AAA conformance.

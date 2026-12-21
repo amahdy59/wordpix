@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { SkillExerciseHub } from "../core/SkillExerciseHub";
+import { AppShell } from "../shared/AppShell";
 import type { WordLearningState } from "../../features/gamification/sm2";
 import { createInitialWordState } from "../../features/gamification/sm2";
 
@@ -24,6 +25,9 @@ vi.mock("../context/LearnerContext", () => ({
     state: {
       preferences: {
         englishLevel: "A1",
+      },
+      accessibility: {
+        textSize: "standard",
       },
     },
   }),
@@ -102,7 +106,11 @@ describe("Practice Tab & Review Consolidation", () => {
 
   it("renders 'Practice by Skill' with category filters and drills", () => {
     const dispatch = vi.fn();
-    render(<SkillExerciseHub dispatch={dispatch} />);
+    render(
+      <AppShell activeTab="practice" dispatch={dispatch} pageTitle="Practice">
+        <SkillExerciseHub dispatch={dispatch} />
+      </AppShell>
+    );
 
     expect(screen.getByRole("heading", { level: 1, name: "Practice" })).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);

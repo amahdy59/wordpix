@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+<defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#19344d"/><stop offset="1" stop-color="#315470"/></linearGradient><pattern id="wall" width="24" height="16" patternUnits="userSpaceOnUse"><path d="M0 0 H24 M0 8 H24 M12 0 V8 M0 8 V16" stroke="#9bb4bf" stroke-width="1.5" fill="none"/></pattern></defs>
+<rect width="480" height="300" rx="20" fill="url(#b)"/>
+<path d="M0 240 L480 240 V300 H0Z" fill="#263c50"/>
+<rect x="365" y="38" width="47" height="205" rx="3" fill="#647e8c"/><rect x="365" y="38" width="47" height="205" fill="url(#wall)"/>
+<g fill="none" stroke-linecap="round" stroke-width="4"><g stroke="#67e1ce"><path d="M105 111 Q140 142 105 173"/><path d="M126 91 Q186 142 126 193"/><path d="M149 70 Q231 142 149 214"/><path d="M175 53 Q280 142 175 231"/></g><g stroke="#ffc56c"><path d="M331 104 Q292 142 331 180"/><path d="M308 82 Q243 142 308 202"/><path d="M284 60 Q200 142 284 224"/></g></g>
+<g fill="#d2e4eb"><rect x="53" y="124" width="30" height="37" rx="6"/><path d="M82 124 L101 110 V175 L82 161Z"/></g>
+<path d="M247 41 l14 3 -9 10Z" fill="#67e1ce"/><path d="M215 250 l-14 -3 9 -10Z" fill="#ffc56c"/>
+</svg>

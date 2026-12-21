@@ -23,6 +23,18 @@ import { calculateDaysBetween, getLocalDateString } from "../../features/gamific
 import { Button, FilterChip, PageContainer, PageHeader } from "../shared";
 import { getDuePronunciationReviews } from "../learning/foundations/pronunciationProgress";
 import { useReviewDate } from "../shared/useReviewDate";
+import { useBrowsingArtworkMode } from "../shared/browsingArtworkPreference";
+import listeningArt from "../../assets/branding/skill-listening.webp";
+import readingArt from "../../assets/branding/skill-reading.webp";
+import speakingArt from "../../assets/branding/skill-speaking.webp";
+import writingArt from "../../assets/branding/skill-writing.webp";
+
+const skillArtwork = {
+  listening: listeningArt,
+  reading: readingArt,
+  speaking: speakingArt,
+  writing: writingArt,
+} satisfies Record<SkillCategory, string>;
 
 interface Props {
   dispatch: React.Dispatch<Action>;
@@ -40,6 +52,7 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
   const { accessibility } = useAccessibility();
   const { state: learnerState } = useLearner();
   const { progress } = useProgress();
+  const artworkMode = useBrowsingArtworkMode();
   const learnerLevel = learnerState?.preferences?.englishLevel ?? "A1";
   const includeSpeaking = accessibility?.includeSpeaking ?? true;
   const includeListening = accessibility?.includeListening ?? true;
@@ -117,17 +130,15 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
 
   return (
     <PageContainer size="wide" className="gap-4 sm:gap-5">
-      <PageHeader variant="plain" headingLevel="h1" title={t("nav.practice")} />
-
       {/* ── Section 1: Reviews Due Today (Spaced-Repetition Hero) ──────────────── */}
       <section aria-label={t("masteryReview.todayReview")} className="flex flex-col gap-3">
         {totalDue > 0 ? (
           <div className="rounded-2xl border border-primary/30 bg-secondary p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
             <div className="flex items-start gap-3 sm:gap-4">
-              <div className="size-12 sm:size-16 rounded-xl sm:rounded-2xl bg-primary text-primary-foreground flex flex-col items-center justify-center shrink-0 shadow-wp-xs">
-                <span className="text-2xl sm:text-4xl font-bold leading-none">{totalDue}</span>
-                <span className="text-xs sm:text-sm font-bold mt-0.5 sm:mt-1">
-                  {t("masteryReview.wordsDue")}
+              <div className="size-14 sm:size-20 rounded-2xl bg-primary text-primary-foreground flex flex-col items-center justify-center shrink-0 text-center shadow-wp-xs">
+                <span className="text-xl sm:text-2xl font-bold leading-none">{totalDue}</span>
+                <span className="text-xs font-bold leading-tight mt-0.5">
+                  {t(totalDue === 1 ? "masteryReview.wordDue" : "masteryReview.wordsDue")}
                 </span>
               </div>
 
@@ -138,7 +149,6 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
                     <span>{t("masteryReview.todayReview")}</span>
                   </span>
                   <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-muted-foreground bg-card px-2 sm:px-2.5 py-0.5 rounded-full border border-border">
-                    <Clock className="size-3 text-muted-foreground" aria-hidden="true" />
                     <span>
                       {t("masteryReview.estimatedDuration", {
                         minutes: formatNumber(estimatedMinutes, numeralSystem),
@@ -212,13 +222,18 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
                 onClick={startReviewSession}
                 className="min-h-[48px] px-6 shadow-wp-xs font-bold rounded-2xl"
               >
-                {t("masteryReview.smartReviewAction", {
-                  count: formatNumber(sessionSize, numeralSystem),
-                  defaultValue: t("masteryReview.reviewNow", {
+                {t(
+                  sessionSize === 1
+                    ? "masteryReview.smartReviewOne"
+                    : "masteryReview.smartReviewAction",
+                  {
                     count: formatNumber(sessionSize, numeralSystem),
-                    defaultValue: `Smart Review (${formatNumber(sessionSize, numeralSystem)} words)`,
-                  }),
-                })}
+                    defaultValue: t("masteryReview.reviewNow", {
+                      count: formatNumber(sessionSize, numeralSystem),
+                      defaultValue: `Smart Review (${formatNumber(sessionSize, numeralSystem)} words)`,
+                    }),
+                  }
+                )}
               </Button>
 
               <Button
@@ -234,11 +249,11 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
           </div>
         ) : hasLearningHistory ? (
           <div className="rounded-2xl border border-border bg-wp-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
+            <div className="flex min-w-0 flex-col min-[360px]:flex-row min-[360px]:items-center gap-3.5">
               <div className="size-12 rounded-xl bg-wp-green/10 text-wp-green flex items-center justify-center shrink-0">
                 <CheckCircle2 className="size-6" aria-hidden="true" />
               </div>
-              <div className="flex flex-col gap-0.5">
+              <div className="flex min-w-0 flex-col gap-0.5">
                 <div className="flex items-center gap-2">
                   <h2 className="font-sans font-bold text-base sm:text-lg text-foreground">
                     {t("masteryReview.allCaughtUp")}
@@ -276,11 +291,11 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
           </div>
         ) : (
           <div className="rounded-2xl border border-primary/25 bg-secondary p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
+            <div className="flex min-w-0 flex-col min-[360px]:flex-row min-[360px]:items-center gap-3.5">
               <div className="size-12 rounded-xl bg-secondary text-primary flex items-center justify-center shrink-0">
                 <BookOpen className="size-6" aria-hidden="true" />
               </div>
-              <div className="flex flex-col gap-0.5">
+              <div className="flex min-w-0 flex-col gap-0.5">
                 <h2 className="font-sans font-bold text-base sm:text-lg text-foreground">
                   {t("practice.noReviewsTitle", { defaultValue: "No reviews due yet" })}
                 </h2>
@@ -347,7 +362,7 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
         <div
           role="radiogroup"
           aria-label={t("skillHub.categoriesAria")}
-          className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-3 p-1"
+          className="grid grid-cols-2 gap-2 lg:grid-cols-4"
         >
           {categories.map(({ id, labelBase, icon: Icon }) => {
             const count = availableExercises.filter((e) => e.category === id).length;
@@ -370,13 +385,35 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
                 selectionMode="single"
                 onToggle={() => setActiveCategory(id)}
                 count={count}
-                icon={<Icon className="size-4" aria-hidden="true" />}
+                countLabel={formatNumber(count, numeralSystem)}
+                aria-description={t("skillHub.availableActivities", {
+                  count: formatNumber(count, numeralSystem),
+                })}
+                icon={
+                  artworkMode === "photos" ? (
+                    <img
+                      src={skillArtwork[id]}
+                      alt=""
+                      width={360}
+                      height={240}
+                      className="aspect-[3/2] w-full max-w-36 rounded-lg border border-border object-cover"
+                    />
+                  ) : (
+                    <Icon className="size-6" aria-hidden="true" />
+                  )
+                }
                 size="md"
+                appearance="tile"
+                className="min-h-16 flex-col rounded-xl p-2 text-center shadow-wp-xs lg:min-h-24 lg:rounded-2xl lg:p-3"
               />
             );
           })}
         </div>
 
+        <h3 className="text-base font-bold text-foreground">
+          {t(`skillHub.${activeCategory}`)} ·{" "}
+          {formatNumber(categoryExercises.length, numeralSystem)}
+        </h3>
         {/* Exercises Grid */}
         <div className="flex flex-col divide-y divide-border">
           {categoryExercises.map((ex) => (
@@ -384,14 +421,14 @@ export const SkillExerciseHub = memo(function SkillExerciseHub({ dispatch }: Pro
               <button
                 type="button"
                 onClick={() => dispatch({ type: "OPEN_SKILL_EXERCISE", exerciseId: ex.id })}
-                className="w-full min-h-[44px] hover:bg-secondary rounded-xl py-4 px-3 text-start flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors cursor-pointer group"
+                className="w-full min-h-[64px] hover:bg-secondary rounded-xl py-3 px-3 text-start flex items-center justify-between gap-2 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors cursor-pointer group"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-sans font-bold text-foreground text-base group-hover:text-primary transition-colors leading-tight">
+                      <h4 className="font-sans font-bold text-foreground text-base group-hover:text-primary transition-colors leading-tight">
                         {t(`skillHub.exercises.${ex.id}.title`)}
-                      </h3>
+                      </h4>
                     </div>
                   </div>
                   <p className="font-sans text-sm text-muted-foreground mt-1">

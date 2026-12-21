@@ -27,6 +27,7 @@ export const ExSpeakingResults = memo(function ExSpeakingResults({ dispatch }: P
         {t("suites.speakingCompleteDesc")}
       </p>
       <PrimaryButton
+        variant="brand"
         label={t("suites.backToExercises")}
         onClick={() => dispatch({ type: "GO", to: "practice" })}
       />

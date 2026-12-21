@@ -57,6 +57,8 @@ export function HadithWarmupStage({
       <h2
         id="stage-warmup-heading"
         tabIndex={-1}
+        lang="en"
+        dir="ltr"
         className="wp-type-stage-title mt-3 font-black tracking-tight text-foreground outline-none"
       >
         {warmup.title}
@@ -74,9 +76,15 @@ export function HadithWarmupStage({
           <div className="flex gap-3 border-s-2 border-primary ps-3 py-2">
             <MessageSquareQuote className="mt-0.5 size-6 shrink-0 text-primary" aria-hidden />
             <div className="space-y-2">
-              <p className="text-base font-black leading-snug text-foreground">{warmup.scenario}</p>
+              <p lang="en" dir="ltr" className="text-base font-black leading-snug text-foreground">
+                {warmup.scenario}
+              </p>
               {warmup.prompt && (
-                <p className="wp-prose text-base font-semibold leading-relaxed text-muted-foreground">
+                <p
+                  lang="en"
+                  dir="ltr"
+                  className="wp-prose text-base font-semibold leading-relaxed text-muted-foreground"
+                >
                   {warmup.prompt}
                 </p>
               )}
@@ -113,6 +121,8 @@ export function HadithWarmupStage({
           <fieldset aria-labelledby="warmup-question-legend">
             <legend
               id="warmup-question-legend"
+              lang="en"
+              dir="ltr"
               className="text-base font-black leading-snug text-foreground sm:text-lg"
             >
               {warmup.question}

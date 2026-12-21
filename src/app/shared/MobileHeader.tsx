@@ -36,14 +36,11 @@ export const MobileHeader = memo(function MobileHeader({ dispatch, isScrolled = 
         }`}
         aria-label={t("nav.mobileHeader")}
       >
-        {/* Brand / Home Shortcut */}
         <button
           type="button"
           onClick={() => dispatch({ type: "GO", to: "home" })}
           title={t("nav.brandHome")}
           aria-label={t("nav.brandHome")}
-          // 44px tall because it is a real control — it navigates home — and
-          // the 32px logo row was below the minimum touch target everywhere.
           className="flex items-center gap-2 min-w-0 min-h-[44px] pe-2 group focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary rounded-lg"
         >
           <div className="size-8 shrink-0 rounded-xl bg-primary flex items-center justify-center shadow-wp-xs motion-safe:transition-transform motion-safe:group-hover:scale-105 duration-200">

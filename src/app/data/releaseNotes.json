@@ -1,12 +1,163 @@
 {
-  "version": "0.1.131",
+  "version": "0.1.134",
   "notes": [
-    "Offline text readiness is verified after reopening. Check saved audio, resume story practice, and see which words need another try."
+    "See more relevant pictures in reviewed sentence questions, with unrelated images removed from their fallback choices.",
+    "Follow your progress by round in unit practice, with clearer answer choices and a fresh selection when you retry.",
+    "Keep lesson titles and goals readable at larger text sizes, use lesson options with the keyboard, and see Business completion only when it is saved.",
+    "See more of your lesson on phones with compact headers, direct access to language support and activities, and buttons that accommodate longer labels.",
+    "Find your next lesson and reviews together, browse a clearer learning map and practice hub, and use a simpler start and profile.",
+    "Explore illustrated skill categories and larger topic pictures, read vocabulary details on clear surfaces, and use more readable answer choices and feedback.",
+    "Move through specialist lessons with clearer stage navigation, compact reading and speaking guidance, and easier question navigation on phones.",
+    "Read course names, Library headings, and Home lesson actions more easily when the page is enlarged.",
+    "Read authored English lesson prompts with clearer text direction in the Arabic interface."
   ],
   "notesAr": [
-    "يتم التحقّق من جاهزية النصوص دون اتصال بعد إعادة الفتح. تحقّق من الصوت المحفوظ واستأنف تدريب القصص واعرف الكلمات التي تحتاج إلى محاولة أخرى."
+    "شاهد صورًا أنسب في أسئلة الجمل التي تمت مراجعتها، مع إزالة الصور غير المرتبطة من خيارات الصور البديلة.",
+    "تابع تقدّمك في تدريبات الوحدة جولةً بجولة، مع خيارات إجابة أوضح وإلغاء التحديد السابق عند إعادة المحاولة.",
+    "اقرأ عناوين الدروس وأهدافها عند تكبير النص، واستخدم خيارات الدرس بلوحة المفاتيح، وشاهد حالة إكمال دروس الإنجليزية المهنية بعد حفظها.",
+    "شاهد مساحة أكبر من الدرس على الهاتف بفضل العناوين المدمجة والوصول المباشر إلى دعم اللغة والأنشطة، مع أزرار تتّسع للنصوص الطويلة.",
+    "اعثر على درسك التالي والمراجعات معاً، وتصفّح خريطة تعلّم وتدريبات أوضح، واستفد من بداية وملف شخصي أبسط.",
+    "استكشف فئات المهارات المصوّرة وصور الموضوعات الأكبر، واقرأ تفاصيل المفردات على خلفيات واضحة، واستفد من خيارات إجابة وملاحظات أسهل للقراءة.",
+    "تنقّل بين دروس المسارات المتخصصة بخطوات أوضح، وإرشادات قراءة وتحدّث أكثر اختصارًا، وتنقّل أسهل بين الأسئلة على الهاتف.",
+    "اقرأ أسماء الدورات وعناوين المكتبة وإجراءات الدرس في الرئيسية بسهولة أكبر عند تكبير الصفحة.",
+    "اقرأ نصوص الدروس الإنجليزية باتجاه أوضح عند استخدام الواجهة العربية."
   ],
   "releases": [
+    {
+      "id": "0.1.134",
+      "version": "0.1.134",
+      "date": "2026-12-21",
+      "title": {
+        "en": "Reviewed question pictures",
+        "ar": "صور الأسئلة التي تمت مراجعتها"
+      },
+      "changes": [
+        {
+          "id": "reviewed-question-illustrations",
+          "category": "fixed",
+          "en": "See more relevant pictures in reviewed sentence questions, with unrelated images removed from their fallback choices.",
+          "ar": "شاهد صورًا أنسب في أسئلة الجمل التي تمت مراجعتها، مع إزالة الصور غير المرتبطة من خيارات الصور البديلة."
+        }
+      ]
+    },
+    {
+      "id": "0.1.133",
+      "version": "0.1.133",
+      "date": "2026-12-21",
+      "title": {
+        "en": "Clearer unit practice",
+        "ar": "تدريبات أوضح للوحدات"
+      },
+      "changes": [
+        {
+          "id": "practice-rounds",
+          "category": "improved",
+          "en": "Follow your progress by round in unit practice, with clearer answer choices and a fresh selection when you retry.",
+          "ar": "تابع تقدّمك في تدريبات الوحدة جولةً بجولة، مع خيارات إجابة أوضح وإلغاء التحديد السابق عند إعادة المحاولة."
+        },
+        {
+          "id": "readable-lessons-and-accurate-review",
+          "category": "fixed",
+          "en": "Keep lesson titles and goals readable at larger text sizes, use lesson options with the keyboard, and see Business completion only when it is saved.",
+          "ar": "اقرأ عناوين الدروس وأهدافها عند تكبير النص، واستخدم خيارات الدرس بلوحة المفاتيح، وشاهد حالة إكمال دروس الإنجليزية المهنية بعد حفظها."
+        },
+        {
+          "id": "compact-mobile-controls",
+          "category": "improved",
+          "en": "See more of your lesson on phones with compact headers, direct access to language support and activities, and buttons that accommodate longer labels.",
+          "ar": "شاهد مساحة أكبر من الدرس على الهاتف بفضل العناوين المدمجة والوصول المباشر إلى دعم اللغة والأنشطة، مع أزرار تتّسع للنصوص الطويلة."
+        },
+        {
+          "id": "shared-controls-and-overlays",
+          "category": "improved",
+          "en": "Shared buttons now keep consistent styles, and lesson menus expose their commands and selected preferences clearly to assistive technology.",
+          "ar": "أصبحت الأزرار المشتركة متّسقة المظهر، وتعرض قوائم الدروس أوامرها والتفضيلات المحددة بوضوح للتقنيات المساعدة."
+        },
+        {
+          "id": "clearer-main-destinations",
+          "category": "improved",
+          "en": "Find your next lesson and reviews together, browse a clearer learning map and practice hub, and use a simpler start and profile.",
+          "ar": "اعثر على درسك التالي والمراجعات معاً، وتصفّح خريطة تعلّم وتدريبات أوضح، واستفد من بداية وملف شخصي أبسط."
+        },
+        {
+          "id": "violet-learning-art-and-exercise-layout",
+          "category": "improved",
+          "en": "Explore illustrated skill categories and larger topic pictures, read vocabulary details on clear surfaces, and use more readable answer choices and feedback.",
+          "ar": "استكشف فئات المهارات المصوّرة وصور الموضوعات الأكبر، واقرأ تفاصيل المفردات على خلفيات واضحة، واستفد من خيارات إجابة وملاحظات أسهل للقراءة."
+        },
+        {
+          "id": "specialist-course-lesson-flow",
+          "category": "improved",
+          "en": "Move through specialist lessons with clearer stage navigation, compact reading and speaking guidance, and easier question navigation on phones.",
+          "ar": "تنقّل بين دروس المسارات المتخصصة بخطوات أوضح، وإرشادات قراءة وتحدّث أكثر اختصارًا، وتنقّل أسهل بين الأسئلة على الهاتف."
+        },
+        {
+          "id": "readable-enlarged-course-names",
+          "category": "fixed",
+          "en": "Read course names, Library headings, and Home lesson actions more easily when the page is enlarged.",
+          "ar": "اقرأ أسماء الدورات وعناوين المكتبة وإجراءات الدرس في الرئيسية بسهولة أكبر عند تكبير الصفحة."
+        },
+        {
+          "id": "bilingual-lesson-direction",
+          "category": "fixed",
+          "en": "Read authored English lesson prompts with clearer text direction in the Arabic interface.",
+          "ar": "اقرأ نصوص الدروس الإنجليزية باتجاه أوضح عند استخدام الواجهة العربية."
+        }
+      ]
+    },
+    {
+      "id": "0.1.132",
+      "version": "0.1.132",
+      "date": "2026-12-20",
+      "title": {
+        "en": "Clearer screens and a faster start",
+        "ar": "شاشات أوضح وبداية أسرع"
+      },
+      "changes": [
+        {
+          "id": "shorter-start",
+          "category": "improved",
+          "en": "Choose your level and goal, then open the suggested starting unit without extra introduction screens.",
+          "ar": "اختر مستواك وهدفك، ثم افتح الوحدة المقترحة للبدء دون شاشات تمهيدية إضافية."
+        },
+        {
+          "id": "home-next-actions",
+          "category": "improved",
+          "en": "Home brings together your next lesson, reviews, learning map, daily target, and course shortcuts, with the next session's word count and time estimate.",
+          "ar": "تجمع الرئيسية درسك التالي والمراجعات وخريطة التعلّم والهدف اليومي واختصارات الدورات، مع عدد كلمات الجلسة التالية ووقتها التقديري."
+        },
+        {
+          "id": "clear-goals-and-progress",
+          "category": "improved",
+          "en": "Level and goal choices take less space, manual level changes override placement correctly, and Profile offers a next learning action with clearer progress information.",
+          "ar": "أصبحت خيارات المستوى والهدف أكثر اختصارًا، ويُطبّق تغيير المستوى يدويًا بعد تحديد المستوى بشكل صحيح، ويعرض الملف الشخصي خطوة تعلّم تالية ومعلومات أوضح عن تقدمك."
+        },
+        {
+          "id": "visible-session-results",
+          "category": "fixed",
+          "en": "Completed lessons now open with their result title visible on phones, and the save confirmation stays readable.",
+          "ar": "تظهر نتيجة الدرس المكتمل من أعلى الشاشة على الهاتف، وتبقى رسالة حفظ التقدم واضحة."
+        },
+        {
+          "id": "large-text-reflow",
+          "category": "fixed",
+          "en": "Phone navigation, Practice, and Profile remain readable when text is enlarged.",
+          "ar": "تبقى علامات التنقل والتدريب والملف الشخصي واضحة عند تكبير النص على الهاتف."
+        },
+        {
+          "id": "browsing-artwork-choice",
+          "category": "added",
+          "en": "Choose photos or icons for browsing artwork without changing lesson content or progress.",
+          "ar": "اختر الصور أو الأيقونات أثناء التصفح دون تغيير محتوى الدروس أو تقدمك."
+        },
+        {
+          "id": "focused-learning-openings",
+          "category": "improved",
+          "en": "Learn, course, and unit openings show a clearer next action, with map and list views for the vocabulary path.",
+          "ar": "تعرض شاشات التعلّم والدورات والوحدات الخطوة التالية بوضوح، مع عرض الخريطة والقائمة لمسار المفردات."
+        }
+      ]
+    },
     {
       "id": "0.1.131",
       "version": "0.1.131",

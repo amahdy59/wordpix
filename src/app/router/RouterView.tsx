@@ -13,7 +13,7 @@ import { getLessonScaffolding } from "../lesson/lessonScaffolding";
 import { AppShell } from "../shared/AppShell";
 import { Button } from "../shared/Button";
 import { FeedbackPanel } from "../shared/FeedbackPanel";
-import { TABBED_IDS } from "../store/reducer";
+import { describeScreen, TABBED_IDS } from "../store/reducer";
 import { NetworkStatusBanner } from "../shared/NetworkStatusBanner";
 import { PersistenceStatus } from "../shared/PersistenceStatus";
 import { unitWordMemory, reviewWordMemory } from "../learning/wordIdentity";
@@ -495,6 +495,7 @@ export interface RouterViewProps {
 }
 
 export const RouterView = memo(function RouterView({ state, dispatch }: RouterViewProps) {
+  const { t } = useI18n();
   // The learner state that used to be read here moved into `LessonRoute`,
   // which is the only branch that wanted it. Reading it at this level meant
   // every XP or streak write re-rendered the whole route tree.
@@ -666,6 +667,11 @@ export const RouterView = memo(function RouterView({ state, dispatch }: RouterVi
                     : state.id) as TabId
             }
             dispatch={dispatch}
+            pageTitle={
+              state.id === "learn" || state.id === "explore"
+                ? t("roadmap.title")
+                : describeScreen(state, t)
+            }
           >
             {animatedContent}
           </AppShell>

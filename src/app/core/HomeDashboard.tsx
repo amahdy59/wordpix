@@ -1,37 +1,43 @@
 import { memo, useCallback, useMemo } from "react";
-import { ArrowRight, RotateCcw, CheckCircle2, Library, BookOpen } from "lucide-react";
+import {
+  ArrowRight,
+  RotateCcw,
+  CheckCircle2,
+  Library,
+  BookOpen,
+  Headphones,
+  MessagesSquare,
+  BriefcaseBusiness,
+  Map,
+} from "lucide-react";
 import { motion } from "framer-motion";
 import type { Action } from "../types";
 import { useProgress } from "../data/progress";
 import { COURSE_UNITS, LEARNING_PATH_UNIT_IDS } from "../data/courseCatalog";
 import { recommendPathUnit } from "../learning/recommendPathUnit";
-import { getUnitCurriculumDesign } from "../learning/curriculumModel";
 import { getLocalDateString } from "../../features/gamification/streak";
 
 import { useI18n } from "../context/I18nContext";
 import { useAccessibility, formatNumber } from "../shared/useAccessibilityPreferences";
 import { useLearner } from "../context/LearnerContext";
 import { PageContainer } from "../shared/PageContainer";
-import { Section } from "../shared/Section";
 import { Card } from "../shared/Card";
 import { Badge } from "../shared/Badge";
 import { ProgressBar } from "../shared/ProgressBar";
-import { LearnerAvatar } from "../shared/LearnerAvatar";
 import { staggerContainer, staggerItem } from "../shared/animations";
 
 import { getReviewSchedule } from "../review/reviewSchedule";
 import { useReviewDate } from "../shared/useReviewDate";
 import { DEFAULT_REVIEW_SESSION_SIZE, reviewSessionAction } from "../review/startReview";
-import { getWordMemory } from "../learning/wordIdentity";
+import { getWordMemory, unitWordMemory } from "../learning/wordIdentity";
+import { readLessonResume } from "../lesson/lessonResume";
+import { selectPracticeWordQueue } from "../lesson/lessonSequence";
+import { BrowsingArtwork } from "../shared/BrowsingArtwork";
+import { useBrowsingArtworkMode } from "../shared/browsingArtworkPreference";
+import { resolveAssetUrl } from "../../utils/assetUrl";
 
 interface Props {
   dispatch: React.Dispatch<Action>;
-}
-
-function getGreetingKey(hour: number): string {
-  if (hour < 12) return "dashboard.greetingMorning";
-  if (hour < 18) return "dashboard.greetingAfternoon";
-  return "dashboard.greetingEvening";
 }
 
 export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
@@ -39,12 +45,12 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
   const { state: learnerState } = useLearner();
 
   const { t } = useI18n();
+  const artworkMode = useBrowsingArtworkMode();
   const { accessibility } = useAccessibility();
   const num = useCallback(
     (v: number) => formatNumber(v, accessibility.numeralSystem),
     [accessibility.numeralSystem]
   );
-  const greeting = t(getGreetingKey(new Date().getHours()));
 
   const activeUnit =
     recommendPathUnit(
@@ -65,17 +71,20 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
       ).length,
     [activeLesson.wordIds, activeUnit.id, progress.wordMemory]
   );
-  const remainingWords = useMemo(
-    () =>
-      activeLesson.wordIds.filter(
-        (wordId) =>
-          (getWordMemory(progress.wordMemory, wordId, activeUnit.id)?.mastery ?? "new") !== "strong"
-      ).length,
-    [activeLesson.wordIds, activeUnit.id, progress.wordMemory]
-  );
-  const estimatedMinutes = Math.max(2, Math.ceil(Math.max(1, Math.min(5, remainingWords)) * 0.75));
+  const resume = readLessonResume(activeUnit.id);
+  const sessionWordCount =
+    resume?.wordQueue.length ??
+    selectPracticeWordQueue(
+      activeLesson.wordIds,
+      unitWordMemory(progress.wordMemory, activeUnit.id)
+    ).length;
+  const estimatedMinutes = Math.max(2, Math.ceil(sessionWordCount * 0.75));
   const reviewDate = useReviewDate();
-  const { due: dueWords, overdue: overdueWords } = useMemo(
+  const {
+    due: dueWords,
+    overdue: overdueWords,
+    today: todayWords,
+  } = useMemo(
     () => getReviewSchedule(progress.wordMemory, reviewDate),
     [progress.wordMemory, reviewDate]
   );
@@ -192,70 +201,72 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
 
   return (
     <PageContainer size="content">
-      {/* Top Learner Greeting & Header Actions */}
-      <header className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-center gap-3.5">
-          <div className="relative size-12 lg:size-14 shrink-0 rounded-full overflow-hidden border-2 border-primary/20 shadow-wp-xs">
-            <LearnerAvatar />
-          </div>
-          <div className="min-w-0">
-            <h1 className="font-sans font-bold text-foreground text-xl lg:text-2xl leading-tight">
-              {t("dashboard.welcomeLearner", { greeting })}
-            </h1>
-            <p className="font-sans font-medium text-muted-foreground text-sm lg:text-base mt-0.5">
-              {t("dashboard.levelGoal", {
-                level: progress.englishLevel,
-                goal: num(progress.dailyGoalMinutes),
-              })}
-            </p>
-          </div>
-        </div>
-      </header>
-
       {/* Main Content: one column beside the compact desktop shell, then split once space allows. */}
       <motion.div
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
-        className="grid w-full grid-cols-1 gap-4 mt-2 sm:gap-5 xl:grid-cols-1"
+        className="grid w-full grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(18rem,0.85fr)] xl:items-start"
       >
         {/* LEFT COLUMN: Main Learning Loop */}
         <div className="flex flex-col gap-4 ">
           {/* SECTION 1: TODAY'S LESSON */}
           <motion.div variants={staggerItem}>
-            <Section id="section-today" title={t("dashboard.today")}>
-              <Card variant="primary">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-sans font-semibold text-sm text-primary bg-secondary border border-primary/20 px-3 py-1 rounded-full">
-                    {t("dashboard.unitEstimate", {
-                      unit: "",
-                      min: num(estimatedMinutes),
-                    })}
-                  </span>
-                  <span className="font-sans text-sm font-bold text-muted-foreground">
-                    {lessonWordsSeen > 0
-                      ? t("dashboard.wordsOfTotal", {
+            <section
+              id="section-today"
+              className="@container"
+              aria-label={t("dashboard.nextLesson")}
+            >
+              <Card
+                variant="primary"
+                className="bg-gradient-to-br from-card via-card to-secondary/50 shadow-wp-xs"
+              >
+                <div className="flex min-w-0 flex-col items-stretch gap-3 @min-[28rem]:flex-row @min-[28rem]:items-center">
+                  <BrowsingArtwork
+                    unitId={activeUnit.id}
+                    imageSrc={
+                      activeUnit.heroImage ? resolveAssetUrl(activeUnit.heroImage) : undefined
+                    }
+                    mode={artworkMode}
+                    eager
+                    className="h-28 w-full border border-border @min-[28rem]:h-36 @min-[28rem]:w-44"
+                  />
+                  <div className="min-w-0">
+                    <p className="mb-1 text-sm font-semibold text-primary">
+                      {t("dashboard.nextLesson")}
+                    </p>
+                    <h2
+                      lang="en"
+                      dir="ltr"
+                      className="break-words font-sans font-bold text-foreground text-xl sm:text-2xl lg:text-3xl"
+                    >
+                      {activeUnit.name}
+                    </h2>
+                    <p className="mt-1 text-sm text-muted-foreground leading-snug">
+                      {t(
+                        sessionWordCount === 1
+                          ? "dashboard.sessionSummaryOne"
+                          : sessionWordCount === 2
+                            ? "dashboard.sessionSummaryTwo"
+                            : "dashboard.sessionSummary",
+                        {
+                          count: num(sessionWordCount),
+                          minutes: num(estimatedMinutes),
+                        }
+                      )}
+                    </p>
+                    {lessonWordsSeen > 0 && (
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {t("dashboard.wordsOfTotal", {
                           current: num(lessonWordsSeen),
                           total: num(activeLesson.wordIds.length),
-                        })
-                      : null}
-                  </span>
+                        })}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
-                <div>
-                  <h2 className="font-sans font-bold text-foreground text-2xl lg:text-3xl mt-4">
-                    {activeUnit.name}
-                  </h2>
-                  <p
-                    lang="en"
-                    dir="ltr"
-                    className="mt-2 text-base text-muted-foreground leading-relaxed"
-                  >
-                    {getUnitCurriculumDesign(activeUnit).outcome}
-                  </p>
-                </div>
-
-                <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 mt-4">
+                <div className="flex flex-col items-stretch gap-2 lg:flex-row">
                   <motion.button
                     whileHover={{ scale: 1.015 }}
                     whileTap={{ scale: 0.98 }}
@@ -268,11 +279,10 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                         returnTo: "home",
                       })
                     }
-                    className="flex-1 w-full bg-primary rounded-2xl py-3 sm:py-3.5 font-sans font-bold text-primary-foreground text-sm sm:text-base min-h-[48px] sm:min-h-[52px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary shadow-wp-xs transition-colors flex items-center justify-center gap-2"
+                    className="min-w-0 w-full lg:w-auto lg:flex-1 bg-primary rounded-xl px-3 py-3 font-sans font-bold text-primary-foreground text-sm sm:text-base min-h-12 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary shadow-wp-xs transition-colors flex items-center justify-center gap-2"
                   >
-                    <BookOpen className="size-5 shrink-0" />
                     <span>
-                      {lessonWordsSeen > 0
+                      {resume || lessonWordsSeen > 0
                         ? t("dashboard.todayContinue", {
                             title: activeUnit.name,
                           })
@@ -280,7 +290,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                             title: activeUnit.name,
                           })}
                     </span>
-                    <ArrowRight className="size-5 shrink-0 rtl:rotate-180" />
+                    <ArrowRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden />
                   </motion.button>
 
                   <motion.button
@@ -298,14 +308,14 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                     }
                     title={t("dashboard.studyGuideAria", { unit: activeUnit.name })}
                     aria-label={t("dashboard.studyGuideAria", { unit: activeUnit.name })}
-                    className="w-full sm:w-auto px-4 py-2 border border-border bg-card text-foreground hover:bg-secondary hover:border-primary/40 rounded-2xl font-sans font-semibold text-sm sm:text-base min-h-[44px] sm:min-h-[52px] flex items-center justify-center gap-2 transition-all focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="min-w-0 w-full lg:w-auto lg:flex-1 scroll-mb-[calc(var(--wp-bottom-nav-height,96px)+1rem)] px-2 py-2 text-primary hover:bg-secondary rounded-xl font-sans font-semibold text-sm min-h-11 flex items-center justify-center gap-1.5 transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
-                    <Library className="size-4 shrink-0" />
+                    <Library className="size-4 shrink-0" aria-hidden />
                     <span>{t("dashboard.studyGuide")}</span>
                   </motion.button>
                 </div>
               </Card>
-            </Section>
+            </section>
           </motion.div>
 
           {activeSpecialistTrack && (
@@ -338,9 +348,9 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
         <div className="flex flex-col gap-4 ">
           {/* SECTION 2: REVIEW */}
           <motion.div variants={staggerItem}>
-            <Section id="section-review" title={t("dashboard.review")}>
+            <section id="section-review" aria-label={t("dashboard.review")}>
               {dueWords.length > 0 ? (
-                <div className="flex flex-col gap-3 border-t border-border py-4">
+                <div className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-4 shadow-wp-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-foreground font-sans font-bold text-base">
                       <RotateCcw className="size-4 text-primary" />
@@ -352,13 +362,20 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                           {t("dashboard.overdueBadge", { count: num(overdueWords.length) })}
                         </Badge>
                       )}
-                      <Badge variant="amber" size="sm">
-                        {t("dashboard.dueToday", { count: num(dueWords.length) })}
-                      </Badge>
+                      {todayWords.length > 0 && (
+                        <Badge variant="amber" size="sm">
+                          {t("dashboard.dueToday", { count: num(todayWords.length) })}
+                        </Badge>
+                      )}
                     </div>
                   </div>
-                  <p className="font-sans text-muted-foreground text-sm leading-relaxed mt-2">
-                    {t("dashboard.retentionPractice", { count: num(dueWords.length) })}
+                  <p className="font-sans text-muted-foreground text-sm leading-relaxed">
+                    {t(
+                      dueWords.length === 1
+                        ? "dashboard.retentionPracticeOne"
+                        : "dashboard.retentionPractice",
+                      { count: num(dueWords.length) }
+                    )}
                   </p>
                   <motion.button
                     whileHover={{ scale: 1.015 }}
@@ -368,75 +385,138 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                       const action = reviewSessionAction(dueWords, DEFAULT_REVIEW_SESSION_SIZE);
                       if (action) dispatch(action);
                     }}
-                    className="w-full bg-secondary hover:bg-secondary/80 text-primary border border-primary/20 hover:border-primary/40 rounded-xl py-3 font-sans font-bold text-base min-h-[44px] transition-colors flex items-center justify-center gap-2 mt-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer shadow-wp-xs"
+                    className="w-full bg-secondary hover:bg-secondary/80 text-primary border border-primary/20 hover:border-primary/40 rounded-xl py-3 font-sans font-bold text-base min-h-[44px] transition-colors flex items-center justify-center gap-2 mt-1 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer shadow-wp-xs"
                   >
                     <span>
-                      {t("dashboard.reviewNowWords", {
-                        count: num(Math.min(DEFAULT_REVIEW_SESSION_SIZE, dueWords.length)),
-                      })}
+                      {t(
+                        dueWords.length === 1
+                          ? "dashboard.reviewNowOne"
+                          : "dashboard.reviewNowWords",
+                        {
+                          count: num(Math.min(DEFAULT_REVIEW_SESSION_SIZE, dueWords.length)),
+                        }
+                      )}
                     </span>
                     <ArrowRight className="size-4 rtl:rotate-180" />
                   </motion.button>
                 </div>
-              ) : hasLearningHistory ? (
-                <div
-                  role="status"
-                  className="flex items-start gap-3 border-s-2 border-wp-green ps-4 py-3"
-                >
-                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-wp-green" aria-hidden />
-                  <div className="min-w-0">
-                    <Badge variant="green" size="sm">
-                      <span>{t("dashboard.allCaughtUp")}</span>
-                    </Badge>
-                    <p className="mt-1 font-sans text-sm leading-relaxed text-muted-foreground">
-                      {t("dashboard.excellentRetention")}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => dispatch({ type: "GO", to: "practice" })}
-                      className="mt-2 min-h-11 rounded-xl border border-wp-green/30 bg-background hover:bg-secondary px-4 py-2 text-base font-bold text-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer transition-colors shadow-wp-xs"
-                    >
-                      {t("dashboard.practiseSkill")}
-                    </button>
-                  </div>
-                </div>
               ) : (
-                <div
-                  role="status"
-                  className="flex items-start gap-3 border-s-2 border-primary ps-4 py-3"
+                <button
+                  type="button"
+                  onClick={() => dispatch({ type: "GO", to: "practice" })}
+                  className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-start hover:bg-secondary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <BookOpen className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-                  <div className="min-w-0">
-                    <Badge variant="muted" size="sm">
-                      <span>{t("dashboard.reviewReadyTitle")}</span>
-                    </Badge>
-                  </div>
-                </div>
+                  {hasLearningHistory ? (
+                    <CheckCircle2 className="size-5 shrink-0 text-wp-green" aria-hidden />
+                  ) : (
+                    <RotateCcw className="size-5 shrink-0 text-primary" aria-hidden />
+                  )}
+                  <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:gap-3">
+                    <span className="text-sm font-bold text-foreground">
+                      {t("dashboard.review")}
+                    </span>
+                    <span className="min-w-0 text-sm text-muted-foreground">
+                      {t(
+                        hasLearningHistory ? "dashboard.allCaughtUp" : "dashboard.reviewReadyTitle"
+                      )}
+                    </span>
+                  </span>
+                  <ArrowRight className="size-4 shrink-0 text-primary rtl:rotate-180" aria-hidden />
+                </button>
               )}
-            </Section>
+            </section>
           </motion.div>
         </div>
       </motion.div>
-      <section
-        aria-label={t("reviewUpdate.dailyPlan", { minutes: num(progress.dailyGoalMinutes) })}
-        className="w-full"
+      <button
+        type="button"
+        onClick={() => dispatch({ type: "GO", to: "learn" })}
+        className="flex min-h-12 w-full items-center gap-3 rounded-2xl border border-primary/20 bg-secondary px-4 py-3 text-start font-bold text-primary shadow-wp-xs hover:bg-secondary/80 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <ProgressBar
-          progressPercent={dailyTargetPct}
-          label={t("dashboard.dailyTarget")}
-          labelRight={
-            isDailyTargetMet
-              ? t("dashboard.targetMet")
-              : t("dashboard.wordsProgress", {
-                  current: num(todayReviewedCount),
-                  total: num(dailyWordTarget),
-                })
-          }
-          ariaLabel={t("dashboard.dailyTargetAria", {
-            current: todayReviewedCount,
-            total: dailyWordTarget,
-          })}
-        />
+        <Map className="size-5 shrink-0" aria-hidden="true" />
+        <span className="flex-1">{t("dashboard.viewLearningMap")}</span>
+        <ArrowRight className="size-5 shrink-0 rtl:rotate-180" aria-hidden="true" />
+      </button>
+      <details
+        aria-label={t("reviewUpdate.dailyPlan", { minutes: num(progress.dailyGoalMinutes) })}
+        className="w-full rounded-2xl border border-border bg-card px-4 py-2"
+      >
+        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary">
+          {t("reviewUpdate.dailyPlan", { minutes: num(progress.dailyGoalMinutes) })}
+        </summary>
+        <div className="border-t border-border py-3">
+          <ProgressBar
+            progressPercent={dailyTargetPct}
+            label={t("dashboard.suggestedDailyTarget")}
+            labelRight={
+              isDailyTargetMet
+                ? t("dashboard.targetMet")
+                : t("dashboard.wordsProgress", {
+                    current: num(todayReviewedCount),
+                    total: num(dailyWordTarget),
+                  })
+            }
+            ariaLabel={t("dashboard.dailyTargetAria", {
+              current: todayReviewedCount,
+              total: dailyWordTarget,
+            })}
+          />
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            {t("dashboard.dailyTargetBasis", { minutes: num(progress.dailyGoalMinutes) })}
+          </p>
+        </div>
+      </details>
+      <section aria-labelledby="home-courses-heading" className="w-full">
+        <h2 id="home-courses-heading" className="mb-3 text-lg font-bold text-foreground lg:text-xl">
+          {t("dashboard.yourCourses")}
+        </h2>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-2 lg:gap-3">
+          {[
+            {
+              route: "pronunciation-curriculum" as const,
+              title: t("pronunciation.curriculumTitle"),
+              icon: Headphones,
+              available: accessibility.includePronunciation !== false,
+            },
+            {
+              route: "hadith-curriculum" as const,
+              title: t("hadith.curriculumTitle"),
+              icon: BookOpen,
+              available: true,
+            },
+            {
+              route: "conversation-curriculum" as const,
+              title: t("conversation.title"),
+              icon: MessagesSquare,
+              available: true,
+            },
+            {
+              route: "business-curriculum" as const,
+              title: t("business.title"),
+              icon: BriefcaseBusiness,
+              available: true,
+            },
+          ]
+            .filter((course) => course.available)
+            .map(({ route, title, icon: Icon }) => (
+              <button
+                key={route}
+                type="button"
+                onClick={() => dispatch({ type: "GO", to: route })}
+                className="group flex min-h-16 flex-row items-center justify-start gap-2 rounded-xl border border-border bg-card p-2.5 text-start shadow-wp-xs hover:border-primary hover:bg-secondary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary lg:min-h-28 lg:flex-col lg:justify-center lg:gap-2 lg:rounded-2xl lg:p-3 lg:text-center"
+              >
+                <span
+                  className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary lg:size-12 lg:rounded-2xl"
+                  aria-hidden="true"
+                >
+                  <Icon className="size-5 lg:size-7" />
+                </span>
+                <span className="min-w-0 break-words text-sm font-bold leading-tight text-foreground group-hover:text-primary">
+                  {title}
+                </span>
+              </button>
+            ))}
+        </div>
       </section>
     </PageContainer>
   );

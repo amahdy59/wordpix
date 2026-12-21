@@ -2,6 +2,7 @@ import { SavedAudioStatus } from "./SavedAudioStatus";
 import { useVocabularyPreload } from "../shared/useVocabularyPreload";
 import { memo, useState, useMemo, useRef, useEffect, useCallback } from "react";
 import {
+  ArrowLeft,
   Eye,
   Volume2,
   ShieldCheck,
@@ -15,6 +16,8 @@ import {
   Play,
   AlertTriangle,
   Layers,
+  ImageIcon,
+  LayoutGrid,
 } from "lucide-react";
 import type { Action } from "../types";
 import { hashToRoute } from "../router/useHashRouter";
@@ -27,13 +30,17 @@ import { AudioRecoveryStatus } from "../shared/AudioRecoveryStatus";
 import { VoicePreferenceButtons } from "../shared/VoicePreferenceButtons";
 import { Button } from "../shared/Button";
 import { PageContainer } from "../shared/PageContainer";
-import { PageHeader } from "../shared/PageHeader";
 import { Surface } from "../shared/Surface";
 import { COURSE_UNITS } from "../data/courseCatalog";
 
 import { OfflineUnitDownload } from "./OfflineUnitDownload";
 import { DevicePreferenceControls } from "./DevicePreferenceControls";
 import { ImageReportHistory } from "./ImageReportHistory";
+import {
+  setBrowsingArtworkMode,
+  useBrowsingArtworkMode,
+  useBrowsingArtworkSaveFailed,
+} from "../shared/browsingArtworkPreference";
 
 const SPEECH_RATES = [0.5, 0.75, 1] as const;
 
@@ -76,6 +83,13 @@ const SETTING_ITEMS: SettingItem[] = [
     titleKey: "settings.themeMode",
     descriptionKey: "settings.themeModeHint",
     keywords: ["dark", "light", "system", "color", "theme", "mode", "appearance"],
+  },
+  {
+    id: "browsingArtwork",
+    category: "appearance",
+    titleKey: "settings.browsingArtwork",
+    descriptionKey: "settings.browsingArtworkHint",
+    keywords: ["photo", "photos", "icon", "icons", "picture", "browse", "صور", "أيقونات"],
   },
   {
     id: "highContrast",
@@ -223,6 +237,8 @@ interface Props {
 export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
   const { t, interfaceLang, setInterfaceLang } = useI18n();
   const shortcutsEnabled = useDevicePreference("character-shortcuts");
+  const artworkMode = useBrowsingArtworkMode();
+  const artworkSaveFailed = useBrowsingArtworkSaveFailed();
   const { state, setPreferences, resetToZero } = useLearner();
   const { theme, resolvedTheme, setTheme } = useTheme();
   const { accessibility, setAccessibility } = useAccessibility();
@@ -345,14 +361,20 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
 
   return (
     <PageContainer size="wide" className="pb-16 pt-2">
-      {/* Page Header */}
-      <PageHeader
-        title={t("settings.title")}
-        subtitle={t("settings.subtitle")}
-        onBack={handleClose}
-        backLabel={t("settings.closeLabel")}
-        headingLevel="h1"
-      />
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
+          {t("settings.subtitle")}
+        </p>
+        <button
+          type="button"
+          onClick={handleClose}
+          aria-label={t("settings.closeLabel")}
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 font-semibold text-foreground hover:bg-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
+          <span>{t("settings.backToProfile")}</span>
+        </button>
+      </header>
 
       {/* Search and Filter Toolbar */}
       <div className="flex flex-col gap-3">
@@ -465,6 +487,7 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
           </div>
           {/* SECTION 1: APPEARANCE & ACCESSIBLE THEMES */}
           {(isVisible("themeMode") ||
+            isVisible("browsingArtwork") ||
             isVisible("highContrast") ||
             isVisible("reduceMotion") ||
             isVisible("textSize")) && (
@@ -509,9 +532,67 @@ export const SettingsPage = memo(function SettingsPage({ dispatch }: Props) {
                   </div>
                 )}
 
-                {isVisible("themeMode") && isVisible("highContrast") && (
-                  <hr className="border-border/60" />
+                {isVisible("browsingArtwork") && (
+                  <fieldset className="flex flex-col gap-3">
+                    <legend className="font-sans font-bold text-foreground text-sm sm:text-base">
+                      {t("settings.browsingArtwork")}
+                    </legend>
+                    <p className="max-w-md text-xs text-muted-foreground sm:text-sm">
+                      {t("settings.browsingArtworkHint")}
+                    </p>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {(
+                        [
+                          { value: "photos", Icon: ImageIcon },
+                          { value: "icons", Icon: LayoutGrid },
+                        ] as const
+                      ).map(({ value, Icon }) => {
+                        const selected = artworkMode === value;
+                        return (
+                          <label
+                            key={value}
+                            className={`flex min-h-16 cursor-pointer items-center gap-3 rounded-2xl border p-4 text-foreground has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary ${
+                              selected ? "border-primary bg-secondary" : "border-border bg-card"
+                            }`}
+                          >
+                            <input
+                              className="size-5 shrink-0 accent-primary"
+                              type="radio"
+                              name="browsing-artwork"
+                              value={value}
+                              checked={selected}
+                              onChange={() => setBrowsingArtworkMode(value)}
+                            />
+                            <Icon className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                            <span className="flex-1 font-semibold">
+                              {t(`settings.artwork.${value}`)}
+                            </span>
+                            {selected && (
+                              <CheckCircle2
+                                className="size-5 shrink-0 text-primary"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </label>
+                        );
+                      })}
+                    </div>
+                    {artworkSaveFailed && (
+                      <p role="status" className="text-sm font-semibold text-foreground">
+                        {t("settings.browsingArtworkSaveFailed")}
+                      </p>
+                    )}
+                  </fieldset>
                 )}
+
+                {isVisible("themeMode") &&
+                  (isVisible("browsingArtwork") || isVisible("highContrast")) && (
+                    <hr className="border-border/60" />
+                  )}
+                {isVisible("browsingArtwork") &&
+                  (isVisible("highContrast") ||
+                    isVisible("reduceMotion") ||
+                    isVisible("textSize")) && <hr className="border-border/60" />}
 
                 {/* High Contrast Mode */}
                 {isVisible("highContrast") && (

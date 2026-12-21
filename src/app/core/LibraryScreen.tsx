@@ -21,10 +21,14 @@ import { Badge } from "../shared/Badge";
 import { CurriculumTopicCard } from "../shared/CurriculumTopicCard";
 import { ProgressBar } from "../shared/ProgressBar";
 import { FilterChip } from "../shared/FilterChip";
-import { PageHeader } from "../shared/PageHeader";
 import { PageContainer } from "../shared/PageContainer";
 import { staggerContainer, staggerItem } from "../shared/animations";
 import { useI18n } from "../context/I18nContext";
+import { BrowsingArtwork } from "../shared/BrowsingArtwork";
+import {
+  useBrowsingArtworkMode,
+  type BrowsingArtworkMode,
+} from "../shared/browsingArtworkPreference";
 import { resolveAssetUrl } from "../../utils/assetUrl";
 import { getUnitCurriculumDesign } from "../learning/curriculumModel";
 import { loadUnitVocabulary } from "../data/vocabulary";
@@ -61,6 +65,15 @@ const POPULAR_TOPICS = [
   { id: "restaurant", query: "food", labelKey: "explore.topicDining", icon: "🍽️" },
   { id: "bedroom", query: "home", labelKey: "explore.topicHome", icon: "🏡" },
   { id: "science-lab", query: "science", labelKey: "explore.topicScience", icon: "🌿" },
+] as const;
+
+const FEATURED_REFERENCE_UNIT_IDS = [
+  "numbers-counting",
+  "colors",
+  "fruits",
+  "living-room",
+  "airport",
+  "office",
 ] as const;
 
 function normalizeSearchText(text: string): string {
@@ -131,6 +144,7 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
   const { progress } = useProgress();
   const { t } = useI18n();
   const shortcutsEnabled = useDevicePreference("character-shortcuts");
+  const artworkMode = useBrowsingArtworkMode();
 
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedStageId, setSelectedStageId] = useState<string>("all");
@@ -483,29 +497,28 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
         animate="visible"
         className="flex w-full flex-col gap-4 sm:gap-6"
       >
-        {/* Page Header with Catalog Summary */}
-        <motion.div variants={staggerItem} className="flex flex-col gap-1">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <PageHeader variant="plain" title={t("nav.library")} />
-            {overallStats.masteredWords > 0 && (
-              <div className="flex items-center gap-2 rounded-full border border-primary/20 bg-secondary/80 px-3 py-1 text-xs font-semibold text-primary">
-                <Sparkles className="size-3.5" aria-hidden="true" />
-                <span>
-                  {t("explore.masteryFraction", {
-                    mastered: overallStats.masteredWords,
-                    total: overallStats.totalWords,
-                  })}
-                </span>
-              </div>
-            )}
-          </div>
-          <p className="text-xs sm:text-sm text-muted-foreground">{t("explore.searchHint")}</p>
-        </motion.div>
+        {/* Progress appears only after the learner has something to measure. */}
+        {overallStats.masteredWords > 0 && (
+          <motion.div
+            variants={staggerItem}
+            className="flex flex-wrap items-center justify-between gap-3"
+          >
+            <div className="flex items-center gap-2 rounded-full border border-primary/20 bg-secondary/80 px-3 py-1 text-xs font-semibold text-primary">
+              <Sparkles className="size-3.5" aria-hidden="true" />
+              <span>
+                {t("explore.masteryFraction", {
+                  mastered: overallStats.masteredWords,
+                  total: overallStats.totalWords,
+                })}
+              </span>
+            </div>
+          </motion.div>
+        )}
 
         {/* Command Search Bar & Interactive Exposed Filters */}
         <motion.div
           variants={staggerItem}
-          className="wp-sticky-controls sticky top-0 z-20 flex flex-col gap-3 rounded-2xl bg-background/95 backdrop-blur-md py-2 border-b border-border/50"
+          className="wp-sticky-controls sticky top-0 z-20 flex flex-col gap-2 rounded-2xl bg-background/95 backdrop-blur-md py-1.5 border-b border-border/50"
         >
           {/* Enhanced Command Search Input */}
           <div className="relative flex items-center w-full rounded-2xl border border-border/90 bg-wp-card shadow-xs transition-all focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-primary">
@@ -559,7 +572,7 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
           </div>
 
           {/* Collapsible Filter Disclosure */}
-          <details className="group rounded-2xl border border-border bg-wp-card p-3">
+          <details className="group rounded-xl border border-border bg-wp-card px-3 py-1">
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-xl px-1 font-bold text-sm text-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary">
               <div className="flex items-center gap-2 flex-wrap min-w-0">
                 <span>{t("explore.filterOptions")}</span>
@@ -733,14 +746,13 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
           <div className="flex flex-col gap-3">
             {/* Scope Tabs: All / Words / Units */}
             <div
-              role="tablist"
+              role="group"
               aria-label={t("explore.collectionNavigation")}
               className="flex items-center gap-2 border-b border-border pb-2 text-xs font-bold"
             >
               <button
                 type="button"
-                role="tab"
-                aria-selected={searchScope === "all"}
+                aria-pressed={searchScope === "all"}
                 onClick={() => setSearchScope("all")}
                 className={`flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer ${
                   searchScope === "all"
@@ -759,8 +771,7 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
               {matchingWordRefs.length > 0 && (
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={searchScope === "words"}
+                  aria-pressed={searchScope === "words"}
                   onClick={() => setSearchScope("words")}
                   className={`flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer ${
                     searchScope === "words"
@@ -775,8 +786,7 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
 
               <button
                 type="button"
-                role="tab"
-                aria-selected={searchScope === "units"}
+                aria-pressed={searchScope === "units"}
                 onClick={() => setSearchScope("units")}
                 className={`flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer ${
                   searchScope === "units"
@@ -813,6 +823,7 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
             <p className="font-bold text-foreground text-base">
               {t("explore.noUnitsFound", { query: searchQuery || t("explore.selectedFilters") })}
             </p>
+            <p className="text-sm text-muted-foreground">{t("explore.noResultsHint")}</p>
             <button
               type="button"
               onClick={clearAllFilters}
@@ -934,6 +945,7 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
                       stats={unitStatsMap.get(unit.id)}
                       dispatch={dispatch}
                       t={t}
+                      artworkMode={artworkMode}
                     />
                   ))}
                 </div>
@@ -943,6 +955,34 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
         ) : (
           /* Default Browsing Mode: Grouped Stages with Visual Previews */
           <div className="flex flex-col gap-5 sm:gap-6">
+            {!hasActiveFilters && (
+              <section aria-labelledby="library-browse-topics" className="flex flex-col gap-3">
+                <h2 id="library-browse-topics" className="text-xl font-bold text-foreground">
+                  {t("explore.browseTopics")}
+                </h2>
+                <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+                  {FEATURED_REFERENCE_UNIT_IDS.map((unitId) => {
+                    const unit = COURSE_UNITS[unitId];
+                    return (
+                      <CurriculumTopicCard
+                        key={unit.id}
+                        title={unit.name}
+                        compactMobile
+                        browsingArtwork={
+                          <BrowsingArtwork
+                            unitId={unit.id}
+                            imageSrc={unit.heroImage ? resolveAssetUrl(unit.heroImage) : undefined}
+                            mode={artworkMode}
+                            className="size-full rounded-none"
+                          />
+                        }
+                        onClick={() => handleGoToUnit(unit.id)}
+                      />
+                    );
+                  })}
+                </div>
+              </section>
+            )}
             {stageGroups
               .filter(({ stage }) => selectedStageId === "all" || selectedStageId === stage.id)
               .map((group) => {
@@ -992,7 +1032,7 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
                         </div>
                         <h2
                           id={`stage-heading-${stage.id}`}
-                          className="font-sans font-black text-foreground text-lg sm:text-2xl truncate"
+                          className="font-sans font-black text-foreground text-lg sm:text-2xl break-words"
                         >
                           {stage.label}
                         </h2>
@@ -1052,6 +1092,7 @@ export const LibraryScreen = memo(function LibraryScreen({ dispatch }: Props) {
                               stats={unitStatsMap.get(unit.id)}
                               dispatch={dispatch}
                               t={t}
+                              artworkMode={artworkMode}
                             />
                           ))}
                         </motion.div>
@@ -1088,6 +1129,7 @@ interface UnitCardProps {
   };
   dispatch: React.Dispatch<Action>;
   t: (key: string, options?: Record<string, string | number>) => string;
+  artworkMode: BrowsingArtworkMode;
 }
 
 const UnitCard = memo(function UnitCard({
@@ -1095,6 +1137,7 @@ const UnitCard = memo(function UnitCard({
   stats,
   dispatch,
   t,
+  artworkMode,
   compact = false,
 }: UnitCardProps) {
   const curriculum = getUnitCurriculumDesign(unit);
@@ -1109,8 +1152,14 @@ const UnitCard = memo(function UnitCard({
       levelBadge={curriculum.cefr}
       isMastered={isComplete}
       title={unit.name}
-      imageSrc={unit.heroImage ? resolveAssetUrl(unit.heroImage) : undefined}
-      imageAlt={`${unit.name} visual learning scene`}
+      browsingArtwork={
+        <BrowsingArtwork
+          unitId={unit.id}
+          imageSrc={unit.heroImage ? resolveAssetUrl(unit.heroImage) : undefined}
+          mode={artworkMode}
+          className="size-full rounded-none"
+        />
+      }
       tooltipText={curriculum.outcome}
       statusIcon={<Play className="size-3.5 shrink-0" aria-hidden="true" />}
       statusText={t("explore.wordsBadge", { count: totalWords })}

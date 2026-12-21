@@ -164,14 +164,17 @@ export function AuthModal({ onClose }: AuthModalProps) {
           onClick={onClose}
           className="absolute top-4 end-4 rounded-full"
         />
-        <div className="flex flex-col items-center gap-2 mb-6">
-          <div className="p-3 bg-primary/10 text-primary rounded-full mb-2">
+        <div className="mb-4 flex flex-col gap-2 sm:mb-6 sm:items-center">
+          <div className="hidden p-3 bg-primary/10 text-primary rounded-full mb-2 sm:block">
             <User className="size-8" />
           </div>
-          <h2 id="auth-title" className="text-xl font-bold text-foreground">
+          <h2
+            id="auth-title"
+            className="flex min-h-11 items-center pe-12 text-xl font-bold text-foreground sm:pe-0"
+          >
             {title}
           </h2>
-          <p className="text-sm text-muted-foreground text-center">{subtitle}</p>
+          <p className="text-sm text-muted-foreground sm:text-center">{subtitle}</p>
         </div>
 
         {state.status === "error" && (

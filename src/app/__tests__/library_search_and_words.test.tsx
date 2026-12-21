@@ -82,10 +82,10 @@ it("surfaces matching direct vocabulary words when typing a word search", async 
   const results = await screen.findAllByRole("heading", { name: /^passport(?::|$)/i });
   expect(results.length).toBeGreaterThan(0);
 
-  // Search scope tabs are displayed
-  expect(screen.getByRole("tab", { name: /All/ })).toBeInTheDocument();
-  expect(screen.getByRole("tab", { name: /Words/ })).toBeInTheDocument();
-  expect(screen.getByRole("tab", { name: /Units/ })).toBeInTheDocument();
+  // Result types are ordinary pressed-state filters, not composite tabs.
+  expect(screen.getByRole("button", { name: /All/, pressed: true })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /Words/, pressed: false })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /Units/, pressed: false })).toBeInTheDocument();
 });
 
 it("toggles all stages using expand all / collapse all", () => {

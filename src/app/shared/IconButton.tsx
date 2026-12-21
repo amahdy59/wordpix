@@ -1,5 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
-import type { ButtonVariant } from "./Button";
+import { buttonVariantStyles, type ButtonVariant } from "./Button";
 
 export type IconButtonSize = "sm" | "md" | "lg";
 
@@ -12,19 +12,6 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
   size?: IconButtonSize;
   loading?: boolean;
 }
-
-const variantStyles: Record<ButtonVariant, string> = {
-  primary:
-    "bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/95 shadow-wp-xs border border-transparent",
-  secondary:
-    "bg-secondary text-primary hover:bg-secondary/80 active:bg-secondary/90 border border-primary/25 shadow-wp-xs",
-  outline:
-    "bg-wp-card border border-border text-foreground hover:border-primary/50 hover:bg-muted/40 shadow-wp-xs active:bg-muted/60",
-  ghost:
-    "bg-transparent text-foreground hover:bg-muted/60 border border-transparent active:bg-muted/80",
-  destructive:
-    "bg-destructive text-destructive-foreground hover:bg-destructive/90 active:bg-destructive/95 shadow-wp-xs border border-transparent",
-};
 
 const sizeStyles: Record<IconButtonSize, string> = {
   sm: "min-h-[44px] min-w-[44px] size-11 p-2.5 rounded-xl",
@@ -65,10 +52,10 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       aria-busy={loading ? "true" : undefined}
       className={`min-h-[44px] inline-flex items-center justify-center select-none cursor-pointer shrink-0
         focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary
-        transition-all duration-150 ease-out
+        motion-safe:transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out
         motion-safe:enabled:hover:scale-105 motion-safe:enabled:active:scale-95 motion-reduce:transition-none
         disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none
-        ${variantStyles[variant]}
+        ${buttonVariantStyles[variant]}
         ${sizeStyles[size]}
         ${className}`}
       {...rest}

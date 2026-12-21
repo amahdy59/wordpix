@@ -46,7 +46,7 @@ describe("DropdownMenu component", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     const menu = screen.getByRole("menu");
     expect(menu).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Action 1" })).toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: "Action 1" })).toBeInTheDocument();
   });
 
   it("executes item action and closes menu on item click by default", async () => {
@@ -65,7 +65,7 @@ describe("DropdownMenu component", () => {
     const trigger = screen.getByRole("button", { name: "Lesson options" });
     await user.click(trigger);
 
-    const item = screen.getByRole("button", { name: "Restart lesson" });
+    const item = screen.getByRole("menuitem", { name: "Restart lesson" });
     await user.click(item);
 
     expect(handleAction).toHaveBeenCalledTimes(1);
@@ -117,7 +117,7 @@ describe("DropdownMenu component", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("supports toggle items with aria-pressed, state badge, and animated switch", async () => {
+  it("supports checked menu items with a state badge", async () => {
     const user = userEvent.setup();
     const handleToggle = vi.fn();
 
@@ -136,8 +136,8 @@ describe("DropdownMenu component", () => {
       </DropdownMenu>
     );
 
-    const toggleButton = screen.getByRole("button", { name: "Auto-advance: Enabled" });
-    expect(toggleButton).toHaveAttribute("aria-pressed", "true");
+    const toggleButton = screen.getByRole("menuitemcheckbox", { name: "Auto-advance: Enabled" });
+    expect(toggleButton).toHaveAttribute("aria-checked", "true");
     expect(screen.getByText("Enabled")).toBeInTheDocument();
 
     await user.click(toggleButton);
@@ -159,8 +159,8 @@ describe("DropdownMenu component", () => {
       </DropdownMenu>
     );
 
-    const updatedToggle = screen.getByRole("button", { name: "Auto-advance: Disabled" });
-    expect(updatedToggle).toHaveAttribute("aria-pressed", "false");
+    const updatedToggle = screen.getByRole("menuitemcheckbox", { name: "Auto-advance: Disabled" });
+    expect(updatedToggle).toHaveAttribute("aria-checked", "false");
     expect(screen.getByText("Disabled")).toBeInTheDocument();
   });
 

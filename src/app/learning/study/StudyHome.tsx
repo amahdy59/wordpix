@@ -148,11 +148,11 @@ export function StudyHome({
         {(unit.heroImage || unitScenarios.length > 0 || unitVideo) && (
           <div className="space-y-4">
             {unit.heroImage && (
-              <div className="rounded-2xl sm:rounded-3xl overflow-hidden bg-muted h-36 sm:h-52 relative border border-border/60 shadow-xs">
+              <div className="rounded-2xl overflow-hidden bg-muted aspect-video max-h-80 relative border border-border shadow-wp-xs">
                 <img
                   src={resolveAssetUrl(unit.heroImage)}
                   alt={`${unit.name} environment scene`}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                   loading="lazy"
                 />
               </div>
@@ -221,7 +221,7 @@ export function StudyHome({
           {/* Accessible Progress Bar */}
           <div className="w-full h-2.5 sm:h-3 bg-secondary rounded-full overflow-hidden">
             <div
-              className="h-full bg-primary transition-all duration-500 rounded-full"
+              className="h-full bg-primary motion-safe:transition-all duration-500 rounded-full"
               style={{ width: `${percent}%` }}
               role="progressbar"
               aria-valuenow={percent}

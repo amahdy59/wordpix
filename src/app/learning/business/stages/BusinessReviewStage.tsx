@@ -5,6 +5,7 @@ import type { BusinessUnit } from "../businessTypes";
 
 interface Props {
   unit: BusinessUnit;
+  isComplete: boolean;
   nextUnitId?: string;
   savedConfidence?: "not-yet" | "almost" | "ready";
   onSaveConfidence: (rating: "not-yet" | "almost" | "ready") => void;
@@ -14,6 +15,7 @@ interface Props {
 
 export function BusinessReviewStage({
   unit,
+  isComplete,
   nextUnitId,
   savedConfidence,
   onSaveConfidence,
@@ -43,23 +45,25 @@ export function BusinessReviewStage({
         </span>
       </div>
 
-      {/* Completion Celebration Hero */}
+      {/* Unit recap and saved completion status */}
       <section
-        className="rounded-3xl border-2 border-accent/30 bg-gradient-to-br from-accent/15 via-card to-card p-6 sm:p-8 shadow-wp-sm"
-        aria-labelledby="congrats-title"
+        className="rounded-3xl border border-border bg-card p-6 shadow-wp-sm sm:p-8"
+        aria-labelledby="business-recap-title"
       >
-        <span className="inline-flex items-center gap-1 text-sm font-semibold text-feedback-success-foreground">
-          <CheckCircle2 className="size-4" aria-hidden />{" "}
-          {t("business.review.lessonCompletedBadge")}
-        </span>
+        {isComplete && (
+          <span className="inline-flex items-center gap-1 text-sm font-semibold text-feedback-success-foreground">
+            <CheckCircle2 className="size-4" aria-hidden />{" "}
+            {t("business.review.lessonCompletedBadge")}
+          </span>
+        )}
         <h2
-          id="congrats-title"
+          id="business-recap-title"
           className="wp-type-stage-title mt-2 font-black text-foreground tracking-tight"
         >
-          {t("business.review.congratsTitle", { title: unit.title })}
+          {t("business.review.recapTitle")}
         </h2>
         <p className="mt-2 text-base sm:text-base font-medium text-muted-foreground">
-          {t("business.review.congratsBody", { count: unit.languageBank.length })}
+          {t("business.review.recapBody", { count: unit.languageBank.length })}
         </p>
       </section>
 
@@ -114,23 +118,19 @@ export function BusinessReviewStage({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {(["not-yet", "almost", "ready"] as const).map((level) => {
             const isSelected = confidence === level;
-            const labels = {
-              "not-yet": "Not Yet · Needs Review",
-              almost: "Almost · Comfortable",
-              ready: "Ready · Ready to Use",
-            };
             return (
               <button
                 key={level}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => handleSelectConfidence(level)}
-                className={`p-4 rounded-2xl border text-center font-bold text-base sm:text-base transition-all ${
+                className={`p-4 rounded-2xl border text-center font-bold text-base sm:text-base motion-safe:transition-colors ${
                   isSelected
                     ? "border-primary bg-primary text-primary-foreground shadow-wp-xs"
                     : "border-border bg-muted/20 hover:border-primary/50 text-foreground"
                 }`}
               >
-                {labels[level]}
+                {t("business.review.confidence." + level)}
               </button>
             );
           })}
@@ -142,7 +142,7 @@ export function BusinessReviewStage({
         <button
           type="button"
           onClick={onCompleteUnit}
-          className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-border bg-muted/30 px-6 py-3 font-bold text-foreground hover:bg-muted/60 transition-all"
+          className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-border bg-muted/30 px-6 py-3 font-bold text-foreground hover:bg-muted/60 motion-safe:transition-colors"
         >
           <span>{t("business.returnToHub")}</span>
         </button>
@@ -151,7 +151,7 @@ export function BusinessReviewStage({
           <button
             type="button"
             onClick={() => onGoToUnit(nextUnitId)}
-            className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-primary px-8 py-3 font-bold text-primary-foreground shadow-wp-sm hover:brightness-105 motion-safe:active:scale-95 transition-all focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-primary px-8 py-3 font-bold text-primary-foreground shadow-wp-sm hover:brightness-105 motion-safe:active:scale-95 motion-safe:transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <span>{t("business.review.proceedToNextUnit")}</span>
             <ArrowRight className="size-5 rtl:rotate-180" aria-hidden />

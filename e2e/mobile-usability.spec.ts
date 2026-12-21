@@ -90,7 +90,7 @@ test("phone tabs and skill choices remain visible with enlarged text", async ({ 
   await page.goto("/#/practice", { waitUntil: "domcontentloaded" });
   await waitForStyles(page);
   await page
-    .getByRole("banner", { name: "Mobile navigation" })
+    .getByRole("banner")
     .getByRole("button", { name: "Settings & Accessibility", exact: true })
     .click();
   await page.getByRole("button", { name: "150%", exact: true }).click();
@@ -123,14 +123,14 @@ test("the guided path comes before specialist courses", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/learn", { waitUntil: "domcontentloaded" });
   await waitForStyles(page);
-  const path = page.getByRole("button", { name: /Vocabulary path/ });
+  const path = page.getByRole("button", { name: /Pre-A1 Starter/ });
   const courses = page.getByRole("region", { name: "Specialist courses" });
   await expect(path).toBeVisible();
   const pathBox = await path.boundingBox();
   const coursesBox = await courses.boundingBox();
   expect(pathBox!.y).toBeLessThan(coursesBox!.y);
   await expect(path).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator("#picture-world-path")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Numbers & Counting/ }).first()).toBeVisible();
 });
 
 test("library lookup announces results and exposes optional filters", async ({ page }) => {
@@ -174,7 +174,7 @@ test("Arabic practice cards and mobile utilities have translated names", async (
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("heading", { name: "مطابقة الكلمات", exact: true })).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "الصفحة الرئيسية في WordPix", exact: true })
+    page.getByRole("button", { name: "الإعدادات وإمكانية الوصول", exact: true })
   ).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
@@ -183,7 +183,7 @@ test("main tabs retain enhanced text contrast on phones", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/home", { waitUntil: "domcontentloaded" });
   await waitForStyles(page);
-  await expect(page.locator("main h1")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Home" })).toBeVisible();
   await expect(page.getByRole("complementary", { name: "Sidebar navigation" })).toBeHidden();
   for (const tab of ["home", "learn", "practice", "library", "profile"]) {
     await page.evaluate((route) => {
@@ -195,7 +195,9 @@ test("main tabs retain enhanced text contrast on phones", async ({ page }) => {
         .getByRole("navigation", { name: "Main navigation", exact: true })
         .getByRole("link", { name: tab[0].toUpperCase() + tab.slice(1), exact: true })
     ).toHaveAttribute("aria-current", "page");
-    await expect(page.locator("main h1")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 1, name: tab[0].toUpperCase() + tab.slice(1) })
+    ).toBeVisible();
     const scan = await new AxeBuilder({ page }).withRules(["color-contrast-enhanced"]).analyze();
     expect(scan.violations, `${tab} enhanced text contrast`).toEqual([]);
   }
@@ -227,7 +229,7 @@ test("pronunciation lesson cards do not overflow their phone scroll container", 
   });
   await expect(page.getByRole("heading", { name: "Practice", exact: true })).toBeVisible();
   await page
-    .getByRole("banner", { name: "Mobile navigation" })
+    .getByRole("banner")
     .getByRole("button", { name: "Settings & Accessibility", exact: true })
     .click();
   await page.getByRole("button", { name: "150%", exact: true }).click();

@@ -159,7 +159,13 @@ export function ConversationLessonScreen({ unitId, initialStage, dispatch }: Pro
                 <p className="text-xs sm:text-sm font-semibold text-primary">
                   {t("conversation.unitOfTotal", { number: unit.unitNumber, total: 40 })}
                 </p>
-                <h2 className="mt-1 text-lg sm:text-xl font-bold text-foreground">{unit.title}</h2>
+                <h2
+                  lang="en"
+                  dir="ltr"
+                  className="mt-1 text-lg sm:text-xl font-bold text-foreground"
+                >
+                  {unit.title}
+                </h2>
               </header>
 
               <div className="wp-course-sticky pt-2 border-t border-border">

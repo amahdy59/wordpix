@@ -6,10 +6,17 @@ import { useLearner } from "../../context/LearnerContext";
 import { useI18n } from "../../../i18n";
 import { CurriculumFilterTabs } from "../../shared/CurriculumFilterTabs";
 import { CurriculumHeroHeader } from "../../shared/CurriculumHeroHeader";
-import { FIGMA_PRONUNCIATION_LESSONS, PRONUNCIATION_CHAPTERS } from "./figmaPronunciationCatalog";
+import {
+  FIGMA_PRONUNCIATION_LESSONS,
+  PRONUNCIATION_CHAPTERS,
+  getPronunciationCardPresentation,
+  pronunciationImagePath,
+} from "./figmaPronunciationCatalog";
 import { PronunciationLessonCard } from "./PronunciationLessonCard";
 import { PronunciationLessonInfoModal } from "./PronunciationLessonInfoModal";
 import { Button, EmptyState } from "../../shared";
+import { BrowsingArtwork } from "../../shared/BrowsingArtwork";
+import { resolveAssetUrl } from "../../../utils/assetUrl";
 
 interface Props {
   dispatch: React.Dispatch<Action>;
@@ -198,6 +205,19 @@ export function PronunciationCurriculumScreen({ dispatch }: Props) {
             { label: t("pronunciation.summaryDue"), value: due },
             { label: t("pronunciation.summaryLessons"), value: FIGMA_PRONUNCIATION_LESSONS.length },
           ]}
+          featureTitle={getPronunciationCardPresentation(nextLesson.number).cleanTitle}
+          visual={
+            <BrowsingArtwork
+              unitId="pronunciation"
+              imageSrc={
+                nextLesson.images[0]
+                  ? resolveAssetUrl(pronunciationImagePath(nextLesson.images[0].imageRef))
+                  : undefined
+              }
+              className="size-full rounded-none"
+              eager
+            />
+          }
           action={
             <Button
               size="lg"

@@ -79,6 +79,8 @@ export function MultipleChoiceQuiz({
         (["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) || target.isContentEditable)
       )
         return;
+      if (document.querySelector('[aria-modal="true"], [role="menu"], [data-dropdown-panel]'))
+        return;
       if (!/^[1-9]$/.test(e.key)) return;
       const index = Number(e.key) - 1;
       if (index < options.length) {
@@ -90,6 +92,7 @@ export function MultipleChoiceQuiz({
     return () => window.removeEventListener("keydown", handler);
   }, [options.length, handlePick, shortcutsEnabled]);
 
+  const firstOption = useRef<HTMLButtonElement>(null);
   const questionId = `question-label-${itemId}`;
 
   return (
@@ -97,18 +100,12 @@ export function MultipleChoiceQuiz({
       className={`min-w-0 flex flex-col ${reduceMotion ? "" : "animate-in fade-in duration-200"}`}
     >
       {/* Question — English learning content always carries explicit lang+dir */}
-      <div
-        id={questionId}
-        data-question-prompt
-        className="wp-question-prompt mb-4"
-        lang="en"
-        dir="ltr"
-      >
+      <div id={questionId} data-question-prompt className="wp-question-prompt" lang="en" dir="ltr">
         {typeof question === "string" ? <ClozeText text={question} /> : question}
       </div>
 
       {/* Answer choices — grouped for screen readers */}
-      <div role="group" aria-labelledby={questionId} className="grid gap-2">
+      <div role="group" aria-labelledby={questionId} className="mt-5 grid gap-3">
         {options.map((opt, i) => {
           const isPickedCorrect = phase === "answered_correct" && localPick === i;
           const isPickedWrong = phase === "answered_wrong" && localPick === i;
@@ -124,28 +121,29 @@ export function MultipleChoiceQuiz({
           return (
             <button
               key={i}
+              ref={i === 0 ? firstOption : undefined}
               type="button"
               aria-disabled={isDisabled ? "true" : undefined}
               aria-pressed={localPick === i}
               onClick={() => !isDisabled && handlePick(i)}
-              className={`w-full text-start p-3 rounded-xl border motion-safe:transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary text-base min-h-[48px] ${
+              className={`w-full text-start px-3.5 py-2.5 rounded-2xl border shadow-wp-xs motion-safe:transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary text-base min-h-[56px] ${
                 visualState === "correct"
                   ? "border-feedback-success-border bg-feedback-success-surface text-feedback-success-foreground font-bold"
                   : visualState === "wrong"
                     ? "border-feedback-error-border bg-feedback-error-surface text-feedback-error-foreground font-semibold"
                     : isDisabled
-                      ? "border-border text-muted-foreground font-medium cursor-default"
-                      : "border-border text-foreground hover:border-primary hover:bg-secondary font-medium"
+                      ? "border-border bg-card text-muted-foreground font-medium cursor-default"
+                      : "border-border bg-card text-foreground hover:border-primary hover:bg-secondary active:bg-secondary font-semibold"
               }`}
             >
               <div className="flex items-center gap-3">
                 <div
-                  className={`size-6 rounded-full border flex items-center justify-center shrink-0 text-sm font-bold ${
+                  className={`size-8 rounded-full border flex items-center justify-center shrink-0 text-sm font-bold ${
                     visualState === "correct"
                       ? "border-wp-green bg-wp-green text-wp-text-on-green"
                       : visualState === "wrong"
                         ? "border-destructive/40 bg-destructive/10 text-destructive"
-                        : "border-border text-muted-foreground bg-secondary/50"
+                        : "border-primary/20 text-primary bg-secondary"
                   }`}
                 >
                   {visualState === "correct" ? (
@@ -157,7 +155,7 @@ export function MultipleChoiceQuiz({
                   )}
                 </div>
                 {/* English vocabulary options always carry lang/dir */}
-                <span className="flex-1" lang="en" dir="ltr">
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]" lang="en" dir="ltr">
                   {opt}
                 </span>
               </div>
@@ -170,7 +168,7 @@ export function MultipleChoiceQuiz({
       {isAnswered && (
         <div role="status" aria-live="polite" aria-atomic="true" className="mt-4">
           {phase === "answered_correct" ? (
-            <p className="text-base font-bold text-wp-green flex items-center gap-2 bg-wp-green-light/20 p-3 rounded-xl border border-wp-green/30">
+            <p className="text-base font-bold text-feedback-success-foreground flex items-center gap-2 bg-feedback-success-surface p-3 rounded-xl border border-feedback-success-border">
               <CheckCircle2 className="size-5 shrink-0" aria-hidden />
               {t("practice.correct")}
             </p>
@@ -190,8 +188,12 @@ export function MultipleChoiceQuiz({
         <div className="mt-3">
           <button
             type="button"
-            onClick={onRetry}
-            className="px-3.5 py-1.5 border border-primary/50 text-primary rounded-xl text-sm hover:bg-secondary transition-colors min-h-[44px] font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            onClick={() => {
+              setLocalPick(null);
+              onRetry();
+              firstOption.current?.focus();
+            }}
+            className="px-3.5 py-1.5 border border-primary/50 text-primary rounded-xl text-sm hover:bg-secondary motion-safe:transition-colors min-h-[44px] font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {t("practice.tryAgain")}
           </button>
@@ -204,7 +206,7 @@ export function MultipleChoiceQuiz({
           <button
             type="button"
             onClick={onGiveUp}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-foreground border border-border bg-card hover:bg-secondary rounded-xl transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary min-h-[44px]"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-primary border border-primary/40 bg-card hover:bg-secondary rounded-xl motion-safe:transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary min-h-[44px]"
           >
             <HelpCircle className="size-4" aria-hidden />
             <span>{t("practice.iDontKnow")}</span>
