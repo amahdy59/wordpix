@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#142a42"/><stop offset="1" stop-color="#28445c"/></linearGradient><radialGradient id="eye"><stop stop-color="#fff9e9"/><stop offset="1" stop-color="#c9dce5"/></radialGradient></defs>
+<rect width="480" height="300" rx="20" fill="url(#bg)"/>
+<path d="M177 74 Q251 28 330 65 Q402 102 402 151 Q402 210 330 243 Q247 273 178 224 Q151 204 143 177 L143 122 Q155 91 177 74Z" fill="url(#eye)" stroke="#91b6c8" stroke-width="5"/>
+<path d="M344 76 Q393 110 392 151 Q392 200 343 232" fill="none" stroke="#c56b58" stroke-width="9" stroke-linecap="round"/>
+<path d="M154 107 Q116 150 154 195 Q168 172 168 150 Q168 125 154 107Z" fill="#a6dce8" stroke="#5ea9c0" stroke-width="3"/>
+<path d="M179 97 Q192 119 191 138 M179 203 Q192 181 191 162" stroke="#287c88" stroke-width="10" stroke-linecap="round" fill="none"/>
+<ellipse cx="215" cy="150" rx="17" ry="43" fill="#b2e7ed" stroke="#46899f" stroke-width="3"/>
+<g stroke="#e9a12b" stroke-width="3" fill="none" stroke-linecap="round"><path d="M25 123 L151 123 L210 141 L378 150"/><path d="M25 150 H378"/><path d="M25 177 L151 177 L210 159 L378 150"/></g>
+<circle cx="378" cy="150" r="5" fill="#ffb849"/>
+</svg>

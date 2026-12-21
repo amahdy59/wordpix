@@ -1,6 +1,7 @@
 {
-  "version": "0.1.133",
+  "version": "0.1.134",
   "notes": [
+    "See more relevant pictures in reviewed sentence questions, with unrelated images removed from their fallback choices.",
     "Follow your progress by round in unit practice, with clearer answer choices and a fresh selection when you retry.",
     "Keep lesson titles and goals readable at larger text sizes, use lesson options with the keyboard, and see Business completion only when it is saved.",
     "See more of your lesson on phones with compact headers, direct access to language support and activities, and buttons that accommodate longer labels.",
@@ -11,6 +12,7 @@
     "Read authored English lesson prompts with clearer text direction in the Arabic interface."
   ],
   "notesAr": [
+    "شاهد صورًا أنسب في أسئلة الجمل التي تمت مراجعتها، مع إزالة الصور غير المرتبطة من خيارات الصور البديلة.",
     "تابع تقدّمك في تدريبات الوحدة جولةً بجولة، مع خيارات إجابة أوضح وإلغاء التحديد السابق عند إعادة المحاولة.",
     "اقرأ عناوين الدروس وأهدافها عند تكبير النص، واستخدم خيارات الدرس بلوحة المفاتيح، وشاهد حالة إكمال دروس الإنجليزية المهنية بعد حفظها.",
     "شاهد مساحة أكبر من الدرس على الهاتف بفضل العناوين المدمجة والوصول المباشر إلى دعم اللغة والأنشطة، مع أزرار تتّسع للنصوص الطويلة.",
@@ -21,6 +23,23 @@
     "اقرأ نصوص الدروس الإنجليزية باتجاه أوضح عند استخدام الواجهة العربية."
   ],
   "releases": [
+    {
+      "id": "0.1.134",
+      "version": "0.1.134",
+      "date": "2026-12-21",
+      "title": {
+        "en": "Reviewed question pictures",
+        "ar": "صور الأسئلة التي تمت مراجعتها"
+      },
+      "changes": [
+        {
+          "id": "reviewed-question-illustrations",
+          "category": "fixed",
+          "en": "See more relevant pictures in reviewed sentence questions, with unrelated images removed from their fallback choices.",
+          "ar": "شاهد صورًا أنسب في أسئلة الجمل التي تمت مراجعتها، مع إزالة الصور غير المرتبطة من خيارات الصور البديلة."
+        }
+      ]
+    },
     {
       "id": "0.1.133",
       "version": "0.1.133",

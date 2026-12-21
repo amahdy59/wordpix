@@ -6,6 +6,7 @@ import { applyReviewedMediaFollowup } from "./reviewedMediaFollowup";
 import { applySentenceMediaCorrection } from "./sentenceMediaCorrections";
 import { applySuppliedSentenceMedia } from "./suppliedMedia";
 import { isReviewedImageHeld } from "./reviewedImageHolds";
+import { filterReviewedQuestionFallbacks, reviewQuestionVisual } from "./reviewedQuestionVisuals";
 
 /** Holding an incorrect picture must not change an existing spoken exercise. */
 export function hasSentenceMediaCandidate(
@@ -45,9 +46,15 @@ export function resolveSentenceMedia(
     sourceKey,
     usage?.lessonId
   );
-  return isReviewedImageHeld("sentence", wordId, sentence, selected?.imagePath, usage?.lessonId)
+  const reviewed = filterReviewedQuestionFallbacks(
+    wordId,
+    sentence,
+    reviewQuestionVisual(wordId, sentence, selected, usage?.lessonId),
+    usage?.lessonId
+  );
+  return isReviewedImageHeld("sentence", wordId, sentence, reviewed?.imagePath, usage?.lessonId)
     ? undefined
-    : selected;
+    : reviewed;
 }
 
 function resolveOriginalSentenceMedia(

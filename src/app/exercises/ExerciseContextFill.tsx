@@ -197,6 +197,7 @@ export const ExerciseContextFill = memo(function ExerciseContextFill({
         media={
           <SentenceQuestionSupport
             key={currentTargetWord.id}
+            lessonId={lessonId}
             word={currentTargetWord}
             sentence={answerSentence}
             prompt={sentenceCloze(answerSentence, currentTargetWord.label)}

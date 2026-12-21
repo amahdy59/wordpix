@@ -1,7 +1,7 @@
 import holds from "./reviewedImageHolds.json";
 import { resolveAssetUrl } from "../../utils/assetUrl";
 
-function sourceKey(path: string): string {
+export function reviewedImageSourceKey(path: string): string {
   return resolveAssetUrl(path)
     .replace(/^https:\/\/pub-e84a3f9882a141ac9f33296bbad85e2a\.r2\.dev\//, "")
     .replace(/^\/wordpix\//, "")
@@ -24,6 +24,8 @@ export function isReviewedImageHeld(
 ): boolean {
   if (!imagePath) return false;
   return (byContext.get(JSON.stringify([kind, wordId, text])) ?? []).some(
-    (row) => (!lessonId || row.lessonId === lessonId) && row.sourceKey === sourceKey(imagePath)
+    (row) =>
+      (!lessonId || row.lessonId === lessonId) &&
+      row.sourceKey === reviewedImageSourceKey(imagePath)
   );
 }

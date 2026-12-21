@@ -210,6 +210,7 @@ export const ExerciseSentenceBuilder = memo(function ExerciseSentenceBuilder({
           usageState.status === "ready" && (
             <SentenceQuestionSupport
               key={currentTargetWord.id}
+              lessonId={lessonId}
               word={currentTargetWord}
               sentence={sentence}
               prompt={completionPrompt}
