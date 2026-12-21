@@ -16,7 +16,6 @@ import {
   PenLine,
   Mic,
   Route,
-  Sliders,
   Download,
 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -152,7 +151,9 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
       color: "text-wp-teal",
     },
     {
-      value: t("profile.dayCount", { count: progress.streak }),
+      value: t(progress.streak === 1 ? "profile.dayCountOne" : "profile.dayCount", {
+        count: progress.streak,
+      }),
       label: t("profile.activeStreak"),
       description: t("profile.activeStreakDesc", { defaultValue: "Consecutive study days" }),
       icon: Flame,
@@ -166,29 +167,22 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
-        className="flex w-full flex-col gap-4 sm:gap-5"
+        className="flex w-full flex-col gap-3 sm:gap-5"
       >
         {showAuthModal && <AuthModal onClose={() => setShowAuthModal(false)} />}
 
-        <p className="text-sm font-medium text-muted-foreground sm:text-base">
-          {t("profile.levelGoal", {
-            level: progress.englishLevel,
-            goal: t(`profile.goals.${progress.goal}`),
-          })}
-        </p>
-
-        <div className="grid gap-5 xl:grid-cols-[minmax(18rem,0.72fr)_minmax(0,1.28fr)] xl:items-stretch">
+        <div className="grid gap-3 sm:gap-5 xl:grid-cols-[minmax(18rem,0.72fr)_minmax(0,1.28fr)] xl:items-stretch">
           {/* Profile identity and account actions */}
           <Surface
             as="header"
             variant="card"
-            radius="xl"
-            padding="md"
-            className="flex flex-col gap-3"
+            radius="lg"
+            padding="sm"
+            className="flex flex-col gap-2 bg-gradient-to-br from-card to-secondary/30"
           >
             <motion.div
               variants={staggerItem}
-              className="flex min-w-0 flex-wrap items-center gap-4"
+              className="flex min-w-0 flex-wrap items-center gap-3"
             >
               <div className="relative size-12 md:size-16 shrink-0 rounded-full overflow-hidden border-[3px] border-primary shadow-wp-xs">
                 <LearnerAvatar />
@@ -230,13 +224,6 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
                   <span>{t("pwa.installApp", { defaultValue: "Install App" })}</span>
                 </Button>
               )}
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => dispatch({ type: "GO", to: "settings" })}
-                aria-label={t("settings.title")}
-                iconLeft={<Sliders className="size-4" aria-hidden />}
-              ></Button>
               {user ? (
                 <Button
                   variant="secondary"
@@ -262,7 +249,7 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
             <details className="rounded-xl border border-border bg-card px-3">
               <summary className="flex min-h-11 cursor-pointer flex-wrap items-center justify-between gap-1 py-2 text-sm font-semibold text-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary">
                 <span>{t("profile.editGoal")}</span>
-                <span className="text-foreground">
+                <span className="text-xs text-foreground sm:text-sm">
                   {t(`profile.goals.${progress.goal}`)} ·{" "}
                   {t("profile.goalMinutes", { minutes: progress.dailyGoalMinutes })}
                 </span>
@@ -335,7 +322,7 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
                   {t("settings.targetLevel")}
                 </span>
                 <div
-                  role="radiogroup"
+                  role="group"
                   aria-label={t("settings.targetLevel")}
                   className="flex flex-wrap items-center gap-1 rounded-xl border border-border bg-muted/40 p-1"
                 >
@@ -345,8 +332,7 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
                       <button
                         key={lvl}
                         type="button"
-                        role="radio"
-                        aria-checked={selected}
+                        aria-pressed={selected}
                         onClick={() => setPreferences({ englishLevel: lvl })}
                         className={`min-h-[44px] min-w-[44px] flex-1 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer ${
                           selected
@@ -370,7 +356,9 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
             aria-label={t("profile.statsAria")}
             className="flex min-w-0 flex-col"
           >
-            <h2 className="mb-3 font-sans text-lg font-bold text-foreground">
+            <h2
+              className={`${memoryValues.length === 0 ? "sr-only" : "mb-3"} font-sans text-lg font-bold text-foreground`}
+            >
               {t("profile.retentionMeasures")}
             </h2>
             {memoryValues.length > 0 && (
@@ -385,17 +373,21 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
               <Surface
                 variant="card"
                 radius="lg"
-                padding="md"
-                className="flex flex-col gap-3 sm:flex-row sm:items-center"
+                padding="sm"
+                className="flex flex-col gap-2 min-[360px]:flex-row min-[360px]:items-center"
               >
-                <Brain className="size-8 shrink-0 text-primary" aria-hidden />
+                <Brain className="size-6 shrink-0 text-primary" aria-hidden />
                 <div className="min-w-0 flex-1">
                   <p className="font-bold text-foreground">{t("profile.statsEmptyTitle")}</p>
                   <p className="mt-1 text-sm text-muted-foreground">
                     {t("profile.statsEmptyHint")}
                   </p>
                 </div>
-                <Button onClick={() => dispatch({ type: "GO", to: "learn" })}>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => dispatch({ type: "GO", to: "learn" })}
+                >
                   {t("nav.learn")}
                 </Button>
               </Surface>
@@ -468,108 +460,112 @@ export const ProfileStats = memo(function ProfileStats({ dispatch }: Props) {
                 </div>
               </>
             )}
-            <HelpDisclosure label={t("reviewUpdate.progressTerms")}>
-              <dl className="space-y-3">
-                {STATS.map(({ label, description }) => (
-                  <div key={label}>
-                    <dt className="font-bold">{label}</dt>
-                    <dd>{description}</dd>
-                  </div>
-                ))}
-              </dl>
-              <dl className="mt-4 space-y-3">
-                {Object.values(skillMeta).map(({ label, description }) => (
-                  <div key={label}>
-                    <dt className="font-bold">{label}</dt>
-                    <dd>{description}</dd>
-                  </div>
-                ))}
-              </dl>
-            </HelpDisclosure>
+            {memoryValues.length > 0 && (
+              <HelpDisclosure label={t("reviewUpdate.progressTerms")}>
+                <dl className="space-y-3">
+                  {STATS.map(({ label, description }) => (
+                    <div key={label}>
+                      <dt className="font-bold">{label}</dt>
+                      <dd>{description}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <dl className="mt-4 space-y-3">
+                  {Object.values(skillMeta).map(({ label, description }) => (
+                    <div key={label}>
+                      <dt className="font-bold">{label}</dt>
+                      <dd>{description}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </HelpDisclosure>
+            )}
           </motion.section>
         </div>
 
         <RecentLearningSummary />
 
-        <details
-          open={skillSummaries.some((summary) => summary.attempts > 0)}
-          className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-wp-xs"
-        >
-          <summary className="min-h-11 cursor-pointer rounded-lg py-2 text-base font-semibold text-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary">
-            {t("ux.skillDetails")}
-          </summary>
-          <motion.section
-            variants={staggerItem}
-            aria-labelledby="skill-mastery-heading"
-            className="pt-2"
+        {memoryValues.length > 0 && (
+          <details
+            open={skillSummaries.some((summary) => summary.attempts > 0)}
+            className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-wp-xs"
           >
-            <div className="mb-3">
-              <h2
-                id="skill-mastery-heading"
-                className="font-sans text-lg font-bold text-foreground"
-              >
-                {t("profile.skillMasteryTitle")}
-              </h2>
-              <p className="mt-1 max-w-3xl font-sans text-base leading-relaxed text-muted-foreground">
-                {t("profile.skillMasteryDescription")}
-              </p>
-            </div>
-            <div className="flex flex-col divide-y divide-border border-y border-border">
-              {skillSummaries.map((summary) => {
-                const meta = skillMeta[summary.dimension];
-                const Icon = meta.icon;
-                return (
-                  <Surface
-                    key={summary.dimension}
-                    variant="flat"
-                    radius="none"
-                    padding="none"
-                    className="grid min-w-0 gap-3 py-4 sm:grid-cols-[minmax(10rem,0.7fr)_minmax(0,1.3fr)] sm:items-center"
-                  >
-                    <div className="flex min-w-0 items-start gap-3">
-                      <span className="flex size-11 shrink-0 items-center justify-center text-primary">
-                        <Icon className="size-5" aria-hidden />
-                      </span>
-                      <div className="min-w-0">
-                        <h3 className="font-sans text-base font-bold text-foreground break-words">
-                          {meta.label}
-                        </h3>
-                      </div>
-                    </div>
-                    {summary.attempts > 0 ? (
-                      <div className="space-y-2">
-                        <div className="flex items-baseline justify-between gap-3 text-base">
-                          <span className="font-semibold text-foreground">
-                            {t("profile.skillEvidence", {
-                              established: summary.establishedWords,
-                              practiced: summary.practicedWords,
-                            })}
-                          </span>
-                          <span className="font-black text-primary">
-                            {t("profile.skillAccuracy", { percent: summary.accuracy })}
-                          </span>
+            <summary className="min-h-11 cursor-pointer rounded-lg py-2 text-base font-semibold text-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary">
+              {t("ux.skillDetails")}
+            </summary>
+            <motion.section
+              variants={staggerItem}
+              aria-labelledby="skill-mastery-heading"
+              className="pt-2"
+            >
+              <div className="mb-3">
+                <h2
+                  id="skill-mastery-heading"
+                  className="font-sans text-lg font-bold text-foreground"
+                >
+                  {t("profile.skillMasteryTitle")}
+                </h2>
+                <p className="mt-1 max-w-3xl font-sans text-base leading-relaxed text-muted-foreground">
+                  {t("profile.skillMasteryDescription")}
+                </p>
+              </div>
+              <div className="flex flex-col divide-y divide-border border-y border-border">
+                {skillSummaries.map((summary) => {
+                  const meta = skillMeta[summary.dimension];
+                  const Icon = meta.icon;
+                  return (
+                    <Surface
+                      key={summary.dimension}
+                      variant="flat"
+                      radius="none"
+                      padding="none"
+                      className="grid min-w-0 gap-3 py-4 sm:grid-cols-[minmax(10rem,0.7fr)_minmax(0,1.3fr)] sm:items-center"
+                    >
+                      <div className="flex min-w-0 items-start gap-3">
+                        <span className="flex size-11 shrink-0 items-center justify-center text-primary">
+                          <Icon className="size-5" aria-hidden />
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="font-sans text-base font-bold text-foreground break-words">
+                            {meta.label}
+                          </h3>
                         </div>
-                        <ProgressBar
-                          progressPercent={summary.accuracy}
-                          size="sm"
-                          showMilestones
-                          ariaLabel={t("profile.skillProgressAria", {
-                            skill: meta.label,
-                            percent: summary.accuracy,
-                          })}
-                        />
                       </div>
-                    ) : (
-                      <p className="min-w-0 break-words font-sans text-sm font-semibold text-muted-foreground">
-                        {t("profile.skillNotPracticed")}
-                      </p>
-                    )}
-                  </Surface>
-                );
-              })}
-            </div>
-          </motion.section>
-        </details>
+                      {summary.attempts > 0 ? (
+                        <div className="space-y-2">
+                          <div className="flex items-baseline justify-between gap-3 text-base">
+                            <span className="font-semibold text-foreground">
+                              {t("profile.skillEvidence", {
+                                established: summary.establishedWords,
+                                practiced: summary.practicedWords,
+                              })}
+                            </span>
+                            <span className="font-black text-primary">
+                              {t("profile.skillAccuracy", { percent: summary.accuracy })}
+                            </span>
+                          </div>
+                          <ProgressBar
+                            progressPercent={summary.accuracy}
+                            size="sm"
+                            showMilestones
+                            ariaLabel={t("profile.skillProgressAria", {
+                              skill: meta.label,
+                              percent: summary.accuracy,
+                            })}
+                          />
+                        </div>
+                      ) : (
+                        <p className="min-w-0 break-words font-sans text-sm font-semibold text-muted-foreground">
+                          {t("profile.skillNotPracticed")}
+                        </p>
+                      )}
+                    </Surface>
+                  );
+                })}
+              </div>
+            </motion.section>
+          </details>
+        )}
         <section className="border-t border-border py-3" aria-labelledby="release-notes-heading">
           <h2 id="release-notes-heading" className="text-lg font-bold text-foreground">
             {t("releaseNotes.pageTitle")}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Action } from "../types";
 import { StatusBar } from "../shared/StatusBar";
 import { HomeIndicator } from "../shared/HomeIndicator";
@@ -67,14 +67,28 @@ const GOAL_OPTIONS: Array<{ id: LearnerGoal; labelKey: string }> = [
   { id: "conversation", labelKey: "onboarding.goalConversation" },
 ];
 
+// Keep the draft while the learner moves between the two onboarding steps.
+let onboardingDraft: {
+  level: EnglishLevel;
+  goalMinutes: number;
+  goal: LearnerGoal;
+  placement: PlacementRecommendation | null;
+} = { level: "A1", goalMinutes: 10, goal: "everyday", placement: null };
+
 export function LanguageSelect({ dispatch }: Props) {
   const { t } = useI18n();
-  const [level, setLevel] = useState<EnglishLevel>("A1");
-  const [goalMinutes, setGoalMinutes] = useState<number>(10);
-  const [selectedGoal, setSelectedGoal] = useState<LearnerGoal>("everyday");
+  const [level, setLevel] = useState<EnglishLevel>(() => onboardingDraft.level);
+  const [goalMinutes, setGoalMinutes] = useState<number>(() => onboardingDraft.goalMinutes);
+  const [selectedGoal, setSelectedGoal] = useState<LearnerGoal>(() => onboardingDraft.goal);
   const [isPlacementOpen, setIsPlacementOpen] = useState(false);
-  const [placement, setPlacement] = useState<PlacementRecommendation | null>(null);
+  const [placement, setPlacement] = useState<PlacementRecommendation | null>(
+    () => onboardingDraft.placement
+  );
   const { setPreferences } = useProgress();
+
+  useEffect(() => {
+    onboardingDraft = { level, goalMinutes, goal: selectedGoal, placement };
+  }, [level, goalMinutes, selectedGoal, placement]);
 
   const handleStart = () => {
     setPreferences({

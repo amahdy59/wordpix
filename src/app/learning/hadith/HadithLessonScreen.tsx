@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, RotateCcw, SlidersHorizontal } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  RotateCcw,
+  SlidersHorizontal,
+} from "lucide-react";
 import type { Action } from "../../types";
 import { useI18n } from "../../../i18n";
 import { useAudio } from "../../shared/useAudio";
@@ -205,7 +212,7 @@ export function HadithLessonScreen({ dispatch, lessonId }: Props) {
                 <span>{t("ux.backToCourse") || "Back to curriculum"}</span>
               </button>
 
-              <DropdownMenu>
+              <DropdownMenu disclosure>
                 <DropdownMenuTrigger
                   ariaLabel={t("hadith.lessonDetails")}
                   title={t("hadith.lessonDetails")}
@@ -226,7 +233,10 @@ export function HadithLessonScreen({ dispatch, lessonId }: Props) {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
                     icon={<RotateCcw className="size-4" aria-hidden="true" />}
-                    onClick={reset}
+                    variant="destructive"
+                    onClick={() => {
+                      if (window.confirm(t("hadith.confirmRestartAttempt"))) reset();
+                    }}
                   >
                     {t("hadith.resetLesson")}
                   </DropdownMenuItem>
@@ -288,18 +298,33 @@ export function HadithLessonScreen({ dispatch, lessonId }: Props) {
           >
             {stage === "read-listen" && (
               <div className="space-y-6">
-                <section
-                  className="rounded-2xl border border-border bg-card p-4 sm:p-5"
-                  aria-label={t("ux.beforeReading")}
-                >
-                  <h2 className="mb-3 text-base font-bold text-foreground">
-                    {t("ux.beforeReading")}
-                  </h2>
-                  <HadithWarmupStage
-                    warmup={parsedStages.warmup}
-                    onProceedToText={scrollToHadithText}
-                  />
-                </section>
+                <div className="flex min-w-0 flex-wrap items-start gap-2 rounded-2xl border border-border bg-card p-3 sm:p-4">
+                  <details className="min-w-0 flex-1 basis-40 group">
+                    <summary
+                      className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-2 font-bold text-foreground ${focusRing}`}
+                    >
+                      {t("ux.beforeReading")}
+                      <ArrowDown
+                        className="size-4 shrink-0 text-primary group-open:rotate-180"
+                        aria-hidden
+                      />
+                    </summary>
+                    <div className="pt-2">
+                      <HadithWarmupStage
+                        warmup={parsedStages.warmup}
+                        onProceedToText={scrollToHadithText}
+                      />
+                    </div>
+                  </details>
+                  <button
+                    type="button"
+                    onClick={scrollToHadithText}
+                    className={`flex min-h-11 items-center gap-2 rounded-xl bg-primary px-3 py-2 font-bold text-primary-foreground ${focusRing}`}
+                  >
+                    {t("hadith.proceedToText")}
+                    <ArrowDown className="size-4 shrink-0" aria-hidden />
+                  </button>
+                </div>
                 <HadithReadListenStage
                   source={lesson.source}
                   onPlayAudio={playTrack}

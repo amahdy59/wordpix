@@ -104,6 +104,7 @@ export const ExReadingVisualContext = memo(function ExReadingVisualContext({ dis
               )}
 
               <PrimaryButton
+                variant="brand"
                 label={checked ? t("action.continue") : t("action.checkAnswer")}
                 onClick={checked ? () => dispatch({ type: "GO", to: "practice" }) : handleCheck}
                 disabled={!checked && selected === null}
@@ -131,6 +132,7 @@ export const ExReadingResults = memo(function ExReadingResults({ dispatch }: Pro
         {t("suites.readingCompleteDesc")}
       </p>
       <PrimaryButton
+        variant="brand"
         label={t("action.continue")}
         onClick={() => dispatch({ type: "GO", to: "practice" })}
       />

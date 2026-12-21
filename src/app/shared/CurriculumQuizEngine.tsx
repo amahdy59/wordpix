@@ -9,6 +9,7 @@ import {
   Volume2,
   Compass,
   Sparkles,
+  ChevronDown,
 } from "lucide-react";
 import { useI18n, type TranslationValues } from "../../i18n";
 import { ChoiceOptionGroup, type ChoiceOption } from "./ChoiceOptionGroup";
@@ -137,6 +138,8 @@ function QuestionCard({
             id={questionHeadingId}
             data-question-prompt
             tabIndex={-1}
+            lang="en"
+            dir="ltr"
             className="wp-question-prompt focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {/* Question number badge in desktop multi-question mode */}
@@ -215,7 +218,9 @@ function QuestionCard({
           </div>
 
           {question.explanation && (
-            <p className="mt-3 text-base leading-relaxed text-foreground">{question.explanation}</p>
+            <p lang="en" dir="ltr" className="mt-3 text-base leading-relaxed text-foreground">
+              {question.explanation}
+            </p>
           )}
         </div>
       )}
@@ -594,7 +599,7 @@ export function CurriculumQuizEngine({
   const progressPills = (
     <ol
       aria-label={t("courseLesson.questionNavigation")}
-      className="flex max-w-full gap-2 overflow-x-auto p-1"
+      className="flex max-w-full flex-wrap gap-2 p-1"
     >
       {questions.map((q, i) => {
         const isAnswered = answers[q.id] !== undefined;
@@ -619,12 +624,17 @@ export function CurriculumQuizEngine({
           <li key={q.id}>
             <button
               type="button"
-              onClick={() => {
+              onClick={(event) => {
                 setMobileIndex(i);
+                const disclosure = event.currentTarget.closest("details");
+                if (disclosure) {
+                  disclosure.open = false;
+                  headingRef.current?.focus();
+                }
               }}
-              aria-label={t("quiz.questionPillLabel", { number: i + 1 }) || `Question ${i + 1}`}
+              aria-label={`${t("quiz.questionPillLabel", { number: i + 1 })}${isAnswered ? ` · ${t(isCorrectAnswer ? "quiz.correctFeedback" : "quiz.incorrectFeedback")}` : ""}`}
               aria-current={isMobileActive || isDesktopActiveSingle ? "step" : undefined}
-              className={`flex shrink-0 size-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border-2 text-base font-black transition-all focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary ${PILL_STYLES[status]}`}
+              className={`flex shrink-0 size-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border-2 text-base font-black motion-safe:transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary ${PILL_STYLES[status]}`}
             >
               {status === "correct" ? (
                 <CheckCircle2 className="size-4" aria-hidden />
@@ -645,7 +655,35 @@ export function CurriculumQuizEngine({
   const mobileLayout = (
     <div className={`flex flex-col gap-3 wp-container-content mx-auto w-full ${className}`}>
       <div className="wp-quiz-progress sticky top-[var(--wp-course-nav-height,4.5rem)] z-30 bg-background py-2">
-        {progressPills}
+        {questions.length > 5 ? (
+          <details className="group rounded-xl border border-border bg-card p-1">
+            <summary
+              onKeyDown={(event) => {
+                const details = event.currentTarget.closest("details");
+                if (event.key === "Escape" && details?.open) {
+                  details.open = false;
+                  event.stopPropagation();
+                }
+              }}
+              className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm font-bold text-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span className="min-w-0 flex-1">{t("courseLesson.questionNavigation")}</span>
+              <span className="text-muted-foreground">
+                {t("quiz.answeredCount", {
+                  answered: questions.filter((q) => answers[q.id] !== undefined).length,
+                  total: questions.length,
+                })}
+              </span>
+              <ChevronDown
+                className="size-4 shrink-0 text-primary group-open:rotate-180"
+                aria-hidden
+              />
+            </summary>
+            <div className="max-h-[40dvh] overflow-y-auto p-1">{progressPills}</div>
+          </details>
+        ) : (
+          progressPills
+        )}
       </div>
 
       {mobileQuestion && (

@@ -226,6 +226,26 @@ test.describe("Authored lesson flow (Phase 4 & 5)", () => {
   }) => {
     await page.addInitScript(() => {
       localStorage.setItem("wordpix:learner-state:v4", JSON.stringify({ id: "home" }));
+      localStorage.setItem(
+        "wordpix:learner:v2",
+        JSON.stringify({
+          version: 4,
+          preferences: { theme: "light" },
+          wordMemory: {
+            "numbers-counting::one": {
+              wordId: "one",
+              unitId: "numbers-counting",
+              exposures: 1,
+              correctRecalls: 0,
+              incorrectRecalls: 0,
+              currentStreak: 0,
+              lapses: 0,
+              lastSeenAt: "2026-10-01T00:00:00Z",
+              mastery: "learning",
+            },
+          },
+        })
+      );
     });
     await page.goto("/#/home", { waitUntil: "domcontentloaded" });
     await waitForStyles(page);

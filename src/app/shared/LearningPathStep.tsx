@@ -110,12 +110,12 @@ export function LearningPathStep({
         onClick={() =>
           dispatch({ type: "GO", to: "lesson-entry", unitId: unit.id, returnTo: "learn" })
         }
-        className="group relative z-10 grid min-h-28 w-full grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)] items-center gap-2 rounded-2xl text-start focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-4"
+        className="group relative z-10 grid min-h-24 w-full grid-cols-[3rem_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)] items-center gap-2 rounded-2xl text-start focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-4"
       >
         <span
           data-map-anchor
           aria-hidden="true"
-          className={`relative z-10 col-start-2 row-start-1 flex size-14 items-center justify-center rounded-full border-[3px] text-xl font-black shadow-wp-md sm:text-2xl ${
+          className={`relative z-10 col-start-1 row-start-1 flex size-12 lg:col-start-2 lg:size-14 items-center justify-center rounded-full border-[3px] text-xl font-black shadow-wp-md sm:text-2xl ${
             isComplete || isCurrent
               ? "border-primary bg-primary text-primary-foreground"
               : "border-primary bg-card text-primary"
@@ -124,8 +124,10 @@ export function LearningPathStep({
           {isComplete ? <Check className="size-6" /> : step}
         </span>
         <span
-          className={`relative z-10 row-start-1 block w-full max-w-56 overflow-hidden rounded-2xl border shadow-wp-xs motion-safe:transition-[border-color,box-shadow,transform] group-hover:border-primary group-hover:shadow-wp-md motion-safe:group-active:scale-[0.98] ${
-            artworkFirst ? "col-start-1 justify-self-end" : "col-start-3 justify-self-start"
+          className={`relative z-10 row-start-1 col-start-2 flex w-full min-w-0 items-center lg:block lg:max-w-56 overflow-hidden rounded-2xl border shadow-wp-xs motion-safe:transition-[border-color,box-shadow,transform] group-hover:border-primary group-hover:shadow-wp-md motion-safe:group-active:scale-[0.98] ${
+            artworkFirst
+              ? "lg:col-start-1 lg:justify-self-end"
+              : "lg:col-start-3 lg:justify-self-start"
           } ${isCurrent ? "border-primary bg-secondary" : "border-border bg-card"}`}
         >
           <BrowsingArtwork
@@ -133,9 +135,9 @@ export function LearningPathStep({
             imageSrc={unit.heroImage ? resolveAssetUrl(unit.heroImage) : undefined}
             mode={artworkMode}
             eager={priority}
-            className="h-14 w-full rounded-none border-b border-border"
+            className="size-12 rounded-none border-e border-border min-[390px]:size-16 lg:h-24 lg:w-full lg:border-e-0 lg:border-b"
           />
-          <span className="block px-2.5 py-1.5 sm:px-3">
+          <span className="block min-w-0 flex-1 px-2.5 py-1.5 sm:px-3">
             <span className="sr-only">{t("roadmap.step", { step })}</span>
             <span
               lang="en"
@@ -161,9 +163,9 @@ export function LearningPathStep({
         </span>
       </button>
       {mastered > 0 && (
-        <div className="relative z-10 grid grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)] gap-2 sm:gap-4">
+        <div className="relative z-10 grid grid-cols-[3rem_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)] gap-2 sm:gap-4">
           <div
-            className={`${artworkFirst ? "col-start-1" : "col-start-3"} mx-auto mt-1 w-full max-w-56 px-2`}
+            className={`${artworkFirst ? "lg:col-start-1" : "lg:col-start-3"} col-start-2 mx-auto mt-1 w-full lg:max-w-56 px-2`}
           >
             <ProgressBar
               progressPercent={unit.wordIds.length ? (mastered / unit.wordIds.length) * 100 : 0}

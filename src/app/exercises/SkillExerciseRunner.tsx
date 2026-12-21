@@ -199,7 +199,7 @@ export const SkillExerciseRunner = memo(function SkillExerciseRunner({
           onBack={() => dispatch({ type: "GO", to: "practice" })}
           onClose={() => dispatch({ type: "GO", to: "home" })}
         />
-        <div className="flex-1 max-w-2xl mx-auto w-full p-5 flex flex-col gap-5 justify-center">
+        <div className="flex-1 max-w-2xl mx-auto w-full p-4 sm:p-6 flex flex-col gap-5 justify-center">
           <div
             role="status"
             className="bg-wp-card border border-border rounded-3xl p-6 flex flex-col items-center gap-2 text-center"
@@ -222,6 +222,7 @@ export const SkillExerciseRunner = memo(function SkillExerciseRunner({
             )}
           </div>
           <PrimaryButton
+            variant="brand"
             label={t("skillRunner.backToHub")}
             onClick={() => dispatch({ type: "GO", to: "practice" })}
           />
@@ -244,6 +245,14 @@ export const SkillExerciseRunner = memo(function SkillExerciseRunner({
         title={definition.title}
         current={index + 1}
         total={definition.tasks.length}
+        subtitle={
+          <span>
+            {t("exercise.questionOf", {
+              current: formatNumber(index + 1, accessibility.numeralSystem),
+              total: formatNumber(definition.tasks.length, accessibility.numeralSystem),
+            })}
+          </span>
+        }
         progressLabel={t("skillRunner.progressLabel")}
         progressAriaLabel={t("skillRunner.progressAria", {
           current: index + 1,
@@ -259,21 +268,11 @@ export const SkillExerciseRunner = memo(function SkillExerciseRunner({
 
       <div className="wp-question-scroll wp-layout-gutter flex flex-col">
         <div className="wp-skill-workspace wp-container-content flex flex-1 min-h-min flex-col gap-3">
-          <p aria-live="polite" aria-atomic="true" className="sr-only">
-            {announcement}
-          </p>
-
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="font-sans font-bold text-sm text-foreground">
-              {t("exercise.questionOf", {
-                current: formatNumber(index + 1, accessibility.numeralSystem),
-                total: formatNumber(definition.tasks.length, accessibility.numeralSystem),
-              })}
-            </span>
-            {definition.timeLimitSeconds !== undefined && (
+          {definition.timeLimitSeconds !== undefined && (
+            <div className="flex flex-wrap items-center justify-end gap-3">
               <ExerciseTimer countdown={countdown} enabled={timed} />
-            )}
-          </div>
+            </div>
+          )}
 
           <div className={`wp-question-layout ${imageWord ? "wp-question-with-media" : ""}`}>
             {imageWord && (
@@ -294,10 +293,10 @@ export const SkillExerciseRunner = memo(function SkillExerciseRunner({
             )}
 
             <div data-exercise-zone="activity" className="flex min-w-0 flex-col gap-4">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex min-w-0 flex-wrap items-start justify-between gap-3 rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-wp-xs">
                 <h2
                   data-question-prompt
-                  className="wp-question-prompt font-sans text-pretty"
+                  className="wp-question-prompt min-w-0 flex-1 break-words font-sans text-pretty"
                   lang="en"
                   dir="ltr"
                 >
@@ -308,7 +307,7 @@ export const SkillExerciseRunner = memo(function SkillExerciseRunner({
                     type="button"
                     onClick={() => speak(task.audioText as string)}
                     aria-label={t("exercise.replayAudio")}
-                    className="shrink-0 flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl border border-border bg-wp-card text-xs font-sans font-bold hover:bg-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="flex shrink-0 items-center gap-1.5 min-h-11 min-w-11 px-3 rounded-xl border border-primary/30 bg-secondary text-primary text-sm font-sans font-bold hover:border-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     <Volume2 className="size-4" aria-hidden />
                     <span>{t("exercise.replay")}</span>
@@ -332,29 +331,46 @@ export const SkillExerciseRunner = memo(function SkillExerciseRunner({
                 setPlacements={setPlacements}
               />
 
-              {verdict && (
-                <div
-                  role="status"
-                  className={`rounded-2xl border p-4 flex items-start gap-3 ${
-                    verdict === "correct"
-                      ? "border-wp-green bg-wp-green-light/40"
-                      : verdict === "incorrect"
-                        ? "border-wp-rose bg-wp-rose-light/40"
-                        : "border-border bg-wp-card"
-                  }`}
-                >
-                  {verdict === "correct" ? (
-                    <CheckCircle2 className="size-5 text-wp-green shrink-0 mt-0.5" aria-hidden />
-                  ) : verdict === "incorrect" ? (
-                    <XCircle className="size-5 text-wp-rose shrink-0 mt-0.5" aria-hidden />
-                  ) : null}
-                  <p className="font-sans text-sm text-foreground">{task.explanation}</p>
-                </div>
-              )}
+              <div
+                role="status"
+                aria-atomic="true"
+                className={
+                  verdict
+                    ? `rounded-2xl border p-4 flex items-start gap-3 ${
+                        verdict === "correct"
+                          ? "border-wp-green bg-wp-green-light/40"
+                          : verdict === "incorrect"
+                            ? "border-wp-rose bg-wp-rose-light/40"
+                            : "border-border bg-wp-card"
+                      }`
+                    : "sr-only"
+                }
+              >
+                {verdict && (
+                  <>
+                    {verdict === "correct" ? (
+                      <CheckCircle2 className="size-5 text-wp-green shrink-0 mt-0.5" aria-hidden />
+                    ) : verdict === "incorrect" ? (
+                      <XCircle className="size-5 text-wp-rose shrink-0 mt-0.5" aria-hidden />
+                    ) : null}
+                    <div className="min-w-0 space-y-1">
+                      <p className="font-sans font-bold text-foreground">{announcement}</p>
+                      <p
+                        lang="en"
+                        dir="ltr"
+                        className="break-words font-sans text-sm text-foreground"
+                      >
+                        {task.explanation}
+                      </p>
+                    </div>
+                  </>
+                )}
+              </div>
 
               <div className="flex flex-col gap-2">
                 {verdict ? (
                   <PrimaryButton
+                    variant="brand"
                     label={
                       index + 1 >= definition.tasks.length
                         ? t("skillRunner.seeResults")
@@ -364,6 +380,7 @@ export const SkillExerciseRunner = memo(function SkillExerciseRunner({
                   />
                 ) : (
                   <PrimaryButton
+                    variant="brand"
                     label={t(
                       task.kind === "practice"
                         ? "skillRunner.completePractice"
@@ -381,7 +398,7 @@ export const SkillExerciseRunner = memo(function SkillExerciseRunner({
                 )}
               </div>
 
-              {task.kind === "choice" && shortcutsEnabled && (
+              {task.kind === "choice" && shortcutsEnabled && !verdict && (
                 <p className="font-sans text-xs text-muted-foreground text-center">
                   {t("skillRunner.optionKeyHint")}
                 </p>
@@ -411,7 +428,7 @@ interface BodyProps {
 }
 
 const optionClasses = (selected: boolean) =>
-  `w-full min-h-[44px] sm:min-h-[48px] px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl border-2 font-sans font-semibold text-sm text-start transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary ${
+  `w-full min-h-12 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl border-2 font-sans font-semibold text-base text-start motion-safe:transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-100 ${
     selected
       ? "border-primary bg-secondary text-primary"
       : "border-border bg-wp-card text-foreground hover:border-primary/50"
@@ -433,6 +450,7 @@ function TaskBody({
   setPlacements,
 }: BodyProps) {
   const { t } = useI18n();
+  const { accessibility } = useAccessibility();
   if (task.kind === "choice") {
     return (
       <div role="group" aria-label={task.prompt} className="flex flex-col gap-2.5">
@@ -443,12 +461,18 @@ function TaskBody({
             disabled={disabled}
             aria-pressed={choice === option.id}
             onClick={() => setChoice(option.id)}
-            className={optionClasses(choice === option.id)}
+            className={`${optionClasses(choice === option.id)} flex items-center gap-3`}
           >
-            <span className="font-bold me-2" aria-hidden>
-              [{i + 1}]
+            <span
+              className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background font-bold text-foreground"
+              aria-hidden
+            >
+              {formatNumber(i + 1, accessibility.numeralSystem)}
             </span>
-            {option.label}
+            <span lang="en" dir="ltr" className="min-w-0 flex-1 break-words">
+              {option.label}
+            </span>
+            {choice === option.id && <CheckCircle2 className="size-5 shrink-0" aria-hidden />}
           </button>
         ))}
       </div>
@@ -458,7 +482,7 @@ function TaskBody({
   if (task.kind === "multi") {
     return (
       <fieldset className="flex flex-col gap-2.5">
-        <legend className="sr-only">
+        <legend className="mb-2 font-semibold text-foreground">
           {t("skillRunner.chooseAllThatApply", { prompt: task.prompt })}
         </legend>
         {task.options.map((option) => {
@@ -477,7 +501,9 @@ function TaskBody({
                 }
                 className="size-5 shrink-0 accent-[var(--wp-brand)]"
               />
-              <span>{option.label}</span>
+              <span lang="en" dir="ltr" className="min-w-0 break-words">
+                {option.label}
+              </span>
             </label>
           );
         })}

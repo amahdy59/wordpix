@@ -80,12 +80,22 @@ export function ChallengeStage({
         </span>
         <h2
           id="challenge-heading"
+          lang="en"
+          dir="ltr"
           className="wp-type-stage-title mt-2 font-black text-foreground tracking-tight"
         >
           {unit.speakingChallenge.title}
         </h2>
-        <p className="wp-prose mt-3 text-base sm:text-lg font-medium text-foreground leading-relaxed">
-          {unit.speakingChallenge.scenario}
+        <p
+          lang="en"
+          dir="ltr"
+          className="wp-prose mt-3 text-base sm:text-lg font-medium text-foreground leading-relaxed"
+        >
+          {unit.speakingChallenge.scenario
+            .split(/(\*\*[^*]+\*\*)/)
+            .map((part, index) =>
+              index % 2 === 1 ? <strong key={index}>{part.slice(2, -2)}</strong> : part
+            )}
         </p>
       </section>
 
@@ -138,7 +148,7 @@ export function ChallengeStage({
       <SpeechRecordCompare
         defaultOpen={false}
         compact
-        target={unit.speakingChallenge.scenario}
+        target={unit.speakingChallenge.scenario.replace(/\*\*([^*]+)\*\*/g, "$1")}
         modelText={unit.speakingChallenge.usefulFrames.join(" ")}
         title={t("conversation.challengeSpeakingStudio")}
         description={t("conversation.challengeSpeakingHelp")}

@@ -1,4 +1,5 @@
 import { useReducer, useMemo, useEffect, useCallback, useRef } from "react";
+import { Flag } from "lucide-react";
 import type { UnitLearningMaterials } from "../types";
 import { loadedUnitVocabulary } from "../../data/vocabulary";
 import type { VocabularyItem } from "../../data/lessons";
@@ -223,7 +224,7 @@ export function PracticeArea({
 
   const answered =
     phase === "answered_correct" || phase === "answered_wrong" || phase === "gave_up";
-  const progressPercent = Math.round(((currentIndex + (answered ? 1 : 0)) / items.length) * 100);
+  const completed = currentIndex + (answered ? 1 : 0);
   const item = items[currentIndex];
 
   const canShowNext = answered;
@@ -285,47 +286,89 @@ export function PracticeArea({
   };
 
   return (
-    <div className="wp-container-content wp-layout-gutter flex w-full flex-col items-center py-4 sm:py-6 md:py-8">
-      {/* Header & Progress */}
-      <div className="w-full mb-6">
-        <div className="flex justify-between items-start gap-3 mb-3">
-          <div className="min-w-0 flex-1">
-            {/* Round indicator — secondary, compact */}
-            <span className="px-2.5 py-0.5 rounded-full bg-secondary text-primary font-extrabold text-sm inline-block mb-1">
-              {t("practice.roundOf", {
-                current: formatNumber(currentRound, numeralSystem),
-                total: formatNumber(totalRounds, numeralSystem),
-              })}
-            </span>
-            {/* H1 wraps naturally — no truncate */}
-            <h1 className="text-xl sm:text-2xl font-extrabold text-foreground mt-1">
-              {t("practice.title")}
-            </h1>
-          </div>
-          {/* Primary overall counter */}
-          <span className="text-sm font-bold text-muted-foreground bg-secondary/80 px-3 py-1.5 rounded-full shrink-0 mt-1">
+    <div className="mx-auto min-w-0 max-w-2xl wp-layout-gutter flex w-full flex-col items-center py-4 sm:py-6 md:py-8">
+      <div className="mb-5 w-full">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-sm font-bold text-primary">
+            <Flag className="size-4 shrink-0" aria-hidden />
+            {t("practice.roundOf", {
+              current: formatNumber(currentRound, numeralSystem),
+              total: formatNumber(totalRounds, numeralSystem),
+            })}
+          </span>
+          <span className="text-sm font-bold tabular-nums text-muted-foreground">
             {t("practice.totalOf", {
               current: formatNumber(currentIndex + 1, numeralSystem),
               total: formatNumber(items.length, numeralSystem),
             })}
           </span>
         </div>
-
-        {/* Progress bar — transition-[width] not transition-all */}
-        <div className="w-full h-2.5 bg-secondary rounded-full overflow-hidden">
-          <div
-            className="h-full bg-primary transition-[width] duration-300 rounded-full"
-            style={{ width: `${progressPercent}%` }}
-            role="progressbar"
-            aria-valuenow={progressPercent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={t("practice.progressAria", {
-              current: formatNumber(currentIndex + 1, numeralSystem),
-              total: formatNumber(items.length, numeralSystem),
-            })}
-          />
+        <div
+          className="flex gap-1.5"
+          role="progressbar"
+          aria-valuenow={completed}
+          aria-valuemin={0}
+          aria-valuemax={items.length}
+          aria-label={t("practice.title")}
+          aria-valuetext={t("practice.progressAria", {
+            current: formatNumber(completed, numeralSystem),
+            total: formatNumber(items.length, numeralSystem),
+          })}
+        >
+          {Array.from({ length: totalRounds }, (_, round) => {
+            const start = round * ROUND_SIZE;
+            const count = Math.min(ROUND_SIZE, items.length - start);
+            const fraction = Math.max(0, Math.min(1, (completed - start) / count));
+            return (
+              <div
+                key={round}
+                className={`h-2 overflow-hidden rounded-full bg-border ${round + 1 === currentRound ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : ""}`}
+                style={{ flex: count }}
+              >
+                <div
+                  className="h-full rounded-full bg-primary motion-safe:transition-[width]"
+                  style={{ width: `${fraction * 100}%` }}
+                />
+              </div>
+            );
+          })}
         </div>
+      </div>
+      <div className="mb-3 flex w-full items-center gap-2">
+        <svg viewBox="0 0 56 48" aria-hidden="true" className="h-10 w-12 shrink-0">
+          <rect
+            x="6"
+            y="10"
+            width="29"
+            height="34"
+            rx="6"
+            transform="rotate(-12 6 10)"
+            className="fill-wp-teal"
+          />
+          <g transform="rotate(8 29 24)">
+            <rect
+              x="14"
+              y="5"
+              width="30"
+              height="37"
+              rx="6"
+              className="fill-primary stroke-background"
+              strokeWidth="2"
+            />
+            <path
+              d="M21 16h15m-15 6h10m-10 6h6"
+              className="stroke-primary-foreground"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+          </g>
+          <path
+            d="M43 21l3 8 8 3-8 3-3 9-3-9-8-3 8-3Z"
+            className="fill-wp-amber stroke-background"
+            strokeWidth="1.5"
+          />
+        </svg>
+        <h1 className="text-xl font-extrabold text-foreground">{t("practice.title")}</h1>
       </div>
 
       {/* Screen-reader announcement — only text, no controls */}

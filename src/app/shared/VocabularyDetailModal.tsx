@@ -106,13 +106,13 @@ export const VocabularyDetailModal = memo(function VocabularyDetailModal({
           type="button"
           onClick={onClose}
           aria-label={t("action.close") || "Close dialog"}
-          className="absolute top-3 end-3 sm:top-4 sm:end-4 z-20 flex size-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition-colors hover:bg-black/90 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white cursor-pointer"
+          className="absolute top-3 end-3 sm:top-4 sm:end-4 z-20 flex size-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-border bg-card text-foreground motion-safe:transition-colors hover:bg-secondary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary cursor-pointer"
         >
           <X className="size-5" aria-hidden="true" />
         </button>
 
         {/* Top Visual Banner: Image or Gradient Card */}
-        <div className="relative h-48 sm:h-56 w-full bg-muted/70 overflow-hidden shrink-0">
+        <div className="relative h-[min(18dvh,9rem)] sm:h-[min(22dvh,12rem)] w-full bg-muted/70 overflow-hidden shrink-0">
           {item.imageSrc && !imgError ? (
             <img
               src={item.imageSrc}
@@ -126,73 +126,72 @@ export const VocabularyDetailModal = memo(function VocabularyDetailModal({
               <ImageIcon className="size-16" aria-hidden="true" />
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-black/25" />
-
-          {/* Banner Word Tag & Title */}
-          <div className="absolute bottom-3 start-4 end-4 sm:bottom-4 sm:start-6 sm:end-6 flex items-end justify-between gap-3">
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
-                {item.type && (
-                  <span className="inline-block rounded-md bg-secondary text-foreground text-xs font-black uppercase tracking-wider px-2.5 py-0.5 backdrop-blur-sm border border-primary/40 shadow-xs">
-                    {item.type}
-                  </span>
-                )}
-                {(() => {
-                  const reg = getRegisterBadge(item.register);
-                  if (!reg) return null;
-                  return (
-                    <span
-                      className={`inline-block rounded-md text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 backdrop-blur-sm border shadow-xs ${reg.color}`}
-                    >
-                      {t(reg.labelKey) || reg.defaultLabel}
-                    </span>
-                  );
-                })()}
-              </div>
-              <h2
-                id="vocab-detail-modal-term"
-                className="text-2xl sm:text-3xl font-black text-foreground drop-shadow-sm tracking-tight break-words"
-                lang="en"
-              >
-                {item.term}
-              </h2>
-              {hasArabic && item.termAr && (
-                <p
-                  dir="rtl"
-                  lang="ar"
-                  className="mt-0.5 font-arabic text-base font-bold text-primary"
-                >
-                  {item.termAr}
-                </p>
-              )}
-            </div>
-
-            {/* Pronounce Audio Button */}
-            {audio.isSupported && (
-              <button
-                type="button"
-                onClick={handlePlayAudio}
-                aria-label={
-                  t("vocabulary.playPronunciation", { term: item.term }) || `Listen to ${item.term}`
-                }
-                disabled={audio.status === "loading" || !state.accessibility.includeListening}
-                className={`flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-2xl font-black text-xs sm:text-sm shadow-wp-md transition-all motion-safe:active:scale-95 cursor-pointer shrink-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                  audio.isPlaying
-                    ? "bg-primary text-primary-foreground ring-2 ring-primary ring-offset-2"
-                    : "bg-primary text-primary-foreground hover:brightness-105"
-                }`}
-              >
-                <Volume2 className="size-4.5" aria-hidden="true" />
-                <span>
-                  {audio.isPlaying
-                    ? t("action.playing") || "Playing..."
-                    : t("action.listen") || "Listen"}
-                </span>
-              </button>
-            )}
-          </div>
         </div>
 
+        {/* Banner Word Tag & Title */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-4 py-3 sm:px-6">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
+              {item.type && (
+                <span className="inline-block rounded-md bg-secondary text-foreground text-xs font-black uppercase tracking-wider px-2.5 py-0.5 backdrop-blur-sm border border-primary/40 shadow-xs">
+                  {item.type}
+                </span>
+              )}
+              {(() => {
+                const reg = getRegisterBadge(item.register);
+                if (!reg) return null;
+                return (
+                  <span
+                    className={`inline-block rounded-md text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 backdrop-blur-sm border shadow-xs ${reg.color}`}
+                  >
+                    {t(reg.labelKey) || reg.defaultLabel}
+                  </span>
+                );
+              })()}
+            </div>
+            <h2
+              id="vocab-detail-modal-term"
+              className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight break-words"
+              lang="en"
+              dir="ltr"
+            >
+              {item.term}
+            </h2>
+            {hasArabic && item.termAr && (
+              <p
+                dir="rtl"
+                lang="ar"
+                className="mt-0.5 font-arabic text-base font-bold text-primary"
+              >
+                {item.termAr}
+              </p>
+            )}
+          </div>
+
+          {/* Pronounce Audio Button */}
+          {audio.isSupported && (
+            <button
+              type="button"
+              onClick={handlePlayAudio}
+              aria-label={
+                t("vocabulary.playPronunciation", { term: item.term }) || `Listen to ${item.term}`
+              }
+              disabled={audio.status === "loading" || !state.accessibility.includeListening}
+              className={`flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-2xl font-black text-xs sm:text-sm shadow-wp-md transition-all motion-safe:active:scale-95 cursor-pointer shrink-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                audio.isPlaying
+                  ? "bg-primary text-primary-foreground ring-2 ring-primary ring-offset-2"
+                  : "bg-primary text-primary-foreground hover:brightness-105"
+              }`}
+            >
+              <Volume2 className="size-4.5" aria-hidden="true" />
+              <span>
+                {audio.isPlaying
+                  ? t("action.playing") || "Playing..."
+                  : t("action.listen") || "Listen"}
+              </span>
+            </button>
+          )}
+        </div>
         {/* Content Body: Definition and Context */}
         <div className="p-5 sm:p-6 space-y-4 overflow-y-auto overscroll-contain">
           {/* Definition */}

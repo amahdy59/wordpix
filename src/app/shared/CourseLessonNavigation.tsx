@@ -1,4 +1,5 @@
 import { useCourseNavigationHeight } from "./useCourseNavigationHeight";
+import { ChevronDown } from "lucide-react";
 import { useI18n } from "../../i18n";
 import type { KeyboardEvent } from "react";
 
@@ -45,6 +46,10 @@ export function CourseLessonNavigation({
             })}
           </span>
           <span className="text-sm text-primary">{t("lessonShell.allSteps")}</span>
+          <ChevronDown
+            aria-hidden="true"
+            className="ms-auto size-4 shrink-0 text-primary motion-safe:transition-transform group-open:rotate-180"
+          />
         </summary>
         <ol className="grid max-h-[50dvh] gap-1 overflow-y-auto p-2 sm:grid-cols-2">
           {stages.map((stage, index) => (

@@ -48,6 +48,8 @@ export interface CurriculumTopicCardProps {
   className?: string;
   /** Compact reference result with thumbnail and text side by side. */
   layout?: "card" | "row";
+  /** Keep browse previews short on phones while retaining their artwork. */
+  compactMobile?: boolean;
 }
 
 /**
@@ -78,6 +80,7 @@ export const CurriculumTopicCard = memo(function CurriculumTopicCard({
   onClick,
   className = "",
   layout = "card",
+  compactMobile = false,
 }: CurriculumTopicCardProps) {
   const { t } = useI18n();
   const [imageError, setImageError] = useState(false);
@@ -102,7 +105,7 @@ export const CurriculumTopicCard = memo(function CurriculumTopicCard({
       >
         {/* Prominent Media Cover */}
         <div
-          className={`relative shrink-0 overflow-hidden bg-muted/40 ${layout === "row" ? "aspect-square w-20 rounded-xl sm:w-24" : "aspect-[16/9] w-full border-b border-border/50"}`}
+          className={`relative shrink-0 overflow-hidden bg-muted/40 ${layout === "row" ? "aspect-square w-20 rounded-xl sm:w-24" : compactMobile ? "aspect-[4/3] w-full border-b border-border/50 sm:aspect-[16/9]" : "aspect-[16/9] w-full border-b border-border/50"}`}
         >
           {browsingArtwork ? (
             browsingArtwork
@@ -160,7 +163,7 @@ export const CurriculumTopicCard = memo(function CurriculumTopicCard({
 
         {/* Clean Title-First Body */}
         <div
-          className={`flex min-w-0 flex-1 flex-col justify-between gap-3 ${layout === "row" ? "py-2 pe-12" : "p-4 sm:p-5"}`}
+          className={`flex min-w-0 flex-1 flex-col justify-between gap-3 ${layout === "row" ? "py-2 pe-12" : compactMobile ? "p-2.5 sm:p-5" : "p-4 sm:p-5"}`}
         >
           <div className="flex flex-col gap-1">
             {eyebrow && (
@@ -168,7 +171,9 @@ export const CurriculumTopicCard = memo(function CurriculumTopicCard({
                 {eyebrow}
               </span>
             )}
-            <h3 className="line-clamp-2 font-sans text-base font-bold leading-normal text-foreground transition-colors group-hover:text-primary sm:text-lg">
+            <h3
+              className={`${compactMobile ? "text-sm sm:text-lg" : "text-base sm:text-lg"} break-words font-sans font-bold leading-normal text-foreground motion-safe:transition-colors group-hover:text-primary`}
+            >
               {title}
             </h3>
           </div>

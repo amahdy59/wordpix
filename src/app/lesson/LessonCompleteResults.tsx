@@ -290,37 +290,39 @@ export const LessonCompleteResults = memo(function LessonCompleteResults({
           </div>
 
           {/* Stats grid */}
-          <div className="grid grid-cols-3 gap-3 w-full">
-            {[
-              {
-                value: num(groupWords.length),
-                label: t("lesson.groupWords"),
-                color: "text-primary",
-                bg: "bg-secondary",
-              },
-              {
-                value: `${num(accuracy)}%`,
-                label: t("lesson.accuracy"),
-                color: "text-wp-blue-foreground",
-                bg: "bg-wp-blue/10",
-              },
-              {
-                value: `+${num(xp)}`,
-                label: t("lesson.xpEarned"),
-                color: "text-wp-green",
-                bg: "bg-wp-green-light",
-              },
-            ].map(({ value, label, color, bg }) => (
-              <div
-                key={label}
-                className={`${bg} rounded-2xl border border-border p-3.5 flex flex-col items-center gap-1`}
-              >
-                <p className={`font-sans font-black text-2xl ${color}`}>{value}</p>
-                <p className="font-sans font-medium text-muted-foreground text-[11px] text-center leading-tight">
-                  {label}
-                </p>
-              </div>
-            ))}
+          <div className="@container grid gap-2 w-full">
+            <div className="grid grid-cols-1 gap-2 @min-[17rem]:grid-cols-3">
+              {[
+                {
+                  value: num(groupWords.length),
+                  label: t("lesson.groupWords"),
+                  color: "text-primary",
+                  bg: "bg-secondary",
+                },
+                {
+                  value: `${num(accuracy)}%`,
+                  label: t("lesson.accuracy"),
+                  color: "text-wp-blue-foreground",
+                  bg: "bg-wp-blue/10",
+                },
+                {
+                  value: `+${num(xp)}`,
+                  label: t("lesson.xpEarned"),
+                  color: "text-wp-green",
+                  bg: "bg-wp-green-light",
+                },
+              ].map(({ value, label, color, bg }) => (
+                <div
+                  key={label}
+                  className={`${bg} rounded-xl border border-border p-3 flex flex-wrap @min-[17rem]:flex-col items-center justify-between gap-1`}
+                >
+                  <p className={`font-sans font-black text-xl ${color}`}>{value}</p>
+                  <p className="font-sans font-medium text-muted-foreground text-xs text-center leading-snug">
+                    {label}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* XP breakdown — every line here is a real credit from XP_RULES,

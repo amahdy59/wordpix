@@ -34,9 +34,9 @@ export function CurriculumHeroHeader({
 }: Props) {
   const { t } = useI18n();
   return (
-    <header className="space-y-3 py-1">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0 space-y-1.5">
+    <header className="@container space-y-3 py-1">
+      <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2.5">
             <h1
               id={titleId}
@@ -51,11 +51,11 @@ export function CurriculumHeroHeader({
             )}
           </div>
           {metrics.length > 0 && (
-            <dl className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground sm:text-sm">
+            <dl className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
               {metrics.map(({ label, value }) => (
-                <div key={label} className="flex items-baseline gap-1.5">
-                  <dt>{label}:</dt>
-                  <dd className="font-bold text-foreground">{value}</dd>
+                <div key={label} className="flex min-w-0 flex-col gap-0.5">
+                  <dt className="break-words">{label}</dt>
+                  <dd className="text-lg font-bold text-foreground">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -64,9 +64,11 @@ export function CurriculumHeroHeader({
         {!visual && action && <div className="shrink-0">{action}</div>}
       </div>
       {visual && action && (
-        <div className="flex items-center gap-3 rounded-2xl border border-primary/25 bg-secondary p-3 shadow-wp-xs sm:gap-4 sm:p-4">
-          <div className="size-20 shrink-0 overflow-hidden rounded-xl sm:size-24">{visual}</div>
-          <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div className="flex min-w-0 flex-wrap items-center gap-3 rounded-2xl border border-primary/30 bg-secondary p-3 shadow-wp-xs sm:gap-4 sm:p-4">
+          <div className="size-16 shrink-0 overflow-hidden rounded-xl @min-[22rem]:size-20 sm:size-24">
+            {visual}
+          </div>
+          <div className="flex min-w-0 flex-1 basis-32 flex-col gap-2 @min-[40rem]:flex-row @min-[40rem]:items-center @min-[40rem]:justify-between @min-[40rem]:gap-4">
             {(featureLabel || featureTitle) && (
               <div className="min-w-0 space-y-1">
                 {featureLabel && (
@@ -83,7 +85,7 @@ export function CurriculumHeroHeader({
                 )}
               </div>
             )}
-            <div className="sm:shrink-0">{action}</div>
+            <div className="min-w-0 @min-[40rem]:shrink-0">{action}</div>
           </div>
         </div>
       )}

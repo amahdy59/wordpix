@@ -1,4 +1,4 @@
-import { act, render, renderHook } from "@testing-library/react";
+import { act, fireEvent, render, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BrowsingArtwork } from "../shared/BrowsingArtwork";
 import {
@@ -60,5 +60,23 @@ describe("device-local browsing artwork preference", () => {
     );
     expect(container.querySelector("img")).toHaveAttribute("src", "/existing-bedroom-image.webp");
     expect(container.firstElementChild).toHaveClass("overflow-hidden", "rounded-xl");
+  });
+
+  it("keeps the icon visible while a photo loads or fails", () => {
+    const { container, rerender } = render(
+      <BrowsingArtwork unitId="bedroom" imageSrc="/bedroom.webp" mode="photos" />
+    );
+    expect(container.querySelector("svg")).toBeInTheDocument();
+    const photo = container.querySelector("img")!;
+    expect(photo).toHaveClass("opacity-0");
+    fireEvent.load(photo);
+    expect(photo).toHaveClass("opacity-100");
+    expect(container.querySelector("svg")).toBeNull();
+
+    rerender(<BrowsingArtwork unitId="kitchen" imageSrc="/kitchen.webp" mode="photos" />);
+    expect(container.querySelector("svg")).toBeInTheDocument();
+    fireEvent.error(container.querySelector("img")!);
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector("svg")).toBeInTheDocument();
   });
 });

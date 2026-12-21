@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { Mic, ArrowRight, ShieldAlert, CheckSquare2, Square, Sparkles } from "lucide-react";
+import {
+  Mic,
+  ArrowRight,
+  ShieldAlert,
+  CheckSquare2,
+  Square,
+  Sparkles,
+  ChevronDown,
+} from "lucide-react";
 import { SpeechRecordCompare } from "../../../shared/SpeechRecordCompare";
 import { useI18n } from "../../../../i18n";
 import type { BusinessUnit } from "../businessTypes";
@@ -51,6 +59,8 @@ export function BusinessSpeakingStage({
         <p className="text-sm font-semibold text-primary">{t("business.speaking.RolePlayBrief")}</p>
         <h2
           id="speaking-task-title"
+          lang="en"
+          dir="ltr"
           className="wp-type-stage-title mt-2 font-black text-foreground tracking-tight"
         >
           {unit.speakingTask.title}
@@ -63,7 +73,7 @@ export function BusinessSpeakingStage({
             <span className="text-sm font-black uppercase tracking-wide block mb-0.5 text-primary">
               {t("business.speaking.keySpeakingPrinciple")}
             </span>
-            <p className="text-base sm:text-base font-semibold italic">
+            <p lang="en" dir="ltr" className="text-base sm:text-base font-semibold italic">
               {`“${unit.speakingTask.rule}”`}
             </p>
           </div>
@@ -72,21 +82,17 @@ export function BusinessSpeakingStage({
 
       {/* Practice Steps */}
       {unit.speakingTask.steps.length > 0 && (
-        <section
-          className="rounded-3xl border border-border bg-card p-5 sm:p-7 shadow-wp-sm"
-          aria-labelledby="practice-steps-heading"
-        >
-          <div className="flex items-center gap-2 mb-4">
+        <details className="group rounded-2xl border border-border bg-card p-3 sm:p-4 shadow-wp-xs">
+          <summary className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-2 font-bold text-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary">
             <Sparkles className="size-5 text-primary" aria-hidden />
-            <h2
-              id="practice-steps-heading"
-              className="wp-type-stage-title text-lg font-black text-foreground"
-            >
-              {t("business.speaking.stepsHeading")}
-            </h2>
-          </div>
+            <span className="min-w-0 flex-1">{t("business.speaking.stepsHeading")}</span>
+            <ChevronDown
+              className="size-4 shrink-0 text-primary motion-safe:transition-transform group-open:rotate-180"
+              aria-hidden
+            />
+          </summary>
 
-          <ol className="flex flex-col gap-3">
+          <ol className="flex flex-col gap-2 px-2 pt-3" lang="en" dir="ltr">
             {unit.speakingTask.steps
               .filter((step) => step !== "THE FIVE STEPS TO PRACTICE")
               .map((step, idx) => (
@@ -101,7 +107,7 @@ export function BusinessSpeakingStage({
                 </li>
               ))}
           </ol>
-        </section>
+        </details>
       )}
 
       <SpeechRecordCompare

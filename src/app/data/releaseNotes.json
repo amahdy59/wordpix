@@ -1,12 +1,91 @@
 {
-  "version": "0.1.132",
+  "version": "0.1.133",
   "notes": [
-    "Start learning sooner, find your next lesson and learning map from Home, and choose photos or icons for browsing."
+    "Follow your progress by round in unit practice, with clearer answer choices and a fresh selection when you retry.",
+    "Keep lesson titles and goals readable at larger text sizes, use lesson options with the keyboard, and see Business completion only when it is saved.",
+    "See more of your lesson on phones with compact headers, direct access to language support and activities, and buttons that accommodate longer labels.",
+    "Find your next lesson and reviews together, browse a clearer learning map and practice hub, and use a simpler start and profile.",
+    "Explore illustrated skill categories and larger topic pictures, read vocabulary details on clear surfaces, and use more readable answer choices and feedback.",
+    "Move through specialist lessons with clearer stage navigation, compact reading and speaking guidance, and easier question navigation on phones.",
+    "Read course names, Library headings, and Home lesson actions more easily when the page is enlarged.",
+    "Read authored English lesson prompts with clearer text direction in the Arabic interface."
   ],
   "notesAr": [
-    "ابدأ التعلّم بخطوات أقل، واعثر على درسك التالي وخريطة التعلّم من الرئيسية، واختر الصور أو الأيقونات أثناء التصفح."
+    "تابع تقدّمك في تدريبات الوحدة جولةً بجولة، مع خيارات إجابة أوضح وإلغاء التحديد السابق عند إعادة المحاولة.",
+    "اقرأ عناوين الدروس وأهدافها عند تكبير النص، واستخدم خيارات الدرس بلوحة المفاتيح، وشاهد حالة إكمال دروس الإنجليزية المهنية بعد حفظها.",
+    "شاهد مساحة أكبر من الدرس على الهاتف بفضل العناوين المدمجة والوصول المباشر إلى دعم اللغة والأنشطة، مع أزرار تتّسع للنصوص الطويلة.",
+    "اعثر على درسك التالي والمراجعات معاً، وتصفّح خريطة تعلّم وتدريبات أوضح، واستفد من بداية وملف شخصي أبسط.",
+    "استكشف فئات المهارات المصوّرة وصور الموضوعات الأكبر، واقرأ تفاصيل المفردات على خلفيات واضحة، واستفد من خيارات إجابة وملاحظات أسهل للقراءة.",
+    "تنقّل بين دروس المسارات المتخصصة بخطوات أوضح، وإرشادات قراءة وتحدّث أكثر اختصارًا، وتنقّل أسهل بين الأسئلة على الهاتف.",
+    "اقرأ أسماء الدورات وعناوين المكتبة وإجراءات الدرس في الرئيسية بسهولة أكبر عند تكبير الصفحة.",
+    "اقرأ نصوص الدروس الإنجليزية باتجاه أوضح عند استخدام الواجهة العربية."
   ],
   "releases": [
+    {
+      "id": "0.1.133",
+      "version": "0.1.133",
+      "date": "2026-12-21",
+      "title": {
+        "en": "Clearer unit practice",
+        "ar": "تدريبات أوضح للوحدات"
+      },
+      "changes": [
+        {
+          "id": "practice-rounds",
+          "category": "improved",
+          "en": "Follow your progress by round in unit practice, with clearer answer choices and a fresh selection when you retry.",
+          "ar": "تابع تقدّمك في تدريبات الوحدة جولةً بجولة، مع خيارات إجابة أوضح وإلغاء التحديد السابق عند إعادة المحاولة."
+        },
+        {
+          "id": "readable-lessons-and-accurate-review",
+          "category": "fixed",
+          "en": "Keep lesson titles and goals readable at larger text sizes, use lesson options with the keyboard, and see Business completion only when it is saved.",
+          "ar": "اقرأ عناوين الدروس وأهدافها عند تكبير النص، واستخدم خيارات الدرس بلوحة المفاتيح، وشاهد حالة إكمال دروس الإنجليزية المهنية بعد حفظها."
+        },
+        {
+          "id": "compact-mobile-controls",
+          "category": "improved",
+          "en": "See more of your lesson on phones with compact headers, direct access to language support and activities, and buttons that accommodate longer labels.",
+          "ar": "شاهد مساحة أكبر من الدرس على الهاتف بفضل العناوين المدمجة والوصول المباشر إلى دعم اللغة والأنشطة، مع أزرار تتّسع للنصوص الطويلة."
+        },
+        {
+          "id": "shared-controls-and-overlays",
+          "category": "improved",
+          "en": "Shared buttons now keep consistent styles, and lesson menus expose their commands and selected preferences clearly to assistive technology.",
+          "ar": "أصبحت الأزرار المشتركة متّسقة المظهر، وتعرض قوائم الدروس أوامرها والتفضيلات المحددة بوضوح للتقنيات المساعدة."
+        },
+        {
+          "id": "clearer-main-destinations",
+          "category": "improved",
+          "en": "Find your next lesson and reviews together, browse a clearer learning map and practice hub, and use a simpler start and profile.",
+          "ar": "اعثر على درسك التالي والمراجعات معاً، وتصفّح خريطة تعلّم وتدريبات أوضح، واستفد من بداية وملف شخصي أبسط."
+        },
+        {
+          "id": "violet-learning-art-and-exercise-layout",
+          "category": "improved",
+          "en": "Explore illustrated skill categories and larger topic pictures, read vocabulary details on clear surfaces, and use more readable answer choices and feedback.",
+          "ar": "استكشف فئات المهارات المصوّرة وصور الموضوعات الأكبر، واقرأ تفاصيل المفردات على خلفيات واضحة، واستفد من خيارات إجابة وملاحظات أسهل للقراءة."
+        },
+        {
+          "id": "specialist-course-lesson-flow",
+          "category": "improved",
+          "en": "Move through specialist lessons with clearer stage navigation, compact reading and speaking guidance, and easier question navigation on phones.",
+          "ar": "تنقّل بين دروس المسارات المتخصصة بخطوات أوضح، وإرشادات قراءة وتحدّث أكثر اختصارًا، وتنقّل أسهل بين الأسئلة على الهاتف."
+        },
+        {
+          "id": "readable-enlarged-course-names",
+          "category": "fixed",
+          "en": "Read course names, Library headings, and Home lesson actions more easily when the page is enlarged.",
+          "ar": "اقرأ أسماء الدورات وعناوين المكتبة وإجراءات الدرس في الرئيسية بسهولة أكبر عند تكبير الصفحة."
+        },
+        {
+          "id": "bilingual-lesson-direction",
+          "category": "fixed",
+          "en": "Read authored English lesson prompts with clearer text direction in the Arabic interface.",
+          "ar": "اقرأ نصوص الدروس الإنجليزية باتجاه أوضح عند استخدام الواجهة العربية."
+        }
+      ]
+    },
     {
       "id": "0.1.132",
       "version": "0.1.132",

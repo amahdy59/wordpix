@@ -32,6 +32,7 @@ export const ExWritingResults = memo(function ExWritingResults({ dispatch }: Pro
         {t("suites.writingCompleteDesc")}
       </p>
       <PrimaryButton
+        variant="brand"
         label={t("suites.backToExercises")}
         onClick={() => dispatch({ type: "GO", to: "practice" })}
       />
@@ -122,6 +123,7 @@ export const ExWritingTimedSprint = memo(function ExWritingTimedSprint({ dispatc
             </p>
           </div>
           <PrimaryButton
+            variant="brand"
             label={t("suites.backToExercises")}
             onClick={() => dispatch({ type: "GO", to: "practice" })}
           />
@@ -185,6 +187,7 @@ export const ExWritingTimedSprint = memo(function ExWritingTimedSprint({ dispatc
                 className="w-full min-h-[52px] bg-wp-card border-2 border-border rounded-2xl px-4 font-sans text-foreground text-base focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
               />
               <PrimaryButton
+                variant="brand"
                 label={isLast ? t("suites.finishSprint") : t("suites.nextWord")}
                 type="submit"
               />

@@ -1,3 +1,4 @@
+import { businessCourseSummary } from "./businessCourseSummary";
 import { useState, useMemo, type Dispatch, type KeyboardEvent } from "react";
 import {
   ArrowLeft,
@@ -139,7 +140,7 @@ export function BusinessCurriculumScreen({ dispatch }: Props) {
         <CurriculumHeroHeader
           titleId="business-curriculum-title"
           title={t("business.title")}
-          badge={t("business.heroLevelPill")}
+          badge={t("learn.businessScope", businessCourseSummary)}
           description={t("business.heroSubtitle")}
           metrics={[
             {

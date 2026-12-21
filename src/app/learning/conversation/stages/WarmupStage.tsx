@@ -120,7 +120,11 @@ export function WarmupStage({ unit, savedVote, onVote, onNext }: Props) {
           onChange={handleSelectVote}
           options={unit.warmup.quickVote.options.map((option) => ({
             value: option.id,
-            label: option.text,
+            label: (
+              <bdi lang="en" dir="ltr">
+                {option.text}
+              </bdi>
+            ),
             accessibleLabel: t("conversation.voteOption", {
               id: option.id,
               text: option.text,

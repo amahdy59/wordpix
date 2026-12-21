@@ -16,9 +16,9 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   hotkey?: string;
 }
 
-const variantStyles: Record<ButtonVariant, string> = {
+export const buttonVariantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/95 shadow-wp-xs border border-transparent",
+    "bg-primary text-primary-foreground hover:bg-primary active:bg-primary hover:shadow-wp-sm active:shadow-none shadow-wp-xs border border-transparent",
   secondary:
     "bg-secondary text-primary hover:bg-secondary/80 active:bg-secondary/90 border border-primary/25 shadow-wp-xs",
   outline:
@@ -26,7 +26,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   ghost:
     "bg-transparent text-foreground hover:bg-muted/60 border border-transparent active:bg-muted/80",
   destructive:
-    "bg-destructive text-destructive-foreground hover:bg-destructive/90 active:bg-destructive/95 shadow-wp-xs border border-transparent",
+    "bg-destructive text-destructive-foreground hover:bg-destructive active:bg-destructive hover:shadow-wp-sm active:shadow-none shadow-wp-xs border border-transparent",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -68,13 +68,16 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={isDisabled}
       aria-disabled={isDisabled ? "true" : undefined}
       aria-busy={loading ? "true" : undefined}
+      aria-label={
+        rest["aria-label"] ?? (loading && typeof loadingText === "string" ? loadingText : undefined)
+      }
       className={`min-h-[44px] min-w-[44px] max-w-full break-words font-sans font-bold inline-flex items-center justify-center select-none cursor-pointer
         focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary
-        transition-all duration-150 ease-out
+        motion-safe:transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out
         motion-safe:enabled:hover:scale-[1.015] motion-safe:enabled:active:scale-[0.98] motion-reduce:transition-none
         disabled:opacity-45 disabled:cursor-not-allowed disabled:transform-none
         ${fullWidth ? "w-full" : "w-auto"}
-        ${variantStyles[variant]}
+        ${buttonVariantStyles[variant]}
         ${sizeStyles[size]}
         ${className}`}
       {...rest}
@@ -102,12 +105,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
               d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
             />
           </svg>
-          <span>{loadingText ?? children}</span>
+          <span className="min-w-0 [overflow-wrap:anywhere]" role="status">
+            {loadingText ?? children}
+          </span>
         </>
       ) : (
         <>
           {iconLeft && <span className="shrink-0 leading-none">{iconLeft}</span>}
-          {children && <span>{children}</span>}
+          {children && <span className="min-w-0 [overflow-wrap:anywhere]">{children}</span>}
           {hotkey && (
             <kbd
               aria-hidden="true"

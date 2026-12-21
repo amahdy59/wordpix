@@ -196,7 +196,10 @@ export function BusinessLessonScreen({ unitId, initialStage, dispatch }: Props) 
                   id="lesson-header-title"
                   className="mt-1 break-words text-lg sm:text-xl font-bold text-foreground"
                 >
-                  {t("business.unitColonTitle", { number: unit.unitNumber, title: unit.title })}
+                  {t("business.unitNumber", { number: unit.unitNumber })}:{" "}
+                  <bdi lang="en" dir="ltr">
+                    {unit.title}
+                  </bdi>
                 </h1>
               </header>
 
@@ -300,6 +303,7 @@ export function BusinessLessonScreen({ unitId, initialStage, dispatch }: Props) 
               <BusinessReviewStage
                 unit={unit}
                 nextUnitId={nextUnit?.id}
+                isComplete={progress?.status === "mastered"}
                 savedConfidence={progress?.confidenceRating}
                 onSaveConfidence={(rating) => saveBusinessConfidence(unit.id, rating)}
                 onCompleteUnit={() => {

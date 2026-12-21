@@ -5,6 +5,7 @@ import { HomeIndicator } from "../shared/HomeIndicator";
 import { useProgress } from "../data/progress";
 import { Sparkles, ArrowRight, BookOpen, Volume2, CheckCircle2, Globe } from "lucide-react";
 import { useI18n } from "../context/I18nContext";
+import welcomeStudio from "../../assets/branding/welcome-studio.webp";
 
 interface Props {
   dispatch: React.Dispatch<Action>;
@@ -26,7 +27,7 @@ export function SplashWelcome({ dispatch }: Props) {
   };
 
   return (
-    <div className="bg-background text-foreground flex flex-col md:flex-row min-h-dvh md:min-h-[560px] relative overflow-hidden">
+    <div className="bg-background text-foreground flex flex-col md:flex-row min-h-dvh md:min-h-[560px] relative overflow-x-hidden">
       <StatusBar />
 
       {/* ── Desktop Left Hero Column ────────────────────────────────────────── */}
@@ -38,26 +39,29 @@ export function SplashWelcome({ dispatch }: Props) {
       */}
       <aside
         aria-label={t("onboarding.aboutWordPix")}
-        className="hidden md:flex md:w-1/2 bg-wp-panel text-wp-text-on-panel relative overflow-hidden flex-col justify-between p-8 xl:p-12"
+        className="hidden md:flex md:w-1/2 bg-card text-foreground relative overflow-hidden flex-col justify-between gap-6 border-e border-border p-8 xl:p-12"
       >
-        <div className="absolute inset-0 opacity-40">
-          <div className="absolute inset-0 bg-gradient-to-t from-wp-panel via-wp-panel/70 to-transparent" />
-        </div>
-
         {/* Brand Header Left */}
         <div className="relative z-10 flex items-center gap-3">
           <div className="size-10 rounded-2xl bg-primary flex items-center justify-center shadow-md">
             <BookOpen className="size-5 text-primary-foreground" />
           </div>
-          <span className="font-sans font-black text-white text-xl tracking-tight">
+          <span className="font-sans font-black text-foreground text-xl tracking-tight">
             {t("app.title")}
           </span>
         </div>
 
         {/* Center Feature Highlights */}
         <div className="relative z-10 flex flex-col gap-4 my-auto">
-          <div className="inline-flex items-center gap-2 bg-white/10 text-white px-3.5 py-1.5 rounded-full border border-white/20 backdrop-blur-md self-start text-xs font-sans font-semibold">
-            <Sparkles className="size-3.5 text-wp-amber-foreground" />
+          <img
+            src={welcomeStudio}
+            alt=""
+            width={1440}
+            height={810}
+            className="w-full rounded-2xl border border-border shadow-wp-sm"
+          />
+          <div className="inline-flex items-center gap-2 bg-secondary text-secondary-foreground px-3.5 py-1.5 rounded-full border border-border self-start text-xs font-sans font-semibold">
+            <Sparkles className="size-3.5 text-primary" aria-hidden />
             <span>{t("onboarding.visualEngine")}</span>
           </div>
           <div className="flex flex-col gap-2.5 mt-2">
@@ -68,7 +72,7 @@ export function SplashWelcome({ dispatch }: Props) {
             ].map((text, i) => (
               <div
                 key={i}
-                className="flex items-center gap-2.5 text-wp-text-on-panel text-sm font-sans font-medium"
+                className="flex items-center gap-2.5 text-foreground text-sm font-sans font-medium"
               >
                 <CheckCircle2 className="size-4 text-wp-green shrink-0" />
                 <span>{text}</span>
@@ -78,21 +82,21 @@ export function SplashWelcome({ dispatch }: Props) {
         </div>
 
         {/* Footer Left */}
-        <div className="relative z-10 flex items-center gap-2 text-wp-text-on-panel-muted text-xs font-sans font-semibold">
+        <div className="relative z-10 flex items-center gap-2 text-muted-foreground text-xs font-sans font-semibold">
           <Globe className="size-4" />
           <span>{t("onboarding.startWithFoundations")}</span>
         </div>
       </aside>
 
       {/* ── Right Column / Mobile Layout ────────────────────────────────────── */}
-      <div className="flex-1 flex flex-col justify-between p-6 md:p-8 xl:p-12 min-h-dvh md:min-h-0 bg-background relative z-10">
+      <div className="flex-1 flex flex-col justify-start md:justify-between p-6 md:p-8 xl:p-12 min-h-dvh md:min-h-0 bg-background relative z-10">
         {/* Mobile Header (Hidden on Desktop) */}
         <header className="md:hidden w-full flex items-center justify-between z-10 shrink-0">
           <div className="flex items-center gap-2">
             <div className="size-8 rounded-xl bg-primary flex items-center justify-center shadow-wp-xs">
               <BookOpen className="size-4 text-primary-foreground" />
             </div>
-            <span className="font-sans font-bold text-foreground text-base tracking-tight">
+            <span className="font-sans font-bold text-foreground text-base tracking-tight max-[359px]:sr-only">
               {t("app.title")}
             </span>
           </div>
@@ -127,14 +131,14 @@ export function SplashWelcome({ dispatch }: Props) {
                 {t("settings.arabic")}
               </button>
             </div>
-            <span className="text-xs font-sans font-semibold text-muted-foreground bg-muted px-2.5 py-1 rounded-full border border-border">
+            <span className="hidden min-[360px]:inline-flex text-xs font-sans font-semibold text-muted-foreground bg-muted px-2.5 py-1 rounded-full border border-border">
               {t("onboarding.step1")}
             </span>
           </div>
         </header>
 
         {/* Main Content */}
-        <div className="flex-1 flex flex-col items-center md:items-start justify-center w-full max-w-md mx-auto md:mx-0 py-6 text-center md:text-start gap-6 z-10">
+        <div className="flex flex-col md:flex-1 items-center md:items-start justify-start md:justify-center w-full max-w-md mx-auto md:mx-0 py-6 text-center md:text-start gap-4 md:gap-6 z-10">
           <div className="hidden md:flex items-center justify-between w-full">
             <span className="text-xs font-sans font-bold text-secondary-foreground bg-secondary px-3 py-1 rounded-full border border-primary/30">
               {t("onboarding.welcomeWordPix")}
@@ -176,7 +180,7 @@ export function SplashWelcome({ dispatch }: Props) {
             </div>
           </div>
 
-          <div className="md:hidden inline-flex items-center gap-2 bg-secondary px-3.5 py-1.5 rounded-full border border-primary/30 shadow-wp-xs">
+          <div className="inline-flex items-center gap-2 bg-secondary px-3.5 py-1.5 rounded-full border border-primary/30 shadow-wp-xs">
             <Sparkles className="size-3.5 text-primary motion-safe:animate-pulse" />
             <span className="font-sans font-semibold text-xs text-secondary-foreground">
               {t("onboarding.visualEngine")}
@@ -192,10 +196,21 @@ export function SplashWelcome({ dispatch }: Props) {
             </p>
           </div>
 
-          {/* Mobile Hero Illustration (Hidden on Desktop) */}
-          <div className="md:hidden rounded-2xl border border-border bg-card p-5 flex items-center gap-4">
-            <BookOpen className="size-12 text-primary shrink-0" aria-hidden />
-            <div className="flex-1">
+          <img
+            src={welcomeStudio}
+            alt=""
+            width={1440}
+            height={810}
+            className="md:hidden w-full aspect-[2/1] object-cover object-left rounded-2xl border border-border shadow-wp-xs"
+          />
+
+          {/* The same playable example explains the product at every width. */}
+          <div className="w-full min-w-0 rounded-2xl border border-border bg-card p-3 sm:p-4 flex items-center gap-2 sm:gap-4 shadow-wp-xs">
+            <BookOpen
+              className="hidden min-[360px]:block size-12 text-primary shrink-0"
+              aria-hidden
+            />
+            <div className="min-w-0 flex-1">
               <p lang="en" dir="ltr" className="text-xl font-bold">
                 {t("onboarding.exampleWord")}
               </p>

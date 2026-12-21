@@ -76,15 +76,17 @@ function ArtworkFrame({
   eager = false,
 }: ArtworkFrameProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const Icon = UNIT_ICONS[unitId as keyof typeof UNIT_ICONS] ?? BookOpen;
   const showPhoto = mode === "photos" && Boolean(imageSrc) && failedSrc !== imageSrc;
 
   return (
     <span
-      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-secondary text-primary ${className}`}
+      className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-secondary text-primary ${className}`}
       aria-hidden="true"
     >
-      {showPhoto ? (
+      {(!showPhoto || loadedSrc !== imageSrc) && <Icon className="size-1/2" aria-hidden="true" />}
+      {showPhoto && (
         <img
           key={imageSrc}
           src={imageSrc}
@@ -93,11 +95,10 @@ function ArtworkFrame({
           height={240}
           loading={eager ? "eager" : "lazy"}
           decoding="async"
+          onLoad={() => setLoadedSrc(imageSrc ?? null)}
           onError={() => setFailedSrc(imageSrc ?? null)}
-          className="size-full object-cover"
+          className={`absolute inset-0 size-full object-cover ${loadedSrc === imageSrc ? "opacity-100" : "opacity-0"}`}
         />
-      ) : (
-        <Icon className="size-1/2" aria-hidden="true" />
       )}
     </span>
   );

@@ -206,15 +206,22 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
-        className="grid w-full grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-1"
+        className="grid w-full grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(18rem,0.85fr)] xl:items-start"
       >
         {/* LEFT COLUMN: Main Learning Loop */}
         <div className="flex flex-col gap-4 ">
           {/* SECTION 1: TODAY'S LESSON */}
           <motion.div variants={staggerItem}>
-            <section id="section-today" aria-label={t("dashboard.nextLesson")}>
-              <Card variant="primary">
-                <div className="flex min-w-0 items-center gap-4">
+            <section
+              id="section-today"
+              className="@container"
+              aria-label={t("dashboard.nextLesson")}
+            >
+              <Card
+                variant="primary"
+                className="bg-gradient-to-br from-card via-card to-secondary/50 shadow-wp-xs"
+              >
+                <div className="flex min-w-0 flex-col items-stretch gap-3 @min-[28rem]:flex-row @min-[28rem]:items-center">
                   <BrowsingArtwork
                     unitId={activeUnit.id}
                     imageSrc={
@@ -222,7 +229,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                     }
                     mode={artworkMode}
                     eager
-                    className="size-24 sm:size-28"
+                    className="h-28 w-full border border-border @min-[28rem]:h-36 @min-[28rem]:w-44"
                   />
                   <div className="min-w-0">
                     <p className="mb-1 text-sm font-semibold text-primary">
@@ -231,7 +238,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                     <h2
                       lang="en"
                       dir="ltr"
-                      className="font-sans font-bold text-foreground text-xl sm:text-2xl lg:text-3xl"
+                      className="break-words font-sans font-bold text-foreground text-xl sm:text-2xl lg:text-3xl"
                     >
                       {activeUnit.name}
                     </h2>
@@ -259,7 +266,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                   </div>
                 </div>
 
-                <div className="flex flex-col min-[360px]:flex-row items-stretch min-[360px]:items-center gap-2">
+                <div className="flex flex-col items-stretch gap-2 lg:flex-row">
                   <motion.button
                     whileHover={{ scale: 1.015 }}
                     whileTap={{ scale: 0.98 }}
@@ -272,7 +279,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                         returnTo: "home",
                       })
                     }
-                    className="min-[360px]:flex-1 sm:flex-none sm:min-w-48 bg-primary rounded-xl px-3 py-3 font-sans font-bold text-primary-foreground text-sm sm:text-base min-h-12 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary shadow-wp-xs transition-colors flex items-center justify-center gap-2"
+                    className="min-w-0 w-full lg:w-auto lg:flex-1 bg-primary rounded-xl px-3 py-3 font-sans font-bold text-primary-foreground text-sm sm:text-base min-h-12 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary shadow-wp-xs transition-colors flex items-center justify-center gap-2"
                   >
                     <span>
                       {resume || lessonWordsSeen > 0
@@ -301,7 +308,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                     }
                     title={t("dashboard.studyGuideAria", { unit: activeUnit.name })}
                     aria-label={t("dashboard.studyGuideAria", { unit: activeUnit.name })}
-                    className="px-2 py-2 text-primary hover:bg-secondary rounded-xl font-sans font-semibold text-sm min-h-11 flex items-center justify-center gap-1.5 transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="min-w-0 w-full lg:w-auto lg:flex-1 scroll-mb-[calc(var(--wp-bottom-nav-height,96px)+1rem)] px-2 py-2 text-primary hover:bg-secondary rounded-xl font-sans font-semibold text-sm min-h-11 flex items-center justify-center gap-1.5 transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     <Library className="size-4 shrink-0" aria-hidden />
                     <span>{t("dashboard.studyGuide")}</span>
@@ -343,7 +350,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
           <motion.div variants={staggerItem}>
             <section id="section-review" aria-label={t("dashboard.review")}>
               {dueWords.length > 0 ? (
-                <div className="flex flex-col gap-3 border-t border-border py-4">
+                <div className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-4 shadow-wp-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-foreground font-sans font-bold text-base">
                       <RotateCcw className="size-4 text-primary" />
@@ -362,7 +369,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                       )}
                     </div>
                   </div>
-                  <p className="font-sans text-muted-foreground text-sm leading-relaxed mt-2">
+                  <p className="font-sans text-muted-foreground text-sm leading-relaxed">
                     {t(
                       dueWords.length === 1
                         ? "dashboard.retentionPracticeOne"
@@ -378,7 +385,7 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                       const action = reviewSessionAction(dueWords, DEFAULT_REVIEW_SESSION_SIZE);
                       if (action) dispatch(action);
                     }}
-                    className="w-full bg-secondary hover:bg-secondary/80 text-primary border border-primary/20 hover:border-primary/40 rounded-xl py-3 font-sans font-bold text-base min-h-[44px] transition-colors flex items-center justify-center gap-2 mt-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer shadow-wp-xs"
+                    className="w-full bg-secondary hover:bg-secondary/80 text-primary border border-primary/20 hover:border-primary/40 rounded-xl py-3 font-sans font-bold text-base min-h-[44px] transition-colors flex items-center justify-center gap-2 mt-1 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer shadow-wp-xs"
                   >
                     <span>
                       {t(
@@ -404,11 +411,15 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                   ) : (
                     <RotateCcw className="size-5 shrink-0 text-primary" aria-hidden />
                   )}
-                  <span className="flex-1 text-sm font-bold text-foreground">
-                    {t("dashboard.review")}
-                  </span>
-                  <span className="min-w-0 text-sm text-muted-foreground">
-                    {t(hasLearningHistory ? "dashboard.allCaughtUp" : "dashboard.reviewReadyTitle")}
+                  <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:gap-3">
+                    <span className="text-sm font-bold text-foreground">
+                      {t("dashboard.review")}
+                    </span>
+                    <span className="min-w-0 text-sm text-muted-foreground">
+                      {t(
+                        hasLearningHistory ? "dashboard.allCaughtUp" : "dashboard.reviewReadyTitle"
+                      )}
+                    </span>
                   </span>
                   <ArrowRight className="size-4 shrink-0 text-primary rtl:rotate-180" aria-hidden />
                 </button>
@@ -426,35 +437,40 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
         <span className="flex-1">{t("dashboard.viewLearningMap")}</span>
         <ArrowRight className="size-5 shrink-0 rtl:rotate-180" aria-hidden="true" />
       </button>
-      <section
+      <details
         aria-label={t("reviewUpdate.dailyPlan", { minutes: num(progress.dailyGoalMinutes) })}
-        className="w-full"
+        className="w-full rounded-2xl border border-border bg-card px-4 py-2"
       >
-        <ProgressBar
-          progressPercent={dailyTargetPct}
-          label={t("dashboard.suggestedDailyTarget")}
-          labelRight={
-            isDailyTargetMet
-              ? t("dashboard.targetMet")
-              : t("dashboard.wordsProgress", {
-                  current: num(todayReviewedCount),
-                  total: num(dailyWordTarget),
-                })
-          }
-          ariaLabel={t("dashboard.dailyTargetAria", {
-            current: todayReviewedCount,
-            total: dailyWordTarget,
-          })}
-        />
-        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-          {t("dashboard.dailyTargetBasis", { minutes: num(progress.dailyGoalMinutes) })}
-        </p>
-      </section>
+        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary">
+          {t("reviewUpdate.dailyPlan", { minutes: num(progress.dailyGoalMinutes) })}
+        </summary>
+        <div className="border-t border-border py-3">
+          <ProgressBar
+            progressPercent={dailyTargetPct}
+            label={t("dashboard.suggestedDailyTarget")}
+            labelRight={
+              isDailyTargetMet
+                ? t("dashboard.targetMet")
+                : t("dashboard.wordsProgress", {
+                    current: num(todayReviewedCount),
+                    total: num(dailyWordTarget),
+                  })
+            }
+            ariaLabel={t("dashboard.dailyTargetAria", {
+              current: todayReviewedCount,
+              total: dailyWordTarget,
+            })}
+          />
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            {t("dashboard.dailyTargetBasis", { minutes: num(progress.dailyGoalMinutes) })}
+          </p>
+        </div>
+      </details>
       <section aria-labelledby="home-courses-heading" className="w-full">
-        <h2 id="home-courses-heading" className="mb-3 text-xl font-bold text-foreground">
+        <h2 id="home-courses-heading" className="mb-3 text-lg font-bold text-foreground lg:text-xl">
           {t("dashboard.yourCourses")}
         </h2>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-2 lg:gap-3">
           {[
             {
               route: "pronunciation-curriculum" as const,
@@ -487,15 +503,15 @@ export const HomeDashboard = memo(function HomeDashboard({ dispatch }: Props) {
                 key={route}
                 type="button"
                 onClick={() => dispatch({ type: "GO", to: route })}
-                className="group flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-card p-3 text-center shadow-wp-xs hover:border-primary hover:bg-secondary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="group flex min-h-16 flex-row items-center justify-start gap-2 rounded-xl border border-border bg-card p-2.5 text-start shadow-wp-xs hover:border-primary hover:bg-secondary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary lg:min-h-28 lg:flex-col lg:justify-center lg:gap-2 lg:rounded-2xl lg:p-3 lg:text-center"
               >
                 <span
-                  className="flex size-12 items-center justify-center rounded-2xl bg-secondary text-primary"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary lg:size-12 lg:rounded-2xl"
                   aria-hidden="true"
                 >
-                  <Icon className="size-7" />
+                  <Icon className="size-5 lg:size-7" />
                 </span>
-                <span className="text-sm font-bold leading-tight text-foreground group-hover:text-primary">
+                <span className="min-w-0 break-words text-sm font-bold leading-tight text-foreground group-hover:text-primary">
                   {title}
                 </span>
               </button>

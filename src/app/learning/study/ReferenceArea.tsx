@@ -55,19 +55,16 @@ export function ReferenceArea({ materials }: Props) {
 
   return (
     <div className="wp-container-content wp-layout-gutter py-4 pb-16 md:py-8 md:pb-20">
-      <div className="mb-8 rounded-3xl border border-border bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm md:p-7">
+      <div className="mb-5 rounded-2xl border border-border bg-card p-4 shadow-wp-xs md:p-6">
         <div className="flex items-start gap-4">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm">
             <LibraryBig aria-hidden size={24} />
           </span>
-          <div>
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-primary">
-              {t("study.languageToolkit")}
-            </p>
-            <h2 className="mt-1 text-2xl font-black tracking-tight md:text-3xl">
+          <div className="min-w-0">
+            <h2 className="text-xl font-bold tracking-tight md:text-2xl">
               {t("study.referenceTitle")}
             </h2>
-            <p className="mt-2 max-w-2xl text-base leading-6 text-muted-foreground md:text-base">
+            <p className="mt-1 max-w-2xl text-base leading-relaxed text-muted-foreground">
               {t("study.referenceDesc")}
             </p>
           </div>

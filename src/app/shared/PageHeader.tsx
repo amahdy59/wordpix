@@ -39,7 +39,7 @@ export const PageHeader = memo(function PageHeader({
   const containerStyles =
     variant === "hero"
       ? "grid gap-2.5 sm:gap-3 border-b border-border pb-3 sm:pb-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center"
-      : "grid gap-3 py-1 sm:gap-4 sm:py-2 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end";
+      : "grid gap-2 py-1 sm:gap-4 sm:py-2 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end";
   const headingStyles =
     headingLevel === "h1" ? "text-xl sm:text-2xl lg:text-3xl" : "text-base sm:text-lg lg:text-xl";
 
@@ -73,7 +73,7 @@ export const PageHeader = memo(function PageHeader({
           </HeadingTag>
 
           {subtitle && (
-            <p className="mt-1 sm:mt-2 max-w-3xl text-sm sm:text-base font-medium leading-relaxed text-muted-foreground text-pretty">
+            <p className="mt-1 sm:mt-2 max-w-3xl text-sm sm:text-base font-medium leading-normal sm:leading-relaxed text-muted-foreground text-pretty">
               {subtitle}
             </p>
           )}

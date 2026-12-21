@@ -7,10 +7,11 @@ import type { VocabularyItem } from "../data/lessons";
 import { useAudio } from "./useAudio";
 import { useModalA11y } from "./useModalA11y";
 import { useI18n } from "../context/I18nContext";
-import { resolveAssetUrl } from "../../utils/assetUrl";
 import { WordDetailsContent } from "./WordDetailsContent";
 import { Button } from "./Button";
 import { useLexicon } from "./useLexicon";
+import { WordImage } from "./WordImage";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 interface Props {
   word: VocabularyItem | null;
@@ -31,6 +32,7 @@ export const WordInspectorModal = memo(function WordInspectorModal({
 }: Props) {
   const { t } = useI18n();
   const { speak } = useAudio();
+  const reduceMotion = usePrefersReducedMotion();
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const containerRef = useModalA11y({ isOpen, onDismiss: onClose });
   // Reviewed phonetic for the header. The unit's own phonetic renders
@@ -53,10 +55,10 @@ export const WordInspectorModal = memo(function WordInspectorModal({
 
         <motion.div
           ref={containerRef}
-          initial={{ opacity: 0, scale: 0.95, y: 15 }}
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          transition={{ duration: 0.2, ease: "easeOut" }}
+          exit={reduceMotion ? undefined : { opacity: 0, scale: 0.95, y: 15 }}
+          transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeOut" }}
           role="dialog"
           aria-modal="true"
           aria-labelledby="word-inspector-title"
@@ -64,13 +66,13 @@ export const WordInspectorModal = memo(function WordInspectorModal({
           className={`${lessonPanel ? "lg:max-w-sm lg:h-dvh lg:!max-h-dvh lg:!rounded-none" : "max-w-xl sm:rounded-3xl"} relative w-full bg-wp-card border-t sm:border border-border rounded-t-[28px] lg:rounded-3xl shadow-wp-lg overflow-hidden flex flex-col max-h-[90dvh] z-10 pb-[env(safe-area-inset-bottom)] sm:pb-0 pointer-events-auto`}
         >
           {/* Top Header with Image & Close Button */}
-          <div className="relative h-44 sm:h-52 w-full bg-muted overflow-hidden shrink-0">
-            <img
-              src={resolveAssetUrl(word.img)}
-              alt={word.label}
+          <div className="relative h-[min(18dvh,9rem)] sm:h-[min(22dvh,12rem)] w-full bg-muted overflow-hidden shrink-0">
+            <WordImage
+              word={word}
+              altMode="decorative"
+              loading="eager"
               className="size-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
 
             {/* Close button */}
             <button
@@ -78,42 +80,45 @@ export const WordInspectorModal = memo(function WordInspectorModal({
               type="button"
               onClick={onClose}
               aria-label={t("action.close")}
-              className="absolute top-3 end-3 size-11 min-h-[44px] min-w-[44px] rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center backdrop-blur-md transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white cursor-pointer"
+              className="absolute top-3 end-3 size-11 min-h-[44px] min-w-[44px] rounded-full border border-border bg-card hover:bg-secondary text-foreground flex items-center justify-center motion-safe:transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary cursor-pointer"
             >
               <X className="size-5" />
             </button>
-
-            {/* Word Header on bottom of image */}
-            <div className="absolute bottom-3 start-3 end-3 sm:bottom-3.5 sm:start-4 sm:end-4 flex flex-wrap sm:flex-nowrap items-end justify-between gap-2 sm:gap-3">
-              <div className="min-w-0 flex-1">
-                <h2
-                  id="word-inspector-title"
-                  lang="en"
-                  dir="ltr"
-                  className="font-sans font-black text-white text-2xl sm:text-3xl leading-tight drop-shadow break-words"
-                >
-                  {word.label}
-                </h2>
-                <p className="font-sans text-white/90 text-xs sm:text-sm drop-shadow font-mono break-words mt-0.5">
-                  {lexiconPhonetic || word.phonetic}
-                </p>
-              </div>
-
-              {/* Fast Pronounce Button */}
-              <Button
-                type="button"
-                variant="primary"
-                size="sm"
-                iconLeft={<Volume2 className="size-4" />}
-                onClick={() => speak(word.label)}
-                aria-label={t("wordInspector.pronounce", { word: word.label })}
-                className="rounded-full shadow-md shrink-0 focus-visible:outline-white"
-              >
-                {t("action.listen")}
-              </Button>
-            </div>
           </div>
 
+          {/* Word and audio controls remain on an opaque surface. */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-4 py-3">
+            <div className="min-w-0 flex-1">
+              <h2
+                id="word-inspector-title"
+                lang="en"
+                dir="ltr"
+                className="font-sans font-bold text-foreground text-2xl sm:text-3xl leading-tight break-words"
+              >
+                {word.label}
+              </h2>
+              <p
+                lang="en"
+                dir="ltr"
+                className="text-muted-foreground text-sm font-mono break-words mt-0.5"
+              >
+                {lexiconPhonetic || word.phonetic}
+              </p>
+            </div>
+
+            {/* Fast Pronounce Button */}
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              iconLeft={<Volume2 className="size-4" />}
+              onClick={() => speak(word.label)}
+              aria-label={t("wordInspector.pronounce", { word: word.label })}
+              className="rounded-xl shadow-wp-xs shrink-0"
+            >
+              {t("action.listen")}
+            </Button>
+          </div>
           <WordDetailsContent word={word} unitId={unitId} bilingual={bilingual} />
 
           {/* Bottom Footer */}

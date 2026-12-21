@@ -1,3 +1,4 @@
+import { businessCourseSummary } from "../learning/business/businessCourseSummary";
 import { memo, useMemo } from "react";
 import {
   Headphones,
@@ -143,7 +144,7 @@ export const SpecializedTracksCard = memo(function SpecializedTracksCard({ dispa
         type: "business",
         id: unitId,
         title: unit.title,
-        badge: t("learn.businessScope"),
+        badge: t("learn.businessScope", businessCourseSummary),
         progressPercent: pct,
         statusText:
           p.status === "mastered"
@@ -201,7 +202,7 @@ export const SpecializedTracksCard = memo(function SpecializedTracksCard({ dispa
     {
       id: "business",
       title: t("business.curriculumTitle"),
-      badge: t("learn.businessScope"),
+      badge: t("learn.businessScope", businessCourseSummary),
       icon: <Briefcase className="size-4 text-primary" aria-hidden />,
       onClick: () => dispatch({ type: "GO", to: "business-curriculum" }),
     },
@@ -270,7 +271,7 @@ export const SpecializedTracksCard = memo(function SpecializedTracksCard({ dispa
           <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
             {t("dashboard.specializedTracks") || "Specialized Tracks"}
           </p>
-          <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-2">
             {tracks.map((track) => (
               <button
                 key={track.id}

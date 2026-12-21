@@ -662,7 +662,7 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                   <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
                   {t("ux.backToCourse")}
                 </button>
-                <DropdownMenu>
+                <DropdownMenu disclosure>
                   <DropdownMenuTrigger
                     ariaLabel={t("lessonShell.options")}
                     title={t("lessonShell.options")}
@@ -890,7 +890,7 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                             type="button"
                             disabled={previewPairIndex === 0}
                             onClick={() => setPreviewPairIndex((prev) => Math.max(0, prev - 1))}
-                            className={`min-h-11 px-3 py-2 rounded-xl border border-border bg-card font-semibold text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 shrink-0 ${focusRing}`}
+                            className={`min-h-11 min-w-11 px-3 py-2 rounded-xl border border-border bg-card font-semibold text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 shrink-0 ${focusRing}`}
                             aria-label={t("action.previous")}
                           >
                             <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
@@ -903,7 +903,7 @@ export function FigmaPronunciationLessonScreen({ lessonNumber, dispatch }: Props
                             type="button"
                             disabled={previewPairIndex === previewPairs.length - 1}
                             onClick={() => setPreviewPairIndex((prev) => prev + 1)}
-                            className={`min-h-11 px-3 py-2 rounded-xl border border-border bg-card font-semibold text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 shrink-0 ${focusRing}`}
+                            className={`min-h-11 min-w-11 px-3 py-2 rounded-xl border border-border bg-card font-semibold text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 shrink-0 ${focusRing}`}
                             aria-label={t("action.next")}
                           >
                             <span className="hidden sm:inline">{t("action.next")}</span>

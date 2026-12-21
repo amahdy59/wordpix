@@ -26,6 +26,7 @@ test("Home exposes the learning map beside the next lesson and review status", a
   await page.goto("/#/home", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("button", { name: "Start lesson" })).toBeVisible();
   await expect(page.getByText("Reviews follow your first lesson")).toBeVisible();
+  await page.getByText(/Suggested vocabulary for your 10-minute daily plan/).click();
   await expect(page.getByText("Suggested daily word target")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Your courses" })).toBeVisible();
   await page.getByRole("button", { name: "View learning map" }).click();

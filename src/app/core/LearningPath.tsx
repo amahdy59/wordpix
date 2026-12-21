@@ -1,3 +1,4 @@
+import { businessCourseSummary } from "../learning/business/businessCourseSummary";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -251,10 +252,10 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
 
   return (
     <PageContainer size="wide">
-      <div className="wp-sticky-controls sticky top-0 z-20 -mx-[var(--wp-layout-gutter-inline)] flex items-center justify-between gap-2 border-b border-border bg-background/90 px-[var(--wp-layout-gutter-inline)] py-2.5 backdrop-blur-md sm:gap-3">
+      <div className="wp-sticky-controls sticky top-0 z-20 -mx-[var(--wp-layout-gutter-inline)] flex flex-wrap items-center justify-between gap-2 border-b border-border bg-background/90 px-[var(--wp-layout-gutter-inline)] py-2.5 backdrop-blur-md sm:gap-3">
         <nav
           aria-label={t("learn.cefrLevels", { defaultValue: "CEFR Levels" })}
-          className="min-w-0 flex-1"
+          className="min-w-0 flex-[1_0_7em] sm:flex-1"
         >
           <select
             aria-label={t("learn.cefrLevels", { defaultValue: "CEFR Levels" })}
@@ -314,10 +315,18 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:items-start">
-        <aside className="order-1 flex min-w-0 flex-col gap-4 lg:order-2 lg:col-start-2 lg:row-start-1">
-          <section
-            aria-labelledby="recommended-heading"
-            className="grid grid-cols-[minmax(0,1fr)_7rem] gap-3 rounded-2xl border border-primary/35 bg-card p-3 shadow-wp-xs sm:p-5 lg:flex lg:flex-col lg:gap-4"
+        <aside className="@container order-1 flex min-w-0 flex-col gap-4 lg:order-2 lg:col-start-2 lg:row-start-1">
+          <button
+            type="button"
+            onClick={() =>
+              dispatch({
+                type: "GO",
+                to: "lesson-entry",
+                unitId: recommendedUnit.id,
+                returnTo: "learn",
+              })
+            }
+            className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-primary/35 bg-gradient-to-r from-secondary to-card px-3 py-2 text-start shadow-wp-xs focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
           >
             <BrowsingArtwork
               unitId={recommendedUnit.id}
@@ -326,7 +335,34 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
               }
               mode={artworkMode}
               eager
-              className="col-start-2 row-start-1 h-24 w-full border border-border sm:h-28 lg:h-36"
+              className="size-14 border border-border @min-[21rem]:h-20 @min-[21rem]:w-24"
+            />
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs font-bold text-primary">
+                {t("learn.recommendedWorld")}
+              </span>
+              <span
+                lang="en"
+                dir="ltr"
+                className="block break-words text-sm font-bold text-foreground"
+              >
+                {recommendedUnit.name}
+              </span>
+            </span>
+            <ArrowRight className="size-5 shrink-0 text-primary rtl:rotate-180" aria-hidden />
+          </button>
+          <section
+            aria-labelledby="recommended-heading"
+            className="hidden grid-cols-1 gap-3 rounded-2xl border border-primary/35 bg-card p-3 shadow-wp-xs sm:p-5 lg:flex lg:flex-col lg:gap-4"
+          >
+            <BrowsingArtwork
+              unitId={recommendedUnit.id}
+              imageSrc={
+                recommendedUnit.heroImage ? resolveAssetUrl(recommendedUnit.heroImage) : undefined
+              }
+              mode={artworkMode}
+              eager
+              className="hidden h-24 w-full border border-border @min-[20rem]:col-start-2 @min-[20rem]:row-start-1 @min-[20rem]:flex sm:h-28 lg:flex lg:h-36"
             />
             <div className="col-start-1 row-start-1 min-w-0 self-center">
               <div className="mb-2 flex items-center gap-2 text-sm font-bold text-primary">
@@ -337,7 +373,7 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
                 lang="en"
                 dir="ltr"
                 id="recommended-heading"
-                className="text-xl font-bold text-foreground sm:text-2xl"
+                className="break-words text-xl font-bold text-foreground sm:text-2xl"
               >
                 {recommendedUnit.name}
               </h2>
@@ -359,7 +395,7 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
                   returnTo: "learn",
                 })
               }
-              className="col-span-2 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3 font-bold text-primary-foreground shadow-wp-md hover:bg-primary/90 motion-safe:active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transform-none"
+              className="@min-[20rem]:col-span-2 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3 font-bold text-primary-foreground shadow-wp-md hover:bg-primary/90 motion-safe:active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transform-none"
             >
               <BookOpen className="size-5" aria-hidden />
               <span>{t("learn.continueUnit")}</span>
@@ -459,7 +495,7 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
                       <ol
                         ref={viewMode === "map" ? mapListRef : undefined}
                         id={`path-phase-content-${phaseIndex}`}
-                        className={`relative mx-auto flex flex-col ${viewMode === "list" ? "max-w-3xl" : ""}`}
+                        className={`@container relative mx-auto flex flex-col ${viewMode === "list" ? "max-w-3xl" : ""}`}
                       >
                         {shownUnits.map(({ unit, familiar, mastered, due }, index) => {
                           const step = stage.start + windowStart + index + 1;
@@ -675,7 +711,7 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
                 <div className="flex items-center justify-between gap-2">
                   <Briefcase className="size-7 text-primary" aria-hidden />
                   <span className="rounded-full bg-secondary px-2 py-0.5 text-sm font-bold text-primary border border-primary/20">
-                    {t("learn.businessScope")}
+                    {t("learn.businessScope", businessCourseSummary)}
                   </span>
                 </div>
 
@@ -683,12 +719,14 @@ export const LearningPath = memo(function LearningPath({ dispatch }: Props) {
                 <p className="mt-1 text-sm leading-5 text-muted-foreground">
                   {t("business.completedUnits", {
                     completed: businessMastered,
-                    total: 40,
+                    total: businessCourseSummary.count,
                   })}
                 </p>
                 <div className="mt-2.5 lg:hidden">
                   <ProgressBar
-                    progressPercent={Math.round((businessMastered / 40) * 100)}
+                    progressPercent={Math.round(
+                      (businessMastered / businessCourseSummary.count) * 100
+                    )}
                     ariaLabel={t("business.title")}
                     size="sm"
                   />

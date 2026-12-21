@@ -81,6 +81,15 @@ describe("LearningMaterialsScreen", () => {
       screen.getByRole("heading", { level: 1, name: /Practice Session/i })
     ).toBeInTheDocument();
     expect(screen.getAllByText(/1 of/i).length).toBeGreaterThan(0);
+    const bar = screen.getByRole("progressbar");
+    expect(bar).toHaveAttribute("aria-valuenow", "0");
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: /I don't know/i }));
+    expect(bar).toHaveAttribute("aria-valuenow", "1");
+    await user.click(screen.getByRole("button", { name: /Try Again/i }));
+    expect(bar).toHaveAttribute("aria-valuenow", "0");
+    expect(screen.queryByRole("button", { pressed: true })).toBeNull();
+    expect(screen.getAllByRole("button", { pressed: false })[0]).toHaveFocus();
   });
 
   it("shows unconvertible comprehension questions as unscored prompts", async () => {

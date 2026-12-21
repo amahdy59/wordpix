@@ -13,7 +13,7 @@ export const PageIdentity = memo(function PageIdentity({ title, dispatch }: Prop
   const { t } = useI18n();
 
   return (
-    <header className="z-40 flex min-h-[calc(3.5rem+env(safe-area-inset-top))] shrink-0 items-center justify-between gap-2 border-b border-border bg-background px-4 pt-[env(safe-area-inset-top)] lg:min-h-0 lg:px-8 lg:py-4">
+    <header className="z-40 flex min-h-[calc(3rem+env(safe-area-inset-top))] shrink-0 items-center justify-between gap-2 border-b border-border bg-background px-4 pt-[env(safe-area-inset-top)] lg:min-h-0 lg:px-8 lg:py-4">
       <h1
         id="app-page-title"
         className="min-w-0 flex-1 py-1 text-balance font-sans text-lg font-bold leading-tight tracking-tight text-foreground sm:text-xl lg:py-0 lg:text-2xl [overflow-wrap:anywhere]"
