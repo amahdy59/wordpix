@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, HelpCircle, CheckCircle2, Lightbulb, Sparkles } from "lucide-react";
 import { useI18n } from "../../../../i18n";
 import type { BusinessUnit } from "../businessTypes";
-import { resolveAssetUrl } from "../../../../utils/assetUrl";
+import { resolveSpecialistAssetUrl } from "../../shared/reviewedSpecialistMedia";
 import { ChoiceOptionGroup } from "../../../shared/ChoiceOptionGroup";
 
 interface Props {
@@ -50,7 +50,7 @@ export function BusinessWarmupStage({
         {unit.heroImageSrc && (
           <div className="relative hidden aspect-[4/3] overflow-hidden rounded-xl bg-muted md:col-start-2 md:row-start-1 md:block">
             <img
-              src={resolveAssetUrl(unit.heroImageSrc)}
+              src={resolveSpecialistAssetUrl(unit.heroImageSrc)}
               alt=""
               aria-hidden="true"
               className="h-full w-full object-cover object-center"

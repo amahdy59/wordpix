@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import holds from "../content/reviewedImageHolds.json";
+import vocabularyHolds from "../content/reviewedVocabularyHolds.json";
 import audit from "../../../docs/media/ACTIVE_IMAGE_TRIAGE_2026-10-30.json";
-import { isReviewedImageHeld } from "../content/reviewedImageHolds";
+import { filterHeldSceneAlternatives, isReviewedImageHeld } from "../content/reviewedImageHolds";
+import { isReviewedVocabularyHeld } from "../content/reviewedVocabularyHolds";
+import { filterReviewedQuestionFallbacks } from "../content/reviewedQuestionVisuals";
 import { resolveSentenceMedia, hasSentenceMediaCandidate } from "../content/sentenceMedia";
 import { loadUnitVocabulary } from "../data/vocabulary";
 import { loadLessonUsage } from "../data/usageRegistry";
@@ -11,17 +14,33 @@ describe("exact-context visual review holds", () => {
   it("pins each hold to inspected bytes and fails closed for changed contexts", () => {
     for (const row of holds) {
       const kind = row.kind === "sentence" ? "sentence" : "usage-scene";
-      const asset = audit.assets.find((asset) => asset.key === row.sourceKey)!;
-      expect(asset.servedSha256).toMatch(/^[a-f0-9]{64}$/);
-      expect(
-        asset.uses.some(
-          (use) =>
-            use.demandId &&
-            use.wordId === row.wordId &&
-            use.text === row.text &&
-            use.disposition === "hold-mismatch"
-        )
-      ).toBe(true);
+      if ("servedSha256" in row) {
+        expect(row.servedSha256).toMatch(/^[a-f0-9]{64}$/);
+        const original = {
+          imagePath: "primary.webp",
+          imageAlt: "Primary image",
+          imageFallbacks: [{ imagePath: row.sourceKey, imageAlt: "Held image" }],
+          responsiveSources: [{ url: row.sourceKey, width: 320 }],
+        };
+        const media =
+          kind === "sentence"
+            ? filterReviewedQuestionFallbacks(row.wordId, row.text, original, row.lessonId)
+            : filterHeldSceneAlternatives(original, row.lessonId, row.wordId, row.text);
+        expect(media?.imageFallbacks).toEqual([]);
+        expect(media?.responsiveSources).toEqual([]);
+      } else {
+        const asset = audit.assets.find((asset) => asset.key === row.sourceKey);
+        expect(asset?.servedSha256).toMatch(/^[a-f0-9]{64}$/);
+        expect(
+          asset?.uses.some(
+            (use) =>
+              use.demandId &&
+              use.wordId === row.wordId &&
+              use.text === row.text &&
+              use.disposition === "hold-mismatch"
+          )
+        ).toBe(true);
+      }
       expect(isReviewedImageHeld(kind, row.wordId, row.text, row.sourceKey, row.lessonId)).toBe(
         true
       );
@@ -53,6 +72,24 @@ describe("exact-context visual review holds", () => {
         resolveSentenceMedia(row.wordId, row.text, usage),
         `${row.lessonId}/${row.wordId}`
       ).toBeUndefined();
+    }
+  });
+
+  it("withholds defective vocabulary word images only for their pinned unit, word, and source key", () => {
+    for (const row of vocabularyHolds) {
+      expect(row.servedSha256).toMatch(/^[a-f0-9]{64}$/);
+      expect(isReviewedVocabularyHeld(row.unitId, row.wordId, row.sourceKey)).toBe(true);
+      expect(
+        isReviewedVocabularyHeld(
+          row.unitId,
+          row.wordId,
+          `/${row.sourceKey.replace(/^images\/v1\//, "")}`
+        )
+      ).toBe(true);
+      expect(isReviewedVocabularyHeld(row.unitId, row.wordId, "/word-images/other/file.avif")).toBe(
+        false
+      );
+      expect(isReviewedVocabularyHeld("other-unit", row.wordId, row.sourceKey)).toBe(false);
     }
   });
 });

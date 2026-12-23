@@ -26,7 +26,7 @@ export function WordDetailsContent({
   const { t } = useI18n();
   const { speak } = useAudio();
   const { lexicon, lexiconFailed, retryLexicon } = useLexicon([word.id]);
-  const authored = getAuthoredWord(word.id);
+  const authored = getAuthoredWord(word.id, unitId ?? word.topic);
   const recordedExample = unitId ? referenceExamples[unitId]?.[word.id] : undefined;
   const immediateExample = authored?.sentence.full ?? word.exampleUsage ?? recordedExample?.en;
 

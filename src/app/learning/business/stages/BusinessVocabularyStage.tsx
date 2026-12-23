@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { BookOpen, Search, CheckCircle, ArrowRight } from "lucide-react";
 import { useI18n } from "../../../../i18n";
 import type { BusinessUnit } from "../businessTypes";
-import { resolveAssetUrl } from "../../../../utils/assetUrl";
+import { resolveSpecialistAssetUrl } from "../../shared/reviewedSpecialistMedia";
 import { useAudio } from "../../../shared/useAudio";
 import { useLearner } from "../../../context/LearnerContext";
 import { CurriculumVocabularyTable } from "../../../shared/CurriculumVocabularyTable";
@@ -62,7 +62,7 @@ export function BusinessVocabularyStage({ unit, onNext }: Props) {
     type: item.type,
     definition: item.definition,
     example: item.example,
-    imageSrc: resolveAssetUrl(item.imageSrc) || undefined,
+    imageSrc: resolveSpecialistAssetUrl(item.imageSrc) || undefined,
   }));
 
   return (

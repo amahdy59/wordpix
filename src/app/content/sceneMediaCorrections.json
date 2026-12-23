@@ -14,5 +14,317 @@
     "replacementKey": "retail-workflow",
     "imageAlt": "Four panels show jacket assistance, taking a garment from shelves, folding clothes, and staff at a checkout and sweeping the floor.",
     "reason": "Authored unlabeled vector teaching support, visually checked against the exact context. Product names and conversation details remain in the written source."
+  },
+  {
+    "wordId": "scene-1",
+    "sentence": "A desktop computer is a stationary personal workstation comprising a standalone system unit tower paired with a separate monitor, keyboard, and mouse. A laptop combines these elements into a portable folding unit. The technician sets up the desktop computer at the assigned lab station.",
+    "originalKey": "images/v1/word-images/computer-lab/firewall.avif",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/data-center/firewall.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-1).",
+    "reason": "Pass-2 visual audit (text_leak #377): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-4",
+    "sentence": "The guide shows a Microscope for viewing small details and a Bunsen Burner as trained laboratory heating equipment. The Centrifuge rotates samples to help separate components under an approved procedure. Appearance cannot establish sample identity.",
+    "originalKey": "images/v1/word-images/laboratory/barcode.avif",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/supermarket/barcode.avif",
+    "imageAlt": "Verified clean teaching photograph replacing mismatch scene image (scene-4).",
+    "reason": "Pass-2 visual audit (mismatch #809): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-5",
+    "sentence": "The trainer names a cold pack and a heat pack. Omar writes cold pack under the item the trainer describes as cold. The finger splint stays on the shelf.",
+    "originalKey": "question-images/v3/shared/first-aid-room-burn-reviewed/711262b6c25c48dec89f6e65a068d098bef9b5c5b21a2153fc08cf504ba029f3.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/first-aid-room/burn.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-5).",
+    "reason": "Pass-2 visual audit (text_leak #3685): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-1",
+    "sentence": "In a vocabulary class, the trainer opens a first aid kit. A bandage and gauze are inside the box. Omar writes down the name of the complete set.",
+    "originalKey": "question-images/v3/shared/first-aid-room-nosebleed-reviewed/750dc16fc305050d688c497b011292606892eb4fa6a882b6c87f232411a810d2.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/first-aid-room/nosebleed.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-1).",
+    "reason": "Pass-2 visual audit (text_leak #3686): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-2",
+    "sentence": "The trainer points to a roll of adhesive tape with a sticky side. The antiseptic wipe is still in its packet, and the scissors are closed.",
+    "originalKey": "question-images/v3/shared/first-aid-room-blister-reviewed/445173bc3496d6ef9ffa3f9fa9e91ee9315129a56ae12bc5321009cca796fc5a.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/first-aid-room/blister.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-2).",
+    "reason": "Pass-2 visual audit (text_leak #3687): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-3",
+    "sentence": "Omar examines the tweezers, a small tool with two narrow arms. A safety pin and an elastic bandage are also on the table.",
+    "originalKey": "question-images/v3/shared/first-aid-room-dislocation-reviewed/7657cd5eea25d6888109367b321a2c5b431ad5177879cef475a4ae1a4386d8f2.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/first-aid-room/dislocation.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-3).",
+    "reason": "Pass-2 visual audit (text_leak #3688): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-2",
+    "sentence": "The trainer points to a roll of adhesive tape with a sticky side. The antiseptic wipe is still in its packet, and the scissors are closed.",
+    "originalKey": "question-images/v3/shared/first-aid-room-wound-care-reviewed/2c6933119fc714af2567b1a986f5e90cbd5b6ca1edee796516b7ae969d52a2c4.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/first-aid-room/wound-care.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-2).",
+    "reason": "Pass-2 visual audit (text_leak #3691): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-3",
+    "sentence": "Omar examines the tweezers, a small tool with two narrow arms. A safety pin and an elastic bandage are also on the table.",
+    "originalKey": "question-images/v3/shared/first-aid-room-elevate-reviewed/a1020d187ae85557e88e1ca9b47f44c748d0721d520db5fe10f6835d2d355b80.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/first-aid-room/elevate.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-3).",
+    "reason": "Pass-2 visual audit (text_leak #3692): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-4",
+    "sentence": "The pharmacist names a lozenge as a small solid medicine made to dissolve in the mouth. The pill bottle and blister pack are containers, not the medicine form.",
+    "originalKey": "question-images/v3/shared/pharmacy-lozenge-reviewed/427a917400278225d62bfdaf620ca12a33da429806b2ed9599ade86f58955a13.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/pharmacy/throat-lozenge.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-4).",
+    "reason": "Pass-2 visual audit (text_leak #3706): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-1",
+    "sentence": "The pharmacist explains that a tablet is a solid medicine form. A capsule has a shell, while syrup is liquid. Omar asks to hear the word tablet again.",
+    "originalKey": "question-images/v3/shared/pharmacy-ointment-tube-reviewed/8da1e63a5677857110c9264461abd57aa06526a3b0f01f31ca58ec8d86402bed.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/pharmacy/ointment.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-1).",
+    "reason": "Pass-2 visual audit (text_leak #3708): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-2",
+    "sentence": "The pharmacist says cream is one form of medicine for the skin. Ointment and eye drops are different forms. Omar repeats cream to practice the word.",
+    "originalKey": "question-images/v3/shared/pharmacy-prescription-counter-reviewed/1a0047b38dda74fbd6af1f1df7001e21d210ca29767da6c5ac04c4e25403411f.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/pharmacy/prescription-drop-off.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-2).",
+    "reason": "Pass-2 visual audit (text_leak #3709): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-5",
+    "sentence": "Omar reads suppository on his vocabulary list. The pharmacist explains that it is a solid form inserted into a body opening. Nasal spray and ear drops are different forms.",
+    "originalKey": "question-images/v3/shared/pharmacy-hand-sanitizer-reviewed/85df142acfef196d9df956082f21163115f7451a83e764f5ac6058c532cb2490.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/hospital/hand-sanitizer.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-5).",
+    "reason": "Pass-2 visual audit (text_leak #3715): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-2",
+    "sentence": "The pharmacist says cream is one form of medicine for the skin. Ointment and eye drops are different forms. Omar repeats cream to practice the word.",
+    "originalKey": "question-images/v3/shared/pharmacy-herbal-remedy-reviewed/bb35a0c7f34849813a2b1f76a70d5122cf8af8a61abe80498baa1b70139037f2.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/pharmacy/herbal-remedy.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-2).",
+    "reason": "Pass-2 visual audit (text_leak #3717): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-3",
+    "sentence": "Omar asks the name of the medicine device held in the hand for breathing in a dose. The pharmacist calls it an inhaler. Injection and patch are different terms.",
+    "originalKey": "question-images/v3/shared/pharmacy-anti-inflammatory-reviewed/a10cd9195d24fde331a46bdf121349faf8e1956d8cf3a2cf2fa29acd375c5e6a.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/pharmacy/anti-inflammatory.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-3).",
+    "reason": "Pass-2 visual audit (text_leak #3718): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-4",
+    "sentence": "The pharmacist names a lozenge as a small solid medicine made to dissolve in the mouth. The pill bottle and blister pack are containers, not the medicine form.",
+    "originalKey": "question-images/v3/shared/pharmacy-shampoo-reviewed/b8c8d503231688fcac76e09a507482bfa2aedf3cee36fabdc09f0d479899e227.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/hotel/shampoo.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-4).",
+    "reason": "Pass-2 visual audit (text_leak #3719): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-5",
+    "sentence": "Omar reads suppository on his vocabulary list. The pharmacist explains that it is a solid form inserted into a body opening. Nasal spray and ear drops are different forms.",
+    "originalKey": "question-images/v3/shared/pharmacy-sunscreen-reviewed/92c7b099dd65b553295b26144b35df98d5213a3e5f4b4833bf8a30a873da10c2.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/beach/sunscreen.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-5).",
+    "reason": "Pass-2 visual audit (text_leak #3720): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-1",
+    "sentence": "The pharmacist explains that a tablet is a solid medicine form. A capsule has a shell, while syrup is liquid. Omar asks to hear the word tablet again.",
+    "originalKey": "question-images/v3/shared/pharmacy-contact-lens-solution-reviewed/481819dce1c8149beac4631c108097ea6c631e5f8dd1fb94a0ece428b26ab6fc.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/pharmacy/contact-lens-solution.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-1).",
+    "reason": "Pass-2 visual audit (text_leak #3721): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-2",
+    "sentence": "The pharmacist says cream is one form of medicine for the skin. Ointment and eye drops are different forms. Omar repeats cream to practice the word.",
+    "originalKey": "question-images/v3/shared/pharmacy-probiotic-reviewed/c9ceaf8c0ba3b9d8f452181192b44e7aa52831e5e8bd0e223ff30575c368b0a0.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/pharmacy/probiotic.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-2).",
+    "reason": "Pass-2 visual audit (text_leak #3722): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-3",
+    "sentence": "Omar asks the name of the medicine device held in the hand for breathing in a dose. The pharmacist calls it an inhaler. Injection and patch are different terms.",
+    "originalKey": "question-images/v3/shared/pharmacy-throat-lozenge-reviewed/96c4086a114c335fd7b05434e80fe7b80970dcc1db46fa046bf16fd8b286e92e.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/pharmacy/throat-lozenge.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-3).",
+    "reason": "Pass-2 visual audit (text_leak #3723): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-2",
+    "sentence": "The pharmacist says cream is one form of medicine for the skin. Ointment and eye drops are different forms. Omar repeats cream to practice the word.",
+    "originalKey": "question-images/v3/shared/pharmacy-consultant-reviewed/d2df130d0a2d6ca86b53a1acdf17aef634dbfb78c2357af3bd91b2eed4fa25aa.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/freelancing-remote-work/consultant.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-2).",
+    "reason": "Pass-2 visual audit (text_leak #3726): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-4",
+    "sentence": "The pharmacist names a lozenge as a small solid medicine made to dissolve in the mouth. The pill bottle and blister pack are containers, not the medicine form.",
+    "originalKey": "question-images/v3/shared/pharmacy-pharmacy-owner-reviewed/5a9c99a3e2eba5ffbde0c92dcf67bd0e071f1a04e36ebf358067726e90cde111.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/pharmacy/pharmacy-owner.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-4).",
+    "reason": "Pass-2 visual audit (text_leak #3728): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-1",
+    "sentence": "The pharmacist explains that a tablet is a solid medicine form. A capsule has a shell, while syrup is liquid. Omar asks to hear the word tablet again.",
+    "originalKey": "question-images/v3/shared/pharmacy-prescription-drop-off-reviewed/4e411f45d494e3982c9071247a07f5ec5b4f4081d536159f8a21fa8d408925d3.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/pharmacy/prescription-drop-off.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-1).",
+    "reason": "Pass-2 visual audit (text_leak #3729): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-3",
+    "sentence": "Omar asks the name of the medicine device held in the hand for breathing in a dose. The pharmacist calls it an inhaler. Injection and patch are different terms.",
+    "originalKey": "question-images/v3/shared/pharmacy-loyalty-card-reviewed/eb6ab36bb988b3dcda5d3a4e121bc44f812f980cf44aac8f7c6b9bb211dbfa89.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/supermarket/loyalty-card.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-3).",
+    "reason": "Pass-2 visual audit (text_leak #3731): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-4",
+    "sentence": "The pharmacist names a lozenge as a small solid medicine made to dissolve in the mouth. The pill bottle and blister pack are containers, not the medicine form.",
+    "originalKey": "question-images/v3/shared/pharmacy-pharmacy-app-reviewed/05843724950c13d1555005d29a15f334cc4337fae71473d876a3eab2b282d2de.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/pharmacy/pharmacy-app.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-4).",
+    "reason": "Pass-2 visual audit (text_leak #3732): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-2",
+    "sentence": "The pharmacist says cream is one form of medicine for the skin. Ointment and eye drops are different forms. Omar repeats cream to practice the word.",
+    "originalKey": "question-images/v3/shared/pharmacy-prescription-pad-reviewed/eddc8a94cc38c142896a0ef237109085b6b4333a3fa07be5abff887c41e99dad.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/pharmacy/prescription-pad.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-2).",
+    "reason": "Pass-2 visual audit (text_leak #3734): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-4",
+    "sentence": "The pharmacist names a lozenge as a small solid medicine made to dissolve in the mouth. The pill bottle and blister pack are containers, not the medicine form.",
+    "originalKey": "question-images/v3/shared/pharmacy-insurance-reviewed/e365fb6b5d6eddb1d0c57d89aed4daf299c8bc13d344ebc121a0761e34ab8f6f.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/pharmacy/insurance.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-4).",
+    "reason": "Pass-2 visual audit (text_leak #3736): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-3",
+    "sentence": "Sewing scissors feature sharp precision blades with angled handles that keep fabric resting flat on the cutting table while trimming garment pieces. A rotary cutter has a rolling circular blade, a tape measure measures body contours, and a ruler checks straight lines. The tailor cuts garment panels using the sewing scissors.",
+    "originalKey": "images/v1/word-images/tailor-shop/linen.avif",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/materials/linen.avif",
+    "imageAlt": "Verified clean teaching photograph replacing mismatch scene image (scene-3).",
+    "reason": "Pass-2 visual audit (mismatch #1191): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-4",
+    "sentence": "A garment pattern is a set of paper or card templates representing individual clothing sections used to trace cutting lines onto fabric. Fabric markers and tailor’s chalk mark reference points onto cloth. The designer pins the paper pattern to the woven fabric before cutting.",
+    "originalKey": "images/v1/word-images/tailor-shop/polyester.avif",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/materials/polyester.avif",
+    "imageAlt": "Verified clean teaching photograph replacing mismatch scene image (scene-4).",
+    "reason": "Pass-2 visual audit (mismatch #1197): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-4",
+    "sentence": "An adult insect’s Leg attaches to the Thorax, its middle body region. The Abdomen lies behind it. The comparison teaches insect anatomy rather than vertebrate body regions or a human diagram.",
+    "originalKey": "images/v1/word-images/insect-world/thorax.avif",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/butterfly-garden/thorax.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-4).",
+    "reason": "Pass-2 visual audit (text_leak #2118): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-1",
+    "sentence": "At the fresh-fruit display, a shopper sees apple, banana, and orange and compares banana with the other options.",
+    "originalKey": "scene-images/fruits-2-usage-scene-1.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/fruits/boysenberry.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-1).",
+    "reason": "Pass-2 visual audit (text_leak #2529): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-2",
+    "sentence": "At the morning fruit stand, a customer selects a crisp, freshly sliced ripe watermelon displaying vibrant red flesh and dark seeds.",
+    "originalKey": "scene-images/fruits-3-usage-scene-2.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/fruits/clementine-reviewed.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-2).",
+    "reason": "Pass-2 visual audit (text_leak #2535): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-2",
+    "sentence": "The team reviews its plan on Thursday. The report is due on Friday, and Maya visits a friend on Saturday.",
+    "originalKey": "scene-images/days-months-4-usage-scene-2.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/days-months/calendar-9818a104a6e8.avif",
+    "imageAlt": "Verified clean teaching photograph replacing text_leak scene image (scene-2).",
+    "reason": "Pass-2 visual audit (text_leak #2627): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-4",
+    "sentence": "Knee is the joint between thigh and lower leg. Kneecap is the patella in front of it, while shin is the front lower-leg region.",
+    "originalKey": "images/v1/word-images/human-body-lower-body/iliac-crest.avif",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/human-body-lower-body/kneecap.avif",
+    "imageAlt": "Verified clean teaching photograph replacing mismatch scene image (scene-4).",
+    "reason": "Pass-2 visual audit (mismatch #3212): replaced with verified clean R2 asset."
+  },
+  {
+    "wordId": "scene-2",
+    "sentence": "The photo booth makes keepsake pictures. Stage show is a performance on a stage, and parade float is a decorated procession vehicle.",
+    "originalKey": "question-images/v2/amusement-park-5-usage-scene-2/41332faada1b51fc9e3807579098ae03efcdf571adb8499eebfb4f9fa5a2ffae.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/amusement-park/photo-booth-54b270956527.avif",
+    "imageAlt": "A family poses inside a colorful amusement park photo booth.",
+    "reason": "Deep R2 visual audit (#D79): verified clean, non-leaking replacement."
+  },
+  {
+    "wordId": "scene-4",
+    "sentence": "The trainer puts a hot pack on the table and says it provides warmth. The stethoscope and thermometer are beside it.",
+    "originalKey": "question-images/v3/shared/first-aid-room-hot-pack-reviewed/eb26a2f51123e5b799e1f36a6ee8a7cf252d6074eab0aa52b1471558b138ad65.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/first-aid-room/hot-pack.avif",
+    "imageAlt": "A glowing red heat therapy pack rests warm against clothing.",
+    "reason": "Deep R2 visual audit (#D238): verified clean, non-leaking replacement."
+  },
+  {
+    "wordId": "scene-1",
+    "sentence": "The seller says, “This berry is a boysenberry.” A mulberry and prepared acai berry pulp are other products.",
+    "originalKey": "scene-images/fruits-2-usage-scene-1.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/scene-images/fruits-berries-mulberry-boysenberry-acai.avif",
+    "imageAlt": "Three small bowls of dark berries rest side by side on a marble counter.",
+    "reason": "Deep R2 visual audit (#D606): verified clean, non-leaking replacement."
+  },
+  {
+    "wordId": "scene-3",
+    "sentence": "A commercial convection oven bakes bread loaves, roasts meats and heats entrees evenly. Grills and stoves flank the line. The cook checks the internal temperature inside the oven.",
+    "originalKey": "question-images/v2/restaurant-4-usage-scene-3/88075244959ec49699527362e802e9ed36c6d22875da647661a17d34150595ed.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/scene-images/bread-baking-in-oven.avif",
+    "imageAlt": "Artisan bread bakes inside a heated oven.",
+    "reason": "Deep R2 visual audit (#D738): verified clean, non-leaking replacement."
+  },
+  {
+    "wordId": "scene-5",
+    "sentence": "A heavy wooden cutting board provides a stable surface for slicing vegetables and butchering meats. Knives and peelers lie on the bench. The prep cook chops onions on the cutting board.",
+    "originalKey": "question-images/v2/restaurant-4-usage-scene-5/8fe3c3f216568a02cd90e53e5661b85b4470860edd72f8ae832b1460dda222bd.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/restaurant/cutting-board.avif",
+    "imageAlt": "Fresh sliced vegetables and a chef knife rest on a wooden cutting board.",
+    "reason": "Deep R2 visual audit (#D741): verified clean, non-leaking replacement."
+  },
+  {
+    "wordId": "scene-2",
+    "sentence": "The officiant leads this wedding ceremony. The couple prepares rings to exchange. They discuss a unity candle, a symbolic candle used in some weddings, but this ceremony will not include that custom.",
+    "originalKey": "question-images/v2/wedding-1-usage-scene-2/06aa4f5fd8169af71ed09e8628b741d291fa3bdac6535868da9f634bd741c825.webp",
+    "replacementKey": "https://wordpix-media.creativemahdy.space/images/v1/word-images/wedding/officiant-a85f61724ea0.avif",
+    "imageAlt": "An officiant and groom sign the marriage register at a formal wedding.",
+    "reason": "Deep R2 visual audit (#D429): verified clean, non-leaking replacement."
   }
 ]

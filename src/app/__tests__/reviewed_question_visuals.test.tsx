@@ -14,7 +14,7 @@ import { SentenceQuestionSupport } from "../shared/SentenceQuestionSupport";
 import type { VocabularyItem } from "../data/courseCatalog";
 
 describe("reviewed question visuals", () => {
-  it("removes rejected fallback images while preserving other alternatives", () => {
+  it("removes rejected fallback and responsive images while preserving other alternatives", () => {
     const row = records[0];
     const media = filterReviewedQuestionFallbacks(
       row.wordId,
@@ -26,10 +26,15 @@ describe("reviewed question visuals", () => {
           { imagePath: row.sourceKey, imageAlt: "Rejected" },
           { imagePath: "other.webp", imageAlt: "Other" },
         ],
+        responsiveSources: [
+          { url: row.sourceKey, width: 320 },
+          { url: "other.webp", width: 640 },
+        ],
       },
       row.lessonId
     );
     expect(media?.imageFallbacks).toEqual([{ imagePath: "other.webp", imageAlt: "Other" }]);
+    expect(media?.responsiveSources).toEqual([{ url: "other.webp", width: 640 }]);
   });
 
   it("replaces or holds each confirmed mismatch in the runtime selector", async () => {

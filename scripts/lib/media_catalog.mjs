@@ -1,6 +1,8 @@
 import crypto from "node:crypto";
 
 export const CDN = "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev";
+export const CUSTOM_CDN = "https://wordpix-media.creativemahdy.space";
+export const isR2Origin = (origin) => origin === CDN || origin === CUSTOM_CDN;
 export const digest = (value) => crypto.createHash("sha256").update(value).digest("hex");
 export const assetId = (key) => `asset-${digest(key).slice(0, 24)}`;
 export const normalizeText = (text) =>
@@ -70,7 +72,7 @@ export function objectKey(value) {
   let key = value;
   if (/^https?:\/\//.test(key)) {
     const url = new URL(key);
-    if (url.origin !== CDN || url.search || url.hash) return null;
+    if (!isR2Origin(url.origin) || url.search || url.hash) return null;
     key = decodeURIComponent(url.pathname.slice(1));
   } else
     key = key

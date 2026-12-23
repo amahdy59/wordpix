@@ -399,7 +399,25 @@ export function getPronunciationContrastPartner(
   return pair[0].toLocaleLowerCase("en-US") === normalized ? pair[1] : pair[0];
 }
 
+const PRONUNCIATION_IMAGE_OVERRIDES: Readonly<Record<string, string>> = {
+  // #54 "bed" previously pointed to a concrete slab in a yard.
+  "970e1efe0952d2f4297f5aac8b8ae3b1a5a150bc": "images/v1/word-images/bedroom/bed.avif",
+  // #135 "very" previously pointed to an unrelated African savanna elephant photo.
+  "65060eb292a260bc31e644c165565009d4221fed": "",
+  // #243 "right" previously pointed to a left-pointing wooden arrow.
+  d2336d43b4b1361a3337cd745f0ac16d54f1786c:
+    "images/v1/word-images/prepositions-of-place/right.avif",
+  // "beg" previously showed a misspelled "eanestly" dictionary card.
+  "4aad2b5de2a2c661348518f559843388d4c25043":
+    "pronunciation/v1/images/e12ddcc198f15ba7ae74991711692d2c1b4632f5.png",
+  // "cook" previously printed "COK" across the bottom of the kitchen image.
+  "16103e914652e3435456e1eb20e1fc0942dae1a5":
+    "images/v1/scene-images/cooking-methods-hero-d24d23c0b886.avif",
+};
+
 export function pronunciationImagePath(imageRef: string): string {
+  const override = PRONUNCIATION_IMAGE_OVERRIDES[imageRef];
+  if (override !== undefined) return override;
   return `pronunciation/v1/images/${imageRef}.png`;
 }
 

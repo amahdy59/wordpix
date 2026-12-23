@@ -29,8 +29,11 @@ const LOADERS: Record<string, () => Promise<UnitBilingualContent>> = {
   "architecture-styles": () =>
     import("./bilingual/architecture-styles.json").then((m) => m.default as UnitBilingualContent),
   arctic: () => import("./bilingual/arctic.json").then((m) => m.default as UnitBilingualContent),
+  "art-studio": () =>
+    import("./bilingual/art-studio.json").then((m) => m.default as UnitBilingualContent),
   "auto-dealership": () =>
     import("./bilingual/auto-dealership.json").then((m) => m.default as UnitBilingualContent),
+  bakery: () => import("./bilingual/bakery.json").then((m) => m.default as UnitBilingualContent),
   bank: () => import("./bilingual/bank.json").then((m) => m.default as UnitBilingualContent),
   "bar-culture": () =>
     import("./bilingual/bar-culture.json").then((m) => m.default as UnitBilingualContent),
@@ -62,6 +65,8 @@ const LOADERS: Record<string, () => Promise<UnitBilingualContent>> = {
     ),
   "butterfly-garden": () =>
     import("./bilingual/butterfly-garden.json").then((m) => m.default as UnitBilingualContent),
+  "camping-site": () =>
+    import("./bilingual/camping-site.json").then((m) => m.default as UnitBilingualContent),
   "car-parts-mechanics": () =>
     import("./bilingual/car-parts-mechanics.json").then((m) => m.default as UnitBilingualContent),
   "car-types": () =>
@@ -84,6 +89,8 @@ const LOADERS: Record<string, () => Promise<UnitBilingualContent>> = {
     import("./bilingual/community-center.json").then((m) => m.default as UnitBilingualContent),
   "complex-feelings": () =>
     import("./bilingual/complex-feelings.json").then((m) => m.default as UnitBilingualContent),
+  "computer-lab": () =>
+    import("./bilingual/computer-lab.json").then((m) => m.default as UnitBilingualContent),
   "construction-site": () =>
     import("./bilingual/construction-site.json").then((m) => m.default as UnitBilingualContent),
   "cooking-methods": () =>
@@ -136,6 +143,7 @@ const LOADERS: Record<string, () => Promise<UnitBilingualContent>> = {
   "facial-expressions": () =>
     import("./bilingual/facial-expressions.json").then((m) => m.default as UnitBilingualContent),
   family: () => import("./bilingual/family.json").then((m) => m.default as UnitBilingualContent),
+  farm: () => import("./bilingual/farm.json").then((m) => m.default as UnitBilingualContent),
   "fashion-atelier": () =>
     import("./bilingual/fashion-atelier.json").then((m) => m.default as UnitBilingualContent),
   "fashion-design": () =>
@@ -160,6 +168,7 @@ const LOADERS: Record<string, () => Promise<UnitBilingualContent>> = {
       (m) => m.default as UnitBilingualContent
     ),
   fruits: () => import("./bilingual/fruits.json").then((m) => m.default as UnitBilingualContent),
+  garden: () => import("./bilingual/garden.json").then((m) => m.default as UnitBilingualContent),
   "gas-station": () =>
     import("./bilingual/gas-station.json").then((m) => m.default as UnitBilingualContent),
   "giving-directions": () =>
@@ -169,6 +178,8 @@ const LOADERS: Record<string, () => Promise<UnitBilingualContent>> = {
   "grains-dairy": () =>
     import("./bilingual/grains-dairy.json").then((m) => m.default as UnitBilingualContent),
   gym: () => import("./bilingual/gym.json").then((m) => m.default as UnitBilingualContent),
+  "hadith-niyyah": () =>
+    import("./bilingual/hadith-niyyah.json").then((m) => m.default as UnitBilingualContent),
   "hair-salon": () =>
     import("./bilingual/hair-salon.json").then((m) => m.default as UnitBilingualContent),
   "hand-actions": () =>
@@ -242,6 +253,8 @@ const LOADERS: Record<string, () => Promise<UnitBilingualContent>> = {
   museum: () => import("./bilingual/museum.json").then((m) => m.default as UnitBilingualContent),
   "music-room": () =>
     import("./bilingual/music-room.json").then((m) => m.default as UnitBilingualContent),
+  "newspaper-office": () =>
+    import("./bilingual/newspaper-office.json").then((m) => m.default as UnitBilingualContent),
   "numbers-counting": () =>
     import("./bilingual/numbers-counting.json").then((m) => m.default as UnitBilingualContent),
   observatory: () =>
@@ -251,6 +264,7 @@ const LOADERS: Record<string, () => Promise<UnitBilingualContent>> = {
     import("./bilingual/office-supplies.json").then((m) => m.default as UnitBilingualContent),
   orchestra: () =>
     import("./bilingual/orchestra.json").then((m) => m.default as UnitBilingualContent),
+  park: () => import("./bilingual/park.json").then((m) => m.default as UnitBilingualContent),
   "patterns-textures": () =>
     import("./bilingual/patterns-textures.json").then((m) => m.default as UnitBilingualContent),
   "personality-character": () =>
@@ -265,6 +279,8 @@ const LOADERS: Record<string, () => Promise<UnitBilingualContent>> = {
     import("./bilingual/physical-appearance.json").then((m) => m.default as UnitBilingualContent),
   "pizza-shop": () =>
     import("./bilingual/pizza-shop.json").then((m) => m.default as UnitBilingualContent),
+  playground: () =>
+    import("./bilingual/playground.json").then((m) => m.default as UnitBilingualContent),
   "police-station": () =>
     import("./bilingual/police-station.json").then((m) => m.default as UnitBilingualContent),
   "post-office": () =>
@@ -352,6 +368,8 @@ const LOADERS: Record<string, () => Promise<UnitBilingualContent>> = {
     import("./bilingual/toys-games.json").then((m) => m.default as UnitBilingualContent),
   "train-station": () =>
     import("./bilingual/train-station.json").then((m) => m.default as UnitBilingualContent),
+  "tv-studio": () =>
+    import("./bilingual/tv-studio.json").then((m) => m.default as UnitBilingualContent),
   "university-campus": () =>
     import("./bilingual/university-campus.json").then((m) => m.default as UnitBilingualContent),
   vegetables: () =>
@@ -361,6 +379,8 @@ const LOADERS: Record<string, () => Promise<UnitBilingualContent>> = {
   vineyard: () =>
     import("./bilingual/vineyard.json").then((m) => m.default as UnitBilingualContent),
   volcano: () => import("./bilingual/volcano.json").then((m) => m.default as UnitBilingualContent),
+  "weather-station": () =>
+    import("./bilingual/weather-station.json").then((m) => m.default as UnitBilingualContent),
   wedding: () => import("./bilingual/wedding.json").then((m) => m.default as UnitBilingualContent),
   "wine-cellar": () =>
     import("./bilingual/wine-cellar.json").then((m) => m.default as UnitBilingualContent),

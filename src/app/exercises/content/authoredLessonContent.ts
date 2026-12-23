@@ -181,24 +181,41 @@ export const AUTHORED_LESSON_CONTENT = buildAuthoredLessonRegistry([
   ...COLORS_BATCH,
 ]);
 
-const authoredSentenceByWordId = new Map(
-  Object.values(AUTHORED_LESSON_CONTENT).flatMap((lesson) =>
-    lesson.words.map((word) => [word.id, word.sentence] as const)
-  )
-);
-
-const authoredWordByWordId = new Map(
-  Object.values(AUTHORED_LESSON_CONTENT).flatMap((lesson) =>
-    lesson.words.map((word) => [word.id, word] as const)
-  )
-);
-
-export function getAuthoredSentence(wordId: string) {
-  return authoredSentenceByWordId.get(wordId);
+function lessonUnitId(lessonId: string): string {
+  return lessonId.replace(/-\d+$/, "");
 }
 
-export function getAuthoredWord(wordId: string) {
-  return authoredWordByWordId.get(wordId);
+function matchesUnitScope(lessonUnit: string, scope?: string): boolean {
+  if (!scope) return true;
+  return scope === lessonUnit || scope.startsWith(`${lessonUnit}-`);
+}
+
+const authoredSentenceEntries = Object.values(AUTHORED_LESSON_CONTENT).flatMap((lesson) =>
+  lesson.words.map((word) => ({
+    unitId: lessonUnitId(lesson.lessonId),
+    wordId: word.id,
+    sentence: word.sentence,
+  }))
+);
+
+const authoredWordEntries = Object.values(AUTHORED_LESSON_CONTENT).flatMap((lesson) =>
+  lesson.words.map((word) => ({
+    unitId: lessonUnitId(lesson.lessonId),
+    wordId: word.id,
+    word,
+  }))
+);
+
+export function getAuthoredSentence(wordId: string, unitIdOrLessonId?: string) {
+  return authoredSentenceEntries.find(
+    (entry) => entry.wordId === wordId && matchesUnitScope(entry.unitId, unitIdOrLessonId)
+  )?.sentence;
+}
+
+export function getAuthoredWord(wordId: string, unitIdOrLessonId?: string) {
+  return authoredWordEntries.find(
+    (entry) => entry.wordId === wordId && matchesUnitScope(entry.unitId, unitIdOrLessonId)
+  )?.word;
 }
 
 export function getAuthoredLessonContent(lessonId: string) {

@@ -462,7 +462,7 @@ export const entries: Record<string, LexiconEntry> = {
       {
         context: "Historical Research",
         en: "The historian examined fragile nineteenth-century newspapers in the library's climate-controlled archive.",
-        ar: "فَحَصَ المloopُؤَرِّخُ صُحُفًا هَشَّةً مِنَ القَرْنِ التَّاسِعَ عَشَرَ فِي أَرْشِيفِ المَكْتَبَةِ المُضْبُوطِ مُنَاخِيًّا.",
+        ar: "فَحَصَ المُؤَرِّخُ صُحُفًا هَشَّةً مِنَ القَرْنِ التَّاسِعَ عَشَرَ فِي أَرْشِيفِ المَكْتَبَةِ المُضْبُوطِ مُنَاخِيًّا.",
       },
       {
         context: "Special Collections",
@@ -478,7 +478,7 @@ export const entries: Record<string, LexiconEntry> = {
     exampleSentence:
       "The historian examined fragile nineteenth-century newspapers in the library's climate-controlled archive.",
     exampleArabic:
-      "فَحَصَ المloopُؤَرِّخُ صُحُفًا هَشَّةً مِنَ القَرْنِ التَّاسِعَ عَشَرَ فِي أَرْشِيفِ المَكْتَبَةِ المُضْبُوطِ مُنَاخِيًّا.",
+      "فَحَصَ المُؤَرِّخُ صُحُفًا هَشَّةً مِنَ القَرْنِ التَّاسِعَ عَشَرَ فِي أَرْشِيفِ المَكْتَبَةِ المُضْبُوطِ مُنَاخِيًّا.",
   },
   mango: {
     id: "mango",

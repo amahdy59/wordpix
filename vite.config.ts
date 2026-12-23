@@ -233,6 +233,14 @@ export default defineConfig(async () => {
               throw Error("Combined usage-media manifests must not enter the browser bundle.");
             const usageMediaUnit = id.match(/\/generated\/usageMediaUnits\/([^/]+)\.json$/);
             if (usageMediaUnit) return `usage-media-unit-${usageMediaUnit[1]}`;
+            if (id.endsWith("/generated/reviewedVocabularyHoldsRuntime.json"))
+              return "reviewed-vocabulary-holds";
+            const imageHoldsShard = id.match(/\/generated\/reviewedImageHoldsRuntime-(\d+)\.json$/);
+            if (imageHoldsShard) return `reviewed-image-holds-${imageHoldsShard[1]}`;
+            const questionVisualsShard = id.match(
+              /\/generated\/reviewedQuestionVisualsRuntime-(\d+)\.json$/
+            );
+            if (questionVisualsShard) return `reviewed-question-visuals-${questionVisualsShard[1]}`;
             if (id.includes("node_modules")) {
               if (id.includes("/web-vitals/")) return "vendor-vitals";
               if (

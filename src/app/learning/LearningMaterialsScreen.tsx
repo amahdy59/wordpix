@@ -12,6 +12,7 @@ import { loadLearningMaterials } from "./registry";
 import { loadUnitVocabulary } from "../data/vocabulary";
 import { BLANK_TOKEN, type PhraseKind, type UnitLearningMaterials } from "./types";
 import { resolveAssetUrl } from "../../utils/assetUrl";
+import { isReviewedVocabularyHeld } from "../content/reviewedVocabularyHolds";
 import { InteractiveText } from "./study/InteractiveText";
 import { useI18n } from "../context/I18nContext";
 import { CurriculumQuizEngine } from "../shared/CurriculumQuizEngine";
@@ -217,17 +218,27 @@ export function WordsSection({
             {topic.wordIds.map((id) => {
               const word = byId.get(id);
               if (!word) return null;
+              const held = isReviewedVocabularyHeld(word.topic, word.id, word.img);
               return (
                 <li
                   key={id}
                   className="rounded-2xl border border-border overflow-hidden bg-background hover:border-primary/40 transition-colors shadow-2xs"
                 >
-                  <img
-                    src={resolveAssetUrl(word.img)}
-                    alt=""
-                    loading="lazy"
-                    className="w-full aspect-[4/3] object-cover bg-muted"
-                  />
+                  {word.img && !held ? (
+                    <img
+                      src={resolveAssetUrl(word.img)}
+                      alt=""
+                      loading="lazy"
+                      className="w-full aspect-[4/3] object-cover bg-muted"
+                    />
+                  ) : (
+                    <div
+                      className="flex w-full aspect-[4/3] items-center justify-center bg-secondary text-2xl font-black text-primary"
+                      aria-hidden="true"
+                    >
+                      {(word.label || word.id).charAt(0).toUpperCase()}
+                    </div>
+                  )}
                   <div className="p-3">
                     <p className="font-bold text-base text-foreground truncate">{word.label}</p>
                     <p className="text-sm text-muted-foreground font-mono truncate mt-0.5">

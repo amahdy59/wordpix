@@ -284,7 +284,7 @@ export const ExerciseListenRepeat = memo(function ExerciseListenRepeat({
     currentWord.label,
     unit.id
   );
-  const authoredWord = getAuthoredWord(currentWord.id);
+  const authoredWord = getAuthoredWord(currentWord.id, unit.id);
   const arabicTranslation =
     authoredWord?.arabic ?? currentWord.arabicTranslation ?? lexiconEntry?.arabic;
   // Before the dictionary arrives, unit-provided or authored translations render as-is;

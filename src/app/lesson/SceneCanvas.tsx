@@ -34,7 +34,7 @@ export const SceneCanvas = memo(function SceneCanvas({
   onBrowseWords,
 }: Props) {
   const { t } = useI18n();
-  const authored = getAuthoredWord(activeWord.id);
+  const authored = getAuthoredWord(activeWord.id, activeWord.topic);
   const arabic = authored?.arabic ?? activeWord.arabicTranslation;
   const exampleSentence = authored?.sentence.full ?? activeWord.exampleUsage;
 

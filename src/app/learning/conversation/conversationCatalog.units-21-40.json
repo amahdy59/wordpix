@@ -14,15 +14,15 @@
       "prompts": [
         {
           "en": "Can a tool be creative, or only the person using it?",
-          "ar": ""
+          "ar": "هل تستطيع الأداة أن تكون مبدعة أم أن الإبداع صفة لمن يستخدمها وحده؟"
         },
         {
           "en": "Does using AI to generate ideas differ from using a camera, editing software, or a search engine?",
-          "ar": ""
+          "ar": "هل يختلف توليد الأفكار بالذكاء الاصطناعي عن استخدام كاميرا أو برنامج تحرير أو محرّك بحث؟"
         },
         {
           "en": "What makes a creative work feel original?",
-          "ar": ""
+          "ar": "ما الذي يجعل العمل الإبداعي يبدو أصيلًا؟"
         }
       ],
       "quickVote": {
@@ -31,20 +31,21 @@
           {
             "id": "A",
             "text": "AI mainly expands human creativity.",
-            "textAr": "AI mainly expands human creativity."
+            "textAr": "يوسّع الذكاء الاصطناعي آفاق الإبداع البشري في المقام الأول."
           },
           {
             "id": "B",
             "text": "AI mainly threatens it.",
-            "textAr": "AI mainly threatens it."
+            "textAr": "يهدّده في المقام الأول."
           },
           {
             "id": "C",
             "text": "It changes creativity in ways that contain both gains and losses.",
-            "textAr": "It changes creativity in ways that contain both gains and losses."
+            "textAr": "هو يغيّر الإبداع بطرق تحمل مكاسب وخسائر."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يهدّد الذكاء الاصطناعي الإبداع البشري أم يوسّع آفاقه؟"
     },
     "reading": {
       "title": "When the Tool Starts Creating",
@@ -499,15 +500,15 @@
       "prompts": [
         {
           "en": "Would you object to facial recognition at an airport?",
-          "ar": ""
+          "ar": "هل تعترض على التعرّف على الوجوه في المطار؟"
         },
         {
           "en": "Would your answer change if it were used continuously on city streets?",
-          "ar": ""
+          "ar": "هل سيتغيّر جوابك إذا استُخدمت هذه التقنية باستمرار في شوارع المدينة؟"
         },
         {
           "en": "What matters more: how accurate the system is or why it is being used?",
-          "ar": ""
+          "ar": "أيهما أهمّ، دقّة النظام أم سبب استخدامه؟"
         }
       ],
       "quickVote": {
@@ -516,20 +517,21 @@
           {
             "id": "A",
             "text": "It can be justified with strict safeguards.",
-            "textAr": "It can be justified with strict safeguards."
+            "textAr": "يمكن تبرير استخدامه إذا خضع لضمانات صارمة."
           },
           {
             "id": "B",
             "text": "It should be restricted to exceptional cases.",
-            "textAr": "It should be restricted to exceptional cases."
+            "textAr": "ينبغي حصر استخدامه في الحالات الاستثنائية."
           },
           {
             "id": "C",
             "text": "It should not be used in public spaces.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "ينبغي عدم استخدامه في الأماكن العامة."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي استخدام التعرّف على الوجوه في الأماكن العامة؟"
     },
     "reading": {
       "title": "Recognition, Surveillance, and the Problem of Scale",
@@ -986,15 +988,15 @@
       "prompts": [
         {
           "en": "What kinds of work are organised through digital platforms?",
-          "ar": ""
+          "ar": "ما أنواع العمل التي تُدار عبر المنصّات الرقمية؟"
         },
         {
           "en": "Why might a worker choose freelance or platform work over a regular job?",
-          "ar": ""
+          "ar": "لماذا قد يختار شخص العمل الحرّ أو العمل عبر المنصّات بدلًا من وظيفة منتظمة؟"
         },
         {
           "en": "Which protections normally come with employment in your country?",
-          "ar": ""
+          "ar": "ما أشكال الحماية التي تُمنح للموظّفين عادةً في بلدك؟"
         }
       ],
       "quickVote": {
@@ -1003,20 +1005,21 @@
           {
             "id": "A",
             "text": "It mainly creates flexibility and opportunity.",
-            "textAr": "It mainly creates flexibility and opportunity."
+            "textAr": "يوفّر في الأساس مرونة وفرصًا."
           },
           {
             "id": "B",
             "text": "It mainly creates insecurity.",
-            "textAr": "It mainly creates insecurity."
+            "textAr": "يؤدّي في الأساس إلى انعدام الأمان الوظيفي."
           },
           {
             "id": "C",
             "text": "It creates both, depending on who controls the terms.",
-            "textAr": "It creates both, depending on who controls the terms."
+            "textAr": "يؤدّي إلى الأمرين بحسب من يحدّد شروط العمل."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمنح اقتصاد العمل القائم على المهام المؤقتة حرية أكبر أم يجعل العمل أقل استقرارًا؟"
     },
     "reading": {
       "title": "Flexible Work, Uneven Risk",
@@ -1473,15 +1476,15 @@
       "prompts": [
         {
           "en": "Do you answer work messages outside working hours?",
-          "ar": ""
+          "ar": "هل تردّ على رسائل العمل خارج ساعات الدوام؟"
         },
         {
           "en": "Is a message after work a problem if no reply is expected?",
-          "ar": ""
+          "ar": "هل تمثّل رسالة بعد الدوام مشكلةً إذا لم يكن الردّ عليها متوقّعًا؟"
         },
         {
           "en": "Who should define when an employee is unavailable?",
-          "ar": ""
+          "ar": "من ينبغي أن يحدّد الأوقات التي لا يكون فيها الموظّف متاحًا؟"
         }
       ],
       "quickVote": {
@@ -1490,20 +1493,21 @@
           {
             "id": "A",
             "text": "Yes, it should be a clear right.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، ينبغي أن يكون حقًا واضحًا."
           },
           {
             "id": "B",
             "text": "Yes, but rules should vary by role.",
-            "textAr": "نعم، ولكن مع صعوبة وضوابط"
+            "textAr": "نعم، لكن ينبغي أن تختلف القواعد باختلاف طبيعة الوظيفة."
           },
           {
             "id": "C",
             "text": "No, companies and employees should manage it informally.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، ينبغي للشركات والموظفين تدبير الأمر فيما بينهم دون قواعد رسمية."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي أن يكون للموظفين حقّ عدم التواصل بشأن العمل خارج أوقاته؟"
     },
     "reading": {
       "title": "When the Workday Has No Clear End",
@@ -1959,15 +1963,15 @@
       "prompts": [
         {
           "en": "Would you support editing genes to treat a life-threatening disease in an adult?",
-          "ar": ""
+          "ar": "هل تؤيّد تعديل الجينات لعلاج مرض يهدّد حياة شخص بالغ؟"
         },
         {
           "en": "Does your answer change if the edit could be inherited by future children?",
-          "ar": ""
+          "ar": "هل يتغيّر جوابك إذا أمكن أن يرث الأبناء في المستقبل هذا التعديل؟"
         },
         {
           "en": "Where might treatment end and enhancement begin?",
-          "ar": ""
+          "ar": "أين قد ينتهي العلاج ويبدأ تحسين الصفات؟"
         }
       ],
       "quickVote": {
@@ -1976,20 +1980,21 @@
           {
             "id": "A",
             "text": "It can be justified for serious disease under strict safeguards.",
-            "textAr": "It can be justified for serious disease under strict safeguards."
+            "textAr": "يمكن تبرير استخدامه في حالات المرض الخطير مع ضمانات صارمة."
           },
           {
             "id": "B",
             "text": "Somatic treatment may be acceptable, but heritable editing should remain off-limits.",
-            "textAr": "Somatic treatment may be acceptable, but heritable editing should remain off-limits."
+            "textAr": "قد يكون علاج الخلايا الجسدية مقبولًا، لكن ينبغي أن يظلّ التعديل القابل للتوريث محظورًا."
           },
           {
             "id": "C",
             "text": "Human gene editing is too risky.",
-            "textAr": "Human gene editing is too risky."
+            "textAr": "مخاطر تعديل الجينات البشرية كبيرة جدًا."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي استخدام التعديل الجيني للوقاية من الأمراض الوراثية الخطيرة؟"
     },
     "reading": {
       "title": "Treating One Patient—or Changing Future Generations?",
@@ -2447,15 +2452,15 @@
       "prompts": [
         {
           "en": "Do you actively seek opinions you disagree with?",
-          "ar": ""
+          "ar": "هل تبحث عمدًا عن آراء تختلف معها؟"
         },
         {
           "en": "Can a recommendation system know what interests you without narrowing what you see?",
-          "ar": ""
+          "ar": "هل يستطيع نظام التوصيات معرفة ما يهمّك من دون أن يضيّق نطاق ما تراه؟"
         },
         {
           "en": "Which has more influence on your information diet: your choices or the platform?",
-          "ar": ""
+          "ar": "أيهما يؤثّر أكثر في المعلومات التي تطّلع عليها، اختياراتك أم المنصّة؟"
         }
       ],
       "quickVote": {
@@ -2464,20 +2469,21 @@
           {
             "id": "A",
             "text": "Yes, they strongly reinforce existing beliefs.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، هي تعزّز معتقداتنا الحالية بقوّة."
           },
           {
             "id": "B",
             "text": "Sometimes, but users and wider social factors matter greatly.",
-            "textAr": "Sometimes, but users and wider social factors matter greatly."
+            "textAr": "أحيانًا، لكن للمستخدمين والعوامل الاجتماعية الأوسع أثرًا كبيرًا."
           },
           {
             "id": "C",
             "text": "No, they mostly expand access to information.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، هي توسّع في الغالب نطاق المعلومات التي يمكننا الوصول إليها."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل تحصرنا الخوارزميات المخصّصة في معتقداتنا الحالية؟"
     },
     "reading": {
       "title": "The Feed That Learns You",
@@ -2935,15 +2941,15 @@
       "prompts": [
         {
           "en": "What does “economic growth” mean to you?",
-          "ar": ""
+          "ar": "ماذا يعني لك النموّ الاقتصادي؟"
         },
         {
           "en": "Can a country produce more while using fewer resources?",
-          "ar": ""
+          "ar": "هل يستطيع بلد أن ينتج أكثر باستخدام موارد أقلّ؟"
         },
         {
           "en": "Should environmental progress be measured by total impact or impact per unit of output?",
-          "ar": ""
+          "ar": "هل ينبغي قياس التقدّم البيئي بالأثر الإجمالي أم بالأثر لكلّ وحدة من الإنتاج؟"
         }
       ],
       "quickVote": {
@@ -2952,20 +2958,21 @@
           {
             "id": "A",
             "text": "Growth can become environmentally sustainable.",
-            "textAr": "Growth can become environmentally sustainable."
+            "textAr": "يمكن أن يصبح النمو مستدامًا بيئيًا."
           },
           {
             "id": "B",
             "text": "Only limited forms of growth can be sustainable.",
-            "textAr": "Only limited forms of growth can be sustainable."
+            "textAr": "يمكن أن تكون بعض أشكال النمو المحدودة مستدامة."
           },
           {
             "id": "C",
             "text": "Continued growth will eventually conflict with ecological limits.",
-            "textAr": "Continued growth will eventually conflict with ecological limits."
+            "textAr": "سيصطدم استمرار النمو في النهاية بالحدود البيئية."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكن أن يستمرّ النمو الاقتصادي دون الإضرار بالبيئة؟"
     },
     "reading": {
       "title": "Can More Output Mean Less Damage?",
@@ -3422,15 +3429,15 @@
       "prompts": [
         {
           "en": "Which technologies have made opportunities more widely available?",
-          "ar": ""
+          "ar": "ما التقنيات التي جعلت الفرص متاحة لعدد أكبر من الناس؟"
         },
         {
           "en": "What happens when essential services move online but some people remain disconnected?",
-          "ar": ""
+          "ar": "ماذا يحدث عندما تنتقل الخدمات الأساسية إلى الإنترنت فيما يظلّ بعض الناس بلا اتصال؟"
         },
         {
           "en": "Is access to a device enough to close a digital divide?",
-          "ar": ""
+          "ar": "هل يكفي امتلاك جهاز لسدّ الفجوة الرقمية؟"
         }
       ],
       "quickVote": {
@@ -3439,20 +3446,21 @@
           {
             "id": "A",
             "text": "Technology mainly reduces inequality.",
-            "textAr": "Technology mainly reduces inequality."
+            "textAr": "تقلّل التكنولوجيا أوجه عدم المساواة في المقام الأول."
           },
           {
             "id": "B",
             "text": "It often increases existing inequalities.",
-            "textAr": "It often increases existing inequalities."
+            "textAr": "غالبًا ما تفاقم أوجه عدم المساواة القائمة."
           },
           {
             "id": "C",
             "text": "It can do either depending on access, skills, and institutions.",
-            "textAr": "It can do either depending on access, skills, and institutions."
+            "textAr": "قد تقلّلها أو تزيدها تبعًا لإمكانات الوصول والمهارات والمؤسّسات."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل تقلّل التكنولوجيا أوجه عدم المساواة أم تزيدها؟"
     },
     "reading": {
       "title": "A Tool That Multiplies Opportunity—and Advantage",
@@ -3909,15 +3917,15 @@
       "prompts": [
         {
           "en": "Can a machine itself be “responsible”?",
-          "ar": ""
+          "ar": "هل يمكن أن تكون الآلة نفسها مسؤولة؟"
         },
         {
           "en": "If a company buys an AI system from another company, who should check it?",
-          "ar": ""
+          "ar": "إذا اشترت شركة نظام ذكاء اصطناعي من شركة أخرى، فمن ينبغي أن يفحصه؟"
         },
         {
           "en": "Does a human remain responsible if they had no realistic way to understand the system’s reasoning?",
-          "ar": ""
+          "ar": "هل يظلّ الإنسان مسؤولًا إذا لم تكن لديه وسيلة واقعية لفهم طريقة استدلال النظام؟"
         }
       ],
       "quickVote": {
@@ -3926,20 +3934,21 @@
           {
             "id": "A",
             "text": "The organisation using the AI should carry primary responsibility.",
-            "textAr": "The organisation using the AI should carry primary responsibility."
+            "textAr": "ينبغي أن تتحمّل المؤسّسة التي تستخدم الذكاء الاصطناعي المسؤولية الرئيسية."
           },
           {
             "id": "B",
             "text": "Responsibility should be shared across the AI lifecycle.",
-            "textAr": "Responsibility should be shared across the AI lifecycle."
+            "textAr": "ينبغي تقاسم المسؤولية على امتداد مراحل تطوير النظام واستخدامه."
           },
           {
             "id": "C",
             "text": "Existing ideas of responsibility are inadequate for advanced AI.",
-            "textAr": "Existing ideas of responsibility are inadequate for advanced AI."
+            "textAr": "المفاهيم الحالية للمسؤولية لا تكفي للتعامل مع الذكاء الاصطناعي المتقدّم."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "من ينبغي أن يتحمّل المسؤولية عندما يتّخذ الذكاء الاصطناعي قرارًا ضارًا؟"
     },
     "reading": {
       "title": "When “The Algorithm Did It” Is Not an Answer",
@@ -4401,15 +4410,15 @@
       "prompts": [
         {
           "en": "Which privacy settings have you changed recently?",
-          "ar": ""
+          "ar": "ما إعدادات الخصوصية التي غيّرتها مؤخرًا؟"
         },
         {
           "en": "Would you use a less convenient app if it collected much less data?",
-          "ar": ""
+          "ar": "هل تستخدم تطبيقًا أصعب في الاستخدام إذا كان يجمع بيانات أقلّ بكثير؟"
         },
         {
           "en": "Why do people worry about privacy but still accept tracking?",
-          "ar": ""
+          "ar": "لماذا يقلق الناس بشأن الخصوصية ويقبلون مع ذلك تتبّع نشاطهم؟"
         }
       ],
       "quickVote": {
@@ -4418,20 +4427,21 @@
           {
             "id": "A",
             "text": "Privacy should often outweigh convenience.",
-            "textAr": "Privacy should often outweigh convenience."
+            "textAr": "غالبًا ما ينبغي تقديم الخصوصية على الراحة."
           },
           {
             "id": "B",
             "text": "Convenience usually justifies reasonable data use.",
-            "textAr": "Convenience usually justifies reasonable data use."
+            "textAr": "غالبًا ما تبرّر الراحة استخدام البيانات في حدود معقولة."
           },
           {
             "id": "C",
             "text": "The important issue is whether users have genuine control over the trade-off.",
-            "textAr": "The important issue is whether users have genuine control over the trade-off."
+            "textAr": "الأهمّ هو أن يتمكّن المستخدمون فعلًا من الاختيار بين الراحة والخصوصية."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي أحيانًا التخلّي عن الراحة من أجل الخصوصية؟"
     },
     "reading": {
       "title": "The Privacy Choice That Is Not Really a Choice",
@@ -4889,15 +4899,15 @@
       "prompts": [
         {
           "en": "When people succeed, how much credit should go to effort and how much to circumstances?",
-          "ar": ""
+          "ar": "عندما ينجح الناس، كم من الفضل يعود إلى جهدهم وكم منه يعود إلى ظروفهم؟"
         },
         {
           "en": "Is a competition fair if everyone follows the same rules but starts from a different position?",
-          "ar": ""
+          "ar": "هل تكون المنافسة عادلة إذا اتّبع الجميع القواعد نفسها لكنهم بدأوا من أوضاع مختلفة؟"
         },
         {
           "en": "What should count as “merit”: talent, effort, results, contribution, or something else?",
-          "ar": ""
+          "ar": "ما الذي ينبغي أن يُعدّ جدارةً، الموهبة أم الجهد أم النتائج أم الإسهام أم شيء آخر؟"
         }
       ],
       "quickVote": {
@@ -4906,20 +4916,21 @@
           {
             "id": "A",
             "text": "Yes. A society can become genuinely meritocratic.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، يمكن أن يصبح المجتمع قائمًا على الجدارة فعلًا."
           },
           {
             "id": "B",
             "text": "Only partly. Merit can matter, but starting conditions can never be fully equal.",
-            "textAr": "Only partly. Merit can matter, but starting conditions can never be fully equal."
+            "textAr": "جزئيًا فقط. للجدارة أثر، لكن ظروف البداية لا يمكن أن تتساوى تمامًا."
           },
           {
             "id": "C",
             "text": "No. The idea of meritocracy hides too many inherited advantages.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، ففكرة الجدارة تخفي كثيرًا من المزايا الموروثة."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكن أن يوجد مجتمع يقوم حقًا على الجدارة؟"
     },
     "reading": {
       "title": "The Problem Hidden Inside “Merit”",
@@ -5374,15 +5385,15 @@
       "prompts": [
         {
           "en": "What qualities make an entity deserving of moral consideration?",
-          "ar": ""
+          "ar": "ما الصفات التي تجعل كيانًا ما جديرًا بالاعتبار الأخلاقي؟"
         },
         {
           "en": "Do intelligence and consciousness mean the same thing?",
-          "ar": ""
+          "ar": "هل يعني الذكاء والوعي الشيء نفسه؟"
         },
         {
           "en": "Can we have duties toward something that cannot have duties toward us?",
-          "ar": ""
+          "ar": "هل يمكن أن تكون علينا واجبات تجاه شيء لا يمكن أن تكون له واجبات تجاهنا؟"
         }
       ],
       "quickVote": {
@@ -5391,20 +5402,21 @@
           {
             "id": "A",
             "text": "Yes, sufficiently advanced AI could deserve some rights.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، قد يستحقّ الذكاء الاصطناعي إذا بلغ مستوى كافيًا من التطوّر بعض الحقوق."
           },
           {
             "id": "B",
             "text": "Possibly, but only if there were strong evidence of morally relevant capacities.",
-            "textAr": "Possibly, but only if there were strong evidence of morally relevant capacities."
+            "textAr": "ربما، لكن فقط إذا وُجدت أدلّة قوية على امتلاكه قدرات لها وزن أخلاقي."
           },
           {
             "id": "C",
             "text": "No, rights should remain limited to living beings.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، ينبغي أن تظلّ الحقوق مقصورة على الكائنات الحيّة."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكن أن يستحقّ الذكاء الاصطناعي المتقدّم حقوقًا يومًا ما؟"
     },
     "reading": {
       "title": "A Right for Something That Might Not Feel Anything",
@@ -5860,15 +5872,15 @@
       "prompts": [
         {
           "en": "What does it cost—in money, time, or effort—to protect your privacy online?",
-          "ar": ""
+          "ar": "ما الذي تتطلّبه حماية خصوصيتك على الإنترنت من مال أو وقت أو جهد؟"
         },
         {
           "en": "Can a service be called “free” if users pay with personal data?",
-          "ar": ""
+          "ar": "هل يمكن اعتبار خدمة ما مجانية إذا كان مستخدموها يدفعون مقابلها ببياناتهم الشخصية؟"
         },
         {
           "en": "Do people with more money or technical knowledge have more control over their digital lives?",
-          "ar": ""
+          "ar": "هل يتحكّم من يملكون مالًا أكثر أو معرفة تقنية أكبر في حياتهم الرقمية بدرجة أكبر؟"
         }
       ],
       "quickVote": {
@@ -5877,20 +5889,21 @@
           {
             "id": "A",
             "text": "Yes. Meaningful privacy increasingly depends on resources many people do not have.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، تتطلّب الخصوصية الفعلية موارد لا يملكها كثيرون، ويزداد اعتمادها عليها."
           },
           {
             "id": "B",
             "text": "Partly. Some privacy protections are unequal, but privacy can also be protected by good defaults and rules.",
-            "textAr": "Partly. Some privacy protections are unequal, but privacy can also be protected by good defaults and rules."
+            "textAr": "إلى حدّ ما. تتفاوت مستويات الحماية، لكن الإعدادات الافتراضية والقواعد الجيّدة يمكنها أيضًا حماية الخصوصية."
           },
           {
             "id": "C",
             "text": "No. Calling privacy a luxury exaggerates the problem.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، فوصف الخصوصية بالرفاهية يبالغ في حجم المشكلة."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل تتحوّل الخصوصية إلى رفاهية؟"
     },
     "reading": {
       "title": "Paying for Privacy Without Seeing the Price",
@@ -6344,15 +6357,15 @@
       "prompts": [
         {
           "en": "Is all advertising a form of manipulation?",
-          "ar": ""
+          "ar": "هل كل إعلان شكل من أشكال التلاعب؟"
         },
         {
           "en": "Can someone manipulate you while telling you the truth?",
-          "ar": ""
+          "ar": "هل يمكن أن يتلاعب بك شخص وهو يقول لك الحقيقة؟"
         },
         {
           "en": "Does influence become wrong when the influencer understands your weaknesses better than you do?",
-          "ar": ""
+          "ar": "هل يصبح التأثير غير مقبول عندما يفهم من يؤثّر عليك نقاط ضعفك أفضل مما تفهمها أنت؟"
         }
       ],
       "quickVote": {
@@ -6361,20 +6374,21 @@
           {
             "id": "A",
             "text": "The boundary is mainly about deception.",
-            "textAr": "The boundary is mainly about deception."
+            "textAr": "يكمن الحدّ الفاصل أساسًا في الخداع."
           },
           {
             "id": "B",
             "text": "The boundary is broader: pressure, hidden design, and exploitation can also matter.",
-            "textAr": "The boundary is broader: pressure, hidden design, and exploitation can also matter."
+            "textAr": "الحدّ الفاصل أوسع من ذلك، فالضغط والتصميم الخفي والاستغلال عوامل مهمّة أيضًا."
           },
           {
             "id": "C",
             "text": "There is no clear boundary; persuasion and manipulation exist on a continuum.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا يوجد حدّ واضح، فالإقناع والتلاعب يقعان على طيف متّصل."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "متى يتحوّل الإقناع إلى تلاعب؟"
     },
     "reading": {
       "title": "Influence Is Everywhere—But Not All Influence Is the Same",
@@ -6830,15 +6844,15 @@
       "prompts": [
         {
           "en": "If you did not need a job for money, would you still choose to work?",
-          "ar": ""
+          "ar": "لو لم تكن بحاجة إلى وظيفة لكسب المال، فهل ستختار العمل مع ذلك؟"
         },
         {
           "en": "Which functions does paid work provide besides income?",
-          "ar": ""
+          "ar": "ما الأدوار التي يؤدّيها العمل المأجور إلى جانب توفير الدخل؟"
         },
         {
           "en": "Would a society with much less necessary work become more creative, more unequal, or both?",
-          "ar": ""
+          "ar": "هل سيصبح المجتمع أكثر إبداعًا أم أقلّ مساواة أم كليهما إذا قلّت كثيرًا حاجته إلى العمل؟"
         }
       ],
       "quickVote": {
@@ -6847,20 +6861,21 @@
           {
             "id": "A",
             "text": "Yes. People could reorganise life around care, learning, creativity, and community.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، يمكن للناس إعادة تنظيم حياتهم حول الرعاية والتعلّم والإبداع والمشاركة المجتمعية."
           },
           {
             "id": "B",
             "text": "Possibly, but only if income, status, and essential work were redesigned successfully.",
-            "textAr": "Possibly, but only if income, status, and essential work were redesigned successfully."
+            "textAr": "ربما، لكن بشرط أن ننجح في إعادة تنظيم مصادر الدخل والمكانة الاجتماعية والأعمال الأساسية."
           },
           {
             "id": "C",
             "text": "No. Paid work is too central to economic coordination and social life.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، فالعمل المأجور ركيزة أساسية للتنسيق الاقتصادي والحياة الاجتماعية."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يستطيع المجتمع أن يعمل إذا لم تعد الغالبية بحاجة إلى العمل؟"
     },
     "reading": {
       "title": "What Happens When Work Stops Being Necessary?",
@@ -7315,15 +7330,15 @@
       "prompts": [
         {
           "en": "What makes a photograph, song, or message feel authentic?",
-          "ar": ""
+          "ar": "ما الذي يجعل صورةً أو أغنيةً أو رسالةً تبدو أصيلة؟"
         },
         {
           "en": "Does authenticity depend on who made something, how it was made, or whether it is truthful?",
-          "ar": ""
+          "ar": "هل تتوقّف الأصالة على من صنع الشيء أم طريقة صنعه أم صدقه؟"
         },
         {
           "en": "Would you value a handmade object more if machine-made copies became almost perfect?",
-          "ar": ""
+          "ar": "هل ستقدّر شيئًا مصنوعًا يدويًا أكثر إذا أصبحت النسخ المصنّعة آليًا شبه مثالية؟"
         }
       ],
       "quickVote": {
@@ -7332,20 +7347,21 @@
           {
             "id": "A",
             "text": "AI will make human-authored authenticity more valuable.",
-            "textAr": "AI will make human-authored authenticity more valuable."
+            "textAr": "سيزيد الذكاء الاصطناعي قيمة الأصالة في الأعمال التي يبدعها البشر."
           },
           {
             "id": "B",
             "text": "AI will weaken the meaning of authenticity because origins will become harder to verify.",
-            "textAr": "AI will weaken the meaning of authenticity because origins will become harder to verify."
+            "textAr": "سيضعف الذكاء الاصطناعي معنى الأصالة لأن التحقّق من مصدر العمل سيزداد صعوبة."
           },
           {
             "id": "C",
             "text": "Both can happen at once: authenticity may become more valuable precisely because it is harder to prove.",
-            "textAr": "Both can happen at once: authenticity may become more valuable precisely because it is harder to prove."
+            "textAr": "قد يحدث الأمران معًا، فقد تزداد قيمة الأصالة تحديدًا لأن إثباتها يصبح أصعب."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل سيجعل الذكاء الاصطناعي الأصالة أكثر قيمة أم يفقدها معناها؟"
     },
     "reading": {
       "title": "When “Real” Becomes a Feature",
@@ -7805,15 +7821,15 @@
       "prompts": [
         {
           "en": "Would you rather choose from three excellent options or fifty reasonable ones?",
-          "ar": ""
+          "ar": "هل تفضّل الاختيار من ثلاثة خيارات ممتازة أم من خمسين خيارًا مقبولًا؟"
         },
         {
           "en": "When does choice feel empowering, and when does it become exhausting?",
-          "ar": ""
+          "ar": "متى يمنحك الاختيار قدرة أكبر على التحكّم، ومتى يصبح مرهقًا؟"
         },
         {
           "en": "Should a good service show every possible option or help you narrow them down?",
-          "ar": ""
+          "ar": "هل ينبغي للخدمة الجيّدة أن تعرض كل الخيارات الممكنة أم تساعدك على تضييق نطاقها؟"
         }
       ],
       "quickVote": {
@@ -7822,20 +7838,21 @@
           {
             "id": "A",
             "text": "More choice is generally better because it protects autonomy.",
-            "textAr": "More choice is generally better because it protects autonomy."
+            "textAr": "زيادة الخيارات أفضل في العادة لأنها تحمي حرية الاختيار."
           },
           {
             "id": "B",
             "text": "More choice helps only up to a point; context determines when it becomes a burden.",
-            "textAr": "More choice helps only up to a point; context determines when it becomes a burden."
+            "textAr": "تفيد زيادة الخيارات إلى حدّ معيّن، ويحدّد السياق متى تصبح عبئًا."
           },
           {
             "id": "C",
             "text": "Fewer well-designed choices are usually better.",
-            "textAr": "Fewer well-designed choices are usually better."
+            "textAr": "غالبًا ما تكون الخيارات القليلة المدروسة أفضل."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل من الأفضل دائمًا أن نتيح للناس خيارات أكثر؟"
     },
     "reading": {
       "title": "The Paradox of Having Everything to Choose From",
@@ -8290,15 +8307,15 @@
       "prompts": [
         {
           "en": "Can someone have interests before they exist?",
-          "ar": ""
+          "ar": "هل يمكن أن تكون لشخص مصالح قبل أن يُولد؟"
         },
         {
           "en": "Should future people have a voice in decisions that will affect them for decades?",
-          "ar": ""
+          "ar": "هل ينبغي أن يكون لأبناء الأجيال المقبلة صوت في القرارات التي ستؤثّر فيهم لعقود؟"
         },
         {
           "en": "Which present-day decisions create consequences that future generations cannot easily reverse?",
-          "ar": ""
+          "ar": "ما القرارات التي نتّخذها اليوم وتترتّب عليها آثار يصعب على الأجيال المقبلة عكسها؟"
         }
       ],
       "quickVote": {
@@ -8307,20 +8324,21 @@
           {
             "id": "A",
             "text": "We have strong obligations to protect the basic interests of future generations.",
-            "textAr": "We have strong obligations to protect the basic interests of future generations."
+            "textAr": "علينا واجب كبير في حماية المصالح الأساسية للأجيال المقبلة."
           },
           {
             "id": "B",
             "text": "We have obligations, but they must be balanced against urgent needs of people alive today.",
-            "textAr": "We have obligations, but they must be balanced against urgent needs of people alive today."
+            "textAr": "علينا واجبات تجاههم، لكن ينبغي موازنتها مع الاحتياجات الملحّة لمن يعيشون اليوم."
           },
           {
             "id": "C",
             "text": "Our obligations should be limited because future preferences and circumstances are too uncertain.",
-            "textAr": "Our obligations should be limited because future preferences and circumstances are too uncertain."
+            "textAr": "ينبغي أن تظلّ واجباتنا محدودة لأن تفضيلات الأجيال المقبلة وظروفها غير مؤكّدة إلى حدّ كبير."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "ما واجبنا تجاه من لم يولدوا بعد؟"
     },
     "reading": {
       "title": "Decisions With Stakeholders Who Cannot Speak",
@@ -8775,15 +8793,15 @@
       "prompts": [
         {
           "en": "Can two accurate reports of the same event create different impressions?",
-          "ar": ""
+          "ar": "هل يمكن لتقريرين دقيقين عن الحدث نفسه أن يتركا انطباعين مختلفين؟"
         },
         {
           "en": "Is choosing which facts to include already a form of bias?",
-          "ar": ""
+          "ar": "هل يُعدّ اختيار الحقائق التي تُذكر في التقرير شكلًا من أشكال التحيّز في حدّ ذاته؟"
         },
         {
           "en": "What is the difference between neutrality, impartiality, objectivity, and balance?",
-          "ar": ""
+          "ar": "ما الفرق بين الحياد وعدم التحيّز والموضوعية والتوازن؟"
         }
       ],
       "quickVote": {
@@ -8792,20 +8810,21 @@
           {
             "id": "A",
             "text": "Yes. Careful reporting can be completely neutral.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، فالتغطية الدقيقة يمكن أن تكون محايدة تمامًا."
           },
           {
             "id": "B",
             "text": "Complete neutrality may be impossible, but strong methods can still produce meaningful impartiality.",
-            "textAr": "Complete neutrality may be impossible, but strong methods can still produce meaningful impartiality."
+            "textAr": "قد يستحيل الحياد التام، لكن الأساليب الصارمة يمكن أن تحقّق قدرًا معتبرًا من عدم التحيّز."
           },
           {
             "id": "C",
             "text": "No. Every act of selection and framing makes information fundamentally subjective.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، فكل اختيار للمعلومات وطريقة عرضها يجعلها خاضعة في جوهرها لوجهة نظر."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكن للمعلومات أن تكون محايدة تمامًا؟"
     },
     "reading": {
       "title": "Facts Do Not Arrive Already Edited",
@@ -9255,15 +9274,15 @@
       "prompts": [
         {
           "en": "What invention has improved human life most clearly?",
-          "ar": ""
+          "ar": "ما الاختراع الذي حسّن حياة البشر بأوضح صورة؟"
         },
         {
           "en": "Can a technology be successful if it raises productivity but reduces well-being?",
-          "ar": ""
+          "ar": "هل تُعدّ التقنية ناجحة إذا زادت الإنتاجية لكنها تسبّبت في تراجع رفاه الناس؟"
         },
         {
           "en": "Who should decide what counts as “progress”?",
-          "ar": ""
+          "ar": "من ينبغي أن يقرّر ما يُعدّ تقدّمًا؟"
         }
       ],
       "quickVote": {
@@ -9272,20 +9291,21 @@
           {
             "id": "A",
             "text": "Technological progress usually produces human progress over time.",
-            "textAr": "Technological progress usually produces human progress over time."
+            "textAr": "غالبًا ما يقود التقدّم التكنولوجي إلى تقدّم البشرية بمرور الوقت."
           },
           {
             "id": "B",
             "text": "Technology creates capabilities; whether they become human progress depends on institutions and distribution.",
-            "textAr": "Technology creates capabilities; whether they become human progress depends on institutions and distribution."
+            "textAr": "تتيح التكنولوجيا قدرات جديدة، وتحويلها إلى تقدّم بشري يتوقّف على المؤسّسات وكيفية توزيع هذه القدرات."
           },
           {
             "id": "C",
             "text": "The idea of technological progress is too narrow to tell us whether humanity is progressing.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "مفهوم التقدّم التكنولوجي أضيق من أن يبيّن ما إذا كانت البشرية تتقدّم."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يعني التقدّم التكنولوجي بالضرورة تقدّم البشرية؟"
     },
     "reading": {
       "title": "A Better Tool Is Not Automatically a Better World",

@@ -9,7 +9,7 @@ import { useAudio } from "../../../shared/useAudio";
 import { getPassageVocabularyTerms, RichPassageText } from "../../../shared/RichPassageText";
 import { VocabularyDetailModal } from "../../../shared/VocabularyDetailModal";
 import type { VocabularyTableItem } from "../../../shared/CurriculumVocabularyTable";
-import { resolveAssetUrl } from "../../../../utils/assetUrl";
+import { resolveSpecialistAssetUrl } from "../../shared/reviewedSpecialistMedia";
 import timing from "../conversationTranscriptTiming.json";
 import { TimedPassageText, type TranscriptSpan } from "../../../shared/TimedPassageText";
 import { ReadingAudioPlayer } from "../../../shared/ReadingAudioPlayer";
@@ -56,7 +56,8 @@ export function ReadingStage({ unit, onNext, onPrev }: Props) {
           definition: item.meaning,
           definitionAr: item.meaningAr,
           example: item.example,
-          imageSrc: item.imageSrc ? resolveAssetUrl(item.imageSrc) : undefined,
+          exampleAr: item.exampleAr,
+          imageSrc: item.imageSrc ? resolveSpecialistAssetUrl(item.imageSrc) : undefined,
         }
       : null;
   }, [activeTerm, unit.languageBank]);

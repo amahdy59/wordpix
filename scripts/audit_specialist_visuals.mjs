@@ -13,8 +13,13 @@ const keys = new Set(inventory.keys);
 try {
   const load = (file) => server.ssrLoadModule(`/src/${file}`);
   const { resolveAssetUrl } = await load("utils/assetUrl.ts");
+  const { resolveSpecialistAssetUrl } = await load("app/learning/shared/reviewedSpecialistMedia.ts");
   const add = (track, id, kind, text, imagePath, note = "") => {
-    const url = imagePath ? resolveAssetUrl(imagePath) : null,
+    const url = imagePath
+      ? track === "business" || track === "conversation"
+        ? resolveSpecialistAssetUrl(imagePath)
+        : resolveAssetUrl(imagePath)
+      : null,
       key = objectKey(url);
     rows.push({
       contentId: `coverage-${digest(JSON.stringify([track, id, kind, text])).slice(0, 24)}`,

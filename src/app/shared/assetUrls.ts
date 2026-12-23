@@ -58,7 +58,7 @@ export interface AudioProfile {
  * correct. When unset, local reference clips can still play; other requests
  * report that audio is unavailable.
  */
-const DEFAULT_CDN_BASE = "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev";
+const DEFAULT_CDN_BASE = "https://wordpix-media.creativemahdy.space";
 export const ASSET_BASE_URL: string = (
   import.meta.env?.VITE_ASSET_BASE_URL ?? (import.meta.env?.MODE === "test" ? "" : DEFAULT_CDN_BASE)
 ).replace(/\/+$/, "");

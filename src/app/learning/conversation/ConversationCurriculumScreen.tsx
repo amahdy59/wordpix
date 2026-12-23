@@ -5,7 +5,7 @@ import { useLearner } from "../../context/LearnerContext";
 import { useI18n } from "../../context/I18nContext";
 import { CONVERSATION_UNITS } from "./conversationCatalog";
 import { CONVERSATION_STAGE_IDS, type CefrLevel, type ConversationUnit } from "./conversationTypes";
-import { resolveAssetUrl } from "../../../utils/assetUrl";
+import { resolveSpecialistAssetUrl } from "../shared/reviewedSpecialistMedia";
 import { Button, CurriculumHeroHeader, CurriculumTopicCard, EmptyState } from "../../shared";
 import { BrowsingArtwork } from "../../shared/BrowsingArtwork";
 
@@ -127,7 +127,9 @@ export function ConversationCurriculumScreen({ dispatch }: Props) {
               <BrowsingArtwork
                 unitId={continueUnit.id}
                 imageSrc={
-                  continueUnit.heroImage ? resolveAssetUrl(continueUnit.heroImage) : undefined
+                  continueUnit.heroImage
+                    ? resolveSpecialistAssetUrl(continueUnit.heroImage)
+                    : undefined
                 }
                 className="size-full rounded-none"
                 eager
@@ -234,7 +236,7 @@ export function ConversationCurriculumScreen({ dispatch }: Props) {
                 isMastered={isMastered}
                 eyebrow={unit.topic}
                 title={unit.title}
-                imageSrc={unit.heroImage ? resolveAssetUrl(unit.heroImage) : undefined}
+                imageSrc={unit.heroImage ? resolveSpecialistAssetUrl(unit.heroImage) : undefined}
                 fallbackIcon={<BookOpen className="size-10" aria-hidden />}
                 priority={unit.unitNumber <= 3}
                 tooltipText={t("conversation.skill", { skill: unit.speakingSkill })}

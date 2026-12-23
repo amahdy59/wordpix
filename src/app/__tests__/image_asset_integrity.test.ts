@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { closeSync, openSync, readSync, readdirSync, statSync } from "node:fs";
+import {
+  closeSync,
+  existsSync,
+  openSync,
+  readFileSync,
+  readSync,
+  readdirSync,
+  statSync,
+} from "node:fs";
 import { join } from "node:path";
+import reviewedQuestionVisuals from "../content/reviewedQuestionVisuals.json";
+import reviewedVocabularyHolds from "../content/reviewedVocabularyHolds.json";
 import { COURSE_UNITS } from "../data/lessons";
 import { loadAllUnitVocabulary } from "../data/vocabulary";
 import publishedImages from "../../../docs/content-review/image-publication-2026-10-23.json";
@@ -185,4 +195,32 @@ describe("unit hero images", () => {
     const placeholders = heroes.filter(({ hero }) => assetState(hero) === "placeholder");
     expect(placeholders.map(({ unitId, hero }) => `${unitId}: ${hero}`)).toEqual([]);
   }, 60000);
+});
+
+describe("R2 reference & hold integrity", () => {
+  const CDN_HOST_RE =
+    /^https:\/\/(?:wordpix-media\.creativemahdy\.space|pub-e84a3f9882a141ac9f33296bbad85e2a\.r2\.dev)\//;
+
+  it("pins every remote referencePath and vocabulary hold to valid R2 keys without 404 entries", () => {
+    for (const row of reviewedVocabularyHolds) {
+      expect(row.sourceKey).toMatch(/^images\/v1\/word-images\//);
+      expect(row.servedSha256).toMatch(/^[a-f0-9]{64}$/);
+    }
+    const invPath = join(process.cwd(), "output/media-catalog/r2-inventory.json");
+    const keySet = existsSync(invPath)
+      ? new Set((JSON.parse(readFileSync(invPath, "utf8")) as { keys: string[] }).keys)
+      : null;
+
+    const missingFromInventory: string[] = [];
+    for (const row of reviewedQuestionVisuals) {
+      if (!row.referencePath) continue;
+      if (CDN_HOST_RE.test(row.referencePath)) {
+        const key = row.referencePath.replace(CDN_HOST_RE, "");
+        if (keySet && !keySet.has(key)) {
+          missingFromInventory.push(`${row.lessonId}/${row.wordId}: ${key}`);
+        }
+      }
+    }
+    expect(missingFromInventory).toEqual([]);
+  });
 });

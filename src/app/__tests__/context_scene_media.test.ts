@@ -5,6 +5,7 @@ import { findLessonSceneImage, loadLessonUsageForEditorial } from "../data/usage
 import {
   AUTHORED_LESSON_CONTENT,
   getAuthoredSentence,
+  getAuthoredWord,
 } from "../exercises/content/authoredLessonContent";
 import {
   reviewedPilotSentenceMedia,
@@ -53,6 +54,15 @@ describe("context question scene media", () => {
     expect(sentence?.media?.imagePath).toBe("./learning-scenes/colors/colors-1-black-shoes.avif");
     expect(sentence?.media?.imageAlt).toMatch(/shoes/i);
     expect(sentence?.media?.imageAlt).not.toMatch(/\bblack\b/i);
+  });
+
+  it("scopes authored word and sentence lookups by unit to avoid cross-unit leaks", () => {
+    expect(getAuthoredWord("second", "numbers-counting")?.arabic).toBe("الثاني");
+    expect(getAuthoredWord("second", "telling-time")).toBeUndefined();
+    expect(getAuthoredSentence("second", "telling-time-1")).toBeUndefined();
+    expect(getAuthoredWord("salmon", "colors")?.arabic).toBe("وردي مائل للبرتقالي");
+    expect(getAuthoredWord("salmon", "market")).toBeUndefined();
+    expect(getAuthoredSentence("salmon", "market")).toBeUndefined();
   });
 
   it("selects verified answer-safe media and withholds incorrect or ambiguous clues", () => {

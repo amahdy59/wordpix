@@ -46,7 +46,10 @@ export const ExerciseContextGapFill = memo(function ExerciseContextGapFill({
   const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
   const shortcutsActive = useKeyboardShortcutsActive();
 
-  const authoredSentence = getAuthoredSentence(currentTargetWord.id);
+  const authoredSentence = getAuthoredSentence(
+    currentTargetWord.id,
+    currentTargetWord.topic ?? lessonId
+  );
   const usage = usageState.status === "ready" ? usageState.data : null;
   const fullSentence = authoredSentence?.full ?? getRichSentence(currentTargetWord, usage).full;
   const media = resolveSentenceMedia(currentTargetWord.id, fullSentence, usage);
