@@ -14,15 +14,15 @@
       "prompts": [
         {
           "en": "What is the first thing you usually use your phone for in the morning?",
-          "ar": ""
+          "ar": "ما أول شيء تستخدم هاتفك من أجله عادةً في الصباح؟"
         },
         {
           "en": "Which three things do you use your smartphone for most?",
-          "ar": ""
+          "ar": "ما أكثر ثلاثة أمور تستخدم هاتفك الذكي من أجلها؟"
         },
         {
           "en": "What would be the hardest thing to do without?",
-          "ar": ""
+          "ar": "ما أصعب شيء يمكنك الاستغناء عنه؟"
         }
       ],
       "quickVote": {
@@ -31,20 +31,21 @@
           {
             "id": "A",
             "text": "Yes, easily.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، بسهولة."
           },
           {
             "id": "B",
             "text": "Yes, but it would be difficult.",
-            "textAr": "نعم، ولكن مع صعوبة وضوابط"
+            "textAr": "نعم، لكن الأمر سيكون صعبًا."
           },
           {
             "id": "C",
             "text": "No way.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "مستحيل."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكنك الاستغناء عن هاتفك الذكي لمدة شهر؟"
     },
     "reading": {
       "title": "One Month Without Your Smartphone?",
@@ -77,7 +78,10 @@
         "meaning": "completely necessary",
         "example": "My smartphone is essential for my work.",
         "imageDescription": "An adult on a busy city street using a smartphone for an important map or work message. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-01/01-essential.webp"
+        "imageSrc": "/conversation/v1/images/unit-01/01-essential.webp",
+        "termAr": "ضروري",
+        "meaningAr": "لا غنى عنه، أو لازم تمامًا",
+        "exampleAr": "هاتفي الذكي ضروري لعملي."
       },
       {
         "id": "term-1-2",
@@ -86,7 +90,10 @@
         "meaning": "something that takes your attention away",
         "example": "Phone notifications can be a distraction when I am studying.",
         "imageDescription": "A student at a desk looking away from an open book toward a phone lighting up with notifications. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-01/02-distraction.webp"
+        "imageSrc": "/conversation/v1/images/unit-01/02-distraction.webp",
+        "termAr": "مُشتّت للانتباه",
+        "meaningAr": "شيء يصرف انتباهك عمّا تفعله",
+        "exampleAr": "يمكن أن تشتّتني إشعارات الهاتف أثناء الدراسة."
       },
       {
         "id": "term-1-3",
@@ -95,7 +102,10 @@
         "meaning": "easy, useful, and suitable for a situation",
         "example": "Paying with your phone is very convenient.",
         "imageDescription": "A person quickly making a contactless smartphone payment at a café counter. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-01/03-convenient.webp"
+        "imageSrc": "/conversation/v1/images/unit-01/03-convenient.webp",
+        "termAr": "مريح وعملي",
+        "meaningAr": "سهل ومفيد وملائم للموقف",
+        "exampleAr": "الدفع باستخدام هاتفك مريح جدًا."
       },
       {
         "id": "term-1-4",
@@ -104,7 +114,10 @@
         "meaning": "time spent looking at digital screens",
         "example": "I am trying to reduce my screen time.",
         "imageDescription": "A young adult on a sofa at night focused on a glowing smartphone for a long time. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-01/04-screen-time.webp"
+        "imageSrc": "/conversation/v1/images/unit-01/04-screen-time.webp",
+        "termAr": "وقت استخدام الشاشات",
+        "meaningAr": "الوقت الذي تقضيه في النظر إلى الشاشات الرقمية",
+        "exampleAr": "أحاول تقليل الوقت الذي أقضيه أمام الشاشات."
       },
       {
         "id": "term-1-5",
@@ -113,7 +126,10 @@
         "meaning": "something you do regularly, often without thinking",
         "example": "Checking my phone when I wake up is a habit.",
         "imageDescription": "A person in bed immediately checking a smartphone after waking up. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-01/05-habit.webp"
+        "imageSrc": "/conversation/v1/images/unit-01/05-habit.webp",
+        "termAr": "عادة",
+        "meaningAr": "شيء تفعله بانتظام، وغالبًا دون تفكير",
+        "exampleAr": "تفقّد هاتفي عندما أستيقظ عادة لديّ."
       },
       {
         "id": "term-1-6",
@@ -122,7 +138,10 @@
         "meaning": "need someone or something in order to do something",
         "example": "I depend on my phone for directions.",
         "imageDescription": "A person in an unfamiliar area using smartphone maps to find a destination. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-01/06-depend-on.webp"
+        "imageSrc": "/conversation/v1/images/unit-01/06-depend-on.webp",
+        "termAr": "يعتمد على",
+        "meaningAr": "يحتاج إلى شخص أو شيء ليتمكّن من فعل أمر ما",
+        "exampleAr": "أعتمد على هاتفي لمعرفة الطريق."
       },
       {
         "id": "term-1-7",
@@ -131,7 +150,10 @@
         "meaning": "continue communicating with someone",
         "example": "I use video calls to stay in touch with my family.",
         "imageDescription": "A smiling adult having a warm smartphone video call with family members. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-01/07-stay-in-touch.webp"
+        "imageSrc": "/conversation/v1/images/unit-01/07-stay-in-touch.webp",
+        "termAr": "يبقى على تواصل",
+        "meaningAr": "يواصل التواصل مع شخص ما",
+        "exampleAr": "أستخدم مكالمات الفيديو لأبقى على تواصل مع عائلتي."
       },
       {
         "id": "term-1-8",
@@ -140,7 +162,10 @@
         "meaning": "reduce the amount of something",
         "example": "I am trying to cut back on social media.",
         "imageDescription": "A person placing a smartphone face down and choosing to read a book instead. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-01/08-cut-back-on.webp"
+        "imageSrc": "/conversation/v1/images/unit-01/08-cut-back-on.webp",
+        "termAr": "يقلّل من",
+        "meaningAr": "يخفّض مقدار شيء ما",
+        "exampleAr": "أحاول تقليل استخدام وسائل التواصل الاجتماعي."
       },
       {
         "id": "term-1-9",
@@ -149,7 +174,10 @@
         "meaning": "put something somewhere because you have finished using it",
         "example": "I put my phone away during dinner.",
         "imageDescription": "A person placing a smartphone into a bag before eating dinner with someone. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-01/09-put-away.webp"
+        "imageSrc": "/conversation/v1/images/unit-01/09-put-away.webp",
+        "termAr": "يضع جانبًا",
+        "meaningAr": "يضع شيئًا في مكانه بعد الانتهاء من استخدامه",
+        "exampleAr": "أضع هاتفي جانبًا أثناء العشاء."
       },
       {
         "id": "term-1-10",
@@ -158,7 +186,10 @@
         "meaning": "spend a lot of time looking at your phone",
         "example": "He is always glued to his phone.",
         "imageDescription": "A person staring intensely at a smartphone while nearby friends talk without their attention. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-01/10-be-glued-to-your-phone.webp"
+        "imageSrc": "/conversation/v1/images/unit-01/10-be-glued-to-your-phone.webp",
+        "termAr": "يبقى ملتصقًا بهاتفه",
+        "meaningAr": "يقضي وقتًا طويلًا في النظر إلى هاتفه",
+        "exampleAr": "يبقى ملتصقًا بهاتفه طوال الوقت."
       }
     ],
     "toolkit": {
@@ -499,15 +530,15 @@
       "prompts": [
         {
           "en": "Have you ever lived with people outside your family?",
-          "ar": ""
+          "ar": "هل سبق أن سكنت مع أشخاص من خارج عائلتك؟"
         },
         {
           "en": "What is one advantage of living alone?",
-          "ar": ""
+          "ar": "اذكر ميزة واحدة للعيش بمفردك."
         },
         {
           "en": "What can make sharing a home difficult?",
-          "ar": ""
+          "ar": "ما الذي قد يجعل مشاركة السكن صعبة؟"
         }
       ],
       "quickVote": {
@@ -516,20 +547,21 @@
           {
             "id": "A",
             "text": "Living alone is better.",
-            "textAr": "Living alone is better."
+            "textAr": "العيش بمفردك أفضل."
           },
           {
             "id": "B",
             "text": "Living with other people is better.",
-            "textAr": "Living with other people is better."
+            "textAr": "العيش مع آخرين أفضل."
           },
           {
             "id": "C",
             "text": "It depends.",
-            "textAr": "It depends."
+            "textAr": "يتوقّف ذلك على الظروف."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "أيهما أفضل، العيش بمفردك أم مع آخرين؟"
     },
     "reading": {
       "title": "Freedom or Company?",
@@ -560,7 +592,10 @@
         "meaning": "freedom to make your own decisions",
         "example": "Living alone gave her more independence.",
         "imageDescription": "A young adult happily unlocking the door to a small apartment they live in alone. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-02/01-independence.webp"
+        "imageSrc": "/conversation/v1/images/unit-02/01-independence.webp",
+        "termAr": "استقلالية",
+        "meaningAr": "حرّية اتخاذ قراراتك بنفسك",
+        "exampleAr": "منحها العيش بمفردها استقلالية أكبر."
       },
       {
         "id": "term-2-2",
@@ -569,7 +604,10 @@
         "meaning": "the state of being free from unwanted attention",
         "example": "I need some privacy when I work.",
         "imageDescription": "A person peacefully working alone in a private bedroom with the door closed. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-02/02-privacy.webp"
+        "imageSrc": "/conversation/v1/images/unit-02/02-privacy.webp",
+        "termAr": "خصوصية",
+        "meaningAr": "حالة التحرّر من اهتمام الآخرين غير المرغوب فيه",
+        "exampleAr": "أحتاج إلى بعض الخصوصية عندما أعمل."
       },
       {
         "id": "term-2-3",
@@ -578,7 +616,10 @@
         "meaning": "the people who live together in one home",
         "example": "Our household has four people.",
         "imageDescription": "Four people from one home preparing dinner together in a shared kitchen. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-02/03-household.webp"
+        "imageSrc": "/conversation/v1/images/unit-02/03-household.webp",
+        "termAr": "أسرة معيشية",
+        "meaningAr": "الأشخاص الذين يعيشون معًا في منزل واحد",
+        "exampleAr": "يعيش في منزلنا أربعة أشخاص."
       },
       {
         "id": "term-2-4",
@@ -587,7 +628,10 @@
         "meaning": "sad because you do not have enough company",
         "example": "He sometimes feels lonely in the evening.",
         "imageDescription": "A person sitting alone at a dinner table looking quiet and isolated. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-02/04-lonely.webp"
+        "imageSrc": "/conversation/v1/images/unit-02/04-lonely.webp",
+        "termAr": "يشعر بالوحدة",
+        "meaningAr": "حزين لأنه لا يجد من يؤنسه بالقدر الكافي",
+        "exampleAr": "يشعر أحيانًا بالوحدة في المساء."
       },
       {
         "id": "term-2-5",
@@ -596,7 +640,10 @@
         "meaning": "an agreement in which both sides change something",
         "example": "Sharing a home often requires compromise.",
         "imageDescription": "Two roommates calmly agreeing on a shared cleaning schedule while pointing to different preferences. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-02/05-compromise.webp"
+        "imageSrc": "/conversation/v1/images/unit-02/05-compromise.webp",
+        "termAr": "حلّ وسط",
+        "meaningAr": "اتفاق يتنازل فيه الطرفان عن شيء أو يغيّرانه",
+        "exampleAr": "غالبًا ما تتطلّب مشاركة السكن التوصّل إلى حلول وسط."
       },
       {
         "id": "term-2-6",
@@ -605,7 +652,10 @@
         "meaning": "have a friendly relationship with someone",
         "example": "I get along with my roommate.",
         "imageDescription": "Two roommates laughing together while cooking in a shared kitchen. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-02/06-get-along-with.webp"
+        "imageSrc": "/conversation/v1/images/unit-02/06-get-along-with.webp",
+        "termAr": "ينسجم مع",
+        "meaningAr": "تربطه علاقة ودّية بشخص ما",
+        "exampleAr": "أنسجم مع زميلي في السكن."
       },
       {
         "id": "term-2-7",
@@ -614,7 +664,10 @@
         "meaning": "divide household costs between people",
         "example": "We split the bills equally.",
         "imageDescription": "Two roommates looking at household bills and each paying part of the total. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-02/07-split-the-bills.webp"
+        "imageSrc": "/conversation/v1/images/unit-02/07-split-the-bills.webp",
+        "termAr": "يتقاسم الفواتير",
+        "meaningAr": "يقسّم تكاليف السكن بين المقيمين",
+        "exampleAr": "نتقاسم الفواتير بالتساوي."
       },
       {
         "id": "term-2-8",
@@ -623,7 +676,10 @@
         "meaning": "start living in a new home",
         "example": "My cousin is moving in next week.",
         "imageDescription": "A person carrying moving boxes through the door of a new apartment. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-02/08-move-in.webp"
+        "imageSrc": "/conversation/v1/images/unit-02/08-move-in.webp",
+        "termAr": "ينتقل للسكن",
+        "meaningAr": "يبدأ العيش في منزل جديد",
+        "exampleAr": "سينتقل أحد أبناء عمومتي للسكن الأسبوع المقبل."
       },
       {
         "id": "term-2-9",
@@ -632,7 +688,10 @@
         "meaning": "have an area that is private and belongs to you",
         "example": "I like having my own space.",
         "imageDescription": "A person relaxing alone in a tidy bedroom or studio apartment. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-02/09-have-your-own-space.webp"
+        "imageSrc": "/conversation/v1/images/unit-02/09-have-your-own-space.webp",
+        "termAr": "تكون له مساحة خاصة به",
+        "meaningAr": "تكون له مساحة تخصّه ويمكنه استخدامها بخصوصية",
+        "exampleAr": "أحبّ أن تكون لي مساحة خاصة بي."
       },
       {
         "id": "term-2-10",
@@ -641,7 +700,10 @@
         "meaning": "agree with someone",
         "example": "We do not always see eye to eye about cleaning.",
         "imageDescription": "Two roommates discussing a household issue calmly but showing different opinions. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-02/10-see-eye-to-eye.webp"
+        "imageSrc": "/conversation/v1/images/unit-02/10-see-eye-to-eye.webp",
+        "termAr": "يتّفق في الرأي",
+        "meaningAr": "يتّفق مع شخص ما",
+        "exampleAr": "لا نتّفق دائمًا بشأن التنظيف."
       }
     ],
     "toolkit": {
@@ -978,15 +1040,15 @@
       "prompts": [
         {
           "en": "What was the last thing you bought online?",
-          "ar": ""
+          "ar": "ما آخر شيء اشتريته عبر الإنترنت؟"
         },
         {
           "en": "What do you prefer to buy in a physical store?",
-          "ar": ""
+          "ar": "ما الذي تفضّل شراءه من متجر تزوره شخصيًا؟"
         },
         {
           "en": "What can go wrong when you shop online?",
-          "ar": ""
+          "ar": "ما المشكلات التي قد تواجهها وأنت تتسوّق عبر الإنترنت؟"
         }
       ],
       "quickVote": {
@@ -995,20 +1057,21 @@
           {
             "id": "A",
             "text": "Online shopping is better.",
-            "textAr": "Online shopping is better."
+            "textAr": "التسوّق عبر الإنترنت أفضل."
           },
           {
             "id": "B",
             "text": "Shopping in stores is better.",
-            "textAr": "Shopping in stores is better."
+            "textAr": "التسوّق في المتاجر أفضل."
           },
           {
             "id": "C",
             "text": "I use both equally.",
-            "textAr": "I use both equally."
+            "textAr": "أستخدم الطريقتين بالقدر نفسه."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل التسوّق عبر الإنترنت أفضل من التسوّق في المتاجر؟"
     },
     "reading": {
       "title": "Click or Walk Into the Store?",
@@ -1040,7 +1103,10 @@
         "meaning": "the range of things available to choose from",
         "example": "The website has a large selection of shoes.",
         "imageDescription": "A shopper viewing many different shoe options on a large online store screen. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-03/01-selection.webp"
+        "imageSrc": "/conversation/v1/images/unit-03/01-selection.webp",
+        "termAr": "مجموعة خيارات",
+        "meaningAr": "مجموعة الأشياء المتاحة للاختيار من بينها",
+        "exampleAr": "يعرض الموقع الإلكتروني مجموعة كبيرة من الأحذية للاختيار منها."
       },
       {
         "id": "term-3-2",
@@ -1049,7 +1115,10 @@
         "meaning": "the act of bringing goods to a customer",
         "example": "The delivery arrived a day late.",
         "imageDescription": "A courier handing a parcel to a customer at their front door. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-03/02-delivery.webp"
+        "imageSrc": "/conversation/v1/images/unit-03/02-delivery.webp",
+        "termAr": "توصيل",
+        "meaningAr": "إيصال البضائع إلى العميل",
+        "exampleAr": "وصلت الشحنة متأخّرة يومًا."
       },
       {
         "id": "term-3-3",
@@ -1058,7 +1127,10 @@
         "meaning": "a product sent back to the seller",
         "example": "The store offers free returns.",
         "imageDescription": "A customer placing an unwanted online purchase back into a shipping box. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-03/03-return.webp"
+        "imageSrc": "/conversation/v1/images/unit-03/03-return.webp",
+        "termAr": "مرتجع",
+        "meaningAr": "منتج يُعاد إلى البائع",
+        "exampleAr": "يتيح المتجر إرجاع المنتجات مجانًا."
       },
       {
         "id": "term-3-4",
@@ -1067,7 +1139,10 @@
         "meaning": "giving the wrong idea or impression",
         "example": "The photo was misleading because the product looked much larger.",
         "imageDescription": "A shopper comparing a small delivered product with an online photo that made it look much bigger. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-03/04-misleading.webp"
+        "imageSrc": "/conversation/v1/images/unit-03/04-misleading.webp",
+        "termAr": "مضلّل",
+        "meaningAr": "يعطي فكرة أو انطباعًا خاطئًا",
+        "exampleAr": "كانت الصورة مضلّلة لأن المنتج بدا فيها أكبر بكثير."
       },
       {
         "id": "term-3-5",
@@ -1076,7 +1151,10 @@
         "meaning": "easy and useful",
         "example": "Online shopping is convenient when you are busy.",
         "imageDescription": "A busy person ordering groceries on a laptop from home. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-03/05-convenient.webp"
+        "imageSrc": "/conversation/v1/images/unit-03/05-convenient.webp",
+        "termAr": "مريح وعملي",
+        "meaningAr": "سهل ومفيد",
+        "exampleAr": "التسوّق عبر الإنترنت مريح عندما تكون مشغولًا."
       },
       {
         "id": "term-3-6",
@@ -1085,7 +1163,10 @@
         "meaning": "compare different shops or prices before buying",
         "example": "I always shop around before buying electronics.",
         "imageDescription": "A customer comparing the same product and several prices across multiple websites. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-03/06-shop-around.webp"
+        "imageSrc": "/conversation/v1/images/unit-03/06-shop-around.webp",
+        "termAr": "يقارن بين المتاجر والأسعار",
+        "meaningAr": "يقارن متاجر أو أسعارًا مختلفة قبل الشراء",
+        "exampleAr": "أقارن دائمًا بين المتاجر والأسعار قبل شراء الإلكترونيات."
       },
       {
         "id": "term-3-7",
@@ -1094,7 +1175,10 @@
         "meaning": "have no items left because all have been sold",
         "example": "The concert tickets sold out quickly.",
         "imageDescription": "An online shop page showing an unavailable popular product while a disappointed shopper looks at it. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-03/07-sell-out.webp"
+        "imageSrc": "/conversation/v1/images/unit-03/07-sell-out.webp",
+        "termAr": "ينفد من المخزون",
+        "meaningAr": "لا يتبقّى شيء منه لأن جميعه قد بيع",
+        "exampleAr": "نفدت تذاكر الحفل الموسيقي بسرعة."
       },
       {
         "id": "term-3-8",
@@ -1103,7 +1187,10 @@
         "meaning": "return something to the seller",
         "example": "I had to send the jacket back.",
         "imageDescription": "A customer sealing a return parcel containing a jacket. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-03/08-send-back.webp"
+        "imageSrc": "/conversation/v1/images/unit-03/08-send-back.webp",
+        "termAr": "يعيد إلى البائع",
+        "meaningAr": "يرجع شيئًا إلى البائع",
+        "exampleAr": "اضطررت إلى إرجاع السترة."
       },
       {
         "id": "term-3-9",
@@ -1112,7 +1199,10 @@
         "meaning": "worth the money paid",
         "example": "This laptop is good value for the price.",
         "imageDescription": "A satisfied customer comparing a reasonably priced laptop with its useful features. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-03/09-good-value.webp"
+        "imageSrc": "/conversation/v1/images/unit-03/09-good-value.webp",
+        "termAr": "قيمة جيّدة مقابل السعر",
+        "meaningAr": "يستحق المبلغ المدفوع فيه",
+        "exampleAr": "هذا الحاسوب المحمول يقدّم قيمة جيّدة مقابل سعره."
       },
       {
         "id": "term-3-10",
@@ -1121,7 +1211,10 @@
         "meaning": "so attractive that it is probably not real or honest",
         "example": "The discount looked too good to be true.",
         "imageDescription": "A skeptical shopper looking at an unrealistically huge online discount on a product. Photorealistic, realistic everyday setting, natural lighting, authentic human expressions and body language, clean uncluttered composition, high detail, one clear action or concept, no text in the image.",
-        "imageSrc": "/conversation/v1/images/unit-03/10-too-good-to-be-true.webp"
+        "imageSrc": "/conversation/v1/images/unit-03/10-too-good-to-be-true.webp",
+        "termAr": "أفضل من أن يُصدَّق",
+        "meaningAr": "مغرٍ إلى درجة توحي بأنه على الأرجح غير حقيقي أو غير صادق",
+        "exampleAr": "بدا الخصم مغريًا إلى درجة يصعب تصديقها."
       }
     ],
     "toolkit": {
@@ -1462,15 +1555,15 @@
       "prompts": [
         {
           "en": "What is something you bought that you still really value?",
-          "ar": ""
+          "ar": "اذكر شيئًا اشتريته وما زلت تقدّره كثيرًا."
         },
         {
           "en": "What experience have you paid for and remembered for a long time?",
-          "ar": ""
+          "ar": "ما التجربة التي دفعت مقابلها وبقيت في ذاكرتك طويلًا؟"
         },
         {
           "en": "If someone gave you extra money today, what would you do with it?",
-          "ar": ""
+          "ar": "لو أعطاك أحد مبلغًا إضافيًا اليوم، فماذا ستفعل به؟"
         }
       ],
       "quickVote": {
@@ -1479,20 +1572,21 @@
           {
             "id": "A",
             "text": "Spend more on experiences.",
-            "textAr": "Spend more on experiences."
+            "textAr": "ننفق أكثر على التجارب."
           },
           {
             "id": "B",
             "text": "Spend more on possessions.",
-            "textAr": "Spend more on possessions."
+            "textAr": "ننفق أكثر على المقتنيات."
           },
           {
             "id": "C",
             "text": "A balance is best.",
-            "textAr": "A balance is best."
+            "textAr": "الأفضل أن نوازن بينهما."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي أن ننفق على التجارب أكثر مما ننفق على المقتنيات؟"
     },
     "reading": {
       "title": "A New Phone or a Weekend Away?",
@@ -1935,15 +2029,15 @@
       "prompts": [
         {
           "en": "Where do you concentrate best?",
-          "ar": ""
+          "ar": "أين تستطيع التركيز بشكل أفضل؟"
         },
         {
           "en": "What would you enjoy about working from home?",
-          "ar": ""
+          "ar": "ما الذي سيعجبك في العمل من المنزل؟"
         },
         {
           "en": "What would you miss about an office?",
-          "ar": ""
+          "ar": "ما الذي ستفتقده في المكتب؟"
         }
       ],
       "quickVote": {
@@ -1952,20 +2046,21 @@
           {
             "id": "A",
             "text": "Home is better.",
-            "textAr": "Home is better."
+            "textAr": "العمل من المنزل أفضل."
           },
           {
             "id": "B",
             "text": "The office is better.",
-            "textAr": "The office is better."
+            "textAr": "العمل في المكتب أفضل."
           },
           {
             "id": "C",
             "text": "Hybrid work is best.",
-            "textAr": "Hybrid work is best."
+            "textAr": "العمل الهجين أفضل."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل العمل من المنزل أفضل من العمل في المكتب؟"
     },
     "reading": {
       "title": "Home, Office, or Both?",
@@ -2420,15 +2515,15 @@
       "prompts": [
         {
           "en": "At what age did you first have your own phone?",
-          "ar": ""
+          "ar": "في أي سنّ حصلت على أول هاتف خاص بك؟"
         },
         {
           "en": "Why might a child need a smartphone?",
-          "ar": ""
+          "ar": "لماذا قد يحتاج طفل إلى هاتف ذكي؟"
         },
         {
           "en": "What online risks should parents think about?",
-          "ar": ""
+          "ar": "ما مخاطر الإنترنت التي ينبغي أن ينتبه إليها الوالدان؟"
         }
       ],
       "quickVote": {
@@ -2437,20 +2532,21 @@
           {
             "id": "A",
             "text": "Yes, from a young age.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، منذ سنّ مبكرة."
           },
           {
             "id": "B",
             "text": "Yes, but only after a certain age.",
-            "textAr": "نعم، ولكن مع صعوبة وضوابط"
+            "textAr": "نعم، لكن بعد بلوغ سنّ معيّنة فقط."
           },
           {
             "id": "C",
             "text": "No, children do not need one.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، الأطفال لا يحتاجون إلى هاتف خاص بهم."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي أن يكون للأطفال هواتف ذكية خاصة بهم؟"
     },
     "reading": {
       "title": "A Useful Tool or Too Much Too Soon?",
@@ -2904,15 +3000,15 @@
       "prompts": [
         {
           "en": "How often do you communicate with friends online?",
-          "ar": ""
+          "ar": "كم مرة تتواصل مع أصدقائك عبر الإنترنت؟"
         },
         {
           "en": "Can someone be a close friend if you rarely meet in person?",
-          "ar": ""
+          "ar": "هل يمكن أن يكون شخص ما صديقًا مقرّبًا لك إذا كنت نادرًا ما تقابله وجهًا لوجه؟"
         },
         {
           "en": "What causes misunderstandings online?",
-          "ar": ""
+          "ar": "ما الذي يسبّب سوء الفهم عند التواصل عبر الإنترنت؟"
         }
       ],
       "quickVote": {
@@ -2921,20 +3017,21 @@
           {
             "id": "A",
             "text": "Yes, mostly.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، في الغالب."
           },
           {
             "id": "B",
             "text": "No, mostly not.",
-            "textAr": "No, mostly not."
+            "textAr": "لا، في الغالب."
           },
           {
             "id": "C",
             "text": "It depends on how people use it.",
-            "textAr": "It depends on how people use it."
+            "textAr": "يتوقّف ذلك على طريقة استخدامها."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل تقوّي وسائل التواصل الاجتماعي الصداقات؟"
     },
     "reading": {
       "title": "More Connected, But Are We Closer?",
@@ -3388,15 +3485,15 @@
       "prompts": [
         {
           "en": "Do you plan your weekends in advance?",
-          "ar": ""
+          "ar": "هل تخطّط لعطلات نهاية الأسبوع مسبقًا؟"
         },
         {
           "en": "What is the best spontaneous decision you have made?",
-          "ar": ""
+          "ar": "ما أفضل قرار اتّخذته بعفوية؟"
         },
         {
           "en": "What problems can happen when people do not plan?",
-          "ar": ""
+          "ar": "ما المشكلات التي قد تحدث إذا لم يخطّط الناس مسبقًا؟"
         }
       ],
       "quickVote": {
@@ -3405,20 +3502,21 @@
           {
             "id": "A",
             "text": "Planning is better.",
-            "textAr": "Planning is better."
+            "textAr": "التخطيط أفضل."
           },
           {
             "id": "B",
             "text": "Spontaneity is better.",
-            "textAr": "Spontaneity is better."
+            "textAr": "العفوية أفضل."
           },
           {
             "id": "C",
             "text": "A mixture is best.",
-            "textAr": "A mixture is best."
+            "textAr": "الأفضل الجمع بينهما."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "أيهما أفضل، التخطيط لكل شيء أم التصرّف بعفوية؟"
     },
     "reading": {
       "title": "A Perfect Plan—or No Plan at All?",
@@ -3870,15 +3968,15 @@
       "prompts": [
         {
           "en": "How many hours a week would you ideally work?",
-          "ar": ""
+          "ar": "كم ساعة في الأسبوع تفضّل أن تعمل في الظروف المثالية؟"
         },
         {
           "en": "What would you do with one extra free day every week?",
-          "ar": ""
+          "ar": "ماذا ستفعل إذا حصلت على يوم فراغ إضافي كل أسبوع؟"
         },
         {
           "en": "Would you accept lower pay for more free time?",
-          "ar": ""
+          "ar": "هل تقبل أجرًا أقل مقابل مزيد من وقت الفراغ؟"
         }
       ],
       "quickVote": {
@@ -3887,20 +3985,21 @@
           {
             "id": "A",
             "text": "Yes.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم."
           },
           {
             "id": "B",
             "text": "No.",
-            "textAr": "No."
+            "textAr": "لا."
           },
           {
             "id": "C",
             "text": "Only if the pay reduction is small.",
-            "textAr": "Only if the pay reduction is small."
+            "textAr": "فقط إذا كان انخفاض الأجر طفيفًا."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي أن نعمل ساعات أقل حتى لو انخفض دخلنا؟"
     },
     "reading": {
       "title": "More Money or More Time?",
@@ -4353,15 +4452,15 @@
       "prompts": [
         {
           "en": "Which service saves you the most time every week?",
-          "ar": ""
+          "ar": "ما الخدمة التي توفّر لك أكبر قدر من الوقت كل أسبوع؟"
         },
         {
           "en": "What task do you still prefer to do yourself?",
-          "ar": ""
+          "ar": "ما المهمّة التي لا تزال تفضّل القيام بها بنفسك؟"
         },
         {
           "en": "Can something become too convenient?",
-          "ar": ""
+          "ar": "هل يمكن أن تصبح سهولة إنجاز أمر ما مفرطة؟"
         }
       ],
       "quickVote": {
@@ -4370,20 +4469,21 @@
           {
             "id": "A",
             "text": "More convenience usually makes life better.",
-            "textAr": "More convenience usually makes life better."
+            "textAr": "تجعل سهولة إنجاز الأمور حياتنا أفضل عادةً."
           },
           {
             "id": "B",
             "text": "Too much convenience creates problems.",
-            "textAr": "Too much convenience creates problems."
+            "textAr": "الاعتماد المفرط على وسائل الراحة يسبّب مشكلات."
           },
           {
             "id": "C",
             "text": "It depends on what we give up for it.",
-            "textAr": "It depends on what we give up for it."
+            "textAr": "يتوقّف ذلك على ما نتخلّى عنه مقابل هذه الراحة."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل تجعل سهولة إنجاز الأمور حياتنا أفضل دائمًا؟"
     },
     "reading": {
       "title": "When Easier Is Not Always Better",
@@ -4837,15 +4937,15 @@
       "prompts": [
         {
           "en": "Have you used AI to learn something difficult?",
-          "ar": ""
+          "ar": "هل استخدمت الذكاء الاصطناعي لتعلّم شيء صعب؟"
         },
         {
           "en": "What is the difference between getting help and cheating?",
-          "ar": ""
+          "ar": "ما الفرق بين الحصول على المساعدة والغشّ؟"
         },
         {
           "en": "Which school tasks should a student always do personally?",
-          "ar": ""
+          "ar": "ما الواجبات المدرسية التي ينبغي أن يؤدّيها الطالب بنفسه دائمًا؟"
         }
       ],
       "quickVote": {
@@ -4854,20 +4954,21 @@
           {
             "id": "A",
             "text": "Yes, with few restrictions.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، مع قيود قليلة."
           },
           {
             "id": "B",
             "text": "Yes, but with clear rules.",
-            "textAr": "نعم، ولكن مع صعوبة وضوابط"
+            "textAr": "نعم، ولكن وفق قواعد واضحة."
           },
           {
             "id": "C",
             "text": "No, students should not use it for schoolwork.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، ينبغي ألّا يستخدمه الطلاب في واجباتهم المدرسية."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي السماح للطلاب باستخدام الذكاء الاصطناعي في واجباتهم المدرسية؟"
     },
     "reading": {
       "title": "Tutor, Tool, or Shortcut?",
@@ -5321,15 +5422,15 @@
       "prompts": [
         {
           "en": "Why do many platforms use age limits?",
-          "ar": ""
+          "ar": "لماذا تحدّد منصّات كثيرة سنًا أدنى لمستخدميها؟"
         },
         {
           "en": "Can an age rule work if users can enter a false birthday?",
-          "ar": ""
+          "ar": "هل يمكن تطبيق شرط السنّ بفعالية إذا استطاع المستخدم إدخال تاريخ ميلاد غير صحيح؟"
         },
         {
           "en": "Are all 13-year-olds equally ready for social media?",
-          "ar": ""
+          "ar": "هل جميع من هم في الثالثة عشرة مستعدّون بالقدر نفسه لاستخدام وسائل التواصل الاجتماعي؟"
         }
       ],
       "quickVote": {
@@ -5338,20 +5439,21 @@
           {
             "id": "A",
             "text": "Yes, and it should be strictly enforced.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، وينبغي تطبيقه بصرامة."
           },
           {
             "id": "B",
             "text": "Yes, but age is only one factor.",
-            "textAr": "نعم، ولكن مع صعوبة وضوابط"
+            "textAr": "نعم، لكن العمر عامل واحد فقط."
           },
           {
             "id": "C",
             "text": "No, parents should decide.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، ينبغي أن يقرّر الوالدان."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي تحديد حدّ أدنى للعمر لاستخدام وسائل التواصل الاجتماعي؟"
     },
     "reading": {
       "title": "Can One Birthday Decide When Someone Is Ready?",
@@ -5806,15 +5908,15 @@
       "prompts": [
         {
           "en": "Why do people go to university besides getting a job?",
-          "ar": ""
+          "ar": "لماذا يذهب الناس إلى الجامعة لأسباب أخرى غير الحصول على وظيفة؟"
         },
         {
           "en": "Which careers can be entered without a four-year degree?",
-          "ar": ""
+          "ar": "ما المهن التي يمكن دخولها من دون شهادة جامعية مدّتها أربع سنوات؟"
         },
         {
           "en": "How much debt would be too much for an education?",
-          "ar": ""
+          "ar": "ما مقدار الدَّين الذي تراه أكبر من اللازم لتمويل الدراسة؟"
         }
       ],
       "quickVote": {
@@ -5823,20 +5925,21 @@
           {
             "id": "A",
             "text": "Usually yes.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، في العادة."
           },
           {
             "id": "B",
             "text": "Only for some careers or costs.",
-            "textAr": "Only for some careers or costs."
+            "textAr": "فقط في بعض المسارات المهنية أو عند مستويات معيّنة من التكلفة."
           },
           {
             "id": "C",
             "text": "Often no.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "في كثير من الأحيان، لا."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل لا تزال الدراسة الجامعية تستحق تكلفتها؟"
     },
     "reading": {
       "title": "Degree, Debt, and Opportunity",
@@ -6288,15 +6391,15 @@
       "prompts": [
         {
           "en": "Can you usually tell when an image was generated by AI?",
-          "ar": ""
+          "ar": "هل تستطيع عادةً تمييز الصور المُولّدة بالذكاء الاصطناعي؟"
         },
         {
           "en": "Is normal photo editing different from creating a fake scene?",
-          "ar": ""
+          "ar": "هل يختلف تعديل صورة عاديًا عن إنشاء مشهد مزيّف؟"
         },
         {
           "en": "When does an edited image become misleading?",
-          "ar": ""
+          "ar": "متى يصبح تعديل الصورة مضلّلًا؟"
         }
       ],
       "quickVote": {
@@ -6305,20 +6408,21 @@
           {
             "id": "A",
             "text": "Label all meaningful edits and AI-generated images.",
-            "textAr": "Label all meaningful edits and AI-generated images."
+            "textAr": "ينبغي الإشارة إلى كل تعديل جوهري ووسم كل صورة مُولّدة بالذكاء الاصطناعي."
           },
           {
             "id": "B",
             "text": "Label only content that could mislead people.",
-            "textAr": "Label only content that could mislead people."
+            "textAr": "ينبغي وسم المحتوى الذي قد يضلّل الناس فقط."
           },
           {
             "id": "C",
             "text": "Labels are unnecessary.",
-            "textAr": "Labels are unnecessary."
+            "textAr": "لا حاجة إلى الوسوم."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي وسم الصور المعدّلة والمُولّدة بالذكاء الاصطناعي؟"
     },
     "reading": {
       "title": "When Seeing Is No Longer Believing",
@@ -6773,15 +6877,15 @@
       "prompts": [
         {
           "en": "Where do you see recommendations online?",
-          "ar": ""
+          "ar": "أين تصادف التوصيات عبر الإنترنت؟"
         },
         {
           "en": "Have you ever discovered something excellent because of an algorithm?",
-          "ar": ""
+          "ar": "هل سبق أن اكتشفت شيئًا رائعًا بفضل خوارزمية؟"
         },
         {
           "en": "What information do you think platforms use to predict your interests?",
-          "ar": ""
+          "ar": "ما المعلومات التي تعتقد أن المنصّات تستخدمها لتوقّع اهتماماتك؟"
         }
       ],
       "quickVote": {
@@ -6790,20 +6894,21 @@
           {
             "id": "A",
             "text": "They mostly help us.",
-            "textAr": "They mostly help us."
+            "textAr": "هي تساعدنا في الغالب."
           },
           {
             "id": "B",
             "text": "They mostly control our attention.",
-            "textAr": "They mostly control our attention."
+            "textAr": "هي تتحكّم في انتباهنا في الغالب."
           },
           {
             "id": "C",
             "text": "Their effect depends on design and user control.",
-            "textAr": "Their effect depends on design and user control."
+            "textAr": "يتوقّف أثرها على تصميمها وقدرة المستخدم على التحكّم فيها."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل تساعدنا خوارزميات التوصية أم تتحكّم فينا؟"
     },
     "reading": {
       "title": "Who Chose What You Watched Next?",
@@ -7258,15 +7363,15 @@
       "prompts": [
         {
           "en": "Which free apps do you use every day?",
-          "ar": ""
+          "ar": "ما التطبيقات المجانية التي تستخدمها يوميًا؟"
         },
         {
           "en": "What personal information would you never share with an app?",
-          "ar": ""
+          "ar": "ما المعلومات الشخصية التي لن تشاركها مع أي تطبيق؟"
         },
         {
           "en": "Is a service really free if your data helps pay for it?",
-          "ar": ""
+          "ar": "هل تكون الخدمة مجانية حقًا إذا كانت بياناتك تساعد في تمويلها؟"
         }
       ],
       "quickVote": {
@@ -7275,20 +7380,21 @@
           {
             "id": "A",
             "text": "Yes, it is a fair exchange.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، هذه مبادلة عادلة."
           },
           {
             "id": "B",
             "text": "Only with genuine choice and clear limits.",
-            "textAr": "Only with genuine choice and clear limits."
+            "textAr": "فقط إذا توفّر خيار حقيقي وحدود واضحة."
           },
           {
             "id": "C",
             "text": "No, personal data should not be the price.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، لا ينبغي أن تكون البيانات الشخصية ثمنًا للخدمة."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي أن نقدّم بياناتنا الشخصية مقابل خدمات رقمية مجانية؟"
     },
     "reading": {
       "title": "If You Are Not Paying With Money, What Are You Paying With?",
@@ -7744,15 +7850,15 @@
       "prompts": [
         {
           "en": "What causes most driving mistakes?",
-          "ar": ""
+          "ar": "ما أسباب معظم أخطاء القيادة؟"
         },
         {
           "en": "Would you sleep in a car that was driving itself?",
-          "ar": ""
+          "ar": "هل ستنام في سيارة تقود نفسها؟"
         },
         {
           "en": "Who should be responsible if an automated vehicle crashes?",
-          "ar": ""
+          "ar": "من ينبغي أن يتحمّل المسؤولية إذا تسبّبت مركبة ذاتية القيادة في حادث؟"
         }
       ],
       "quickVote": {
@@ -7761,20 +7867,21 @@
           {
             "id": "A",
             "text": "Yes, probably.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، على الأرجح."
           },
           {
             "id": "B",
             "text": "Perhaps, but only after much more evidence.",
-            "textAr": "Perhaps, but only after much more evidence."
+            "textAr": "ربما، لكن بعد توافر أدلّة أكثر بكثير."
           },
           {
             "id": "C",
             "text": "No, humans should remain in control.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، ينبغي أن تظلّ القيادة تحت سيطرة البشر."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكن أن تصبح السيارات ذاتية القيادة أكثر أمانًا من السيارات التي يقودها البشر؟"
     },
     "reading": {
       "title": "Removing the Driver From the Crash?",
@@ -8227,15 +8334,15 @@
       "prompts": [
         {
           "en": "How often do you eat meat?",
-          "ar": ""
+          "ar": "كم مرة تأكل اللحوم؟"
         },
         {
           "en": "What makes people choose what they eat: taste, price, health, culture, or environment?",
-          "ar": ""
+          "ar": "ما الذي يؤثّر في اختيارات الناس الغذائية، المذاق أم السعر أم الصحة أم الثقافة أم البيئة؟"
         },
         {
           "en": "Would “less meat” be easier than “no meat”?",
-          "ar": ""
+          "ar": "هل يسهل عليك تقليل أكل اللحوم أكثر من الامتناع عنها تمامًا؟"
         }
       ],
       "quickVote": {
@@ -8244,20 +8351,21 @@
           {
             "id": "A",
             "text": "Yes, most people should reduce it.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، ينبغي لمعظم الناس تقليل استهلاكها."
           },
           {
             "id": "B",
             "text": "Only in places where consumption is high.",
-            "textAr": "Only in places where consumption is high."
+            "textAr": "فقط في الأماكن التي يرتفع فيها استهلاك اللحوم."
           },
           {
             "id": "C",
             "text": "No, diet should remain entirely personal.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، يجب أن يظلّ اختيار النظام الغذائي قرارًا شخصيًا تمامًا."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي أن نأكل لحومًا أقل؟"
     },
     "reading": {
       "title": "Less Meat, Not Necessarily No Meat",
@@ -8709,15 +8817,15 @@
       "prompts": [
         {
           "en": "Do you usually perform well in exams?",
-          "ar": ""
+          "ar": "هل تحقّق نتائج جيّدة في الامتحانات عادةً؟"
         },
         {
           "en": "What abilities are difficult to test in a timed exam?",
-          "ar": ""
+          "ar": "ما القدرات التي يصعب قياسها في امتحان محدّد الوقت؟"
         },
         {
           "en": "What could replace or complement exams?",
-          "ar": ""
+          "ar": "ما الذي يمكن أن يحلّ محلّ الامتحانات أو يكمّلها؟"
         }
       ],
       "quickVote": {
@@ -8726,20 +8834,21 @@
           {
             "id": "A",
             "text": "Exams are mostly fair.",
-            "textAr": "Exams are mostly fair."
+            "textAr": "الامتحانات عادلة في معظم الأحيان."
           },
           {
             "id": "B",
             "text": "Exams are useful but incomplete.",
-            "textAr": "Exams are useful but incomplete."
+            "textAr": "الامتحانات مفيدة، لكنها لا تقيس كل شيء."
           },
           {
             "id": "C",
             "text": "Exams should play a much smaller role.",
-            "textAr": "Exams should play a much smaller role."
+            "textAr": "ينبغي أن يكون للامتحانات دور أقل بكثير."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل الامتحانات وسيلة عادلة لقياس القدرات؟"
     },
     "reading": {
       "title": "One Test, Many Meanings",
@@ -9194,15 +9303,15 @@
       "prompts": [
         {
           "en": "Which technology saves you the most time?",
-          "ar": ""
+          "ar": "ما التقنية التي توفّر لك أكبر قدر من الوقت؟"
         },
         {
           "en": "Which technology creates new tasks or expectations for you?",
-          "ar": ""
+          "ar": "ما التقنية التي تفرض عليك مهامّ أو توقّعات جديدة؟"
         },
         {
           "en": "Are you easier to contact now than five years ago?",
-          "ar": ""
+          "ar": "هل أصبح التواصل معك الآن أسهل مما كان عليه قبل خمس سنوات؟"
         }
       ],
       "quickVote": {
@@ -9211,20 +9320,21 @@
           {
             "id": "A",
             "text": "Technology clearly saves more time than it consumes.",
-            "textAr": "Technology clearly saves more time than it consumes."
+            "textAr": "من الواضح أن التكنولوجيا توفّر وقتًا أكثر مما تستهلك."
           },
           {
             "id": "B",
             "text": "It mainly fills the saved time with new demands.",
-            "textAr": "It mainly fills the saved time with new demands."
+            "textAr": "هي في الأساس تملأ الوقت الذي توفّره بمطالب جديدة."
           },
           {
             "id": "C",
             "text": "Both effects happen at the same time.",
-            "textAr": "Both effects happen at the same time."
+            "textAr": "يحدث الأمران في الوقت نفسه."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل توفّر لنا التكنولوجيا الوقت أم تزيد ما علينا فعله؟"
     },
     "reading": {
       "title": "Where Did All the Saved Time Go?",
@@ -9673,15 +9783,15 @@
       "prompts": [
         {
           "en": "Can a tool be creative, or only the person using it?",
-          "ar": ""
+          "ar": "هل تستطيع الأداة أن تكون مبدعة أم أن الإبداع صفة لمن يستخدمها وحده؟"
         },
         {
           "en": "Does using AI to generate ideas differ from using a camera, editing software, or a search engine?",
-          "ar": ""
+          "ar": "هل يختلف توليد الأفكار بالذكاء الاصطناعي عن استخدام كاميرا أو برنامج تحرير أو محرّك بحث؟"
         },
         {
           "en": "What makes a creative work feel original?",
-          "ar": ""
+          "ar": "ما الذي يجعل العمل الإبداعي يبدو أصيلًا؟"
         }
       ],
       "quickVote": {
@@ -9690,20 +9800,21 @@
           {
             "id": "A",
             "text": "AI mainly expands human creativity.",
-            "textAr": "AI mainly expands human creativity."
+            "textAr": "يوسّع الذكاء الاصطناعي آفاق الإبداع البشري في المقام الأول."
           },
           {
             "id": "B",
             "text": "AI mainly threatens it.",
-            "textAr": "AI mainly threatens it."
+            "textAr": "يهدّده في المقام الأول."
           },
           {
             "id": "C",
             "text": "It changes creativity in ways that contain both gains and losses.",
-            "textAr": "It changes creativity in ways that contain both gains and losses."
+            "textAr": "هو يغيّر الإبداع بطرق تحمل مكاسب وخسائر."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يهدّد الذكاء الاصطناعي الإبداع البشري أم يوسّع آفاقه؟"
     },
     "reading": {
       "title": "When the Tool Starts Creating",
@@ -10158,15 +10269,15 @@
       "prompts": [
         {
           "en": "Would you object to facial recognition at an airport?",
-          "ar": ""
+          "ar": "هل تعترض على التعرّف على الوجوه في المطار؟"
         },
         {
           "en": "Would your answer change if it were used continuously on city streets?",
-          "ar": ""
+          "ar": "هل سيتغيّر جوابك إذا استُخدمت هذه التقنية باستمرار في شوارع المدينة؟"
         },
         {
           "en": "What matters more: how accurate the system is or why it is being used?",
-          "ar": ""
+          "ar": "أيهما أهمّ، دقّة النظام أم سبب استخدامه؟"
         }
       ],
       "quickVote": {
@@ -10175,20 +10286,21 @@
           {
             "id": "A",
             "text": "It can be justified with strict safeguards.",
-            "textAr": "It can be justified with strict safeguards."
+            "textAr": "يمكن تبرير استخدامه إذا خضع لضمانات صارمة."
           },
           {
             "id": "B",
             "text": "It should be restricted to exceptional cases.",
-            "textAr": "It should be restricted to exceptional cases."
+            "textAr": "ينبغي حصر استخدامه في الحالات الاستثنائية."
           },
           {
             "id": "C",
             "text": "It should not be used in public spaces.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "ينبغي عدم استخدامه في الأماكن العامة."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي استخدام التعرّف على الوجوه في الأماكن العامة؟"
     },
     "reading": {
       "title": "Recognition, Surveillance, and the Problem of Scale",
@@ -10645,15 +10757,15 @@
       "prompts": [
         {
           "en": "What kinds of work are organised through digital platforms?",
-          "ar": ""
+          "ar": "ما أنواع العمل التي تُدار عبر المنصّات الرقمية؟"
         },
         {
           "en": "Why might a worker choose freelance or platform work over a regular job?",
-          "ar": ""
+          "ar": "لماذا قد يختار شخص العمل الحرّ أو العمل عبر المنصّات بدلًا من وظيفة منتظمة؟"
         },
         {
           "en": "Which protections normally come with employment in your country?",
-          "ar": ""
+          "ar": "ما أشكال الحماية التي تُمنح للموظّفين عادةً في بلدك؟"
         }
       ],
       "quickVote": {
@@ -10662,20 +10774,21 @@
           {
             "id": "A",
             "text": "It mainly creates flexibility and opportunity.",
-            "textAr": "It mainly creates flexibility and opportunity."
+            "textAr": "يوفّر في الأساس مرونة وفرصًا."
           },
           {
             "id": "B",
             "text": "It mainly creates insecurity.",
-            "textAr": "It mainly creates insecurity."
+            "textAr": "يؤدّي في الأساس إلى انعدام الأمان الوظيفي."
           },
           {
             "id": "C",
             "text": "It creates both, depending on who controls the terms.",
-            "textAr": "It creates both, depending on who controls the terms."
+            "textAr": "يؤدّي إلى الأمرين بحسب من يحدّد شروط العمل."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمنح اقتصاد العمل القائم على المهام المؤقتة حرية أكبر أم يجعل العمل أقل استقرارًا؟"
     },
     "reading": {
       "title": "Flexible Work, Uneven Risk",
@@ -11132,15 +11245,15 @@
       "prompts": [
         {
           "en": "Do you answer work messages outside working hours?",
-          "ar": ""
+          "ar": "هل تردّ على رسائل العمل خارج ساعات الدوام؟"
         },
         {
           "en": "Is a message after work a problem if no reply is expected?",
-          "ar": ""
+          "ar": "هل تمثّل رسالة بعد الدوام مشكلةً إذا لم يكن الردّ عليها متوقّعًا؟"
         },
         {
           "en": "Who should define when an employee is unavailable?",
-          "ar": ""
+          "ar": "من ينبغي أن يحدّد الأوقات التي لا يكون فيها الموظّف متاحًا؟"
         }
       ],
       "quickVote": {
@@ -11149,20 +11262,21 @@
           {
             "id": "A",
             "text": "Yes, it should be a clear right.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، ينبغي أن يكون حقًا واضحًا."
           },
           {
             "id": "B",
             "text": "Yes, but rules should vary by role.",
-            "textAr": "نعم، ولكن مع صعوبة وضوابط"
+            "textAr": "نعم، لكن ينبغي أن تختلف القواعد باختلاف طبيعة الوظيفة."
           },
           {
             "id": "C",
             "text": "No, companies and employees should manage it informally.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، ينبغي للشركات والموظفين تدبير الأمر فيما بينهم دون قواعد رسمية."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي أن يكون للموظفين حقّ عدم التواصل بشأن العمل خارج أوقاته؟"
     },
     "reading": {
       "title": "When the Workday Has No Clear End",
@@ -11618,15 +11732,15 @@
       "prompts": [
         {
           "en": "Would you support editing genes to treat a life-threatening disease in an adult?",
-          "ar": ""
+          "ar": "هل تؤيّد تعديل الجينات لعلاج مرض يهدّد حياة شخص بالغ؟"
         },
         {
           "en": "Does your answer change if the edit could be inherited by future children?",
-          "ar": ""
+          "ar": "هل يتغيّر جوابك إذا أمكن أن يرث الأبناء في المستقبل هذا التعديل؟"
         },
         {
           "en": "Where might treatment end and enhancement begin?",
-          "ar": ""
+          "ar": "أين قد ينتهي العلاج ويبدأ تحسين الصفات؟"
         }
       ],
       "quickVote": {
@@ -11635,20 +11749,21 @@
           {
             "id": "A",
             "text": "It can be justified for serious disease under strict safeguards.",
-            "textAr": "It can be justified for serious disease under strict safeguards."
+            "textAr": "يمكن تبرير استخدامه في حالات المرض الخطير مع ضمانات صارمة."
           },
           {
             "id": "B",
             "text": "Somatic treatment may be acceptable, but heritable editing should remain off-limits.",
-            "textAr": "Somatic treatment may be acceptable, but heritable editing should remain off-limits."
+            "textAr": "قد يكون علاج الخلايا الجسدية مقبولًا، لكن ينبغي أن يظلّ التعديل القابل للتوريث محظورًا."
           },
           {
             "id": "C",
             "text": "Human gene editing is too risky.",
-            "textAr": "Human gene editing is too risky."
+            "textAr": "مخاطر تعديل الجينات البشرية كبيرة جدًا."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي استخدام التعديل الجيني للوقاية من الأمراض الوراثية الخطيرة؟"
     },
     "reading": {
       "title": "Treating One Patient—or Changing Future Generations?",
@@ -12106,15 +12221,15 @@
       "prompts": [
         {
           "en": "Do you actively seek opinions you disagree with?",
-          "ar": ""
+          "ar": "هل تبحث عمدًا عن آراء تختلف معها؟"
         },
         {
           "en": "Can a recommendation system know what interests you without narrowing what you see?",
-          "ar": ""
+          "ar": "هل يستطيع نظام التوصيات معرفة ما يهمّك من دون أن يضيّق نطاق ما تراه؟"
         },
         {
           "en": "Which has more influence on your information diet: your choices or the platform?",
-          "ar": ""
+          "ar": "أيهما يؤثّر أكثر في المعلومات التي تطّلع عليها، اختياراتك أم المنصّة؟"
         }
       ],
       "quickVote": {
@@ -12123,20 +12238,21 @@
           {
             "id": "A",
             "text": "Yes, they strongly reinforce existing beliefs.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، هي تعزّز معتقداتنا الحالية بقوّة."
           },
           {
             "id": "B",
             "text": "Sometimes, but users and wider social factors matter greatly.",
-            "textAr": "Sometimes, but users and wider social factors matter greatly."
+            "textAr": "أحيانًا، لكن للمستخدمين والعوامل الاجتماعية الأوسع أثرًا كبيرًا."
           },
           {
             "id": "C",
             "text": "No, they mostly expand access to information.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، هي توسّع في الغالب نطاق المعلومات التي يمكننا الوصول إليها."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل تحصرنا الخوارزميات المخصّصة في معتقداتنا الحالية؟"
     },
     "reading": {
       "title": "The Feed That Learns You",
@@ -12594,15 +12710,15 @@
       "prompts": [
         {
           "en": "What does “economic growth” mean to you?",
-          "ar": ""
+          "ar": "ماذا يعني لك النموّ الاقتصادي؟"
         },
         {
           "en": "Can a country produce more while using fewer resources?",
-          "ar": ""
+          "ar": "هل يستطيع بلد أن ينتج أكثر باستخدام موارد أقلّ؟"
         },
         {
           "en": "Should environmental progress be measured by total impact or impact per unit of output?",
-          "ar": ""
+          "ar": "هل ينبغي قياس التقدّم البيئي بالأثر الإجمالي أم بالأثر لكلّ وحدة من الإنتاج؟"
         }
       ],
       "quickVote": {
@@ -12611,20 +12727,21 @@
           {
             "id": "A",
             "text": "Growth can become environmentally sustainable.",
-            "textAr": "Growth can become environmentally sustainable."
+            "textAr": "يمكن أن يصبح النمو مستدامًا بيئيًا."
           },
           {
             "id": "B",
             "text": "Only limited forms of growth can be sustainable.",
-            "textAr": "Only limited forms of growth can be sustainable."
+            "textAr": "يمكن أن تكون بعض أشكال النمو المحدودة مستدامة."
           },
           {
             "id": "C",
             "text": "Continued growth will eventually conflict with ecological limits.",
-            "textAr": "Continued growth will eventually conflict with ecological limits."
+            "textAr": "سيصطدم استمرار النمو في النهاية بالحدود البيئية."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكن أن يستمرّ النمو الاقتصادي دون الإضرار بالبيئة؟"
     },
     "reading": {
       "title": "Can More Output Mean Less Damage?",
@@ -13081,15 +13198,15 @@
       "prompts": [
         {
           "en": "Which technologies have made opportunities more widely available?",
-          "ar": ""
+          "ar": "ما التقنيات التي جعلت الفرص متاحة لعدد أكبر من الناس؟"
         },
         {
           "en": "What happens when essential services move online but some people remain disconnected?",
-          "ar": ""
+          "ar": "ماذا يحدث عندما تنتقل الخدمات الأساسية إلى الإنترنت فيما يظلّ بعض الناس بلا اتصال؟"
         },
         {
           "en": "Is access to a device enough to close a digital divide?",
-          "ar": ""
+          "ar": "هل يكفي امتلاك جهاز لسدّ الفجوة الرقمية؟"
         }
       ],
       "quickVote": {
@@ -13098,20 +13215,21 @@
           {
             "id": "A",
             "text": "Technology mainly reduces inequality.",
-            "textAr": "Technology mainly reduces inequality."
+            "textAr": "تقلّل التكنولوجيا أوجه عدم المساواة في المقام الأول."
           },
           {
             "id": "B",
             "text": "It often increases existing inequalities.",
-            "textAr": "It often increases existing inequalities."
+            "textAr": "غالبًا ما تفاقم أوجه عدم المساواة القائمة."
           },
           {
             "id": "C",
             "text": "It can do either depending on access, skills, and institutions.",
-            "textAr": "It can do either depending on access, skills, and institutions."
+            "textAr": "قد تقلّلها أو تزيدها تبعًا لإمكانات الوصول والمهارات والمؤسّسات."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل تقلّل التكنولوجيا أوجه عدم المساواة أم تزيدها؟"
     },
     "reading": {
       "title": "A Tool That Multiplies Opportunity—and Advantage",
@@ -13568,15 +13686,15 @@
       "prompts": [
         {
           "en": "Can a machine itself be “responsible”?",
-          "ar": ""
+          "ar": "هل يمكن أن تكون الآلة نفسها مسؤولة؟"
         },
         {
           "en": "If a company buys an AI system from another company, who should check it?",
-          "ar": ""
+          "ar": "إذا اشترت شركة نظام ذكاء اصطناعي من شركة أخرى، فمن ينبغي أن يفحصه؟"
         },
         {
           "en": "Does a human remain responsible if they had no realistic way to understand the system’s reasoning?",
-          "ar": ""
+          "ar": "هل يظلّ الإنسان مسؤولًا إذا لم تكن لديه وسيلة واقعية لفهم طريقة استدلال النظام؟"
         }
       ],
       "quickVote": {
@@ -13585,20 +13703,21 @@
           {
             "id": "A",
             "text": "The organisation using the AI should carry primary responsibility.",
-            "textAr": "The organisation using the AI should carry primary responsibility."
+            "textAr": "ينبغي أن تتحمّل المؤسّسة التي تستخدم الذكاء الاصطناعي المسؤولية الرئيسية."
           },
           {
             "id": "B",
             "text": "Responsibility should be shared across the AI lifecycle.",
-            "textAr": "Responsibility should be shared across the AI lifecycle."
+            "textAr": "ينبغي تقاسم المسؤولية على امتداد مراحل تطوير النظام واستخدامه."
           },
           {
             "id": "C",
             "text": "Existing ideas of responsibility are inadequate for advanced AI.",
-            "textAr": "Existing ideas of responsibility are inadequate for advanced AI."
+            "textAr": "المفاهيم الحالية للمسؤولية لا تكفي للتعامل مع الذكاء الاصطناعي المتقدّم."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "من ينبغي أن يتحمّل المسؤولية عندما يتّخذ الذكاء الاصطناعي قرارًا ضارًا؟"
     },
     "reading": {
       "title": "When “The Algorithm Did It” Is Not an Answer",
@@ -14060,15 +14179,15 @@
       "prompts": [
         {
           "en": "Which privacy settings have you changed recently?",
-          "ar": ""
+          "ar": "ما إعدادات الخصوصية التي غيّرتها مؤخرًا؟"
         },
         {
           "en": "Would you use a less convenient app if it collected much less data?",
-          "ar": ""
+          "ar": "هل تستخدم تطبيقًا أصعب في الاستخدام إذا كان يجمع بيانات أقلّ بكثير؟"
         },
         {
           "en": "Why do people worry about privacy but still accept tracking?",
-          "ar": ""
+          "ar": "لماذا يقلق الناس بشأن الخصوصية ويقبلون مع ذلك تتبّع نشاطهم؟"
         }
       ],
       "quickVote": {
@@ -14077,20 +14196,21 @@
           {
             "id": "A",
             "text": "Privacy should often outweigh convenience.",
-            "textAr": "Privacy should often outweigh convenience."
+            "textAr": "غالبًا ما ينبغي تقديم الخصوصية على الراحة."
           },
           {
             "id": "B",
             "text": "Convenience usually justifies reasonable data use.",
-            "textAr": "Convenience usually justifies reasonable data use."
+            "textAr": "غالبًا ما تبرّر الراحة استخدام البيانات في حدود معقولة."
           },
           {
             "id": "C",
             "text": "The important issue is whether users have genuine control over the trade-off.",
-            "textAr": "The important issue is whether users have genuine control over the trade-off."
+            "textAr": "الأهمّ هو أن يتمكّن المستخدمون فعلًا من الاختيار بين الراحة والخصوصية."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل ينبغي أحيانًا التخلّي عن الراحة من أجل الخصوصية؟"
     },
     "reading": {
       "title": "The Privacy Choice That Is Not Really a Choice",
@@ -14548,15 +14668,15 @@
       "prompts": [
         {
           "en": "When people succeed, how much credit should go to effort and how much to circumstances?",
-          "ar": ""
+          "ar": "عندما ينجح الناس، كم من الفضل يعود إلى جهدهم وكم منه يعود إلى ظروفهم؟"
         },
         {
           "en": "Is a competition fair if everyone follows the same rules but starts from a different position?",
-          "ar": ""
+          "ar": "هل تكون المنافسة عادلة إذا اتّبع الجميع القواعد نفسها لكنهم بدأوا من أوضاع مختلفة؟"
         },
         {
           "en": "What should count as “merit”: talent, effort, results, contribution, or something else?",
-          "ar": ""
+          "ar": "ما الذي ينبغي أن يُعدّ جدارةً، الموهبة أم الجهد أم النتائج أم الإسهام أم شيء آخر؟"
         }
       ],
       "quickVote": {
@@ -14565,20 +14685,21 @@
           {
             "id": "A",
             "text": "Yes. A society can become genuinely meritocratic.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، يمكن أن يصبح المجتمع قائمًا على الجدارة فعلًا."
           },
           {
             "id": "B",
             "text": "Only partly. Merit can matter, but starting conditions can never be fully equal.",
-            "textAr": "Only partly. Merit can matter, but starting conditions can never be fully equal."
+            "textAr": "جزئيًا فقط. للجدارة أثر، لكن ظروف البداية لا يمكن أن تتساوى تمامًا."
           },
           {
             "id": "C",
             "text": "No. The idea of meritocracy hides too many inherited advantages.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، ففكرة الجدارة تخفي كثيرًا من المزايا الموروثة."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكن أن يوجد مجتمع يقوم حقًا على الجدارة؟"
     },
     "reading": {
       "title": "The Problem Hidden Inside “Merit”",
@@ -15033,15 +15154,15 @@
       "prompts": [
         {
           "en": "What qualities make an entity deserving of moral consideration?",
-          "ar": ""
+          "ar": "ما الصفات التي تجعل كيانًا ما جديرًا بالاعتبار الأخلاقي؟"
         },
         {
           "en": "Do intelligence and consciousness mean the same thing?",
-          "ar": ""
+          "ar": "هل يعني الذكاء والوعي الشيء نفسه؟"
         },
         {
           "en": "Can we have duties toward something that cannot have duties toward us?",
-          "ar": ""
+          "ar": "هل يمكن أن تكون علينا واجبات تجاه شيء لا يمكن أن تكون له واجبات تجاهنا؟"
         }
       ],
       "quickVote": {
@@ -15050,20 +15171,21 @@
           {
             "id": "A",
             "text": "Yes, sufficiently advanced AI could deserve some rights.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، قد يستحقّ الذكاء الاصطناعي إذا بلغ مستوى كافيًا من التطوّر بعض الحقوق."
           },
           {
             "id": "B",
             "text": "Possibly, but only if there were strong evidence of morally relevant capacities.",
-            "textAr": "Possibly, but only if there were strong evidence of morally relevant capacities."
+            "textAr": "ربما، لكن فقط إذا وُجدت أدلّة قوية على امتلاكه قدرات لها وزن أخلاقي."
           },
           {
             "id": "C",
             "text": "No, rights should remain limited to living beings.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، ينبغي أن تظلّ الحقوق مقصورة على الكائنات الحيّة."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكن أن يستحقّ الذكاء الاصطناعي المتقدّم حقوقًا يومًا ما؟"
     },
     "reading": {
       "title": "A Right for Something That Might Not Feel Anything",
@@ -15519,15 +15641,15 @@
       "prompts": [
         {
           "en": "What does it cost—in money, time, or effort—to protect your privacy online?",
-          "ar": ""
+          "ar": "ما الذي تتطلّبه حماية خصوصيتك على الإنترنت من مال أو وقت أو جهد؟"
         },
         {
           "en": "Can a service be called “free” if users pay with personal data?",
-          "ar": ""
+          "ar": "هل يمكن اعتبار خدمة ما مجانية إذا كان مستخدموها يدفعون مقابلها ببياناتهم الشخصية؟"
         },
         {
           "en": "Do people with more money or technical knowledge have more control over their digital lives?",
-          "ar": ""
+          "ar": "هل يتحكّم من يملكون مالًا أكثر أو معرفة تقنية أكبر في حياتهم الرقمية بدرجة أكبر؟"
         }
       ],
       "quickVote": {
@@ -15536,20 +15658,21 @@
           {
             "id": "A",
             "text": "Yes. Meaningful privacy increasingly depends on resources many people do not have.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، تتطلّب الخصوصية الفعلية موارد لا يملكها كثيرون، ويزداد اعتمادها عليها."
           },
           {
             "id": "B",
             "text": "Partly. Some privacy protections are unequal, but privacy can also be protected by good defaults and rules.",
-            "textAr": "Partly. Some privacy protections are unequal, but privacy can also be protected by good defaults and rules."
+            "textAr": "إلى حدّ ما. تتفاوت مستويات الحماية، لكن الإعدادات الافتراضية والقواعد الجيّدة يمكنها أيضًا حماية الخصوصية."
           },
           {
             "id": "C",
             "text": "No. Calling privacy a luxury exaggerates the problem.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، فوصف الخصوصية بالرفاهية يبالغ في حجم المشكلة."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل تتحوّل الخصوصية إلى رفاهية؟"
     },
     "reading": {
       "title": "Paying for Privacy Without Seeing the Price",
@@ -16003,15 +16126,15 @@
       "prompts": [
         {
           "en": "Is all advertising a form of manipulation?",
-          "ar": ""
+          "ar": "هل كل إعلان شكل من أشكال التلاعب؟"
         },
         {
           "en": "Can someone manipulate you while telling you the truth?",
-          "ar": ""
+          "ar": "هل يمكن أن يتلاعب بك شخص وهو يقول لك الحقيقة؟"
         },
         {
           "en": "Does influence become wrong when the influencer understands your weaknesses better than you do?",
-          "ar": ""
+          "ar": "هل يصبح التأثير غير مقبول عندما يفهم من يؤثّر عليك نقاط ضعفك أفضل مما تفهمها أنت؟"
         }
       ],
       "quickVote": {
@@ -16020,20 +16143,21 @@
           {
             "id": "A",
             "text": "The boundary is mainly about deception.",
-            "textAr": "The boundary is mainly about deception."
+            "textAr": "يكمن الحدّ الفاصل أساسًا في الخداع."
           },
           {
             "id": "B",
             "text": "The boundary is broader: pressure, hidden design, and exploitation can also matter.",
-            "textAr": "The boundary is broader: pressure, hidden design, and exploitation can also matter."
+            "textAr": "الحدّ الفاصل أوسع من ذلك، فالضغط والتصميم الخفي والاستغلال عوامل مهمّة أيضًا."
           },
           {
             "id": "C",
             "text": "There is no clear boundary; persuasion and manipulation exist on a continuum.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا يوجد حدّ واضح، فالإقناع والتلاعب يقعان على طيف متّصل."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "متى يتحوّل الإقناع إلى تلاعب؟"
     },
     "reading": {
       "title": "Influence Is Everywhere—But Not All Influence Is the Same",
@@ -16489,15 +16613,15 @@
       "prompts": [
         {
           "en": "If you did not need a job for money, would you still choose to work?",
-          "ar": ""
+          "ar": "لو لم تكن بحاجة إلى وظيفة لكسب المال، فهل ستختار العمل مع ذلك؟"
         },
         {
           "en": "Which functions does paid work provide besides income?",
-          "ar": ""
+          "ar": "ما الأدوار التي يؤدّيها العمل المأجور إلى جانب توفير الدخل؟"
         },
         {
           "en": "Would a society with much less necessary work become more creative, more unequal, or both?",
-          "ar": ""
+          "ar": "هل سيصبح المجتمع أكثر إبداعًا أم أقلّ مساواة أم كليهما إذا قلّت كثيرًا حاجته إلى العمل؟"
         }
       ],
       "quickVote": {
@@ -16506,20 +16630,21 @@
           {
             "id": "A",
             "text": "Yes. People could reorganise life around care, learning, creativity, and community.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، يمكن للناس إعادة تنظيم حياتهم حول الرعاية والتعلّم والإبداع والمشاركة المجتمعية."
           },
           {
             "id": "B",
             "text": "Possibly, but only if income, status, and essential work were redesigned successfully.",
-            "textAr": "Possibly, but only if income, status, and essential work were redesigned successfully."
+            "textAr": "ربما، لكن بشرط أن ننجح في إعادة تنظيم مصادر الدخل والمكانة الاجتماعية والأعمال الأساسية."
           },
           {
             "id": "C",
             "text": "No. Paid work is too central to economic coordination and social life.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، فالعمل المأجور ركيزة أساسية للتنسيق الاقتصادي والحياة الاجتماعية."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يستطيع المجتمع أن يعمل إذا لم تعد الغالبية بحاجة إلى العمل؟"
     },
     "reading": {
       "title": "What Happens When Work Stops Being Necessary?",
@@ -16974,15 +17099,15 @@
       "prompts": [
         {
           "en": "What makes a photograph, song, or message feel authentic?",
-          "ar": ""
+          "ar": "ما الذي يجعل صورةً أو أغنيةً أو رسالةً تبدو أصيلة؟"
         },
         {
           "en": "Does authenticity depend on who made something, how it was made, or whether it is truthful?",
-          "ar": ""
+          "ar": "هل تتوقّف الأصالة على من صنع الشيء أم طريقة صنعه أم صدقه؟"
         },
         {
           "en": "Would you value a handmade object more if machine-made copies became almost perfect?",
-          "ar": ""
+          "ar": "هل ستقدّر شيئًا مصنوعًا يدويًا أكثر إذا أصبحت النسخ المصنّعة آليًا شبه مثالية؟"
         }
       ],
       "quickVote": {
@@ -16991,20 +17116,21 @@
           {
             "id": "A",
             "text": "AI will make human-authored authenticity more valuable.",
-            "textAr": "AI will make human-authored authenticity more valuable."
+            "textAr": "سيزيد الذكاء الاصطناعي قيمة الأصالة في الأعمال التي يبدعها البشر."
           },
           {
             "id": "B",
             "text": "AI will weaken the meaning of authenticity because origins will become harder to verify.",
-            "textAr": "AI will weaken the meaning of authenticity because origins will become harder to verify."
+            "textAr": "سيضعف الذكاء الاصطناعي معنى الأصالة لأن التحقّق من مصدر العمل سيزداد صعوبة."
           },
           {
             "id": "C",
             "text": "Both can happen at once: authenticity may become more valuable precisely because it is harder to prove.",
-            "textAr": "Both can happen at once: authenticity may become more valuable precisely because it is harder to prove."
+            "textAr": "قد يحدث الأمران معًا، فقد تزداد قيمة الأصالة تحديدًا لأن إثباتها يصبح أصعب."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل سيجعل الذكاء الاصطناعي الأصالة أكثر قيمة أم يفقدها معناها؟"
     },
     "reading": {
       "title": "When “Real” Becomes a Feature",
@@ -17464,15 +17590,15 @@
       "prompts": [
         {
           "en": "Would you rather choose from three excellent options or fifty reasonable ones?",
-          "ar": ""
+          "ar": "هل تفضّل الاختيار من ثلاثة خيارات ممتازة أم من خمسين خيارًا مقبولًا؟"
         },
         {
           "en": "When does choice feel empowering, and when does it become exhausting?",
-          "ar": ""
+          "ar": "متى يمنحك الاختيار قدرة أكبر على التحكّم، ومتى يصبح مرهقًا؟"
         },
         {
           "en": "Should a good service show every possible option or help you narrow them down?",
-          "ar": ""
+          "ar": "هل ينبغي للخدمة الجيّدة أن تعرض كل الخيارات الممكنة أم تساعدك على تضييق نطاقها؟"
         }
       ],
       "quickVote": {
@@ -17481,20 +17607,21 @@
           {
             "id": "A",
             "text": "More choice is generally better because it protects autonomy.",
-            "textAr": "More choice is generally better because it protects autonomy."
+            "textAr": "زيادة الخيارات أفضل في العادة لأنها تحمي حرية الاختيار."
           },
           {
             "id": "B",
             "text": "More choice helps only up to a point; context determines when it becomes a burden.",
-            "textAr": "More choice helps only up to a point; context determines when it becomes a burden."
+            "textAr": "تفيد زيادة الخيارات إلى حدّ معيّن، ويحدّد السياق متى تصبح عبئًا."
           },
           {
             "id": "C",
             "text": "Fewer well-designed choices are usually better.",
-            "textAr": "Fewer well-designed choices are usually better."
+            "textAr": "غالبًا ما تكون الخيارات القليلة المدروسة أفضل."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل من الأفضل دائمًا أن نتيح للناس خيارات أكثر؟"
     },
     "reading": {
       "title": "The Paradox of Having Everything to Choose From",
@@ -17949,15 +18076,15 @@
       "prompts": [
         {
           "en": "Can someone have interests before they exist?",
-          "ar": ""
+          "ar": "هل يمكن أن تكون لشخص مصالح قبل أن يُولد؟"
         },
         {
           "en": "Should future people have a voice in decisions that will affect them for decades?",
-          "ar": ""
+          "ar": "هل ينبغي أن يكون لأبناء الأجيال المقبلة صوت في القرارات التي ستؤثّر فيهم لعقود؟"
         },
         {
           "en": "Which present-day decisions create consequences that future generations cannot easily reverse?",
-          "ar": ""
+          "ar": "ما القرارات التي نتّخذها اليوم وتترتّب عليها آثار يصعب على الأجيال المقبلة عكسها؟"
         }
       ],
       "quickVote": {
@@ -17966,20 +18093,21 @@
           {
             "id": "A",
             "text": "We have strong obligations to protect the basic interests of future generations.",
-            "textAr": "We have strong obligations to protect the basic interests of future generations."
+            "textAr": "علينا واجب كبير في حماية المصالح الأساسية للأجيال المقبلة."
           },
           {
             "id": "B",
             "text": "We have obligations, but they must be balanced against urgent needs of people alive today.",
-            "textAr": "We have obligations, but they must be balanced against urgent needs of people alive today."
+            "textAr": "علينا واجبات تجاههم، لكن ينبغي موازنتها مع الاحتياجات الملحّة لمن يعيشون اليوم."
           },
           {
             "id": "C",
             "text": "Our obligations should be limited because future preferences and circumstances are too uncertain.",
-            "textAr": "Our obligations should be limited because future preferences and circumstances are too uncertain."
+            "textAr": "ينبغي أن تظلّ واجباتنا محدودة لأن تفضيلات الأجيال المقبلة وظروفها غير مؤكّدة إلى حدّ كبير."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "ما واجبنا تجاه من لم يولدوا بعد؟"
     },
     "reading": {
       "title": "Decisions With Stakeholders Who Cannot Speak",
@@ -18434,15 +18562,15 @@
       "prompts": [
         {
           "en": "Can two accurate reports of the same event create different impressions?",
-          "ar": ""
+          "ar": "هل يمكن لتقريرين دقيقين عن الحدث نفسه أن يتركا انطباعين مختلفين؟"
         },
         {
           "en": "Is choosing which facts to include already a form of bias?",
-          "ar": ""
+          "ar": "هل يُعدّ اختيار الحقائق التي تُذكر في التقرير شكلًا من أشكال التحيّز في حدّ ذاته؟"
         },
         {
           "en": "What is the difference between neutrality, impartiality, objectivity, and balance?",
-          "ar": ""
+          "ar": "ما الفرق بين الحياد وعدم التحيّز والموضوعية والتوازن؟"
         }
       ],
       "quickVote": {
@@ -18451,20 +18579,21 @@
           {
             "id": "A",
             "text": "Yes. Careful reporting can be completely neutral.",
-            "textAr": "نعم، بكل تأكيد وبسهولة"
+            "textAr": "نعم، فالتغطية الدقيقة يمكن أن تكون محايدة تمامًا."
           },
           {
             "id": "B",
             "text": "Complete neutrality may be impossible, but strong methods can still produce meaningful impartiality.",
-            "textAr": "Complete neutrality may be impossible, but strong methods can still produce meaningful impartiality."
+            "textAr": "قد يستحيل الحياد التام، لكن الأساليب الصارمة يمكن أن تحقّق قدرًا معتبرًا من عدم التحيّز."
           },
           {
             "id": "C",
             "text": "No. Every act of selection and framing makes information fundamentally subjective.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "لا، فكل اختيار للمعلومات وطريقة عرضها يجعلها خاضعة في جوهرها لوجهة نظر."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يمكن للمعلومات أن تكون محايدة تمامًا؟"
     },
     "reading": {
       "title": "Facts Do Not Arrive Already Edited",
@@ -18914,15 +19043,15 @@
       "prompts": [
         {
           "en": "What invention has improved human life most clearly?",
-          "ar": ""
+          "ar": "ما الاختراع الذي حسّن حياة البشر بأوضح صورة؟"
         },
         {
           "en": "Can a technology be successful if it raises productivity but reduces well-being?",
-          "ar": ""
+          "ar": "هل تُعدّ التقنية ناجحة إذا زادت الإنتاجية لكنها تسبّبت في تراجع رفاه الناس؟"
         },
         {
           "en": "Who should decide what counts as “progress”?",
-          "ar": ""
+          "ar": "من ينبغي أن يقرّر ما يُعدّ تقدّمًا؟"
         }
       ],
       "quickVote": {
@@ -18931,20 +19060,21 @@
           {
             "id": "A",
             "text": "Technological progress usually produces human progress over time.",
-            "textAr": "Technological progress usually produces human progress over time."
+            "textAr": "غالبًا ما يقود التقدّم التكنولوجي إلى تقدّم البشرية بمرور الوقت."
           },
           {
             "id": "B",
             "text": "Technology creates capabilities; whether they become human progress depends on institutions and distribution.",
-            "textAr": "Technology creates capabilities; whether they become human progress depends on institutions and distribution."
+            "textAr": "تتيح التكنولوجيا قدرات جديدة، وتحويلها إلى تقدّم بشري يتوقّف على المؤسّسات وكيفية توزيع هذه القدرات."
           },
           {
             "id": "C",
             "text": "The idea of technological progress is too narrow to tell us whether humanity is progressing.",
-            "textAr": "لا، غير ممكن على الإطلاق"
+            "textAr": "مفهوم التقدّم التكنولوجي أضيق من أن يبيّن ما إذا كانت البشرية تتقدّم."
           }
         ]
-      }
+      },
+      "bigQuestionAr": "هل يعني التقدّم التكنولوجي بالضرورة تقدّم البشرية؟"
     },
     "reading": {
       "title": "A Better Tool Is Not Automatically a Better World",

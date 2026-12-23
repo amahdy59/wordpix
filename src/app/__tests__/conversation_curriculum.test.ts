@@ -42,9 +42,13 @@ describe("Conversation & Debate (B1–C2) Curriculum", () => {
     CONVERSATION_UNITS.forEach((unit) => {
       // 1. Warm-up
       expect(unit.warmup.bigQuestion).toBeTruthy();
-      expect(unit.warmup.bigQuestionAr).not.toBe(unit.warmup.bigQuestion);
+      expect(unit.warmup.bigQuestionAr, unit.id).toMatch(/\p{Script=Arabic}/u);
       expect(unit.warmup.prompts.length).toBeGreaterThanOrEqual(2);
       expect(unit.warmup.quickVote.options.length).toBeGreaterThanOrEqual(2);
+      for (const prompt of unit.warmup.prompts)
+        expect(prompt.ar, `${unit.id}: ${prompt.en}`).toMatch(/\p{Script=Arabic}/u);
+      for (const option of unit.warmup.quickVote.options)
+        expect(option.textAr, `${unit.id}: ${option.text}`).toMatch(/\p{Script=Arabic}/u);
 
       // 2. Read & Understand
       expect(unit.reading.paragraphs.length).toBeGreaterThanOrEqual(3);

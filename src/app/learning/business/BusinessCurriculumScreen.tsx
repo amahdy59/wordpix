@@ -20,7 +20,7 @@ import {
   type BusinessCefrLevel,
   type BusinessUnitProgress,
 } from "./businessTypes";
-import { resolveAssetUrl } from "../../../utils/assetUrl";
+import { resolveSpecialistAssetUrl } from "../shared/reviewedSpecialistMedia";
 import { Button, CurriculumHeroHeader, CurriculumTopicCard } from "../../shared";
 import { BrowsingArtwork } from "../../shared/BrowsingArtwork";
 
@@ -154,7 +154,9 @@ export function BusinessCurriculumScreen({ dispatch }: Props) {
             <BrowsingArtwork
               unitId={continueUnit.id}
               imageSrc={
-                continueUnit.heroImageSrc ? resolveAssetUrl(continueUnit.heroImageSrc) : undefined
+                continueUnit.heroImageSrc
+                  ? resolveSpecialistAssetUrl(continueUnit.heroImageSrc)
+                  : undefined
               }
               className="size-full rounded-none"
               eager
@@ -287,7 +289,9 @@ export function BusinessCurriculumScreen({ dispatch }: Props) {
                   isMastered={isMastered}
                   eyebrow={unit.tags?.[0]}
                   title={unit.title}
-                  imageSrc={unit.heroImageSrc ? resolveAssetUrl(unit.heroImageSrc) : undefined}
+                  imageSrc={
+                    unit.heroImageSrc ? resolveSpecialistAssetUrl(unit.heroImageSrc) : undefined
+                  }
                   fallbackIcon={<Briefcase className="size-10" aria-hidden />}
                   priority={unit.unitNumber <= 3}
                   tooltipText={tooltipText}

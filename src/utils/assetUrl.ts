@@ -16,7 +16,7 @@ const LOCAL_ASSET_OVERRIDES = new Set(localAssetOverrides);
  * Left alone: absolute URLs (a CDN, a data: URI) and paths that already carry
  * the base, so calling this twice is safe.
  */
-const DEFAULT_CDN_BASE = "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev";
+const DEFAULT_CDN_BASE = "https://wordpix-media.creativemahdy.space";
 const PUBLIC_ASSET_BASE_URL = (
   import.meta.env?.VITE_ASSET_BASE_URL ?? (import.meta.env?.MODE === "test" ? "" : DEFAULT_CDN_BASE)
 ).replace(/\/+$/, "");

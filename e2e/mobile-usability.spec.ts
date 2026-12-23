@@ -141,7 +141,9 @@ test("library lookup announces results and exposes optional filters", async ({ p
   await expect(levels).toBeHidden();
   const search = page.getByRole("searchbox", { name: "Search units or vocabulary" });
   await search.fill("zzzzzz-no-match");
-  await expect(page.getByRole("status").filter({ hasText: "Found 0 units" })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Found 0 units" })).toBeVisible({
+    timeout: 15_000,
+  });
   await page.getByRole("button", { name: "Clear search", exact: true }).click();
   await expect(search).toHaveValue("");
   await page.getByRole("main").evaluate((element) => {

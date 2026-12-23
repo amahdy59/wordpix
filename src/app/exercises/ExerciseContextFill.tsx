@@ -55,8 +55,8 @@ export const ExerciseContextFill = memo(function ExerciseContextFill({
     return shuffleArray([currentTargetWord, ...shuffleArray(otherWords).slice(0, 3)]);
   }, [currentTargetWord, words]);
   const authoredSentence = useMemo(
-    () => getAuthoredSentence(currentTargetWord.id),
-    [currentTargetWord.id]
+    () => getAuthoredSentence(currentTargetWord.id, currentTargetWord.topic ?? lessonId),
+    [currentTargetWord.id, currentTargetWord.topic, lessonId]
   );
   const answerSentence = useMemo(
     () => authoredSentence?.full ?? getRichSentence(currentTargetWord, usage).full,

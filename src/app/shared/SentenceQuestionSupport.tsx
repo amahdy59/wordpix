@@ -11,8 +11,7 @@ import { Button } from "./Button";
 import { useLessonSession } from "./LessonSessionContext";
 import { MediaFrame } from "./MediaFrame";
 import { ImageReportButton } from "./ImageReportButton";
-import { isReviewedImageHeld } from "../content/reviewedImageHolds";
-import { hasReviewedQuestionVisual } from "../content/reviewedQuestionVisuals";
+import { getSentenceVocabularyFallback } from "../content/reviewedQuestionVisuals";
 
 export function ScenePlaceholder({ clue, className = "" }: { clue?: string; className?: string }) {
   const { t } = useI18n();
@@ -223,19 +222,9 @@ export function SentenceQuestionSupport({
     setFailedImages(new Set());
   }
 
-  const fallbackMedia: PilotSentenceMedia | undefined =
-    media?.fallbackToVocabulary !== false &&
-    !hasReviewedQuestionVisual(word.id, sentence, lessonId) &&
-    word.img &&
-    !failedImages.has(word.img) &&
-    !isReviewedImageHeld("sentence", word.id, sentence, word.img)
-      ? {
-          imagePath: word.img,
-          imageAlt:
-            word.description && word.description !== PLACEHOLDER_DESCRIPTION
-              ? word.description
-              : word.label,
-        }
+  const fallbackMedia =
+    word.img && !failedImages.has(word.img)
+      ? getSentenceVocabularyFallback(word, sentence, media, lessonId)
       : undefined;
 
   const activeMedia =

@@ -149,7 +149,7 @@ export const VocabSidebar = memo(function VocabSidebar({
             mastery
           ) as MasteryLevel;
           const badge = MASTERY_BADGES[levelNum as MasteryLevel];
-          const authored = getAuthoredWord(word.id);
+          const authored = getAuthoredWord(word.id, word.topic);
           const arabic = authored?.arabic ?? word.arabicTranslation;
 
           return (

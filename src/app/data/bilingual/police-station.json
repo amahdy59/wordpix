@@ -1,6 +1,6 @@
 {
   "police-officer": {
-    "definition": "A person outside the police who enforces rules and preserves order within a group or classroom.",
+    "definition": "A sworn law-enforcement officer who enforces laws and maintains public safety.",
     "arabicTranslation": "ضابط شرطة"
   },
   "detective": {
@@ -50,8 +50,8 @@
     "arabicTranslation": "أصفاد"
   },
   "radio": {
-    "definition": "To transmit messages via radio waves.",
-    "arabicTranslation": "إذاعة"
+    "definition": "A portable two-way transceiver used by police officers to communicate with dispatch.",
+    "arabicTranslation": "جهاز لاسلكي للشرطة"
   },
   "flashlight": {
     "definition": "A small battery-powered light.",
@@ -62,8 +62,8 @@
     "arabicTranslation": "عصا شرطة"
   },
   "vest": {
-    "definition": "A collarless men's undergarment for the upper part of the body.",
-    "arabicTranslation": "سترة بلا أكمام"
+    "definition": "A protective body-armor or utility garment worn over a police uniform.",
+    "arabicTranslation": "سترة واقية للشرطة"
   },
   "body-camera": {
     "definition": "A small wearable camera used to record events from an officer's viewpoint.",
@@ -95,7 +95,7 @@
     "arabicTranslation": "مروحية"
   },
   "van": {
-    "definition": "(Great Britain) a closed railroad car that carries baggage or freight.",
+    "definition": "A boxy utility motor vehicle used to transport police personnel or equipment.",
     "arabicTranslation": "شاحنة صغيرة"
   },
   "bicycle": {
@@ -170,7 +170,7 @@
     "arabicTranslation": "غرفة تدريب"
   },
   "report": {
-    "definition": "A written evaluation of a student's scholarship and deportment.",
+    "definition": "An official written record documenting an incident, complaint, or investigation.",
     "arabicTranslation": "تقرير"
   },
   "warrant": {
@@ -192,7 +192,7 @@
   },
   "case-file": {
     "definition": "A group of records about one legal matter, stored together for people to consult and assess.",
-    "arabicTranslation": "ملف غلاف"
+    "arabicTranslation": "ملف قضية"
   },
   "id-card": {
     "definition": "A card containing information used to identify an authorized person.",
@@ -238,8 +238,9 @@
     "arabicTranslation": "حاجز"
   },
   "cone": {
-    "definition": "A visual receptor cell in the retina that is sensitive to bright light and to color.",
-    "arabicTranslation": "قُمع"
+    "definition": "A bright cone-shaped marker placed on roads or near checkpoints to direct traffic.",
+    "exampleUsage": "The officer placed orange traffic cones beside the closed lane.",
+    "arabicTranslation": "قُمع مروري"
   },
   "caution-tape": {
     "definition": "Bright tape used to mark an unsafe area.",
@@ -250,7 +251,7 @@
     "arabicTranslation": "كاميرا"
   },
   "alarm": {
-    "definition": "To fill with apprehension or alarm.",
+    "definition": "A warning signal or device that alerts personnel to an emergency or intrusion.",
     "arabicTranslation": "إنذار"
   }
 }

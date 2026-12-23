@@ -1,17 +1,28 @@
-import holds from "./reviewedImageHolds.json";
-import { resolveAssetUrl } from "../../utils/assetUrl";
+import shard0 from "../generated/reviewedImageHoldsRuntime-0.json";
+import { expandReviewRuntimeString, reviewedImageSourceKey } from "./reviewedImageSourceKey";
+import type { QuestionImageMedia } from "../shared/QuestionImage";
 
-export function reviewedImageSourceKey(path: string): string {
-  return resolveAssetUrl(path)
-    .replace(/^https:\/\/pub-e84a3f9882a141ac9f33296bbad85e2a\.r2\.dev\//, "")
-    .replace(/^\/wordpix\//, "")
-    .replace(/^\.?\//, "");
+export { reviewedImageSourceKey };
+
+interface HeldRow {
+  lessonId: string;
+  sourceKey: string;
 }
 
-const byContext = new Map<string, typeof holds>();
-for (const row of holds) {
-  const key = JSON.stringify([row.kind, row.wordId, row.text]);
-  byContext.set(key, [...(byContext.get(key) ?? []), row]);
+const byContext = new Map<string, HeldRow[]>();
+for (const shard of [shard0]) {
+  const { strings, rows } = shard;
+  for (const [kindCode, lessonIdx, wordIdx, textIdx, sourceIdx] of rows) {
+    const kind = kindCode === 1 ? "usage-scene" : "sentence";
+    const key = JSON.stringify([kind, strings[wordIdx], strings[textIdx]]);
+    const entry = {
+      lessonId: strings[lessonIdx],
+      sourceKey: expandReviewRuntimeString(strings[sourceIdx]),
+    };
+    const list = byContext.get(key);
+    if (list) list.push(entry);
+    else byContext.set(key, [entry]);
+  }
 }
 
 /** Display-only holds are pinned to the text, source object and lesson context. */
@@ -28,4 +39,21 @@ export function isReviewedImageHeld(
       (!lessonId || row.lessonId === lessonId) &&
       row.sourceKey === reviewedImageSourceKey(imagePath)
   );
+}
+
+/** A scene's responsive alternatives and load-error fallbacks need the same
+ * exact-context rejection checks as its primary picture. */
+export function filterHeldSceneAlternatives(
+  media: QuestionImageMedia,
+  lessonId: string,
+  sceneId: string,
+  scenario: string
+): QuestionImageMedia {
+  const allowed = (path: string) =>
+    !isReviewedImageHeld("usage-scene", sceneId, scenario, path, lessonId);
+  return {
+    ...media,
+    imageFallbacks: media.imageFallbacks?.filter((item) => allowed(item.imagePath)),
+    responsiveSources: media.responsiveSources?.filter((item) => allowed(item.url)),
+  };
 }

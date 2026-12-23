@@ -630,7 +630,7 @@ export const entries: Record<string, LexiconEntry> = {
       {
         context: "Athletic Power",
         en: "In javelin and discus competitions, athletes use their entire core to throw for distance.",
-        ar: "فِي مُسَابَقَاتِ الرِّمَاحِ، يَسْتَخْدِمُ الرِّيَاضِيُّونَ جَسَدَهُمْ بِالكkeyَامِلِ لِلرَّمْيِ لِمَسَافَاتٍ بَعِيدَةٍ.",
+        ar: "فِي مُسَابَقَاتِ الرِّمَاحِ، يَسْتَخْدِمُ الرِّيَاضِيُّونَ جَسَدَهُمْ بِالكَامِلِ لِلرَّمْيِ لِمَسَافَاتٍ بَعِيدَةٍ.",
       },
     ],
     exampleSentence: "The defender took the throw-in, launching the ball with both hands overhead.",

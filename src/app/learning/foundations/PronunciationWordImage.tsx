@@ -9,9 +9,10 @@ export function PronunciationWordImage({
   item: FigmaPronunciationImage;
   className: string;
 }) {
-  const src = resolveAssetUrl(pronunciationImagePath(item.imageRef));
+  const imagePath = pronunciationImagePath(item.imageRef);
+  const src = imagePath ? resolveAssetUrl(imagePath) : "";
   const [failedSource, setFailedSource] = useState<string | null>(null);
-  return failedSource === src ? (
+  return !src || failedSource === src ? (
     <span
       className={`${className} flex items-center justify-center bg-muted text-foreground`}
       lang="en"

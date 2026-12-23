@@ -546,7 +546,7 @@ export function getRichSentence(
       words: ["Please", "sit", "down"],
     };
   }
-  const authoredSentence = getAuthoredSentence(word.id);
+  const authoredSentence = getAuthoredSentence(word.id, word.topic);
   const curatedSentence = RICH_CONTEXT_SENTENCES[word.id];
   const lessonContextSentences = findLessonContextSentences(word, usage);
   const filterCandidate = (

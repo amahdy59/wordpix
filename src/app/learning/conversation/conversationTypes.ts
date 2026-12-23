@@ -22,6 +22,7 @@ export const languageBankItemSchema = z.object({
   meaning: z.string(),
   meaningAr: z.string().optional(),
   example: z.string(),
+  exampleAr: z.string().optional(),
   imageDescription: z.string(),
   imageSrc: z.string().optional(),
 });

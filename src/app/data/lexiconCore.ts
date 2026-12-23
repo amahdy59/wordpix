@@ -494,11 +494,11 @@ export function getLexiconEntry(
         {
           context: "Everyday Usage",
           en: ext.exampleEn || `The ${label} is used in daily life.`,
-          ar: ext.exampleAr || `يُسْتَخْدَمُ هَذَا العُنْصُرُ فِي الحَيَاةِ اليَوْمِيَّةِ.`,
+          ar: ext.exampleAr || "",
         },
       ],
       exampleSentence: ext.exampleEn || `The ${label} is used in daily life.`,
-      exampleArabic: ext.exampleAr || `يُسْتَخْدَمُ هَذَا العُنْصُرُ فِي الحَيَاةِ اليَوْمِيَّةِ.`,
+      exampleArabic: ext.exampleAr || "",
     };
   }
 
@@ -521,11 +521,11 @@ export function getLexiconEntry(
       {
         context: "Everyday Usage",
         en: example,
-        ar: `يُسْتَخْدَمُ هَذَا العُنْصُرُ فِي الحَيَاةِ اليَوْمِيَّةِ.`,
+        ar: "",
       },
     ],
     exampleSentence: example,
-    exampleArabic: `يُسْتَخْدَمُ هَذَا العُنْصُرُ فِي الحَيَاةِ اليَوْمِيَّةِ.`,
+    exampleArabic: "",
   };
 }
 

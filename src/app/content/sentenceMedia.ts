@@ -49,7 +49,13 @@ export function resolveSentenceMedia(
   const reviewed = filterReviewedQuestionFallbacks(
     wordId,
     sentence,
-    reviewQuestionVisual(wordId, sentence, selected, usage?.lessonId),
+    reviewQuestionVisual(
+      wordId,
+      sentence,
+      selected,
+      usage?.lessonId,
+      selected === original ? scene?.reviewedOriginalImagePath : undefined
+    ),
     usage?.lessonId
   );
   return isReviewedImageHeld("sentence", wordId, sentence, reviewed?.imagePath, usage?.lessonId)
@@ -73,7 +79,7 @@ function resolveOriginalSentenceMedia(
         ...(exact.imageFallbacks ? { imageFallbacks: exact.imageFallbacks } : {}),
       })
     );
-  const authored = getAuthoredSentence(wordId);
+  const authored = getAuthoredSentence(wordId, usage?.lessonId);
   if (authored?.full === sentence && authored.media) return authored.media;
   const scene = usage?.usage.scenes.find(
     (candidate) =>

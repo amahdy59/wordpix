@@ -1,28 +1,57 @@
 {
-  "version": "0.1.134",
+  "version": "0.1.135",
   "notes": [
-    "See more relevant pictures in reviewed sentence questions, with unrelated images removed from their fallback choices.",
+    "See relevant, accurate pictures across core vocabulary, sentence questions, stories, and specialist courses after a full application-wide visual review.",
+    "Read clearer Arabic translations and topic-accurate definitions and example sentences across units such as Five Senses, Police Station, Costume Shop, Dance Studio, Dental Clinic, Eye Doctor, and Festival.",
+    "Experience faster, more reliable media loading with images served through the dedicated WordPix media domain.",
     "Follow your progress by round in unit practice, with clearer answer choices and a fresh selection when you retry.",
     "Keep lesson titles and goals readable at larger text sizes, use lesson options with the keyboard, and see Business completion only when it is saved.",
     "See more of your lesson on phones with compact headers, direct access to language support and activities, and buttons that accommodate longer labels.",
     "Find your next lesson and reviews together, browse a clearer learning map and practice hub, and use a simpler start and profile.",
     "Explore illustrated skill categories and larger topic pictures, read vocabulary details on clear surfaces, and use more readable answer choices and feedback.",
-    "Move through specialist lessons with clearer stage navigation, compact reading and speaking guidance, and easier question navigation on phones.",
-    "Read course names, Library headings, and Home lesson actions more easily when the page is enlarged.",
-    "Read authored English lesson prompts with clearer text direction in the Arabic interface."
+    "Move through specialist lessons with clearer stage navigation, compact reading and speaking guidance, and easier question navigation on phones."
   ],
   "notesAr": [
-    "شاهد صورًا أنسب في أسئلة الجمل التي تمت مراجعتها، مع إزالة الصور غير المرتبطة من خيارات الصور البديلة.",
+    "شاهد صورًا مناسبة ودقيقة عبر المفردات الأساسية وأسئلة الجمل والقصص والدورات المتخصصة بعد مراجعة بصرية شاملة على مستوى التطبيق.",
+    "اقرأ ترجمات عربية أوضح وتعريفات وأمثلة متوافقة مع موضوع كل وحدة، بما في ذلك وحدات الحواس الخمس ومركز الشرطة ومتجر الأزياء واستوديو الرقص وعيادة الأسنان وطبيب العيون والمهرجان.",
+    "استمتع بتحميل أسرع وأكثر موثوقية للصور عبر نطاق الوسائط المخصص لتطبيق WordPix.",
     "تابع تقدّمك في تدريبات الوحدة جولةً بجولة، مع خيارات إجابة أوضح وإلغاء التحديد السابق عند إعادة المحاولة.",
     "اقرأ عناوين الدروس وأهدافها عند تكبير النص، واستخدم خيارات الدرس بلوحة المفاتيح، وشاهد حالة إكمال دروس الإنجليزية المهنية بعد حفظها.",
     "شاهد مساحة أكبر من الدرس على الهاتف بفضل العناوين المدمجة والوصول المباشر إلى دعم اللغة والأنشطة، مع أزرار تتّسع للنصوص الطويلة.",
     "اعثر على درسك التالي والمراجعات معاً، وتصفّح خريطة تعلّم وتدريبات أوضح، واستفد من بداية وملف شخصي أبسط.",
     "استكشف فئات المهارات المصوّرة وصور الموضوعات الأكبر، واقرأ تفاصيل المفردات على خلفيات واضحة، واستفد من خيارات إجابة وملاحظات أسهل للقراءة.",
-    "تنقّل بين دروس المسارات المتخصصة بخطوات أوضح، وإرشادات قراءة وتحدّث أكثر اختصارًا، وتنقّل أسهل بين الأسئلة على الهاتف.",
-    "اقرأ أسماء الدورات وعناوين المكتبة وإجراءات الدرس في الرئيسية بسهولة أكبر عند تكبير الصفحة.",
-    "اقرأ نصوص الدروس الإنجليزية باتجاه أوضح عند استخدام الواجهة العربية."
+    "تنقّل بين دروس المسارات المتخصصة بخطوات أوضح، وإرشادات قراءة وتحدّث أكثر اختصارًا، وتنقّل أسهل بين الأسئلة على الهاتف."
   ],
   "releases": [
+    {
+      "id": "0.1.135",
+      "version": "0.1.135",
+      "date": "2026-12-23",
+      "title": {
+        "en": "Full image audit and bilingual fixes",
+        "ar": "المراجعة البصرية الشاملة وتصحيحات المحتوى العربي"
+      },
+      "changes": [
+        {
+          "id": "full-image-audit-fixes",
+          "category": "fixed",
+          "en": "Replaced or removed mismatched visuals, off-topic fallback images, and answer-revealing question illustrations across all core and specialist units.",
+          "ar": "استبدال أو إزالة الصور غير المتطابقة والصور البديلة غير المرتبطة والصور التي تكشف الإجابة في جميع الوحدات الأساسية والمسارات المتخصصة."
+        },
+        {
+          "id": "custom-media-domain-and-mapping",
+          "category": "improved",
+          "en": "Mapped additional clean course visuals from the media catalog to unillustrated questions and served media from the custom WordPix media domain.",
+          "ar": "ربط صور مناسبة ومُراجَعة من مكتبة الوسائط بأسئلة كانت بدون صورة، وتقديم الصور عبر نطاق الوسائط المخصص لتطبيق WordPix."
+        },
+        {
+          "id": "bilingual-domain-definitions",
+          "category": "fixed",
+          "en": "Corrected Arabic glosses and topic-specific definitions and examples across multiple units where unrelated word senses appeared.",
+          "ar": "تصحيح الترجمات العربية والتعريفات والأمثلة المرتبطة بسياق كل وحدة عندما ظهرت معانٍ غير متطابقة."
+        }
+      ]
+    },
     {
       "id": "0.1.134",
       "version": "0.1.134",

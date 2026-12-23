@@ -7,6 +7,7 @@ import { useI18n } from "../context/I18nContext";
 import { ImageOff } from "lucide-react";
 import { PLACEHOLDER_DESCRIPTION } from "../data/placeholderDescription";
 import { getTopicTokens } from "../../styles/topicTokens";
+import { isReviewedVocabularyHeld } from "../content/reviewedVocabularyHolds";
 
 export type ImageAltMode = "learning" | "assessment" | "decorative";
 export type ImageSizePreset = "thumb" | "card" | "hero";
@@ -199,13 +200,14 @@ export const WordImage = memo(function WordImage({
     retryToken > 0 ? `${url}${url.includes("?") ? "&" : "?"}retry=${retryToken}` : url;
 
   const altText = getImageAltText(word, altMode, optionIndex, checked);
+  const heldByVisualReview = isReviewedVocabularyHeld(word.topic, word.id, word.img);
 
   // React 18 does not type the camelCase form, and the component accepted this
   // prop while never forwarding it — every caller asking for a priority hint
   // was silently ignored.
   const priorityAttr = { fetchpriority: fetchPriority } as Record<string, string>;
 
-  if ((failed || !word.img.trim()) && altMode !== "decorative") {
+  if ((failed || !word.img.trim() || heldByVisualReview) && altMode !== "decorative") {
     const clue =
       word.description.trim() && word.description !== PLACEHOLDER_DESCRIPTION
         ? word.description
@@ -230,12 +232,16 @@ export const WordImage = memo(function WordImage({
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <img
       {...priorityAttr}
-      src={failed ? fallback : withRetryParam(optimizedUrl)}
+      src={failed || heldByVisualReview ? fallback : withRetryParam(optimizedUrl)}
       // Suppressed while retrying: srcSet candidates would otherwise win over
       // the cache-busted src and keep requesting the same failing URL.
-      srcSet={failed || retryToken > 0 ? undefined : srcSet}
-      alt={failed && altMode !== "decorative" ? `${placeholderLabel}. ${altText}` : altText}
-      className={`${className ? className + " object-center" : "object-center"} motion-safe:transition-opacity motion-safe:duration-200 ${isLoaded || failed ? "opacity-100" : "opacity-0"}`}
+      srcSet={failed || heldByVisualReview || retryToken > 0 ? undefined : srcSet}
+      alt={
+        (failed || heldByVisualReview) && altMode !== "decorative"
+          ? `${placeholderLabel}. ${altText}`
+          : altText
+      }
+      className={`${className ? className + " object-center" : "object-center"} motion-safe:transition-opacity motion-safe:duration-200 ${isLoaded || failed || heldByVisualReview ? "opacity-100" : "opacity-0"}`}
       style={{ objectPosition: objectPosition ?? imageObjectPosition(word) }}
       loading={loading}
       decoding={decoding}

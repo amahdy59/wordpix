@@ -1,6 +1,7 @@
 import React, { memo, useRef, useEffect, useMemo, useState, useCallback } from "react";
 import { getSuppliedSceneMedia } from "../content/suppliedMedia";
-import { isReviewedImageHeld } from "../content/reviewedImageHolds";
+import { filterHeldSceneAlternatives, isReviewedImageHeld } from "../content/reviewedImageHolds";
+import { isReviewedVocabularyHeld } from "../content/reviewedVocabularyHolds";
 import type { Action } from "../types";
 import type { VocabularyItem } from "../data/lessons";
 import { resolveGroup } from "../data/courseCatalog";
@@ -152,7 +153,10 @@ export const ExerciseStory = memo(function ExerciseStory({
     return map;
   }, [words]);
 
-  const heroImage = resolveAssetUrl(words[0]?.img || "./word-images/bed.webp");
+  const heroWord = words.find(
+    (item) => item?.img && !isReviewedVocabularyHeld(item.topic, item.id, item.img)
+  );
+  const heroImage = resolveAssetUrl(heroWord?.img || "./word-images/bed.webp");
 
   const handlePlayWord = (wordLabel: string, wordId?: string) => {
     if (wordId) setActiveWordId(wordId);
@@ -696,13 +700,22 @@ export const ExerciseStory = memo(function ExerciseStory({
                   >
                     {/* Immersive background media occupying the entire card */}
                     <div className="absolute inset-0 size-full overflow-hidden bg-muted">
-                      <img
-                        src={resolveAssetUrl(item.img)}
-                        alt=""
-                        aria-hidden="true"
-                        className="size-full object-cover object-center transition-transform duration-500 motion-safe:group-hover:scale-105"
-                        loading="lazy"
-                      />
+                      {item.img && !isReviewedVocabularyHeld(item.topic, item.id, item.img) ? (
+                        <img
+                          src={resolveAssetUrl(item.img)}
+                          alt=""
+                          aria-hidden="true"
+                          className="size-full object-cover object-center transition-transform duration-500 motion-safe:group-hover:scale-105"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div
+                          className="flex size-full items-center justify-center bg-secondary text-primary/40"
+                          aria-hidden="true"
+                        >
+                          <Sparkles className="size-10" />
+                        </div>
+                      )}
                       {/* Top vignette to preserve floating speaker contrast on bright photos */}
                       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent via-25% to-transparent pointer-events-none" />
                       {/* Bottom gradient scrim providing AAA 7:1+ contrast for word typography */}
@@ -969,14 +982,19 @@ export const ExerciseStory = memo(function ExerciseStory({
                                       wordId: `${lessonId}-scene-${currentChunk.chunkNumber}`,
                                       text: currentChunk.scenario,
                                     }}
-                                    media={{
-                                      imagePath: effectiveImagePath,
-                                      imageAlt: effectiveAlt,
-                                      imageFallbacks: supplied
-                                        ? undefined
-                                        : currentChunk.imageFallbacks,
-                                      responsiveSources: supplied?.responsiveSources,
-                                    }}
+                                    media={filterHeldSceneAlternatives(
+                                      {
+                                        imagePath: effectiveImagePath,
+                                        imageAlt: effectiveAlt,
+                                        imageFallbacks: supplied
+                                          ? undefined
+                                          : currentChunk.imageFallbacks,
+                                        responsiveSources: supplied?.responsiveSources,
+                                      },
+                                      lessonId,
+                                      `scene-${currentChunk.chunkNumber}`,
+                                      currentChunk.scenario
+                                    )}
                                     loading="eager"
                                     className="w-full max-h-[28dvh] object-contain"
                                     onExhausted={() =>

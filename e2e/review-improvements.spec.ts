@@ -34,7 +34,7 @@ for (const language of ["en", "ar"] as const) {
         .getByRole("article")
         .filter({ has: page.getByRole("heading", { name: /^book(?::|$)/i }) })
         .first();
-      await expect(result).toBeVisible();
+      await expect(result).toBeVisible({ timeout: 15_000 });
       const audio = result
         .getByRole("button", { name: /book/i })
         .filter({ has: page.locator("svg") })

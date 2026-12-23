@@ -39,9 +39,11 @@ export async function saveImageReport(input: {
   const reason = imageReportReasonSchema.parse(input.reason);
   const url = new URL(resolveAssetUrl(input.imagePath), location.href);
   if (
-    ![location.origin, "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev"].includes(
-      url.origin
-    ) ||
+    ![
+      location.origin,
+      "https://wordpix-media.creativemahdy.space",
+      "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev",
+    ].includes(url.origin) ||
     !["http:", "https:"].includes(url.protocol) ||
     url.username ||
     url.password

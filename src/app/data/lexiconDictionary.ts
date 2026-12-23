@@ -20666,7 +20666,7 @@ export const LEXICON_DICTIONARY: Record<string, LexiconEntry> = {
       {
         context: "Historical Research",
         en: "The historian examined fragile nineteenth-century newspapers in the library's climate-controlled archive.",
-        ar: "فَحَصَ المloopُؤَرِّخُ صُحُفًا هَشَّةً مِنَ القَرْنِ التَّاسِعَ عَشَرَ فِي أَرْشِيفِ المَكْتَبَةِ المُضْبُوطِ مُنَاخِيًّا.",
+        ar: "فَحَصَ المُؤَرِّخُ صُحُفًا هَشَّةً مِنَ القَرْنِ التَّاسِعَ عَشَرَ فِي أَرْشِيفِ المَكْتَبَةِ المُضْبُوطِ مُنَاخِيًّا.",
       },
       {
         context: "Special Collections",
@@ -20682,7 +20682,7 @@ export const LEXICON_DICTIONARY: Record<string, LexiconEntry> = {
     exampleSentence:
       "The historian examined fragile nineteenth-century newspapers in the library's climate-controlled archive.",
     exampleArabic:
-      "فَحَصَ المloopُؤَرِّخُ صُحُفًا هَشَّةً مِنَ القَرْنِ التَّاسِعَ عَشَرَ فِي أَرْشِيفِ المَكْتَبَةِ المُضْبُوطِ مُنَاخِيًّا.",
+      "فَحَصَ المُؤَرِّخُ صُحُفًا هَشَّةً مِنَ القَرْنِ التَّاسِعَ عَشَرَ فِي أَرْشِيفِ المَكْتَبَةِ المُضْبُوطِ مُنَاخِيًّا.",
   },
   reading: {
     id: "reading",
@@ -31191,7 +31191,7 @@ export const LEXICON_DICTIONARY: Record<string, LexiconEntry> = {
       {
         context: "Athletic Power",
         en: "In javelin and discus competitions, athletes use their entire core to throw for distance.",
-        ar: "فِي مُسَابَقَاتِ الرِّمَاحِ، يَسْتَخْدِمُ الرِّيَاضِيُّونَ جَسَدَهُمْ بِالكkeyَامِلِ لِلرَّمْيِ لِمَسَافَاتٍ بَعِيدَةٍ.",
+        ar: "فِي مُسَابَقَاتِ الرِّمَاحِ، يَسْتَخْدِمُ الرِّيَاضِيُّونَ جَسَدَهُمْ بِالكَامِلِ لِلرَّمْيِ لِمَسَافَاتٍ بَعِيدَةٍ.",
       },
     ],
     exampleSentence: "The defender took the throw-in, launching the ball with both hands overhead.",
@@ -38030,11 +38030,11 @@ export function getLexiconEntry(
         {
           context: "Everyday Usage",
           en: ext.exampleEn || `The ${label} is used in daily life.`,
-          ar: ext.exampleAr || `يُسْتَخْدَمُ هَذَا العُنْصُرُ فِي الحَيَاةِ اليَوْمِيَّةِ.`,
+          ar: ext.exampleAr || "",
         },
       ],
       exampleSentence: ext.exampleEn || `The ${label} is used in daily life.`,
-      exampleArabic: ext.exampleAr || `يُسْتَخْدَمُ هَذَا العُنْصُرُ فِي الحَيَاةِ اليَوْمِيَّةِ.`,
+      exampleArabic: ext.exampleAr || "",
     };
   }
 
@@ -38057,11 +38057,11 @@ export function getLexiconEntry(
       {
         context: "Everyday Usage",
         en: example,
-        ar: `يُسْتَخْدَمُ هَذَا العُنْصُرُ فِي الحَيَاةِ اليَوْمِيَّةِ.`,
+        ar: "",
       },
     ],
     exampleSentence: example,
-    exampleArabic: `يُسْتَخْدَمُ هَذَا العُنْصُرُ فِي الحَيَاةِ اليَوْمِيَّةِ.`,
+    exampleArabic: "",
   };
 }
 

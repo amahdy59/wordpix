@@ -3,7 +3,7 @@ import { Sparkles, ArrowRight, ArrowLeft } from "lucide-react";
 import type { ConversationUnit } from "../conversationTypes";
 import { useI18n } from "../../../../i18n";
 import { useLearner } from "../../../context/LearnerContext";
-import { resolveAssetUrl } from "../../../../utils/assetUrl";
+import { resolveSpecialistAssetUrl } from "../../shared/reviewedSpecialistMedia";
 import { useAudio } from "../../../shared/useAudio";
 import { PlaybackSpeedControl } from "../../../shared/PlaybackSpeedControl";
 import { LanguageToggle } from "../../../shared/BilingualText";
@@ -50,7 +50,8 @@ export function LanguageBankStage({ unit, onNext, onPrev }: Props) {
     definition: item.meaning,
     definitionAr: item.meaningAr,
     example: item.example,
-    imageSrc: item.imageSrc ? resolveAssetUrl(item.imageSrc) : undefined,
+    exampleAr: item.exampleAr,
+    imageSrc: item.imageSrc ? resolveSpecialistAssetUrl(item.imageSrc) : undefined,
   }));
 
   return (

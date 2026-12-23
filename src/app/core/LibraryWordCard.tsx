@@ -3,6 +3,7 @@ import { Volume2, Layers } from "lucide-react";
 import { Badge } from "../shared/Badge";
 import { useAudio } from "../shared/useAudio";
 import { resolveAssetUrl } from "../../utils/assetUrl";
+import { isReviewedVocabularyHeld } from "../content/reviewedVocabularyHolds";
 import { useI18n } from "../context/I18nContext";
 import type { VocabularyItem } from "../data/lessons";
 
@@ -35,7 +36,8 @@ export const LibraryWordCard = memo(function LibraryWordCard({
     onGoToUnit(unitId);
   };
 
-  const imageUrl = word.img ? resolveAssetUrl(word.img) : "";
+  const held = isReviewedVocabularyHeld(unitId || word.topic, word.id, word.img);
+  const imageUrl = word.img && !held ? resolveAssetUrl(word.img) : "";
   const displayLabel = word.label || word.id.replace(/-/g, " ");
 
   return (

@@ -7,7 +7,7 @@ import { getBusinessReadingAudio } from "../businessReadingAudio";
 import { useLearner } from "../../../context/LearnerContext";
 import { VocabularyDetailModal } from "../../../shared/VocabularyDetailModal";
 import type { VocabularyTableItem } from "../../../shared/CurriculumVocabularyTable";
-import { resolveAssetUrl } from "../../../../utils/assetUrl";
+import { resolveSpecialistAssetUrl } from "../../shared/reviewedSpecialistMedia";
 import { useAudio } from "../../../shared/useAudio";
 import { getBusinessInputPresentation } from "../businessInputPresentation";
 import { ReadingAudioPlayer } from "../../../shared/ReadingAudioPlayer";
@@ -103,7 +103,7 @@ export function BusinessInputStage({ unit, onNext }: Props) {
           type: match.type,
           definition: match.definition,
           example: match.example,
-          imageSrc: match.imageSrc ? resolveAssetUrl(match.imageSrc) : undefined,
+          imageSrc: match.imageSrc ? resolveSpecialistAssetUrl(match.imageSrc) : undefined,
         }
       : null;
   }, [activeTerm, unit.languageBank]);
