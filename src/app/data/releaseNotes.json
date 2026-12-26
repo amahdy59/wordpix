@@ -1,28 +1,41 @@
 {
-  "version": "0.1.135",
+  "version": "0.1.136",
   "notes": [
+    "Hear clear pre-recorded audio across every vocabulary word, example sentence, story, and practice exercise, with zero missing recordings.",
     "See relevant, accurate pictures across core vocabulary, sentence questions, stories, and specialist courses after a full application-wide visual review.",
     "Read clearer Arabic translations and topic-accurate definitions and example sentences across units such as Five Senses, Police Station, Costume Shop, Dance Studio, Dental Clinic, Eye Doctor, and Festival.",
-    "Experience faster, more reliable media loading with images served through the dedicated WordPix media domain.",
-    "Follow your progress by round in unit practice, with clearer answer choices and a fresh selection when you retry.",
-    "Keep lesson titles and goals readable at larger text sizes, use lesson options with the keyboard, and see Business completion only when it is saved.",
-    "See more of your lesson on phones with compact headers, direct access to language support and activities, and buttons that accommodate longer labels.",
-    "Find your next lesson and reviews together, browse a clearer learning map and practice hub, and use a simpler start and profile.",
-    "Explore illustrated skill categories and larger topic pictures, read vocabulary details on clear surfaces, and use more readable answer choices and feedback.",
-    "Move through specialist lessons with clearer stage navigation, compact reading and speaking guidance, and easier question navigation on phones."
+    "Experience faster, more reliable media loading with images served through the dedicated WordPix media domain."
   ],
   "notesAr": [
+    "استمع إلى تسجيلات صوتية واضحة ومُعدّة مسبقاً عبر كل مفردة وجملة مثال وقصة وتمرين تدريبي دون أي مقاطع مفقودة.",
     "شاهد صورًا مناسبة ودقيقة عبر المفردات الأساسية وأسئلة الجمل والقصص والدورات المتخصصة بعد مراجعة بصرية شاملة على مستوى التطبيق.",
     "اقرأ ترجمات عربية أوضح وتعريفات وأمثلة متوافقة مع موضوع كل وحدة، بما في ذلك وحدات الحواس الخمس ومركز الشرطة ومتجر الأزياء واستوديو الرقص وعيادة الأسنان وطبيب العيون والمهرجان.",
-    "استمتع بتحميل أسرع وأكثر موثوقية للصور عبر نطاق الوسائط المخصص لتطبيق WordPix.",
-    "تابع تقدّمك في تدريبات الوحدة جولةً بجولة، مع خيارات إجابة أوضح وإلغاء التحديد السابق عند إعادة المحاولة.",
-    "اقرأ عناوين الدروس وأهدافها عند تكبير النص، واستخدم خيارات الدرس بلوحة المفاتيح، وشاهد حالة إكمال دروس الإنجليزية المهنية بعد حفظها.",
-    "شاهد مساحة أكبر من الدرس على الهاتف بفضل العناوين المدمجة والوصول المباشر إلى دعم اللغة والأنشطة، مع أزرار تتّسع للنصوص الطويلة.",
-    "اعثر على درسك التالي والمراجعات معاً، وتصفّح خريطة تعلّم وتدريبات أوضح، واستفد من بداية وملف شخصي أبسط.",
-    "استكشف فئات المهارات المصوّرة وصور الموضوعات الأكبر، واقرأ تفاصيل المفردات على خلفيات واضحة، واستفد من خيارات إجابة وملاحظات أسهل للقراءة.",
-    "تنقّل بين دروس المسارات المتخصصة بخطوات أوضح، وإرشادات قراءة وتحدّث أكثر اختصارًا، وتنقّل أسهل بين الأسئلة على الهاتف."
+    "استمتع بتحميل أسرع وأكثر موثوقية للصور عبر نطاق الوسائط المخصص لتطبيق WordPix."
   ],
   "releases": [
+    {
+      "id": "0.1.136",
+      "version": "0.1.136",
+      "date": "2026-12-26",
+      "title": {
+        "en": "Complete recorded audio coverage and media cleanup",
+        "ar": "اكتمال تغطية التسجيلات الصوتية وتنظيف الوسائط"
+      },
+      "changes": [
+        {
+          "id": "complete-recorded-audio-coverage",
+          "category": "added",
+          "en": "Added missing English pre-recorded audio clips and linked existing Nadine voice aliases so every playback transcript across the app is covered.",
+          "ar": "إضافة التسجيلات الصوتية الإنجليزية الناقصة وربط تسجيلات صوت نادين الحالية لتغطية جميع النصوص الصوتية في التطبيق بالكامل."
+        },
+        {
+          "id": "rejected-media-cleanup",
+          "category": "fixed",
+          "en": "Removed confirmed rejected, unreferenced image objects from the media bucket while keeping all active and fallback curriculum assets intact.",
+          "ar": "إزالة ملفات الصور المرفوضة وغير المستخدمة من مخزن الوسائط مع الحفاظ على جميع أصول المنهج النشطة والبديلة سليمة."
+        }
+      ]
+    },
     {
       "id": "0.1.135",
       "version": "0.1.135",

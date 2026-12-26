@@ -424,7 +424,11 @@ const rows = [...candidates.values()].map((item) => {
     .update(edgeRecordingPayload(item.text, item.language))
     .digest("hex");
   const edgeKey = `audio/edge-v1/${EDGE_VOICES[item.language]}/${hash}.mp3`;
-  const existingKey = [...item.keys, ...legacyKeys, edgeKey].find((key) => existing.has(key));
+  const nadineHash = crypto.createHash("sha256").update(item.text, "utf8").digest("hex");
+  const nadineKeys = item.language === "en" ? [`audio/heygen-v1/nadine/${nadineHash}.mp3`] : [];
+  const existingKey = [...item.keys, ...legacyKeys, edgeKey, ...nadineKeys].find((key) =>
+    existing.has(key)
+  );
   return { ...item, existingKey: existingKey ?? null, edgeKey };
 });
 const missing = rows.filter((item) => !item.existingKey);

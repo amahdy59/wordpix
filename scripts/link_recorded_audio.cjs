@@ -17,6 +17,20 @@ async function main() {
   ]);
   const aliasPath = "src/app/generated/additionalAudioRecordings.json";
   const aliases = JSON.parse(fs.readFileSync(aliasPath, "utf8"));
+  const mergedAliases = { ...aliases };
+  if (fs.existsSync("src/app/generated/additionalRecordings")) {
+    for (const name of fs.readdirSync("src/app/generated/additionalRecordings")) {
+      if (!/^[0-9a-f]{2}\.json$/.test(name)) continue;
+      const shard = JSON.parse(
+        fs.readFileSync(`src/app/generated/additionalRecordings/${name}`, "utf8")
+      );
+      for (const [id, key] of Object.entries(shard)) {
+        if (Object.hasOwn(mergedAliases, id) && mergedAliases[id] !== key)
+          throw Error("Conflicting exact-text alias in shard: " + id);
+        mergedAliases[id] = key;
+      }
+    }
+  }
   const proof = [];
   const profile = {
     voiceId: "XfNU2rGpBa01ckF309OY",
@@ -41,9 +55,12 @@ async function main() {
       .createHash("sha256")
       .update(`${item.language}\0${item.text}`)
       .digest("hex");
-    if (aliases[identity] && aliases[identity] !== item.existingKey)
+    if (mergedAliases[identity] && mergedAliases[identity] !== item.existingKey)
       throw Error("Conflicting exact-text alias: " + identity);
-    aliases[identity] = item.existingKey;
+    if (!mergedAliases[identity]) {
+      aliases[identity] = item.existingKey;
+      mergedAliases[identity] = item.existingKey;
+    }
     proof.push({
       text: item.text,
       language: item.language,
@@ -51,7 +68,7 @@ async function main() {
       sources: item.sources,
     });
   }
-  for (const key of Object.values(aliases))
+  for (const key of Object.values(mergedAliases))
     if (!keys.has(key)) throw Error("Alias points to a missing R2 object: " + key);
   const receipts = fs
     .readFileSync(path.join(output, "upload-receipts.jsonl"), "utf8")
@@ -95,28 +112,29 @@ async function main() {
       shards.get(prefix).add(entry);
     }
   }
-  fs.writeFileSync(
-    aliasPath,
-    JSON.stringify(Object.fromEntries(Object.entries(aliases).sort()), null, 2) + "\n"
-  );
+  const writeIfChanged = (filePath, nextObj) => {
+    const nextContent = JSON.stringify(nextObj, null, 2) + "\n";
+    if (fs.existsSync(filePath)) {
+      const existingContent = fs.readFileSync(filePath, "utf8").replace(/\r\n/g, "\n");
+      if (existingContent === nextContent) return;
+    }
+    fs.writeFileSync(filePath, nextContent);
+  };
+  writeIfChanged(aliasPath, Object.fromEntries(Object.entries(aliases).sort()));
   const aliasShards = new Map();
-  for (const [id, key] of Object.entries(aliases)) {
+  for (const [id, key] of Object.entries(mergedAliases)) {
     const prefix = id.slice(0, 2);
     if (!aliasShards.has(prefix)) aliasShards.set(prefix, {});
     aliasShards.get(prefix)[id] = key;
   }
   fs.mkdirSync("src/app/generated/additionalRecordings", { recursive: true });
-  for (const [prefix, entries] of aliasShards)
-    fs.writeFileSync(
-      `src/app/generated/additionalRecordings/${prefix}.json`,
-      JSON.stringify(entries, null, 2) + "\n"
-    );
+  for (const [prefix, entries] of aliasShards) {
+    const sorted = Object.fromEntries(Object.entries(entries).sort());
+    writeIfChanged(`src/app/generated/additionalRecordings/${prefix}.json`, sorted);
+  }
   fs.mkdirSync("src/app/generated/edgeRecordings", { recursive: true });
   for (const [prefix, entries] of shards)
-    fs.writeFileSync(
-      `src/app/generated/edgeRecordings/${prefix}.json`,
-      JSON.stringify([...entries].sort(), null, 2) + "\n"
-    );
+    writeIfChanged(`src/app/generated/edgeRecordings/${prefix}.json`, [...entries].sort());
   fs.writeFileSync(
     path.join(output, "link-proof.json"),
     JSON.stringify(
@@ -131,7 +149,7 @@ async function main() {
   );
   console.log(
     JSON.stringify({
-      aliases: Object.keys(aliases).length,
+      aliases: Object.keys(mergedAliases).length,
       edgeClips: [...shards.values()].reduce((sum, entries) => sum + entries.size, 0),
     })
   );
