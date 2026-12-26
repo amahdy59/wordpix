@@ -1,18 +1,35 @@
 {
-  "version": "0.1.136",
+  "version": "0.1.137",
   "notes": [
+    "Updated package manager and build dependency versions to resolve published security advisories and keep automated verification healthy.",
     "Hear clear pre-recorded audio across every vocabulary word, example sentence, story, and practice exercise, with zero missing recordings.",
     "See relevant, accurate pictures across core vocabulary, sentence questions, stories, and specialist courses after a full application-wide visual review.",
-    "Read clearer Arabic translations and topic-accurate definitions and example sentences across units such as Five Senses, Police Station, Costume Shop, Dance Studio, Dental Clinic, Eye Doctor, and Festival.",
-    "Experience faster, more reliable media loading with images served through the dedicated WordPix media domain."
+    "Read clearer Arabic translations and topic-accurate definitions and example sentences across units such as Five Senses, Police Station, Costume Shop, Dance Studio, Dental Clinic, Eye Doctor, and Festival."
   ],
   "notesAr": [
+    "تحديث إصدار مدير الحزم وتبعيات البناء لمعالجة التنبيهات الأمنية المنشورة والحفاظ على سلامة الفحوصات التلقائية.",
     "استمع إلى تسجيلات صوتية واضحة ومُعدّة مسبقاً عبر كل مفردة وجملة مثال وقصة وتمرين تدريبي دون أي مقاطع مفقودة.",
     "شاهد صورًا مناسبة ودقيقة عبر المفردات الأساسية وأسئلة الجمل والقصص والدورات المتخصصة بعد مراجعة بصرية شاملة على مستوى التطبيق.",
-    "اقرأ ترجمات عربية أوضح وتعريفات وأمثلة متوافقة مع موضوع كل وحدة، بما في ذلك وحدات الحواس الخمس ومركز الشرطة ومتجر الأزياء واستوديو الرقص وعيادة الأسنان وطبيب العيون والمهرجان.",
-    "استمتع بتحميل أسرع وأكثر موثوقية للصور عبر نطاق الوسائط المخصص لتطبيق WordPix."
+    "اقرأ ترجمات عربية أوضح وتعريفات وأمثلة متوافقة مع موضوع كل وحدة، بما في ذلك وحدات الحواس الخمس ومركز الشرطة ومتجر الأزياء واستوديو الرقص وعيادة الأسنان وطبيب العيون والمهرجان."
   ],
   "releases": [
+    {
+      "id": "0.1.137",
+      "version": "0.1.137",
+      "date": "2026-12-26",
+      "title": {
+        "en": "Security and CI tooling update",
+        "ar": "تحديث الأمان وأدوات البناء"
+      },
+      "changes": [
+        {
+          "id": "pnpm-and-dependency-security-updates",
+          "category": "fixed",
+          "en": "Updated the package manager version and transitive build dependencies to patched releases with zero known audit vulnerabilities.",
+          "ar": "تحديث إصدار مدير الحزم وتبعيات البناء الانتقالية إلى إصدارات محمية خالية من الثغرات المعروفة."
+        }
+      ]
+    },
     {
       "id": "0.1.136",
       "version": "0.1.136",
