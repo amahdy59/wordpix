@@ -19,12 +19,15 @@ criterion-by-criterion audit. Minimum required on every change:
 - Programmatic screen-reader labels on every interactive element
 - No motion without `prefers-reduced-motion` guard
 
-### Media & R2 Asset Safety — HARD CONSTRAINT
+### Media & R2 Asset Safety Guardrails
 
-> **No agent task may ever touch, delete, rename, re-upload, or modify the
-> mapping between content IDs and audio/image URLs stored in Cloudflare R2.**
-> All R2 references are **read-only** during the modernisation work. Violating
-> this constraint corrupts live learner data.
+> **R2 operations remain read-only by default unless explicitly authorized by
+> the user in the active request.** When authorized to write or clean up
+> Cloudflare R2 assets, follow these mandatory guardrails:
+>
+> - Never create new Cloudflare R2 buckets or run actions that incur unexpected Cloudflare or API charges without explicit approval.
+> - Use create-only uploads (`putIfAbsent` / `if-none-match: *`, verified bytes and checksums) for new audio and media objects; never overwrite or break existing working assets referenced by live learners.
+> - Delete only objects explicitly verified as rejected and unreferenced across all active manifests and fallback paths—never delete or rename working curriculum assets.
 
 ### Aesthetics
 
